@@ -9,16 +9,14 @@ export const LIMITS = {
 };
 
 export const DEFAULT_TEMPLATE = {
-  ar: '{intro}\n{texte}\n\n📚 {source}\n🔗 {lien}',
-  fr: '{intro}\n{texte}\n\n« {traduction} »\n\n📚 {source}\n🔗 {lien}',
-  en: '{intro}\n{texte}\n\n“{traduction}”\n\n📚 {source}\n🔗 {lien}',
+  ar: '{texte}\n\n{explication}\n\n📚 {source}',
+  fr: '{texte}\n\n« {traduction} »\n\n{explication}\n\n📚 {source}',
+  en: '{texte}\n\n“{traduction}”\n\n{explication}\n\n📚 {source}',
 };
 
 export const DEFAULT_SETTINGS = {
   enabled: false, // rien ne part tant que l'utilisateur n'a pas cliqué « Démarrer »
   siteUrl: 'http://hadithpost.local', // passer à https://hadithpost.com à la mise en ligne
-  serverSync: false, // piloter la config depuis le panneau admin du site (le serveur devient le « cerveau »)
-  serverToken: '', // jeton affiché dans le panneau admin (SHARING_API_TOKEN)
   locale: 'fr',
   categories: [], // vide = toutes les catégories
   groups: [], // [{ id, name, url, enabled }]

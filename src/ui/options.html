@@ -59,15 +59,6 @@
       <label for="locale">Langue des publications</label>
       <select id="locale"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
     </div>
-    <div class="field">
-      <label for="serverSync">Piloter depuis le site</label>
-      <label><input type="checkbox" id="serverSync"> Utiliser les réglages du panneau admin (groupes, planning, légende…)</label>
-    </div>
-    <div class="field" id="serverTokenField" hidden>
-      <label for="serverToken">Jeton du panneau admin</label>
-      <div class="row"><input type="text" id="serverToken" class="grow" placeholder="Copié depuis le panneau admin du site"></div>
-    </div>
-    <div class="small muted" id="serverHint" hidden>En mode serveur, les groupes, le planning, la légende et le style ci-dessous sont ceux du panneau admin ; vos modifications ici seront remplacées à la prochaine synchronisation.</div>
   </section>
 
   <section class="card">
@@ -117,7 +108,7 @@
     <div class="field" style="align-items:start"><label for="template">Modèle du texte</label>
       <div>
         <textarea id="template" dir="auto"></textarea>
-        <div class="small muted">Variables : <code>{intro}</code> <code>{texte}</code> <code>{traduction}</code> <code>{source}</code> <code>{degre}</code> <code>{lien}</code>. Une ligne dont les variables sont vides est retirée. <a href="#" id="resetTemplate">Modèle par défaut</a></div>
+        <div class="small muted">Variables : <code>{intro}</code> <code>{texte}</code> <code>{traduction}</code> <code>{source}</code> <code>{degre}</code> <code>{explication}</code> <code>{lien}</code>. Une ligne dont les variables sont vides est retirée. <a href="#" id="resetTemplate">Modèle par défaut</a></div>
       </div>
     </div>
     <div class="field"><label for="hashtags">Hashtags (fin du texte)</label><input type="text" id="hashtags" placeholder="#hadith #islam"></div>
