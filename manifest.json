@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "HadithShare – Partage dans les groupes",
   "short_name": "HadithShare",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Publie les cartes HadithShare dans les groupes Facebook que vous choisissez, depuis votre compte, selon votre planning.",
   "default_locale": "fr",
   "icons": {

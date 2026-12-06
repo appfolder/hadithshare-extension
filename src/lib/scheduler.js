@@ -47,6 +47,7 @@ export function postsToday(history, now, groupId = null) {
  * Les autres (session Facebook, site injoignable, rendu de l'image) concernent tous les groupes.
  */
 export const GROUP_ERROR_STEPS = ['tab', 'composer', 'dialog', 'image', 'publish', 'confirm', 'script'];
+// 'text' (texte non saisi) n'est pas propre au groupe : il compte pour la pause automatique.
 export const isGroupError = (entry) => !entry.ok && GROUP_ERROR_STEPS.includes(entry.step);
 
 /** Un groupe dont la dernière tentative a échoué est mis de côté pendant ce délai. */

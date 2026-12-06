@@ -72,21 +72,51 @@
     return new File([bytes], name, { type: mime });
   }
 
-  async function insertText(box, text) {
+  // Morceaux du texte qu'on doit retrouver dans la zone de publication (premier et dernier
+  // paragraphes non vides), pour vérifier que Facebook a bien tout gardé.
+  function textMarkers(text) {
+    const lines = String(text).split('\n').map((l) => norm(l)).filter((l) => l.length > 1);
+    return [...new Set([lines[0], lines[lines.length - 1]].filter(Boolean).map((l) => l.slice(0, 20)))];
+  }
+  const hasText = (box, text) => {
+    const content = norm(box.innerText);
+    return textMarkers(text).every((m) => content.includes(m));
+  };
+
+  function clearBox(box) {
     box.focus();
-    await human(300, 700);
-    // Ligne par ligne : l'éditeur de Facebook (Lexical) gère mieux les retours à la ligne ainsi.
+    document.execCommand('selectAll');
+    document.execCommand('delete');
+  }
+
+  function pasteText(box, text) {
+    box.focus();
+    const dt = new DataTransfer();
+    dt.setData('text/plain', text);
+    box.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+  }
+
+  async function typeLines(box, text) {
+    box.focus();
     const lines = text.split('\n');
     for (let i = 0; i < lines.length; i++) {
       if (lines[i]) document.execCommand('insertText', false, lines[i]);
       if (i < lines.length - 1) document.execCommand('insertLineBreak');
       await human(40, 120);
     }
-    if (!norm(box.innerText)) {
-      // Repli : coller le texte d'un coup.
-      const dt = new DataTransfer();
-      dt.setData('text/plain', text);
-      box.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+  }
+
+  // Le texte entier est collé d'un coup (l'éditeur de Facebook, Lexical, gère ainsi les
+  // retours à la ligne) ; s'il n'est pas complet, on efface et on le tape ligne par ligne.
+  async function insertText(box, text) {
+    box.focus();
+    await human(300, 700);
+    pasteText(box, text);
+    if (await waitFor(() => hasText(box, text), 2000)) return;
+    clearBox(box);
+    await typeLines(box, text);
+    if (!(await waitFor(() => hasText(box, text), 2000))) {
+      throw new StepError('text', 'Le texte de la publication n\'a pas pu être saisi en entier.');
     }
   }
 
@@ -169,9 +199,18 @@
       if (imageDataUrl) {
         await attachImage(dialog, box, dataUrlToFile(imageDataUrl, imageName));
         await pause(1500, 3000);
+        // Joindre l'image peut remplacer la zone de texte : on vérifie et on recolle si besoin.
+        const current = dialog.querySelector('[contenteditable="true"][role="textbox"]') || box;
+        if (!hasText(current, text)) {
+          clearBox(current);
+          await insertText(current, text);
+        }
       } else {
         await pause(2500, 4500); // laisse Facebook générer l'aperçu du lien
       }
+
+      const finalBox = dialog.querySelector('[contenteditable="true"][role="textbox"]') || box;
+      if (!hasText(finalBox, text)) throw new StepError('text', 'Le texte a disparu de la publication : rien n\'a été publié.');
 
       if (dryRun) return { ok: true, dryRun: true };
 

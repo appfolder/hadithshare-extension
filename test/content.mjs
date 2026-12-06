@@ -51,6 +51,21 @@ r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text, dryRun: t
 const filled = await page.evaluate(() => document.querySelector('[role=dialog] [role=textbox]')?.innerText);
 check('mode essai : rempli, pas publié', r.ok && r.dryRun && posted.length === 2 && filled === text);
 
+page = await open('https://www.facebook.com/groups/111/?lexical', 'src/content/fb-poster.js');
+r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text, dryRun: true });
+let box = await page.evaluate(() => document.querySelector('[role=dialog] [role=textbox]')?.innerText);
+check('texte collé en entier (éditeur type Facebook)', r.ok && box === text, JSON.stringify(box));
+
+page = await open('https://www.facebook.com/groups/111/?wipe', 'src/content/fb-poster.js');
+r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text, imageDataUrl, imageName: 'carte.png', dryRun: true });
+box = await page.evaluate(() => document.querySelector('[role=dialog] [role=textbox]')?.innerText);
+check('texte remis après l\'ajout de l\'image', r.ok && box.includes('قال رسول الله') && box.includes('متفق عليه'), JSON.stringify({ r, box }));
+
+const before = posted.length;
+page = await open('https://www.facebook.com/groups/111/?noinput', 'src/content/fb-poster.js');
+r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text, imageDataUrl, imageName: 'carte.png' });
+check('texte impossible : rien publié', !r.ok && r.step === 'text' && posted.length === before, JSON.stringify(r));
+
 page = await open('https://www.facebook.com/groups/x/?nocomposer', 'src/content/fb-poster.js');
 r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text });
 check('erreur sans compositeur', !r.ok && r.step === 'composer', r.error);
