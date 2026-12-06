@@ -17,8 +17,9 @@ Pour la boutique Chrome : `npm run zip` produit `hadithpost-extension.zip`.
 3. **Catégories** : toutes, ou une sélection (grandes catégories et sous-catégories).
 4. **Planning** : jours, plage horaire, publications par jour (20 max), par groupe et par jour, écart minimum (10 min minimum), variation aléatoire.
 5. **Contenu** : image de la carte + texte, texte + lien (aperçu Facebook) ou texte seul ; modèle de texte avec `{intro} {texte} {traduction} {source} {degre} {lien}` ; hashtags.
-6. **Sécurité** : mode essai (remplit sans publier), onglet au premier plan, pause automatique après N erreurs.
-7. Icône de l'extension → **Démarrer**. Le badge indique le nombre de publications du jour ; « ! » = mis en pause.
+6. **Personnalisation des cartes** : police, taille (75–130 %), couleur (#A34728 par défaut), fond, éléments affichés ; mêmes paramètres GET que le site (`font`, `size`, `color`, `bg`, `hide`). On peut coller le « Lien de mes réglages » du site. Aperçu en direct et bouton « Tester le rendu de l'image ».
+7. **Sécurité** : mode essai (remplit sans publier), onglet au premier plan, pause automatique après N erreurs.
+8. Icône de l'extension → **Démarrer**. Le badge indique le nombre de publications du jour ; « ! » = mis en pause.
 
 ## Fonctionnement
 
@@ -32,7 +33,7 @@ Pour la boutique Chrome : `npm run zip` produit `hadithpost-extension.zip`.
 
 L'extension lit `GET {site}/api/extension/cards?locale=fr` (Laravel : `routes/api.php`, `App\Http\Controllers\Api\ExtensionFeedController`) : catégories sur 2 niveaux avec nombre de cartes, et cartes publiées (texte arabe, traduction, source, degré, lien, `image_url`).
 
-`image_url` vaut `null` tant que l'image PNG n'est pas générée (`php artisan cards:render` côté site). En mode image, une carte sans image est publiée en texte + lien.
+Image publiée : si le style est celui par défaut et que le PNG du serveur existe (`php artisan cards:render`), il est utilisé ; sinon l'extension ouvre un instant `{site}/render/card/{slug}?font=…&size=…&color=…&bg=…&hide=…` dans un onglet, y injecte `vendor/html-to-image.js` (MIT) et `src/content/card-render.js`, et récupère le PNG 1080 × 1080. La page de rendu applique les paramètres GET sans rien enregistrer dans le navigateur.
 
 ## Tests
 

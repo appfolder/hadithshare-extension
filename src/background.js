@@ -1,6 +1,6 @@
 // Service worker : planification et publication.
 import { getSettings, saveSettings, getState, saveState } from './lib/settings.js';
-import { isActiveNow, postsToday, pickGroup, pickCard, computeNextAt, renderTemplate } from './lib/scheduler.js';
+import { isActiveNow, postsToday, pickGroup, pickCard, computeNextAt, renderTemplate, styleQuery } from './lib/scheduler.js';
 
 const TICK = 'hadithpost-tick';
 const LOCK_MS = 5 * 60000;
@@ -39,6 +39,26 @@ async function toDataUrl(url) {
   return `data:${res.headers.get('content-type') || 'image/png'};base64,${btoa(bin)}`;
 }
 
+// Image de la carte : le PNG du serveur si le style est celui par défaut, sinon
+// rendu de la carte personnalisée dans un onglet de la page de rendu du site.
+async function renderCardImage(settings, slug, { active = false } = {}) {
+  const url = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${styleQuery(settings.cardStyle)}`;
+  const { tab, result } = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {}, { active });
+  chrome.tabs.remove(tab.id).catch(() => {});
+  if (!result?.ok) throw Object.assign(new Error(result?.error || 'Rendu de la carte impossible.'), { step: 'render' });
+  return result.dataUrl;
+}
+
+async function cardImage(settings, card) {
+  if (!styleQuery(settings.cardStyle) && card.image_url) return toDataUrl(card.image_url);
+  try {
+    return await renderCardImage(settings, card.slug);
+  } catch (e) {
+    if (card.image_url) return toDataUrl(card.image_url); // repli : design par défaut
+    throw e;
+  }
+}
+
 // ---------- Onglets ----------
 
 function waitTabComplete(tabId, timeout = 45000) {
@@ -51,11 +71,11 @@ function waitTabComplete(tabId, timeout = 45000) {
   });
 }
 
-async function runInTab(url, file, fnName, arg, { active = false } = {}) {
+async function runInTab(url, files, fnName, arg, { active = false } = {}) {
   const tab = await chrome.tabs.create({ url, active });
   try {
     await waitTabComplete(tab.id);
-    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: [file] });
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: [].concat(files) });
     const [{ result }] = await chrome.scripting.executeScript({
       target: { tabId: tab.id },
       func: (name, a) => globalThis[name](a),
@@ -89,18 +109,13 @@ async function runPost({ manual = false, groupId = null } = {}) {
     let mode = settings.mode;
     let card = pickCard(feed.cards, {
       categories: settings.categories, history: state.history, groupId: group.id, now,
-      avoidRepeatDays: settings.avoidRepeatDays, needImage: mode === 'image',
+      avoidRepeatDays: settings.avoidRepeatDays,
     });
-    if (!card && mode === 'image') {
-      // Pas encore d'image générée sur le site : on publie le texte avec le lien.
-      mode = 'link';
-      card = pickCard(feed.cards, { categories: settings.categories, history: state.history, groupId: group.id, now, avoidRepeatDays: settings.avoidRepeatDays });
-    }
     if (!card) throw Object.assign(new Error('Aucune carte dans les catégories choisies.'), { step: 'feed' });
 
     entry = { ...entry, cardId: card.id, cardSlug: card.slug, mode };
     const text = renderTemplate(settings.template, card, { hashtags: settings.hashtags, includeLink: mode !== 'text' });
-    const imageDataUrl = mode === 'image' ? await toDataUrl(card.image_url) : null;
+    const imageDataUrl = mode === 'image' ? await cardImage(settings, card) : null;
 
     const { tab, result } = await runInTab(group.url, 'src/content/fb-poster.js', '__hadithpostPost',
       { text, imageDataUrl, imageName: `${card.slug}.png`, dryRun: settings.safety.dryRun },
@@ -221,6 +236,7 @@ const handlers = {
   },
   async postNow({ groupId }) { return runPost({ manual: true, groupId }); },
   importGroups,
+  async renderTest({ slug }) { return renderCardImage(await getSettings(), slug); },
   async clearHistory() {
     const state = await getState();
     state.history = [];

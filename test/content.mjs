@@ -53,6 +53,18 @@ page = await open('https://www.facebook.com/groups/x/?nocomposer', 'src/content/
 r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text });
 check('erreur sans compositeur', !r.ok && r.step === 'composer', r.error);
 
+// Rendu d'une carte personnalisée sur la vraie page de rendu du site (hadithpost.local)
+const slug = (await (await fetch('http://hadithpost.local/api/extension/cards?locale=fr')).json()).cards[0].slug;
+page = await browser.newPage();
+await page.goto(`http://hadithpost.local/render/card/${slug}?font=kufi&size=120&color=1f7a5a&bg=night&hide=title,pattern`);
+await page.addScriptTag({ path: path.join(root, 'vendor/html-to-image.js') });
+await page.addScriptTag({ path: path.join(root, 'src/content/card-render.js') });
+r = await page.evaluate(() => globalThis.__hadithpostRenderCard());
+const buf = r.ok ? Buffer.from(r.dataUrl.split(',')[1], 'base64') : null;
+const dims = buf ? [buf.readUInt32BE(16), buf.readUInt32BE(20)] : null;
+check('rendu de la carte personnalisée', r.ok && dims[0] === 1080 && dims[1] === 1080, r.ok ? JSON.stringify(dims) : r.error);
+if (buf && process.env.RENDER_OUT) fs.writeFileSync(process.env.RENDER_OUT, buf);
+
 await browser.close();
 console.log(failures ? `\n${failures} échec(s)` : '\nTout est bon.');
 process.exit(failures ? 1 : 0);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isActiveNow, postsToday, pickGroup, pickCard, computeNextAt, renderTemplate } from '../src/lib/scheduler.js';
+import { isActiveNow, postsToday, pickGroup, pickCard, computeNextAt, renderTemplate, styleQuery, parseStyleUrl } from '../src/lib/scheduler.js';
 
 const sched = { days: [0, 1, 2, 3, 4, 5, 6], start: '09:00', end: '21:00', postsPerDay: 3, perGroupPerDay: 1, minGapMinutes: 60, jitterPct: 30 };
 const at = (h, m = 0, day = 7) => new Date(2026, 11, day, h, m).getTime();
@@ -64,4 +64,13 @@ test('modèle de texte', () => {
   const t = '{intro}\n{texte}\n\n« {traduction} »\n\n📚 {source}\n🔗 {lien}';
   assert.equal(renderTemplate(t, card, { hashtags: '#hadith' }), 'قال رسول الله ﷺ:\nنص\n\n📚 رواه مسلم\n🔗 https://h/c\n\n#hadith');
   assert.equal(renderTemplate(t, card, { includeLink: false }), 'قال رسول الله ﷺ:\nنص\n\n📚 رواه مسلم');
+});
+
+test('personnalisation : paramètres GET', () => {
+  assert.equal(styleQuery({}), '');
+  assert.equal(styleQuery({ font: 'kufi', size: 120, color: '#A34728', bg: 'night', hide: ['title', 'intro', 'bad'] }), '?font=kufi&size=120&color=a34728&bg=night&hide=title,intro');
+  assert.equal(styleQuery({ size: 500 }), '?size=130');
+  const s = parseStyleUrl('http://hadithpost.local/fr?font=kufi&size=120&color=a34728&bg=night&hide=title,intro');
+  assert.deepEqual(s, { font: 'kufi', size: 120, color: 'a34728', bg: 'night', hide: ['title', 'intro'] });
+  assert.equal(styleQuery(s), '?font=kufi&size=120&color=a34728&bg=night&hide=title,intro');
 });

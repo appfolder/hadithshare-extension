@@ -1,5 +1,5 @@
 import { getSettings, saveSettings, getState, DEFAULT_TEMPLATE } from '../lib/settings.js';
-import { renderTemplate } from '../lib/scheduler.js';
+import { renderTemplate, styleQuery, parseStyleUrl, DEFAULT_STYLE } from '../lib/scheduler.js';
 import { send, fmtTime, esc, historyLabel } from './common.js';
 
 const $ = (id) => document.getElementById(id);
@@ -154,12 +154,13 @@ function pickPreview() {
   const pool = feed.cards.filter((c) => !wanted.size || c.category_ids.some((id) => wanted.has(id)));
   previewCard = pool[Math.floor(Math.random() * pool.length)] || null;
   renderPreview();
+  updateStylePreview();
 }
 
 function renderPreview() {
   if (!previewCard) { $('preview').textContent = 'Aucune carte dans ces catégories.'; return; }
   const text = renderTemplate(settings.template, previewCard, { hashtags: settings.hashtags, includeLink: settings.mode !== 'text' });
-  const img = settings.mode === 'image' ? (previewCard.image_url ? '\n\n[ image de la carte jointe ]' : '\n\n[ pas encore d\'image pour cette carte : texte + lien à la place ]') : '';
+  const img = settings.mode === 'image' ? '\n\n[ image de la carte jointe, avec votre personnalisation ]' : '';
   $('preview').textContent = text + img;
 }
 $('shuffle').addEventListener('click', (e) => { e.preventDefault(); pickPreview(); });
@@ -232,6 +233,66 @@ for (const k of ['dryRun', 'foreground']) {
 }
 $('maxConsecutiveErrors').addEventListener('change', async () => { settings.safety.maxConsecutiveErrors = +$('maxConsecutiveErrors').value; await persist(); });
 
+// ---------- Personnalisation ----------
+
+function bindStyle() {
+  const st = { ...DEFAULT_STYLE, ...settings.cardStyle };
+  $('st-font').value = st.font;
+  $('st-size').value = st.size;
+  $('st-size-label').textContent = st.size + ' %';
+  $('st-color-default').checked = !st.color;
+  $('st-color').value = '#' + (st.color || 'a34728');
+  $('st-color').disabled = !st.color;
+  $('st-bg').value = st.bg;
+  $('st-show').querySelectorAll('input').forEach((c) => (c.checked = !st.hide.includes(c.value)));
+  updateStylePreview();
+}
+
+function updateStylePreview() {
+  const slug = previewCard?.slug || feed?.cards?.[0]?.slug;
+  const q = styleQuery(settings.cardStyle);
+  if (slug) {
+    const src = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${q}`;
+    if ($('st-preview').src !== src) $('st-preview').src = src;
+    $('st-open').href = `${settings.siteUrl}/${settings.locale}/card/${encodeURIComponent(slug)}${q || '?font=amiri'}`;
+  }
+}
+
+let styleTimer;
+async function saveStyle(patch) {
+  settings.cardStyle = { ...DEFAULT_STYLE, ...settings.cardStyle, ...patch };
+  bindStyle();
+  clearTimeout(styleTimer);
+  styleTimer = setTimeout(persist, 300);
+}
+
+$('st-font').addEventListener('change', () => saveStyle({ font: $('st-font').value }));
+$('st-size').addEventListener('input', () => saveStyle({ size: +$('st-size').value }));
+$('st-color-default').addEventListener('change', () => saveStyle({ color: $('st-color-default').checked ? '' : $('st-color').value.slice(1) }));
+$('st-color').addEventListener('input', () => saveStyle({ color: $('st-color').value.slice(1) }));
+$('st-bg').addEventListener('change', () => saveStyle({ bg: $('st-bg').value }));
+$('st-show').addEventListener('change', () => saveStyle({ hide: [...$('st-show').querySelectorAll('input:not(:checked)')].map((c) => c.value) }));
+$('st-reset').addEventListener('click', (e) => { e.preventDefault(); saveStyle({ ...DEFAULT_STYLE, hide: [] }); });
+$('st-import-btn').addEventListener('click', () => {
+  try {
+    saveStyle(parseStyleUrl($('st-import').value.trim()));
+    $('st-import').value = '';
+    $('st-msg').textContent = 'Réglages du site appliqués.';
+  } catch { $('st-msg').textContent = 'Lien invalide.'; }
+});
+$('st-test').addEventListener('click', async (e) => {
+  e.preventDefault();
+  const slug = previewCard?.slug || feed?.cards?.[0]?.slug;
+  if (!slug) return;
+  $('st-msg').textContent = 'Rendu de l\'image… (un onglet s\'ouvre une seconde)';
+  try {
+    await persist();
+    $('st-rendered').src = await send('renderTest', { slug });
+    $('st-rendered').hidden = false;
+    $('st-msg').textContent = 'Voici l\'image qui sera publiée (1080 × 1080).';
+  } catch (err) { $('st-msg').textContent = err.message; }
+});
+
 // ---------- Historique ----------
 
 async function renderHistory() {
@@ -247,6 +308,7 @@ $('clearHistory').addEventListener('click', async () => { await send('clearHisto
 
 settings = await getSettings();
 bindFields();
+bindStyle();
 renderGroups();
 renderHistory();
 loadFeed();

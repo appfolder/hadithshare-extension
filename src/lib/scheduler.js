@@ -120,3 +120,40 @@ export function renderTemplate(template, card, { hashtags = '', includeLink = tr
   if (hashtags.trim()) text += '\n\n' + hashtags.trim();
   return text;
 }
+
+// ---------- Personnalisation des cartes (mêmes paramètres GET que le site) ----------
+
+export const STYLE_FONTS = ['amiri', 'amiri-regular', 'kufi', 'modern'];
+export const STYLE_BGS = ['cream', 'white', 'sand', 'night', 'green'];
+export const STYLE_HIDE = ['title', 'intro', 'ref', 'grade', 'quotes', 'pattern', 'frame'];
+export const DEFAULT_STYLE = { font: 'amiri', size: 100, color: '', bg: 'cream', hide: [] };
+
+/** « ?font=kufi&size=120… », ou « » si tout est par défaut. */
+export function styleQuery(style = {}) {
+  const s = { ...DEFAULT_STYLE, ...style };
+  const q = new URLSearchParams();
+  if (s.font !== 'amiri' && STYLE_FONTS.includes(s.font)) q.set('font', s.font);
+  const size = Math.min(130, Math.max(75, Math.round(+s.size || 100)));
+  if (size !== 100) q.set('size', size);
+  const color = String(s.color || '').replace(/^#/, '').toLowerCase();
+  if (/^[0-9a-f]{6}$/.test(color)) q.set('color', color);
+  if (s.bg !== 'cream' && STYLE_BGS.includes(s.bg)) q.set('bg', s.bg);
+  const hide = (s.hide || []).filter((h) => STYLE_HIDE.includes(h));
+  if (hide.length) q.set('hide', hide.join(','));
+  const str = q.toString().replace(/%2C/g, ',');
+  return str ? '?' + str : '';
+}
+
+/** Lit un « lien de mes réglages » copié depuis le site. */
+export function parseStyleUrl(url) {
+  const q = new URL(url).searchParams;
+  const color = (q.get('color') || '').replace(/^#/, '').toLowerCase();
+  const size = parseInt(q.get('size') || '100', 10);
+  return {
+    font: STYLE_FONTS.includes(q.get('font')) ? q.get('font') : 'amiri',
+    size: Math.min(130, Math.max(75, isNaN(size) ? 100 : size)),
+    color: /^[0-9a-f]{6}$/.test(color) ? color : '',
+    bg: STYLE_BGS.includes(q.get('bg')) ? q.get('bg') : 'cream',
+    hide: (q.get('hide') || '').split(',').filter((h) => STYLE_HIDE.includes(h)),
+  };
+}

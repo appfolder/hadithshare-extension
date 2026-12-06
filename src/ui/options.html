@@ -15,6 +15,12 @@
     .cats .child { padding-inline-start: 22px; }
     .days label { margin-inline-end: 10px; }
     .groups td:first-child { width: 28px; }
+    .style-grid { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+    .style-grid .field { grid-template-columns: 130px 1fr; }
+    @media (max-width: 720px) { .style-grid { grid-template-columns: 1fr; } }
+    .preview-box { width: 300px; height: 300px; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); }
+    .preview-box iframe { width: 1080px; height: 1080px; border: 0; transform: scale(.2778); transform-origin: 0 0; }
+    #st-rendered { width: 300px; margin-top: 8px; border-radius: 10px; border: 1px solid var(--line); }
     code { background: var(--bg); padding: 1px 5px; border-radius: 4px; }
   </style>
 </head>
@@ -108,6 +114,45 @@
     <div class="field"><label for="hashtags">Hashtags (fin du texte)</label><input type="text" id="hashtags" placeholder="#hadith #islam"></div>
     <div class="field"><label for="avoidRepeatDays">Ne pas reposter une carte dans le même groupe avant</label><div class="row"><input type="number" id="avoidRepeatDays" min="1"> jours</div></div>
     <div class="field" style="align-items:start"><span>Aperçu <a href="#" id="shuffle" class="small">(autre carte)</a></span><pre id="preview" class="preview muted" dir="auto">…</pre></div>
+  </section>
+
+  <section class="card">
+    <h2>Personnalisation des cartes</h2>
+    <p class="small muted" style="margin-top:-6px">Les mêmes réglages que le bouton « Personnaliser » du site. L'image publiée est rendue avec ce style (format « Image de la carte »).</p>
+    <div class="style-grid">
+      <div>
+        <div class="field"><span>Police</span>
+          <select id="st-font">
+            <option value="amiri">Amiri (gras)</option><option value="amiri-regular">Amiri (normal)</option>
+            <option value="kufi">Noto Kufi</option><option value="modern">Moderne (Plex)</option>
+          </select>
+        </div>
+        <div class="field"><label for="st-size">Taille du texte</label><div class="row"><input type="range" id="st-size" min="75" max="130" step="5"> <span id="st-size-label" class="small"></span></div></div>
+        <div class="field"><span>Couleur</span>
+          <div class="row"><label><input type="checkbox" id="st-color-default"> par défaut (#A34728)</label><input type="color" id="st-color" value="#a34728"></div>
+        </div>
+        <div class="field"><label for="st-bg">Fond</label>
+          <select id="st-bg"><option value="cream">Crème</option><option value="white">Blanc</option><option value="sand">Sable</option><option value="night">Nuit</option><option value="green">Vert</option></select>
+        </div>
+        <div class="field" style="align-items:start"><span>Afficher</span>
+          <div id="st-show" class="row small">
+            <label><input type="checkbox" value="title"> titre</label><label><input type="checkbox" value="intro"> introduction</label>
+            <label><input type="checkbox" value="ref"> référence</label><label><input type="checkbox" value="grade"> degré</label>
+            <label><input type="checkbox" value="quotes"> guillemets</label><label><input type="checkbox" value="pattern"> motif</label>
+            <label><input type="checkbox" value="frame"> cadre</label>
+          </div>
+        </div>
+        <div class="field"><label for="st-import">Lien de réglages du site</label>
+          <div class="row"><input type="url" id="st-import" class="grow" placeholder="Coller le « Lien de mes réglages »"><button id="st-import-btn">Appliquer</button></div>
+        </div>
+        <div class="row small" style="margin-top:10px"><a href="#" id="st-reset">Style par défaut</a> · <a href="#" id="st-open" target="_blank" rel="noopener">Voir sur le site</a> · <a href="#" id="st-test">Tester le rendu de l'image</a></div>
+        <div id="st-msg" class="small muted"></div>
+      </div>
+      <div>
+        <div class="preview-box"><iframe id="st-preview" title="Aperçu de la carte" scrolling="no"></iframe></div>
+        <img id="st-rendered" alt="" hidden>
+      </div>
+    </div>
   </section>
 
   <section class="card">

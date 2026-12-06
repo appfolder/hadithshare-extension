@@ -30,6 +30,7 @@ export const DEFAULT_SETTINGS = {
     jitterPct: 30,
   },
   mode: 'image', // image | link | text
+  cardStyle: { font: 'amiri', size: 100, color: '', bg: 'cream', hide: [] }, // mêmes réglages que « Personnaliser » sur le site
   template: DEFAULT_TEMPLATE.fr,
   hashtags: '',
   avoidRepeatDays: 30, // ne pas reposter la même carte dans le même groupe avant N jours
