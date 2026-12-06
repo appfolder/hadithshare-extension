@@ -1,11 +1,13 @@
 # Extension Chrome HadithShare
 
-Publie les cartes du site HadithShare dans les groupes Facebook choisis par l'utilisateur, depuis son propre compte, selon un planning.
+Publie les cartes du site [HadithShare](https://hadithshare.com) dans les groupes Facebook choisis par l'utilisateur, depuis son propre compte, selon un planning.
+
+Éditeur : Potiza LLC · [Politique de confidentialité](https://hadithshare.com/fr/privacy)
 
 ## Installation (développement)
 
 1. Chrome → `chrome://extensions` → activer **Mode développeur**.
-2. **Charger l'extension non empaquetée** → choisir ce dossier (`hadithpost-extension`).
+2. **Charger l'extension non empaquetée** → choisir le dossier du dépôt.
 3. La page de réglages s'ouvre. Être connecté à Facebook dans ce même Chrome.
 
 Pour la boutique Chrome : `npm run zip` produit `hadithpost-extension.zip`.
