@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>HadithPost</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { width: 340px; padding: 14px; }
+    .stack > * + * { margin-top: 12px; }
+    .stat { font-size: 26px; font-weight: 700; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+  </style>
+</head>
+<body class="stack">
+  <div class="row">
+    <img src="../../icons/icon-32.png" width="28" height="28" alt="">
+    <h1 class="grow">HadithPost</h1>
+    <span id="status" class="pill off">…</span>
+  </div>
+
+  <div id="paused" class="notice" hidden></div>
+
+  <div class="card row">
+    <div class="grow">
+      <div class="muted small">Aujourd'hui</div>
+      <div class="stat"><span id="today">0</span><span class="muted small"> / <span id="perDay">0</span></span></div>
+    </div>
+    <div class="grow">
+      <div class="muted small">Prochaine publication</div>
+      <div id="next">–</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <button id="toggle" class="primary grow">Démarrer</button>
+    <button id="postNow" class="grow" title="Publie une carte tout de suite dans le prochain groupe">Publier maintenant</button>
+  </div>
+  <div id="msg" class="small"></div>
+
+  <div>
+    <div class="row"><h2 class="grow" style="margin:0">Dernières publications</h2><a href="#" id="options" class="small">Réglages</a></div>
+    <ul id="history"><li class="muted">Aucune pour l'instant.</li></ul>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

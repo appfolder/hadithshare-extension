@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "HadithPost – Partage dans les groupes",
+  "short_name": "HadithPost",
+  "version": "0.1.0",
+  "description": "Publie les cartes HadithPost dans les groupes Facebook que vous choisissez, depuis votre compte, selon votre planning.",
+  "default_locale": "fr",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": { "default_popup": "src/ui/popup.html", "default_title": "HadithPost" },
+  "options_page": "src/ui/options.html",
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "permissions": ["storage", "alarms", "scripting", "tabs", "notifications"],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "https://web.facebook.com/*",
+    "https://hadithpost.com/*",
+    "https://*.hadithpost.com/*",
+    "http://hadithpost.local/*"
+  ]
+}

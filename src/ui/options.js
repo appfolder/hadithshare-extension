@@ -1,0 +1,253 @@
+import { getSettings, saveSettings, getState, DEFAULT_TEMPLATE } from '../lib/settings.js';
+import { renderTemplate } from '../lib/scheduler.js';
+import { send, fmtTime, esc, historyLabel } from './common.js';
+
+const $ = (id) => document.getElementById(id);
+const DAYS = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+let settings;
+let feed = null;
+let previewCard = null;
+
+function toast(text = 'Enregistré') {
+  $('toast').textContent = text;
+  $('toast').classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => $('toast').classList.remove('show'), 1200);
+}
+
+async function persist() {
+  settings.enabled = (await getSettings()).enabled; // Démarrer/Pause se gère depuis la fenêtre de l'extension
+  await saveSettings(settings);
+  settings = await getSettings(); // valeurs bornées
+  toast();
+}
+
+// ---------- Groupes ----------
+
+function groupIdFromUrl(url) {
+  const m = String(url).match(/facebook\.com\/groups\/([^/?#]+)/);
+  return m ? m[1] : null;
+}
+
+async function renderGroups() {
+  const state = await getState();
+  const last = (id) => Math.max(0, ...state.history.filter((h) => h.groupId === id && h.ok).map((h) => h.ts));
+  $('groups').innerHTML = settings.groups.length
+    ? settings.groups.map((g, i) => `
+      <tr>
+        <td><input type="checkbox" data-i="${i}" class="g-enable" ${g.enabled ? 'checked' : ''}></td>
+        <td><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></td>
+        <td class="muted">${last(g.id) ? fmtTime(last(g.id)) : '–'}</td>
+        <td class="row" style="justify-content:end"><button data-i="${i}" class="g-test">Tester</button><button data-i="${i}" class="g-del danger">Retirer</button></td>
+      </tr>`).join('')
+    : '<tr><td></td><td class="muted" colspan="3">Aucun groupe. Importez vos groupes ou collez l\'adresse d\'un groupe.</td></tr>';
+}
+
+function groupMsg(text, isError = false) {
+  $('groupMsg').textContent = text;
+  $('groupMsg').className = 'small ' + (isError ? 'error' : 'muted');
+}
+
+$('groups').addEventListener('change', async (e) => {
+  if (!e.target.classList.contains('g-enable')) return;
+  settings.groups[+e.target.dataset.i].enabled = e.target.checked;
+  await persist();
+});
+$('groups').addEventListener('click', async (e) => {
+  const i = +e.target.dataset.i;
+  if (e.target.classList.contains('g-del')) {
+    settings.groups.splice(i, 1);
+    await persist();
+    renderGroups();
+  } else if (e.target.classList.contains('g-test')) {
+    const g = settings.groups[i];
+    e.target.disabled = true;
+    groupMsg(`Publication de test dans « ${g.name} »…`);
+    try {
+      const r = await send('postNow', { groupId: g.id });
+      groupMsg(r.ok ? (r.dryRun ? 'Essai rempli : vérifiez l\'onglet Facebook ouvert.' : 'Publié.') : `Échec (${r.step}) : ${r.error}`, !r.ok);
+    } catch (err) { groupMsg(err.message, true); }
+    e.target.disabled = false;
+    renderGroups();
+    renderHistory();
+  }
+});
+
+$('addGroup').addEventListener('click', async () => {
+  const url = $('groupUrl').value.trim();
+  const id = groupIdFromUrl(url);
+  if (!id) return groupMsg('Adresse de groupe invalide (attendu : https://www.facebook.com/groups/…).', true);
+  if (settings.groups.some((g) => g.id === id)) return groupMsg('Ce groupe est déjà dans la liste.', true);
+  settings.groups.push({ id, name: $('groupName').value.trim() || id, url: `https://www.facebook.com/groups/${id}/`, enabled: true });
+  $('groupUrl').value = $('groupName').value = '';
+  groupMsg('');
+  await persist();
+  renderGroups();
+});
+
+$('importGroups').addEventListener('click', async () => {
+  $('importGroups').disabled = true;
+  groupMsg('Lecture de vos groupes sur Facebook… (un onglet s\'ouvre quelques secondes)');
+  try {
+    const list = await send('importGroups');
+    let added = 0;
+    for (const g of list) {
+      if (!settings.groups.some((x) => x.id === g.id)) { settings.groups.push({ ...g, enabled: false }); added++; }
+    }
+    await persist();
+    groupMsg(`${list.length} groupes trouvés, ${added} ajoutés (décochés : cochez ceux où publier).`);
+  } catch (e) { groupMsg(e.message, true); }
+  $('importGroups').disabled = false;
+  renderGroups();
+});
+
+// ---------- Catégories ----------
+
+function renderCats() {
+  if (!feed) return;
+  const roots = feed.categories.filter((c) => !c.parent_id);
+  const chosen = new Set(settings.categories);
+  $('allCats').checked = !chosen.size;
+  $('cats').innerHTML = roots.map((r) => {
+    const kids = feed.categories.filter((c) => c.parent_id === r.id);
+    const box = (c, cls = '') => `<label class="${cls}"><input type="checkbox" value="${c.id}" ${chosen.has(c.id) ? 'checked' : ''}> ${esc(c.title)} <span class="muted small">(${c.count})</span></label>`;
+    return box(r) + kids.map((k) => box(k, 'child')).join('');
+  }).join('');
+}
+
+$('cats').addEventListener('change', async () => {
+  settings.categories = [...$('cats').querySelectorAll('input:checked')].map((i) => +i.value);
+  $('allCats').checked = !settings.categories.length;
+  await persist();
+  pickPreview();
+});
+$('allCats').addEventListener('change', async () => {
+  if ($('allCats').checked) settings.categories = [];
+  renderCats();
+  await persist();
+  pickPreview();
+});
+
+async function loadFeed(force = false) {
+  $('feedInfo').textContent = 'Chargement…';
+  try {
+    feed = await send('feed', { force });
+    const withImage = feed.cards.filter((c) => c.image_url).length;
+    $('feedInfo').textContent = `${feed.cards.length} cartes (${withImage} avec image)`;
+    $('feedInfo').className = 'small muted';
+    renderCats();
+    pickPreview();
+  } catch (e) {
+    feed = null;
+    $('feedInfo').textContent = e.message;
+    $('feedInfo').className = 'small error';
+    $('cats').innerHTML = '<span class="error">Impossible de charger les catégories.</span>';
+  }
+}
+$('reloadFeed').addEventListener('click', () => loadFeed(true));
+
+// ---------- Aperçu ----------
+
+function pickPreview() {
+  if (!feed) return;
+  const wanted = new Set(settings.categories);
+  const pool = feed.cards.filter((c) => !wanted.size || c.category_ids.some((id) => wanted.has(id)));
+  previewCard = pool[Math.floor(Math.random() * pool.length)] || null;
+  renderPreview();
+}
+
+function renderPreview() {
+  if (!previewCard) { $('preview').textContent = 'Aucune carte dans ces catégories.'; return; }
+  const text = renderTemplate(settings.template, previewCard, { hashtags: settings.hashtags, includeLink: settings.mode !== 'text' });
+  const img = settings.mode === 'image' ? (previewCard.image_url ? '\n\n[ image de la carte jointe ]' : '\n\n[ pas encore d\'image pour cette carte : texte + lien à la place ]') : '';
+  $('preview').textContent = text + img;
+}
+$('shuffle').addEventListener('click', (e) => { e.preventDefault(); pickPreview(); });
+
+// ---------- Champs simples ----------
+
+function bindFields() {
+  $('sitePreset').value = settings.siteUrl;
+  if ($('sitePreset').value !== settings.siteUrl) {
+    $('sitePreset').add(new Option(settings.siteUrl, settings.siteUrl));
+    $('sitePreset').value = settings.siteUrl;
+  }
+  $('locale').value = settings.locale;
+  const sc = settings.schedule;
+  $('days').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `<label><input type="checkbox" value="${d}" ${sc.days.includes(d) ? 'checked' : ''}> ${DAYS[d]}</label>`).join('');
+  for (const k of ['start', 'end', 'postsPerDay', 'perGroupPerDay', 'minGapMinutes', 'jitterPct']) $(k).value = sc[k];
+  document.querySelector(`input[name=mode][value=${settings.mode}]`).checked = true;
+  $('template').value = settings.template;
+  $('hashtags').value = settings.hashtags;
+  $('avoidRepeatDays').value = settings.avoidRepeatDays;
+  $('dryRun').checked = settings.safety.dryRun;
+  $('foreground').checked = settings.safety.foreground;
+  $('maxConsecutiveErrors').value = settings.safety.maxConsecutiveErrors;
+}
+
+$('sitePreset').addEventListener('change', async () => { settings.siteUrl = $('sitePreset').value; await persist(); loadFeed(true); });
+$('locale').addEventListener('change', async () => {
+  const old = settings.locale;
+  settings.locale = $('locale').value;
+  if (settings.template === DEFAULT_TEMPLATE[old]) settings.template = DEFAULT_TEMPLATE[settings.locale];
+  $('template').value = settings.template;
+  await persist();
+  loadFeed(true);
+});
+$('days').addEventListener('change', async () => {
+  settings.schedule.days = [...$('days').querySelectorAll('input:checked')].map((i) => +i.value);
+  await persist();
+});
+for (const k of ['start', 'end', 'postsPerDay', 'perGroupPerDay', 'minGapMinutes', 'jitterPct']) {
+  $(k).addEventListener('change', async () => {
+    settings.schedule[k] = $(k).type === 'number' ? +$(k).value : $(k).value;
+    await persist();
+    $(k).value = settings.schedule[k];
+  });
+}
+document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', async () => {
+  settings.mode = r.value;
+  await persist();
+  renderPreview();
+}));
+let typing;
+for (const k of ['template', 'hashtags']) {
+  $(k).addEventListener('input', () => {
+    settings[k] = $(k).value;
+    renderPreview();
+    clearTimeout(typing);
+    typing = setTimeout(persist, 600);
+  });
+}
+$('resetTemplate').addEventListener('click', async (e) => {
+  e.preventDefault();
+  settings.template = DEFAULT_TEMPLATE[settings.locale];
+  $('template').value = settings.template;
+  await persist();
+  renderPreview();
+});
+$('avoidRepeatDays').addEventListener('change', async () => { settings.avoidRepeatDays = Math.max(1, +$('avoidRepeatDays').value || 30); await persist(); });
+for (const k of ['dryRun', 'foreground']) {
+  $(k).addEventListener('change', async () => { settings.safety[k] = $(k).checked; await persist(); });
+}
+$('maxConsecutiveErrors').addEventListener('change', async () => { settings.safety.maxConsecutiveErrors = +$('maxConsecutiveErrors').value; await persist(); });
+
+// ---------- Historique ----------
+
+async function renderHistory() {
+  const state = await getState();
+  const rows = state.history.slice(-100).reverse();
+  $('history').innerHTML = rows.length
+    ? rows.map((h) => `<tr><td>${fmtTime(h.ts)}</td><td>${esc(h.groupName)}</td><td class="small">${esc(h.cardSlug || '–')}</td><td>${historyLabel(h)}${h.ok ? '' : ` <span class="error small">${esc(h.step || '')} : ${esc(h.error)}</span>`}</td></tr>`).join('')
+    : '<tr><td colspan="4" class="muted">Rien pour l\'instant.</td></tr>';
+}
+$('clearHistory').addEventListener('click', async () => { await send('clearHistory'); renderHistory(); renderGroups(); });
+
+// ---------- Démarrage ----------
+
+settings = await getSettings();
+bindFields();
+renderGroups();
+renderHistory();
+loadFeed();
+chrome.storage.onChanged.addListener((changes) => { if (changes.state) { renderHistory(); renderGroups(); } });

@@ -1,0 +1,153 @@
+// Injecté par l'extension dans l'onglet d'un groupe Facebook, uniquement au moment
+// d'une publication. Il fait ce que ferait l'utilisateur : ouvrir la zone
+// « Écrivez quelque chose… », coller le texte, joindre l'image, cliquer « Publier ».
+// Facebook change souvent son interface : on cherche les éléments par rôle et par
+// libellé (fr, en, ar…) plutôt que par classes CSS.
+
+(() => {
+  if (globalThis.__hadithpostPost) return;
+
+  const COMPOSER_LABELS = [
+    'écrivez quelque chose', 'exprimez-vous', 'write something', 'create a public post', 'create post',
+    'créer une publication', 'اكتب شيئًا', 'اكتب شيئا', 'إنشاء منشور', 'escribe algo', 'schreib etwas',
+  ];
+  const POST_LABELS = ['publier', 'post', 'نشر', 'publicar', 'posten', 'pubblica'];
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const human = (min, max) => sleep(min + Math.random() * (max - min));
+  const norm = (s) => (s || '').replace(/[….]+$/, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const visible = (el) => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+
+  async function waitFor(fn, timeout = 15000, step = 250) {
+    const end = Date.now() + timeout;
+    while (Date.now() < end) {
+      const v = fn();
+      if (v) return v;
+      await sleep(step);
+    }
+    return null;
+  }
+
+  class StepError extends Error {
+    constructor(step, message) {
+      super(message);
+      this.step = step;
+    }
+  }
+
+  function labelOf(el) {
+    return norm(el.getAttribute('aria-label') || el.getAttribute('aria-placeholder') || el.innerText);
+  }
+
+  function findComposerTrigger() {
+    const els = [...document.querySelectorAll('[role="button"], [role="textbox"]')].filter(visible);
+    return els.find((el) => {
+      if (el.closest('[role="dialog"]')) return false;
+      const l = labelOf(el);
+      return l.length < 80 && COMPOSER_LABELS.some((p) => l.startsWith(p) || l.includes(p));
+    });
+  }
+
+  function openDialog() {
+    return [...document.querySelectorAll('[role="dialog"]')].filter(visible).find((d) => d.querySelector('[contenteditable="true"][role="textbox"]'));
+  }
+
+  function findPostButton(dialog) {
+    const buttons = [...dialog.querySelectorAll('[role="button"], button')].filter(visible);
+    return buttons.find((b) => {
+      const l = norm(b.getAttribute('aria-label') || b.innerText);
+      return POST_LABELS.includes(l);
+    });
+  }
+
+  function dataUrlToFile(dataUrl, name) {
+    const [head, b64] = dataUrl.split(',');
+    const mime = head.match(/data:([^;]+)/)[1];
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new File([bytes], name, { type: mime });
+  }
+
+  async function insertText(box, text) {
+    box.focus();
+    await human(300, 700);
+    // Ligne par ligne : l'éditeur de Facebook (Lexical) gère mieux les retours à la ligne ainsi.
+    const lines = text.split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i]) document.execCommand('insertText', false, lines[i]);
+      if (i < lines.length - 1) document.execCommand('insertLineBreak');
+      await human(40, 120);
+    }
+    if (!norm(box.innerText)) {
+      // Repli : coller le texte d'un coup.
+      const dt = new DataTransfer();
+      dt.setData('text/plain', text);
+      box.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+    }
+  }
+
+  async function attachImage(dialog, box, file) {
+    const before = dialog.querySelectorAll('img').length;
+    const input = [...dialog.querySelectorAll('input[type="file"]')].find((i) => /image/.test(i.accept || 'image'))
+      || [...document.querySelectorAll('input[type="file"][accept*="image"]')].pop();
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    if (input) {
+      input.files = dt.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    } else {
+      box.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+    }
+    const ok = await waitFor(() => dialog.querySelectorAll('img').length > before || dialog.querySelector('img[src^="blob:"]'), 20000);
+    if (!ok) throw new StepError('image', "L'image n'apparaît pas dans la publication.");
+  }
+
+  globalThis.__hadithpostPost = async function post({ text, imageDataUrl, imageName = 'hadithpost.png', dryRun = false }) {
+    try {
+      if (/\/(login|checkpoint)/.test(location.pathname)) {
+        throw new StepError('session', 'Facebook demande une connexion ou une vérification du compte.');
+      }
+      await waitFor(() => document.readyState === 'complete', 20000);
+      await human(1500, 3500);
+
+      const trigger = await waitFor(findComposerTrigger, 20000);
+      if (!trigger) throw new StepError('composer', 'Zone « Écrivez quelque chose » introuvable (vous n\'êtes peut-être pas membre, ou les publications sont fermées).');
+      trigger.scrollIntoView({ block: 'center' });
+      await human(500, 1200);
+      trigger.click();
+
+      const dialog = await waitFor(openDialog, 15000);
+      if (!dialog) throw new StepError('dialog', "La fenêtre de publication ne s'est pas ouverte.");
+      const box = dialog.querySelector('[contenteditable="true"][role="textbox"]');
+      await human(600, 1400);
+
+      await insertText(box, text);
+      await human(800, 1600);
+
+      if (imageDataUrl) {
+        await attachImage(dialog, box, dataUrlToFile(imageDataUrl, imageName));
+        await human(1500, 3000);
+      } else {
+        await human(2500, 4500); // laisse Facebook générer l'aperçu du lien
+      }
+
+      if (dryRun) return { ok: true, dryRun: true };
+
+      const button = await waitFor(() => {
+        const b = findPostButton(dialog);
+        return b && b.getAttribute('aria-disabled') !== 'true' && !b.disabled ? b : null;
+      }, 20000);
+      if (!button) throw new StepError('publish', 'Bouton « Publier » introuvable ou désactivé.');
+      await human(500, 1500);
+      button.click();
+
+      const closed = await waitFor(() => !document.body.contains(dialog) || !visible(dialog), 45000, 500);
+      if (!closed) throw new StepError('confirm', "La publication n'a pas été confirmée (fenêtre toujours ouverte).");
+      await human(1500, 2500);
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, step: e.step || 'script', error: e.message || String(e) };
+    }
+  };
+})();

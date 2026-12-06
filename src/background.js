@@ -1,0 +1,240 @@
+// Service worker : planification et publication.
+import { getSettings, saveSettings, getState, saveState } from './lib/settings.js';
+import { isActiveNow, postsToday, pickGroup, pickCard, computeNextAt, renderTemplate } from './lib/scheduler.js';
+
+const TICK = 'hadithpost-tick';
+const LOCK_MS = 5 * 60000;
+
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  await chrome.alarms.create(TICK, { periodInMinutes: 1 });
+  if (reason === 'install') chrome.runtime.openOptionsPage();
+  updateBadge();
+});
+chrome.runtime.onStartup.addListener(async () => {
+  await chrome.alarms.create(TICK, { periodInMinutes: 1 });
+  updateBadge();
+});
+chrome.alarms.onAlarm.addListener((a) => a.name === TICK && tick());
+
+// ---------- Flux de cartes ----------
+
+let feedCache = null; // { key, at, data }
+
+async function fetchFeed(settings, force = false) {
+  const key = `${settings.siteUrl}|${settings.locale}`;
+  if (!force && feedCache && feedCache.key === key && Date.now() - feedCache.at < 10 * 60000) return feedCache.data;
+  const res = await fetch(`${settings.siteUrl}/api/extension/cards?locale=${encodeURIComponent(settings.locale)}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`Site HadithPost injoignable (HTTP ${res.status})`);
+  const data = await res.json();
+  feedCache = { key, at: Date.now(), data };
+  return data;
+}
+
+async function toDataUrl(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Image introuvable (HTTP ${res.status})`);
+  const buf = new Uint8Array(await res.arrayBuffer());
+  let bin = '';
+  for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  return `data:${res.headers.get('content-type') || 'image/png'};base64,${btoa(bin)}`;
+}
+
+// ---------- Onglets ----------
+
+function waitTabComplete(tabId, timeout = 45000) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => { cleanup(); reject(new Error('La page Facebook ne se charge pas.')); }, timeout);
+    const listener = (id, info) => { if (id === tabId && info.status === 'complete') { cleanup(); resolve(); } };
+    const cleanup = () => { clearTimeout(timer); chrome.tabs.onUpdated.removeListener(listener); };
+    chrome.tabs.onUpdated.addListener(listener);
+    chrome.tabs.get(tabId).then((t) => t.status === 'complete' && (cleanup(), resolve())).catch(() => {});
+  });
+}
+
+async function runInTab(url, file, fnName, arg, { active = false } = {}) {
+  const tab = await chrome.tabs.create({ url, active });
+  try {
+    await waitTabComplete(tab.id);
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: [file] });
+    const [{ result }] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: (name, a) => globalThis[name](a),
+      args: [fnName, arg],
+    });
+    return { tab, result };
+  } catch (e) {
+    return { tab, result: { ok: false, step: 'tab', error: e.message } };
+  }
+}
+
+// ---------- Publication ----------
+
+async function runPost({ manual = false, groupId = null } = {}) {
+  const settings = await getSettings();
+  const state = await getState();
+  const now = Date.now();
+
+  if (state.running && now - state.running.since < LOCK_MS) return { ok: false, error: 'Une publication est déjà en cours.' };
+
+  const groups = groupId ? settings.groups.filter((g) => g.id === groupId) : settings.groups;
+  const group = groupId ? groups[0] : pickGroup(groups, state.history, now, settings.schedule.perGroupPerDay);
+  if (!group) return { ok: false, error: manual ? 'Aucun groupe disponible (activez-en un, ou quota du jour atteint).' : null };
+
+  state.running = { since: now, groupId: group.id };
+  await saveState(state);
+
+  let entry = { ts: now, groupId: group.id, groupName: group.name, manual };
+  try {
+    const feed = await fetchFeed(settings);
+    let mode = settings.mode;
+    let card = pickCard(feed.cards, {
+      categories: settings.categories, history: state.history, groupId: group.id, now,
+      avoidRepeatDays: settings.avoidRepeatDays, needImage: mode === 'image',
+    });
+    if (!card && mode === 'image') {
+      // Pas encore d'image générée sur le site : on publie le texte avec le lien.
+      mode = 'link';
+      card = pickCard(feed.cards, { categories: settings.categories, history: state.history, groupId: group.id, now, avoidRepeatDays: settings.avoidRepeatDays });
+    }
+    if (!card) throw Object.assign(new Error('Aucune carte dans les catégories choisies.'), { step: 'feed' });
+
+    entry = { ...entry, cardId: card.id, cardSlug: card.slug, mode };
+    const text = renderTemplate(settings.template, card, { hashtags: settings.hashtags, includeLink: mode !== 'text' });
+    const imageDataUrl = mode === 'image' ? await toDataUrl(card.image_url) : null;
+
+    const { tab, result } = await runInTab(group.url, 'src/content/fb-poster.js', '__hadithpostPost',
+      { text, imageDataUrl, imageName: `${card.slug}.png`, dryRun: settings.safety.dryRun },
+      { active: settings.safety.foreground || settings.safety.dryRun });
+
+    if (!settings.safety.dryRun && result?.ok) chrome.tabs.remove(tab.id).catch(() => {});
+    if (!result?.ok && !settings.safety.dryRun) setTimeout(() => chrome.tabs.remove(tab.id).catch(() => {}), 60000);
+    entry = { ...entry, ...(result || { ok: false, error: 'Pas de réponse du script.' }) };
+  } catch (e) {
+    entry = { ...entry, ok: false, step: e.step || 'extension', error: e.message };
+  }
+
+  const fresh = await getState();
+  fresh.running = null;
+  fresh.history.push(entry);
+  if (entry.ok) {
+    fresh.consecutiveErrors = 0;
+  } else {
+    fresh.consecutiveErrors += 1;
+    const fatal = entry.step === 'session';
+    if (fatal || fresh.consecutiveErrors >= settings.safety.maxConsecutiveErrors) {
+      fresh.pausedReason = fatal
+        ? 'Facebook demande une vérification du compte.'
+        : `${fresh.consecutiveErrors} erreurs de suite : ${entry.error}`;
+      notify('HadithPost mis en pause', fresh.pausedReason);
+    }
+  }
+  fresh.nextAt = computeNextAt(Date.now(), settings.schedule, postsToday(fresh.history, Date.now()));
+  await saveState(fresh);
+  updateBadge();
+  return entry;
+}
+
+async function tick() {
+  const settings = await getSettings();
+  const state = await getState();
+  if (!settings.enabled || state.pausedReason) return updateBadge();
+
+  const now = Date.now();
+  if (!state.nextAt) {
+    state.nextAt = computeNextAt(now, settings.schedule, postsToday(state.history, now));
+    await saveState(state);
+    return updateBadge();
+  }
+  if (now < state.nextAt) return;
+
+  if (isActiveNow(now, settings.schedule) && postsToday(state.history, now) < settings.schedule.postsPerDay) {
+    const r = await runPost();
+    if (r && r.error === null) {
+      // Aucun groupe disponible : on réessaiera au prochain créneau.
+      const s = await getState();
+      s.running = null;
+      s.nextAt = computeNextAt(Date.now(), settings.schedule, settings.schedule.postsPerDay);
+      await saveState(s);
+    }
+  } else {
+    state.nextAt = computeNextAt(now, settings.schedule, postsToday(state.history, now));
+    await saveState(state);
+  }
+}
+
+// ---------- Divers ----------
+
+function notify(title, message) {
+  chrome.notifications.create({ type: 'basic', iconUrl: chrome.runtime.getURL('icons/icon-128.png'), title, message });
+}
+
+async function updateBadge() {
+  const settings = await getSettings();
+  const state = await getState();
+  if (state.pausedReason) {
+    chrome.action.setBadgeText({ text: '!' });
+    chrome.action.setBadgeBackgroundColor({ color: '#c0392b' });
+  } else if (!settings.enabled) {
+    chrome.action.setBadgeText({ text: '' });
+  } else {
+    chrome.action.setBadgeText({ text: String(postsToday(state.history, Date.now())) });
+    chrome.action.setBadgeBackgroundColor({ color: '#1f7a5a' });
+  }
+}
+
+async function importGroups() {
+  const { tab, result } = await runInTab('https://www.facebook.com/groups/joins/', 'src/content/fb-groups.js', '__hadithpostListGroups', {}, { active: true });
+  chrome.tabs.remove(tab.id).catch(() => {});
+  if (!Array.isArray(result)) throw new Error(result?.error || 'Lecture de la liste des groupes impossible. Êtes-vous connecté à Facebook ?');
+  return result;
+}
+
+const handlers = {
+  async feed({ force }) { return fetchFeed(await getSettings(), force); },
+  async status() {
+    const settings = await getSettings();
+    const state = await getState();
+    return { settings, state, today: postsToday(state.history, Date.now()) };
+  },
+  async start() {
+    const settings = await getSettings();
+    if (!settings.groups.some((g) => g.enabled)) throw new Error('Choisissez au moins un groupe dans les réglages.');
+    settings.enabled = true;
+    await saveSettings(settings);
+    const state = await getState();
+    state.pausedReason = null;
+    state.consecutiveErrors = 0;
+    state.nextAt = computeNextAt(Date.now(), settings.schedule, postsToday(state.history, Date.now()));
+    await saveState(state);
+    updateBadge();
+    return true;
+  },
+  async pause() {
+    const settings = await getSettings();
+    settings.enabled = false;
+    await saveSettings(settings);
+    const state = await getState();
+    state.nextAt = null;
+    await saveState(state);
+    updateBadge();
+    return true;
+  },
+  async postNow({ groupId }) { return runPost({ manual: true, groupId }); },
+  importGroups,
+  async clearHistory() {
+    const state = await getState();
+    state.history = [];
+    await saveState(state);
+    updateBadge();
+    return true;
+  },
+};
+
+chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+  const fn = handlers[msg?.type];
+  if (!fn) return false;
+  Promise.resolve(fn(msg))
+    .then((data) => sendResponse({ ok: true, data }))
+    .catch((e) => sendResponse({ ok: false, error: e.message }));
+  return true;
+});

@@ -1,0 +1,56 @@
+# Extension Chrome HadithPost
+
+Publie les cartes du site HadithPost dans les groupes Facebook choisis par l'utilisateur, depuis son propre compte, selon un planning.
+
+## Installation (développement)
+
+1. Chrome → `chrome://extensions` → activer **Mode développeur**.
+2. **Charger l'extension non empaquetée** → choisir ce dossier (`hadithpost-extension`).
+3. La page de réglages s'ouvre. Être connecté à Facebook dans ce même Chrome.
+
+Pour la boutique Chrome : `npm run zip` produit `hadithpost-extension.zip`.
+
+## Utilisation
+
+1. **Site et langue** : `hadithpost.local` en développement, `hadithpost.com` en ligne ; langue ar / fr / en.
+2. **Groupes** : « Importer mes groupes Facebook » (lit facebook.com/groups/joins) ou coller l'adresse d'un groupe. Cocher ceux où publier.
+3. **Catégories** : toutes, ou une sélection (grandes catégories et sous-catégories).
+4. **Planning** : jours, plage horaire, publications par jour (20 max), par groupe et par jour, écart minimum (10 min minimum), variation aléatoire.
+5. **Contenu** : image de la carte + texte, texte + lien (aperçu Facebook) ou texte seul ; modèle de texte avec `{intro} {texte} {traduction} {source} {degre} {lien}` ; hashtags.
+6. **Sécurité** : mode essai (remplit sans publier), onglet au premier plan, pause automatique après N erreurs.
+7. Icône de l'extension → **Démarrer**. Le badge indique le nombre de publications du jour ; « ! » = mis en pause.
+
+## Fonctionnement
+
+- `src/background.js` : une alarme chaque minute ; quand le créneau est atteint et qu'on est dans la plage horaire, choisit le groupe le moins récemment servi (sous son quota), une carte des catégories choisies pas encore postée dans ce groupe depuis N jours, ouvre le groupe dans un onglet et injecte `src/content/fb-poster.js`.
+- `src/content/fb-poster.js` : ouvre « Écrivez quelque chose… », tape le texte, joint l'image (PNG du site), clique « Publier », attend la fermeture de la fenêtre. Les éléments sont trouvés par rôle ARIA et libellé (fr, en, ar, es, de, it), pas par classe CSS. Si Facebook change son interface, c'est ce fichier à adapter (`COMPOSER_LABELS`, `POST_LABELS`).
+- `src/lib/scheduler.js` : logique pure (créneaux, quotas, choix du groupe et de la carte, modèle de texte), testée par `npm test`.
+- Le prochain créneau répartit les publications restantes sur la fin de la plage, jamais sous l'écart minimum, avec ± X % d'aléatoire.
+- Pause automatique : après N erreurs de suite, ou tout de suite si Facebook demande une connexion / vérification (`/login`, `/checkpoint`). Notification Chrome.
+
+## Côté site
+
+L'extension lit `GET {site}/api/extension/cards?locale=fr` (Laravel : `routes/api.php`, `App\Http\Controllers\Api\ExtensionFeedController`) : catégories sur 2 niveaux avec nombre de cartes, et cartes publiées (texte arabe, traduction, source, degré, lien, `image_url`).
+
+`image_url` vaut `null` tant que l'image PNG n'est pas générée (`php artisan cards:render` côté site). En mode image, une carte sans image est publiée en texte + lien.
+
+## Tests
+
+- `npm test` : logique de planification (Node, sans navigateur).
+- `npm run test:content` : teste les scripts injectés (publication texte, image, mode essai, erreur, liste des groupes) sur `test/fake-facebook.html` avec Chrome (Playwright). Vérifié le 06/12/2026.
+- `npm run e2e` : charge l'extension dans Chromium (Playwright), remplace facebook.com par `test/fake-facebook.html` et vérifie import des groupes, publication texte + lien, publication avec image, catégorie respectée, mode essai et pause après erreurs. Le site doit répondre sur `http://hadithpost.local`. Ne touche jamais au vrai Facebook. Nécessite un Chromium qui accepte `--load-extension` (pas Google Chrome stable) : `CHROME_PATH=... npm run e2e`.
+
+## Risques
+
+Facebook interdit l'automatisation des publications et l'API Groups ne permet plus de publier. Un compte qui publie beaucoup, à intervalles réguliers ou dans de nombreux groupes peut être limité ou bloqué. Les réglages par défaut sont prudents (3 par jour, 1 par groupe, 60 min d'écart, horaires aléatoires, arrêt au premier signe de vérification) ; les plafonds durs (20 par jour, 10 min d'écart) ne sont pas modifiables depuis l'interface.
+
+## Permissions
+
+| Permission | Pourquoi |
+|---|---|
+| `storage` | réglages et historique, en local |
+| `alarms` | planning |
+| `tabs`, `scripting` | ouvrir l'onglet du groupe et y remplir la publication |
+| `notifications` | prévenir en cas de pause automatique |
+| facebook.com | publier dans les groupes, lire la liste de vos groupes |
+| hadithpost.com / hadithpost.local | lire les cartes |

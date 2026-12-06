@@ -1,0 +1,122 @@
+// Logique de planification, sans API Chrome (testable avec Node : npm test).
+
+const DAY = 24 * 3600 * 1000;
+
+export function parseHM(hm) {
+  const [h, m] = String(hm || '0:0').split(':').map((n) => parseInt(n, 10) || 0);
+  return h * 60 + m;
+}
+
+function atMinutes(date, minutes) {
+  const d = new Date(date);
+  d.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
+  return d;
+}
+
+export function dayKey(date) {
+  const d = new Date(date);
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
+
+/** Bornes de la plage horaire du jour de `now` (fin exclue). */
+export function windowOf(now, schedule) {
+  const start = atMinutes(now, parseHM(schedule.start));
+  let end = atMinutes(now, parseHM(schedule.end));
+  if (end <= start) end = new Date(end.getTime() + DAY); // plage qui passe minuit
+  return { start, end };
+}
+
+export function isActiveNow(now, schedule) {
+  const d = new Date(now);
+  if (!schedule.days.includes(d.getDay())) return false;
+  const { start, end } = windowOf(now, schedule);
+  return d >= start && d < end;
+}
+
+/** Publications réussies (ou essais à blanc) du jour, toutes ou pour un groupe. */
+export function postsToday(history, now, groupId = null) {
+  const key = dayKey(now);
+  return history.filter(
+    (h) => h.ok && dayKey(h.ts) === key && (groupId === null || h.groupId === groupId),
+  ).length;
+}
+
+/** Groupe activé qui n'a pas atteint son quota du jour, le moins récemment servi. */
+export function pickGroup(groups, history, now, perGroupPerDay) {
+  const lastTs = (id) => Math.max(0, ...history.filter((h) => h.groupId === id).map((h) => h.ts));
+  const candidates = groups
+    .filter((g) => g.enabled && postsToday(history, now, g.id) < perGroupPerDay)
+    .sort((a, b) => lastTs(a.id) - lastTs(b.id));
+  return candidates[0] || null;
+}
+
+/** Carte au hasard dans les catégories choisies, pas déjà postée récemment dans ce groupe. */
+export function pickCard(cards, { categories = [], history = [], groupId, now, avoidRepeatDays = 30, needImage = false, random = Math.random }) {
+  const wanted = new Set(categories.map(Number));
+  let pool = cards.filter((c) => !wanted.size || c.category_ids.some((id) => wanted.has(id)));
+  if (needImage) pool = pool.filter((c) => c.image_url);
+  if (!pool.length) return null;
+
+  const since = now - avoidRepeatDays * DAY;
+  const recentHere = new Set(history.filter((h) => h.ok && h.groupId === groupId && h.ts >= since).map((h) => h.cardId));
+  const fresh = pool.filter((c) => !recentHere.has(c.id));
+  // Si tout a déjà été posté, on reprend la carte la plus ancienne dans ce groupe.
+  if (!fresh.length) {
+    const lastUse = (c) => Math.max(0, ...history.filter((h) => h.groupId === groupId && h.cardId === c.id).map((h) => h.ts));
+    return pool.sort((a, b) => lastUse(a) - lastUse(b))[0];
+  }
+  return fresh[Math.floor(random() * fresh.length)];
+}
+
+function jitter(ms, pct, random) {
+  const f = 1 + ((random() * 2 - 1) * pct) / 100;
+  return Math.round(ms * f);
+}
+
+/**
+ * Prochain créneau après une publication (ou au démarrage) : on répartit les
+ * publications restantes sur ce qui reste de la plage, jamais sous l'écart minimum,
+ * avec un décalage aléatoire pour ne pas publier à heures fixes.
+ */
+export function computeNextAt(now, schedule, doneToday, random = Math.random) {
+  const minGap = schedule.minGapMinutes * 60000;
+  const remaining = schedule.postsPerDay - doneToday;
+  const { start, end } = windowOf(now, schedule);
+  const today = new Date(now);
+
+  if (remaining > 0 && schedule.days.includes(today.getDay()) && now < end.getTime()) {
+    const from = Math.max(now, start.getTime());
+    const slot = Math.max(minGap, (end.getTime() - from) / remaining);
+    const delay = now < start.getTime() ? random() * Math.min(slot, 30 * 60000) : jitter(slot, schedule.jitterPct, random);
+    const at = from + Math.max(minGap * (now < start.getTime() ? 0 : 1), delay);
+    if (at < end.getTime()) return at;
+  }
+  // Sinon : prochain jour actif, au début de la plage + 0 à 30 min.
+  for (let i = 1; i <= 7; i++) {
+    const d = new Date(now + i * DAY);
+    if (schedule.days.includes(d.getDay())) {
+      return windowOf(d, schedule).start.getTime() + Math.round(random() * 30 * 60000);
+    }
+  }
+  return null;
+}
+
+/** Texte de la publication à partir du modèle. Les lignes dont la variable est vide disparaissent. */
+export function renderTemplate(template, card, { hashtags = '', includeLink = true } = {}) {
+  const vars = {
+    intro: card.intro || '',
+    texte: card.text || '',
+    traduction: card.translation || '',
+    source: card.attribution || '',
+    degre: card.grade || '',
+    lien: includeLink ? card.url || '' : '',
+  };
+  const lines = template.split('\n').filter((line) => {
+    const used = [...line.matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
+    return !used.length || used.some((k) => vars[k]);
+  });
+  let text = lines.join('\n').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  text = text.replace(/\n{3,}/g, '\n\n').trim();
+  if (hashtags.trim()) text += '\n\n' + hashtags.trim();
+  return text;
+}

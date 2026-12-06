@@ -1,0 +1,38 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Groupe test | Facebook</title>
+<style>[role=dialog]{position:fixed;inset:40px;background:#fff;border:1px solid #ccc;padding:20px} [contenteditable]{min-height:80px;border:1px solid #ddd}</style></head>
+<body>
+<!-- Imite la structure du compositeur de groupe Facebook (rôles et libellés, pas les classes). -->
+<div role="main">
+  <h1>Groupe test</h1>
+  <div role="button" tabindex="0" id="trigger"><span>Écrivez quelque chose...</span></div>
+  <a href="https://www.facebook.com/groups/111/">Groupe Un</a>
+  <a href="https://www.facebook.com/groups/deux.groupe/">Groupe Deux</a>
+  <a href="https://www.facebook.com/groups/joins/">Vos groupes</a>
+</div>
+<script>
+document.getElementById('trigger').addEventListener('click', () => {
+  setTimeout(() => {
+    const d = document.createElement('div');
+    d.setAttribute('role', 'dialog');
+    d.innerHTML = `<h2>Créer une publication</h2>
+      <div contenteditable="true" role="textbox" aria-label="Créer une publication publique…"></div>
+      <div class="previews"></div>
+      <input type="file" accept="image/*,image/heif,video/*" style="display:none">
+      <div role="button" aria-label="Publier" aria-disabled="true">Publier</div>`;
+    document.body.appendChild(d);
+    const box = d.querySelector('[role=textbox]'), btn = d.querySelector('[aria-label=Publier]'), input = d.querySelector('input');
+    let image = null;
+    box.addEventListener('input', () => btn.setAttribute('aria-disabled', box.innerText.trim() ? 'false' : 'true'));
+    input.addEventListener('change', () => {
+      image = input.files[0];
+      const img = document.createElement('img'); img.src = URL.createObjectURL(image); img.width = 100;
+      setTimeout(() => d.querySelector('.previews').appendChild(img), 800);
+    });
+    btn.addEventListener('click', async () => {
+      if (btn.getAttribute('aria-disabled') === 'true') return;
+      await fetch('/__test/posted', { method: 'POST', body: JSON.stringify({ text: box.innerText, image: image ? { name: image.name, size: image.size, type: image.type } : null }) });
+      setTimeout(() => d.remove(), 1000);
+    });
+  }, 600);
+});
+</script></body></html>
