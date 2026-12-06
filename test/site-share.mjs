@@ -27,8 +27,10 @@ const fbServer = https.createServer({ key: fs.readFileSync(path.join(certDir, 'k
     let body = ''; req.on('data', (c) => (body += c)); req.on('end', () => { posted.push(JSON.parse(body)); res.end('{}'); });
     return;
   }
+  // Ressource qui ne répond jamais : l'onglet reste « en chargement », comme Facebook parfois.
+  if (req.url.startsWith('/__hang')) return;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.end(fake);
+  res.end(fake.replace('</body>', '<img src="/__hang.png" alt=""></body>'));
 }).listen(8443);
 
 const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hp-ext-'));

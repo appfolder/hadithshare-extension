@@ -61,20 +61,30 @@ async function cardImage(settings, card) {
 
 // ---------- Onglets ----------
 
-function waitTabComplete(tabId, timeout = 45000) {
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => { cleanup(); reject(new Error('La page Facebook ne se charge pas.')); }, timeout);
-    const listener = (id, info) => { if (id === tabId && info.status === 'complete') { cleanup(); resolve(); } };
-    const cleanup = () => { clearTimeout(timer); chrome.tabs.onUpdated.removeListener(listener); };
-    chrome.tabs.onUpdated.addListener(listener);
-    chrome.tabs.get(tabId).then((t) => t.status === 'complete' && (cleanup(), resolve())).catch(() => {});
-  });
+// Attend que la page soit utilisable. Facebook n'atteint pas toujours l'état « complete »
+// (onglet en arrière-plan ralenti par Chrome, connexions qui restent ouvertes) : dès que le
+// document est interactif, on continue ; fb-poster.js attend ensuite lui-même ses éléments.
+async function waitTabReady(tabId, timeout = 60000) {
+  const end = Date.now() + timeout;
+  while (Date.now() < end) {
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (!tab) throw new Error("L'onglet Facebook a été fermé.");
+    if (tab.status === 'complete') return;
+    // Seulement pour Facebook : la page de rendu du site doit être complète (images, polices).
+    if (tab.url && /^https:\/\/(www|web|m)\.facebook\.com\//.test(tab.url)) {
+      const state = await chrome.scripting.executeScript({ target: { tabId }, func: () => document.readyState })
+        .then(([r]) => r?.result).catch(() => null);
+      if (state === 'interactive' || state === 'complete') return;
+    }
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  throw new Error('La page Facebook ne se charge pas.');
 }
 
 async function runInTab(url, files, fnName, arg, { active = false } = {}) {
   const tab = await chrome.tabs.create({ url, active });
   try {
-    await waitTabComplete(tab.id);
+    await waitTabReady(tab.id);
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: [].concat(files) });
     const [{ result }] = await chrome.scripting.executeScript({
       target: { tabId: tab.id },
