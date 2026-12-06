@@ -174,6 +174,9 @@ function bindFields() {
     $('sitePreset').value = settings.siteUrl;
   }
   $('locale').value = settings.locale;
+  $('serverSync').checked = settings.serverSync;
+  $('serverToken').value = settings.serverToken;
+  updateServerUi();
   const sc = settings.schedule;
   $('days').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `<label><input type="checkbox" value="${d}" ${sc.days.includes(d) ? 'checked' : ''}> ${DAYS[d]}</label>`).join('');
   for (const k of ['start', 'end', 'postsPerDay', 'perGroupPerDay', 'minGapMinutes', 'jitterPct']) $(k).value = sc[k];
@@ -185,6 +188,14 @@ function bindFields() {
   $('foreground').checked = settings.safety.foreground;
   $('maxConsecutiveErrors').value = settings.safety.maxConsecutiveErrors;
 }
+
+function updateServerUi() {
+  const on = $('serverSync').checked;
+  $('serverTokenField').hidden = !on;
+  $('serverHint').hidden = !on;
+}
+$('serverSync').addEventListener('change', async () => { settings.serverSync = $('serverSync').checked; updateServerUi(); await persist(); });
+$('serverToken').addEventListener('change', async () => { settings.serverToken = $('serverToken').value.trim(); await persist(); });
 
 $('sitePreset').addEventListener('change', async () => { settings.siteUrl = $('sitePreset').value; await persist(); loadFeed(true); });
 $('locale').addEventListener('change', async () => {

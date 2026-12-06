@@ -59,6 +59,15 @@
       <label for="locale">Langue des publications</label>
       <select id="locale"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
     </div>
+    <div class="field">
+      <label for="serverSync">Piloter depuis le site</label>
+      <label><input type="checkbox" id="serverSync"> Utiliser les réglages du panneau admin (groupes, planning, légende…)</label>
+    </div>
+    <div class="field" id="serverTokenField" hidden>
+      <label for="serverToken">Jeton du panneau admin</label>
+      <div class="row"><input type="text" id="serverToken" class="grow" placeholder="Copié depuis le panneau admin du site"></div>
+    </div>
+    <div class="small muted" id="serverHint" hidden>En mode serveur, les groupes, le planning, la légende et le style ci-dessous sont ceux du panneau admin ; vos modifications ici seront remplacées à la prochaine synchronisation.</div>
   </section>
 
   <section class="card">

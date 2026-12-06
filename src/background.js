@@ -87,6 +87,54 @@ async function runInTab(url, files, fnName, arg, { active = false } = {}) {
   }
 }
 
+// ---------- Mode serveur (panneau admin du site) ----------
+
+// Récupère la config depuis le panneau admin et l'applique localement. Le partage
+// reste fait ici, dans la session Facebook de l'utilisateur ; le serveur ne fait
+// que fournir le plan (groupes, planning, légende, style). Erreur réseau ignorée.
+async function syncFromServer(settings) {
+  if (!settings.serverSync || !settings.serverToken) return settings;
+  try {
+    const res = await fetch(`${settings.siteUrl}/api/sharing/config`, {
+      headers: { 'X-HadithPost-Token': settings.serverToken },
+      cache: 'no-store',
+    });
+    if (!res.ok) return settings;
+    const c = await res.json();
+    const next = {
+      ...settings,
+      enabled: !!c.enabled,
+      locale: c.locale ?? settings.locale,
+      categories: Array.isArray(c.categories) ? c.categories : settings.categories,
+      groups: Array.isArray(c.groups) ? c.groups : settings.groups,
+      mode: c.mode ?? settings.mode,
+      template: c.template ?? settings.template,
+      hashtags: c.hashtags ?? settings.hashtags,
+      avoidRepeatDays: c.avoidRepeatDays ?? settings.avoidRepeatDays,
+      cardStyle: c.cardStyle ?? settings.cardStyle,
+      schedule: { ...settings.schedule, ...(c.schedule || {}) },
+    };
+    await saveSettings(next);
+    return await getSettings();
+  } catch {
+    return settings; // hors ligne : on garde la dernière config connue
+  }
+}
+
+// Remonte une ligne de journal au panneau admin. Sans effet si le mode serveur est off.
+async function reportToServer(settings, entry) {
+  if (!settings.serverSync || !settings.serverToken) return;
+  try {
+    await fetch(`${settings.siteUrl}/api/sharing/log`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-HadithPost-Token': settings.serverToken },
+      body: JSON.stringify({ entries: [entry] }),
+    });
+  } catch {
+    // Pas grave : le journal local reste la source de vérité.
+  }
+}
+
 // ---------- Publication ----------
 
 async function runPost({ manual = false, groupId = null } = {}) {
@@ -146,11 +194,13 @@ async function runPost({ manual = false, groupId = null } = {}) {
   fresh.nextAt = computeNextAt(Date.now(), settings.schedule, postsToday(fresh.history, Date.now()));
   await saveState(fresh);
   updateBadge();
+  reportToServer(settings, entry); // remonte au panneau admin si le mode serveur est actif
   return entry;
 }
 
 async function tick() {
-  const settings = await getSettings();
+  let settings = await getSettings();
+  settings = await syncFromServer(settings); // le panneau admin peut piloter la config
   const state = await getState();
   if (!settings.enabled || state.pausedReason) return updateBadge();
 
@@ -207,7 +257,8 @@ async function importGroups() {
 const handlers = {
   async feed({ force }) { return fetchFeed(await getSettings(), force); },
   async status() {
-    const settings = await getSettings();
+    let settings = await getSettings();
+    settings = await syncFromServer(settings);
     const state = await getState();
     return { settings, state, today: postsToday(state.history, Date.now()) };
   },

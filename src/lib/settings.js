@@ -17,6 +17,8 @@ export const DEFAULT_TEMPLATE = {
 export const DEFAULT_SETTINGS = {
   enabled: false, // rien ne part tant que l'utilisateur n'a pas cliqué « Démarrer »
   siteUrl: 'http://hadithpost.local', // passer à https://hadithpost.com à la mise en ligne
+  serverSync: false, // piloter la config depuis le panneau admin du site (le serveur devient le « cerveau »)
+  serverToken: '', // jeton affiché dans le panneau admin (SHARING_API_TOKEN)
   locale: 'fr',
   categories: [], // vide = toutes les catégories
   groups: [], // [{ id, name, url, enabled }]
