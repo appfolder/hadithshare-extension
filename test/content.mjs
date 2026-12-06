@@ -38,10 +38,12 @@ check('liste des groupes', groups.length === 2 && groups[1].id === 'deux.groupe'
 page = await open('https://www.facebook.com/groups/111/', 'src/content/fb-poster.js');
 let r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text });
 check('publication texte', r.ok && posted[0]?.text === text && !posted[0].image, JSON.stringify(r));
+check('lien du post retrouvé', r.postUrl === 'https://www.facebook.com/groups/111/posts/987654321/', r.postUrl);
 if (posted[0]) console.log('---- texte reçu ----\n' + posted[0].text + '\n----');
 
-page = await open('https://www.facebook.com/groups/111/', 'src/content/fb-poster.js');
+page = await open('https://www.facebook.com/groups/111/?pending', 'src/content/fb-poster.js');
 r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text, imageDataUrl, imageName: 'carte.png' });
+check('post en attente : pas de lien', r.ok && r.postUrl === null, String(r.postUrl));
 check('publication avec image', r.ok && posted[1]?.image?.size === png.length && posted[1].image.type === 'image/png', JSON.stringify(posted[1]?.image));
 
 page = await open('https://www.facebook.com/groups/111/', 'src/content/fb-poster.js');

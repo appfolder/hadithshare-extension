@@ -1,4 +1,4 @@
-import { send, fmtTime, esc, historyLabel } from './common.js';
+import { send, fmtTime, esc, historyLabel, postLink } from './common.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -17,7 +17,7 @@ async function render() {
 
   const items = state.history.slice(-5).reverse();
   $('history').innerHTML = items.length
-    ? items.map((h) => `<li>${historyLabel(h)} ${fmtTime(h.ts)} · <b>${esc(h.groupName)}</b>${h.ok ? '' : `<div class="error">${esc(h.error)}</div>`}</li>`).join('')
+    ? items.map((h) => `<li>${historyLabel(h)} ${fmtTime(h.ts)} · <b>${esc(h.groupName)}</b>${postLink(h)}${h.ok ? '' : `<div class="error">${esc(h.error)}</div>`}</li>`).join('')
     : '<li class="muted">Aucune pour l\'instant.</li>';
 }
 

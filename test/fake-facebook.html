@@ -32,6 +32,15 @@ document.getElementById('trigger').addEventListener('click', () => {
       if (btn.getAttribute('aria-disabled') === 'true') return;
       await fetch('/__test/posted', { method: 'POST', body: JSON.stringify({ text: box.innerText, image: image ? { name: image.name, size: image.size, type: image.type } : null }) });
       setTimeout(() => d.remove(), 1000);
+      // comme Facebook : le post apparaît en haut du fil (sauf groupe avec validation),
+      // et le lien de sa date n'est rempli qu'au survol
+      if (!location.search.includes('pending')) setTimeout(() => {
+        const art = document.createElement('div'); art.setAttribute('role', 'article');
+        art.innerHTML = '<a href="#" role="link" class="ts">À l\'instant</a><div class="msg"></div>';
+        art.querySelector('.msg').innerText = box.innerText;
+        art.querySelector('.ts').addEventListener('mouseover', (e) => { e.target.href = '/groups/111/posts/987654321/?__cft__[0]=x'; });
+        document.body.prepend(art);
+      }, 1800);
     });
   }, 600);
 });

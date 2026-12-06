@@ -143,6 +143,9 @@ async function runPost({ manual = false, groupId = null } = {}) {
     if (!settings.safety.dryRun && result?.ok) chrome.tabs.remove(tab.id).catch(() => {});
     if (!result?.ok && !settings.safety.dryRun) setTimeout(() => chrome.tabs.remove(tab.id).catch(() => {}), 60000);
     entry = { ...entry, ...(result || { ok: false, error: 'Pas de réponse du script.' }) };
+    // Post introuvable dans le fil (souvent : en attente de validation par un admin) :
+    // on garde au moins le lien vers « Votre contenu » dans ce groupe.
+    if (entry.ok && !entry.dryRun && !entry.postUrl) entry.contentUrl = `https://www.facebook.com/groups/${group.id}/my_posted_content`;
   } catch (e) {
     entry = { ...entry, ok: false, step: e.step || 'extension', error: e.message };
   }

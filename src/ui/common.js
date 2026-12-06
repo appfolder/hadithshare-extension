@@ -22,3 +22,10 @@ export function historyLabel(h) {
   if (h.ok) return '<span class="pill">publié</span>';
   return '<span class="pill err">échec</span>';
 }
+
+/** Lien vers le post publié (ou vers « Votre contenu » du groupe à défaut). */
+export function postLink(h) {
+  if (h.postUrl) return ` <a href="${esc(h.postUrl)}" target="_blank" rel="noopener">voir le post</a>`;
+  if (h.contentUrl) return ` <a href="${esc(h.contentUrl)}" target="_blank" rel="noopener" class="muted" title="Post non retrouvé dans le fil (peut-être en attente de validation)">mes posts du groupe</a>`;
+  return '';
+}

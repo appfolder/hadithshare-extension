@@ -1,6 +1,6 @@
 import { getSettings, saveSettings, getState, DEFAULT_TEMPLATE } from '../lib/settings.js';
 import { renderTemplate, styleQuery, parseStyleUrl, DEFAULT_STYLE } from '../lib/scheduler.js';
-import { send, fmtTime, esc, historyLabel } from './common.js';
+import { send, fmtTime, esc, historyLabel, postLink } from './common.js';
 
 const $ = (id) => document.getElementById(id);
 const DAYS = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
@@ -318,7 +318,7 @@ async function renderHistory() {
   const state = await getState();
   const rows = state.history.slice(-100).reverse();
   $('history').innerHTML = rows.length
-    ? rows.map((h) => `<tr><td>${fmtTime(h.ts)}</td><td>${esc(h.groupName)}</td><td class="small">${esc(h.cardSlug || '–')}</td><td>${historyLabel(h)}${h.ok ? '' : ` <span class="error small">${esc(h.step || '')} : ${esc(h.error)}</span>`}</td></tr>`).join('')
+    ? rows.map((h) => `<tr><td>${fmtTime(h.ts)}</td><td>${esc(h.groupName)}</td><td class="small">${esc(h.cardSlug || '–')}</td><td>${historyLabel(h)}${postLink(h)}${h.ok ? '' : ` <span class="error small">${esc(h.step || '')} : ${esc(h.error)}</span>`}</td></tr>`).join('')
     : '<tr><td colspan="4" class="muted">Rien pour l\'instant.</td></tr>';
 }
 $('clearHistory').addEventListener('click', async () => { await send('clearHistory'); renderHistory(); renderGroups(); });

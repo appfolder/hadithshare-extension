@@ -103,6 +103,42 @@
     if (!ok) throw new StepError('image', "L'image n'apparaît pas dans la publication.");
   }
 
+  // ---------- Lien du post publié ----------
+  // Facebook ne renvoie pas l'adresse du post : on cherche, en haut du fil du groupe,
+  // l'article qui contient notre texte, puis le lien de sa date (/groups/…/posts/ID).
+  // Facebook ne remplit ce lien qu'au survol : on simule le survol.
+  const POST_HREF = /\/groups\/[^/?#]+\/(?:posts|permalink)\/\d+/;
+
+  function snippetOf(text) {
+    const lines = String(text).split('\n').map((l) => l.replace(/[«»"“”🔗📚]/g, '').trim()).filter((l) => l.length > 8 && !/^https?:/.test(l));
+    const longest = lines.sort((a, b) => b.length - a.length)[0] || '';
+    return norm(longest).slice(0, 24);
+  }
+
+  function postLinkIn(article) {
+    for (const a of article.querySelectorAll('a[href]')) {
+      if (!POST_HREF.test(a.href)) {
+        a.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+        a.dispatchEvent(new FocusEvent('focus'));
+      }
+    }
+    for (const a of article.querySelectorAll('a[href]')) {
+      const m = a.href.match(POST_HREF);
+      if (m) return new URL(m[0], location.origin).href.replace(/\/?$/, '/');
+    }
+    return null;
+  }
+
+  async function findPostUrl(text) {
+    const snip = snippetOf(text);
+    if (!snip) return null;
+    return waitFor(() => {
+      const articles = [...document.querySelectorAll('[role="article"]')].slice(0, 8);
+      const mine = articles.find((el) => norm(el.innerText).includes(snip));
+      return mine ? postLinkIn(mine) : null;
+    }, 12000, 1000);
+  }
+
   globalThis.__hadithpostPost = async function post({ text, imageDataUrl, imageName = 'hadithpost.png', dryRun = false }) {
     try {
       if (/\/(login|checkpoint)/.test(location.pathname)) {
@@ -145,7 +181,8 @@
       const closed = await waitFor(() => !document.body.contains(dialog) || !visible(dialog), 45000, 500);
       if (!closed) throw new StepError('confirm', "La publication n'a pas été confirmée (fenêtre toujours ouverte).");
       await human(1500, 2500);
-      return { ok: true };
+      const postUrl = await findPostUrl(text).catch(() => null);
+      return { ok: true, postUrl };
     } catch (e) {
       return { ok: false, step: e.step || 'script', error: e.message || String(e) };
     }
