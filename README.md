@@ -1,6 +1,6 @@
-# Extension Chrome HadithPost
+# Extension Chrome HadithShare
 
-Publie les cartes du site HadithPost dans les groupes Facebook choisis par l'utilisateur, depuis son propre compte, selon un planning.
+Publie les cartes du site HadithShare dans les groupes Facebook choisis par l'utilisateur, depuis son propre compte, selon un planning.
 
 ## Installation (développement)
 
