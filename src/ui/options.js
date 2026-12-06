@@ -52,7 +52,27 @@ function syncAllGroups() {
   $('allGroups').indeterminate = on > 0 && on < total;
   $('allGroups').disabled = total === 0;
   $('groupCount').textContent = total ? `(${on}/${total} cochés)` : '';
+  $('removeAllGroups').disabled = total === 0;
 }
+
+// « Tout retirer » : un premier clic demande confirmation, le second vide la liste.
+let removeAllArmed = null;
+$('removeAllGroups').addEventListener('click', async () => {
+  const btn = $('removeAllGroups');
+  if (!removeAllArmed) {
+    btn.textContent = `Confirmer : retirer les ${settings.groups.length} groupes`;
+    removeAllArmed = setTimeout(() => { removeAllArmed = null; btn.textContent = 'Tout retirer'; }, 5000);
+    return;
+  }
+  clearTimeout(removeAllArmed);
+  removeAllArmed = null;
+  btn.textContent = 'Tout retirer';
+  const n = settings.groups.length;
+  settings.groups = [];
+  await persist();
+  renderGroups();
+  groupMsg(`${n} groupe${n > 1 ? 's' : ''} retiré${n > 1 ? 's' : ''}. L'historique des publications est conservé.`);
+});
 
 $('allGroups').addEventListener('change', async () => {
   const on = $('allGroups').checked;
