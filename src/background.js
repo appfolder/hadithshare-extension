@@ -24,7 +24,7 @@ async function fetchFeed(settings, force = false) {
   const key = `${settings.siteUrl}|${settings.locale}`;
   if (!force && feedCache && feedCache.key === key && Date.now() - feedCache.at < 10 * 60000) return feedCache.data;
   const res = await fetch(`${settings.siteUrl}/api/extension/cards?locale=${encodeURIComponent(settings.locale)}`, { cache: 'no-store' });
-  if (!res.ok) throw new Error(`Site HadithPost injoignable (HTTP ${res.status})`);
+  if (!res.ok) throw new Error(`Site HadithShare injoignable (HTTP ${res.status})`);
   const data = await res.json();
   feedCache = { key, at: Date.now(), data };
   return data;
@@ -159,7 +159,7 @@ async function runPost({ manual = false, groupId = null } = {}) {
       fresh.pausedReason = fatal
         ? 'Facebook demande une vérification du compte.'
         : `${fresh.consecutiveErrors} erreurs de suite : ${entry.error}`;
-      notify('HadithPost mis en pause', fresh.pausedReason);
+      notify('HadithShare mis en pause', fresh.pausedReason);
     }
   }
   fresh.nextAt = computeNextAt(Date.now(), settings.schedule, postsToday(fresh.history, Date.now()));
