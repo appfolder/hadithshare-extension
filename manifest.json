@@ -13,8 +13,8 @@
   "host_permissions": [
     "https://www.facebook.com/*",
     "https://web.facebook.com/*",
-    "https://hadithpost.com/*",
-    "https://*.hadithpost.com/*",
+    "https://hadithshare.com/*",
+    "https://*.hadithshare.com/*",
     "http://hadithpost.local/*"
   ]
 }
