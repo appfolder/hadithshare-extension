@@ -1,6 +1,6 @@
 // Service worker : planification et publication.
 import { getSettings, saveSettings, getState, saveState } from './lib/settings.js';
-import { isActiveNow, postsToday, pickGroup, pickCard, computeNextAt, renderTemplate, styleQuery } from './lib/scheduler.js';
+import { isActiveNow, postsToday, pickGroup, pickCard, computeNextAt, renderTemplate, styleQuery, isGroupError } from './lib/scheduler.js';
 
 const TICK = 'hadithpost-tick';
 const LOCK_MS = 5 * 60000;
@@ -165,6 +165,10 @@ async function runPost({ manual = false, groupId = null } = {}) {
   fresh.history.push(entry);
   if (entry.ok) {
     fresh.consecutiveErrors = 0;
+  } else if (isGroupError(entry)) {
+    // Refus propre à ce groupe : il est mis de côté 24 h et on passe au suivant
+    // (sans compter l'erreur pour la pause automatique).
+    entry.skipped = true;
   } else {
     fresh.consecutiveErrors += 1;
     const fatal = entry.step === 'session';
@@ -176,6 +180,10 @@ async function runPost({ manual = false, groupId = null } = {}) {
     }
   }
   fresh.nextAt = computeNextAt(Date.now(), settings.schedule, postsToday(fresh.history, Date.now()));
+  // Groupe sauté : essai du groupe suivant dans 3 à 6 minutes, sans attendre le créneau suivant.
+  if (entry.skipped && !manual && fresh.nextAt) {
+    fresh.nextAt = Math.min(fresh.nextAt, Date.now() + (3 + Math.random() * 3) * 60000);
+  }
   await saveState(fresh);
   updateBadge();
   return entry;

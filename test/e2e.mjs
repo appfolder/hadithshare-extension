@@ -6,6 +6,8 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import https from 'node:https';
+import { execFileSync } from 'node:child_process';
 
 // Playwright : module local, sinon celui du cache npx (PLAYWRIGHT_DIR).
 const require = createRequire(import.meta.url);
@@ -28,18 +30,29 @@ const server = http.createServer((req, res) => {
   } else { res.statusCode = 404; res.end(); }
 }).listen(8765);
 
+// Les onglets ouverts par l'extension échappent à ctx.route : Facebook est redirigé
+// (résolution DNS du navigateur) vers un faux serveur HTTPS local.
+const certDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hp-cert-'));
+execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=www.facebook.com',
+  '-keyout', path.join(certDir, 'key.pem'), '-out', path.join(certDir, 'cert.pem')], { stdio: 'ignore' });
+const posted = [];
+let fbPage = fake;
+const fbServer = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key.pem')), cert: fs.readFileSync(path.join(certDir, 'cert.pem')) }, (req, res) => {
+  if (req.url.endsWith('/__test/posted')) {
+    let body = ''; req.on('data', (c) => (body += c)); req.on('end', () => { posted.push(JSON.parse(body)); res.end('{}'); });
+    return;
+  }
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.end(fbPage);
+}).listen(8443);
+
 const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hp-ext-'));
 const ctx = await chromium.launchPersistentContext(userDir, {
   headless: true,
   executablePath: process.env.CHROME_PATH || undefined, // ex. /usr/bin/google-chrome
   ignoreDefaultArgs: ['--disable-extensions'],
-  args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
-});
-const posted = [];
-await ctx.route('https://www.facebook.com/**', async (route) => {
-  const req = route.request();
-  if (req.url().endsWith('/__test/posted')) { posted.push(JSON.parse(req.postData())); return route.fulfill({ status: 200, body: '{}' }); }
-  return route.fulfill({ status: 200, contentType: 'text/html', body: fake });
+  args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`, '--disable-features=DisableLoadExtensionCommandLineSwitch',
+    '--host-resolver-rules=MAP www.facebook.com:443 127.0.0.1:8443, MAP web.facebook.com:443 127.0.0.1:8443', '--ignore-certificate-errors'],
 });
 
 let [sw] = ctx.serviceWorkers();
@@ -66,33 +79,34 @@ const imp = await send('importGroups');
 check('import des groupes', imp.ok && imp.data.length === 2, JSON.stringify(imp.data?.map((g) => g.id)));
 
 // 3. Publication en mode lien (vrai site, pas d'image)
-await setSettings({ groups: [{ id: '111', name: 'Groupe Un', url: 'https://www.facebook.com/groups/111/', enabled: true }], mode: 'link' });
-let r = await send('postNow');
-check('publication texte + lien', r.ok && r.data.ok && posted.length === 1 && posted[0].text.includes('http://hadithpost.local/fr/card/') && !posted[0].image, JSON.stringify(r.data));
+await setSettings({ groups: [{ id: '111', name: 'Groupe Un', url: 'https://www.facebook.com/groups/111/', enabled: true }], mode: 'link', template: '{texte}\n\n{lien}' });
+// groupId explicite : le quota d'une publication par groupe et par jour ne bloque pas les essais suivants.
+let r = await send('postNow', { groupId: '111' });
+check('publication texte + lien', r.ok && r.data.ok && posted.length === 1 && /\/fr\/card\//.test(posted[0].text) && !posted[0].image, JSON.stringify(r.data));
 console.log('---- texte publié ----\n' + posted[0]?.text + '\n----');
 
 // 4. Publication avec image (faux site)
 await setSettings({ siteUrl: 'http://127.0.0.1:8765', mode: 'image', categories: [3] });
-r = await send('postNow');
+r = await send('postNow', { groupId: '111' });
 const p2 = posted[1];
 check('publication avec image', r.ok && r.data.ok && p2?.image?.type === 'image/png' && p2.image.size === png.length, JSON.stringify(p2?.image));
 check('catégorie respectée', real.cards.find((c) => c.id === r.data.cardId)?.category_ids.includes(3));
 
 // 5. Mode essai : rien n'est publié
 await setSettings({ safety: { dryRun: true, foreground: false, maxConsecutiveErrors: 2 } });
-r = await send('postNow');
+r = await send('postNow', { groupId: '111' });
 check('mode essai sans publication', r.data.ok && r.data.dryRun && posted.length === 2);
 
-// 6. Erreurs → pause automatique
+// 6. Groupe sans zone de publication : il est sauté (pas de pause pour autant)
 await setSettings({ safety: { dryRun: false, foreground: false, maxConsecutiveErrors: 2 }, groups: [{ id: 'x', name: 'Sans compositeur', url: 'https://www.facebook.com/groups/x/?nocomposer', enabled: true }] });
-await ctx.unroute('https://www.facebook.com/**');
-await ctx.route('https://www.facebook.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<html><body><div role="main">Vide</div></body></html>' }));
+fbPage = '<html><body><div role="main">Vide</div></body></html>';
 await send('start');
 r = await send('postNow'); r = await send('postNow');
 const st = (await send('status')).data;
-check('pause après 2 erreurs', !!st.state.pausedReason && r.data.step === 'composer', st.state.pausedReason);
+check('groupe en échec sauté sans pause', !st.state.pausedReason && st.state.history.at(-1)?.skipped && r.data.error?.includes('Aucun groupe'), JSON.stringify(r.data));
 
 await ctx.close();
 server.close();
+fbServer.close();
 console.log(failures ? `\n${failures} échec(s)` : '\nTout est bon.');
 process.exit(failures ? 1 : 0);

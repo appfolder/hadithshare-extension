@@ -41,11 +41,31 @@ export function postsToday(history, now, groupId = null) {
   ).length;
 }
 
-/** Groupe activé qui n'a pas atteint son quota du jour, le moins récemment servi. */
+/**
+ * Erreurs propres à un groupe (publication refusée, zone de publication absente,
+ * bouton désactivé…) : on passe au groupe suivant au lieu de mettre tout en pause.
+ * Les autres (session Facebook, site injoignable, rendu de l'image) concernent tous les groupes.
+ */
+export const GROUP_ERROR_STEPS = ['tab', 'composer', 'dialog', 'image', 'publish', 'confirm', 'script'];
+export const isGroupError = (entry) => !entry.ok && GROUP_ERROR_STEPS.includes(entry.step);
+
+/** Un groupe dont la dernière tentative a échoué est mis de côté pendant ce délai. */
+export const GROUP_COOLDOWN_MS = DAY;
+
+/** Groupe en pause après un échec : dernière tentative ratée il y a moins de GROUP_COOLDOWN_MS. */
+export function groupCoolingDown(history, groupId, now, cooldown = GROUP_COOLDOWN_MS) {
+  const last = history.filter((h) => h.groupId === groupId && !h.dryRun).sort((a, b) => b.ts - a.ts)[0];
+  return !!last && isGroupError(last) && now - last.ts < cooldown;
+}
+
+/**
+ * Groupe activé qui n'a pas atteint son quota du jour, le moins récemment servi.
+ * Les groupes qui viennent d'échouer sont sautés pendant 24 h.
+ */
 export function pickGroup(groups, history, now, perGroupPerDay) {
   const lastTs = (id) => Math.max(0, ...history.filter((h) => h.groupId === id).map((h) => h.ts));
   const candidates = groups
-    .filter((g) => g.enabled && postsToday(history, now, g.id) < perGroupPerDay)
+    .filter((g) => g.enabled && postsToday(history, now, g.id) < perGroupPerDay && !groupCoolingDown(history, g.id, now))
     .sort((a, b) => lastTs(a.id) - lastTs(b.id));
   return candidates[0] || null;
 }

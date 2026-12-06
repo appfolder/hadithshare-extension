@@ -29,7 +29,8 @@ Pour la boutique Chrome : `npm run zip` produit `hadithpost-extension.zip`.
 - `src/content/fb-poster.js` : ouvre « Écrivez quelque chose… », tape le texte, joint l'image (PNG du site), clique « Publier », attend la fermeture de la fenêtre. Les éléments sont trouvés par rôle ARIA et libellé (fr, en, ar, es, de, it), pas par classe CSS. Si Facebook change son interface, c'est ce fichier à adapter (`COMPOSER_LABELS`, `POST_LABELS`).
 - `src/lib/scheduler.js` : logique pure (créneaux, quotas, choix du groupe et de la carte, modèle de texte), testée par `npm test`.
 - Le prochain créneau répartit les publications restantes sur la fin de la plage, jamais sous l'écart minimum, avec ± X % d'aléatoire.
-- Pause automatique : après N erreurs de suite, ou tout de suite si Facebook demande une connexion / vérification (`/login`, `/checkpoint`). Notification Chrome.
+- Groupe qui refuse la publication (zone de publication absente, bouton désactivé, publication non confirmée, onglet qui ne charge pas) : le groupe est mis de côté 24 h et l'extension essaie le groupe suivant 3 à 6 minutes plus tard. Ces refus ne comptent pas pour la pause automatique.
+- Pause automatique : après N erreurs générales de suite (site injoignable, rendu de l'image…), ou tout de suite si Facebook demande une connexion / vérification (`/login`, `/checkpoint`). Notification Chrome.
 
 ## Partage depuis le site (ordinateur)
 
@@ -45,7 +46,7 @@ Image publiée : si le style est celui par défaut et que le PNG du serveur exis
 
 - `npm test` : logique de planification (Node, sans navigateur).
 - `npm run test:content` : teste les scripts injectés (publication texte, image, mode essai, erreur, liste des groupes) sur `test/fake-facebook.html` avec Chrome (Playwright). Vérifié le 06/12/2026.
-- `npm run e2e` : charge l'extension dans Chromium (Playwright), remplace facebook.com par `test/fake-facebook.html` et vérifie import des groupes, publication texte + lien, publication avec image, catégorie respectée, mode essai et pause après erreurs. Le site doit répondre sur `http://hadithpost.local`. Ne touche jamais au vrai Facebook. Nécessite un Chromium qui accepte `--load-extension` (pas Google Chrome stable) : `CHROME_PATH=... npm run e2e`.
+- `npm run e2e` : charge l'extension dans Chromium (Playwright), remplace facebook.com par `test/fake-facebook.html` et vérifie import des groupes, publication texte + lien, publication avec image, catégorie respectée, mode essai et groupe en échec sauté sans pause. Facebook est servi par un faux serveur HTTPS local (`--host-resolver-rules`), car les onglets ouverts par l'extension échappent à `ctx.route`. Le site doit répondre sur `http://hadithpost.local`. Ne touche jamais au vrai Facebook. Nécessite un Chromium qui accepte `--load-extension` (pas Google Chrome stable) : `CHROME_PATH=... npm run e2e`.
 
 - `npm run test:site` : partage depuis le site, de bout en bout (extension chargée dans Chromium, faux site, faux Facebook en HTTPS local) : détection de l'extension, fenêtre pré-remplie, rien de publié, demande invalide refusée. `CHROME_PATH=... npm run test:site`.
 

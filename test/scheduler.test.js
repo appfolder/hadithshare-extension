@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isActiveNow, postsToday, pickGroup, pickCard, computeNextAt, renderTemplate, styleQuery, parseStyleUrl } from '../src/lib/scheduler.js';
+import { isActiveNow, postsToday, pickGroup, groupCoolingDown, isGroupError, pickCard, computeNextAt, renderTemplate, styleQuery, parseStyleUrl } from '../src/lib/scheduler.js';
 
 const sched = { days: [0, 1, 2, 3, 4, 5, 6], start: '09:00', end: '21:00', postsPerDay: 3, perGroupPerDay: 1, minGapMinutes: 60, jitterPct: 30 };
 const at = (h, m = 0, day = 7) => new Date(2026, 11, day, h, m).getTime();
@@ -73,4 +73,23 @@ test('personnalisation : paramètres GET', () => {
   const s = parseStyleUrl('http://hadithpost.local/fr?font=kufi&size=120&color=a34728&bg=night&hide=title,intro');
   assert.deepEqual(s, { font: 'kufi', size: 120, color: 'a34728', bg: 'night', hide: ['title', 'intro'] });
   assert.equal(styleQuery(s), '?font=kufi&size=120&color=a34728&bg=night&hide=title,intro');
+});
+
+test('groupe refusé : on passe au suivant pendant 24 h', () => {
+  const groups = [{ id: 'a', enabled: true }, { id: 'b', enabled: true }];
+  // « a » jamais servi passerait en premier, mais sa dernière tentative vient d'échouer.
+  const refused = [{ ts: at(10), groupId: 'a', ok: false, step: 'publish' }, { ts: at(9, 0, 6), groupId: 'b', ok: true }];
+  assert.equal(isGroupError(refused[0]), true);
+  assert.equal(groupCoolingDown(refused, 'a', at(12)), true);
+  assert.equal(pickGroup(groups, refused, at(12), 1).id, 'b');
+  // Après 24 h, le groupe revient dans la rotation.
+  assert.equal(groupCoolingDown(refused, 'a', at(10, 1, 8)), false);
+  // Tous les groupes en échec : rien à publier, pas de boucle sur le même groupe.
+  const all = [{ ts: at(10), groupId: 'a', ok: false, step: 'composer' }, { ts: at(10, 5), groupId: 'b', ok: false, step: 'confirm' }];
+  assert.equal(pickGroup(groups, all, at(12), 1), null);
+  // Erreur de session Facebook : ce n'est pas le groupe, il n'est pas mis de côté.
+  const session = [{ ts: at(10), groupId: 'a', ok: false, step: 'session' }];
+  assert.equal(groupCoolingDown(session, 'a', at(12)), false);
+  // Une réussite après l'échec efface la mise de côté.
+  assert.equal(groupCoolingDown([...refused, { ts: at(11), groupId: 'a', ok: true }], 'a', at(12)), false);
 });

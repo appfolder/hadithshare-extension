@@ -20,6 +20,7 @@ export function esc(s) {
 export function historyLabel(h) {
   if (h.ok && h.dryRun) return '<span class="pill off">essai</span>';
   if (h.ok) return '<span class="pill">publié</span>';
+  if (h.skipped) return '<span class="pill err" title="Groupe mis de côté 24 h, l\'extension passe au suivant">échec · groupe sauté 24 h</span>';
   return '<span class="pill err">échec</span>';
 }
 
