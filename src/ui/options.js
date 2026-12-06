@@ -41,7 +41,25 @@ async function renderGroups() {
         <td class="row" style="justify-content:end"><button data-i="${i}" class="g-test">Tester</button><button data-i="${i}" class="g-del danger">Retirer</button></td>
       </tr>`).join('')
     : '<tr><td></td><td class="muted" colspan="3">Aucun groupe. Importez vos groupes ou collez l\'adresse d\'un groupe.</td></tr>';
+  syncAllGroups();
 }
+
+/** Case « tout sélectionner » : cochée, décochée ou intermédiaire selon les groupes. */
+function syncAllGroups() {
+  const total = settings.groups.length;
+  const on = settings.groups.filter((g) => g.enabled).length;
+  $('allGroups').checked = total > 0 && on === total;
+  $('allGroups').indeterminate = on > 0 && on < total;
+  $('allGroups').disabled = total === 0;
+  $('groupCount').textContent = total ? `(${on}/${total} cochés)` : '';
+}
+
+$('allGroups').addEventListener('change', async () => {
+  const on = $('allGroups').checked;
+  settings.groups.forEach((g) => { g.enabled = on; });
+  await persist();
+  renderGroups();
+});
 
 function groupMsg(text, isError = false) {
   $('groupMsg').textContent = text;
@@ -51,6 +69,7 @@ function groupMsg(text, isError = false) {
 $('groups').addEventListener('change', async (e) => {
   if (!e.target.classList.contains('g-enable')) return;
   settings.groups[+e.target.dataset.i].enabled = e.target.checked;
+  syncAllGroups();
   await persist();
 });
 $('groups').addEventListener('click', async (e) => {
