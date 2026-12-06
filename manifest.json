@@ -2,18 +2,52 @@
   "manifest_version": 3,
   "name": "HadithShare – Partage dans les groupes",
   "short_name": "HadithShare",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Publie les cartes HadithShare dans les groupes Facebook que vous choisissez, depuis votre compte, selon votre planning.",
   "default_locale": "fr",
-  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
-  "action": { "default_popup": "src/ui/popup.html", "default_title": "HadithShare", "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png" } },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "src/ui/popup.html",
+    "default_title": "HadithShare",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
   "options_page": "src/ui/options.html",
-  "background": { "service_worker": "src/background.js", "type": "module" },
-  "permissions": ["storage", "alarms", "scripting", "tabs", "notifications"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "scripting",
+    "tabs",
+    "notifications"
+  ],
   "host_permissions": [
     "https://www.facebook.com/*",
     "https://web.facebook.com/*",
     "https://hadithshare.com/*",
     "https://*.hadithshare.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://hadithshare.com/*",
+        "https://*.hadithshare.com/*"
+      ],
+      "js": [
+        "src/content/site-bridge.js"
+      ],
+      "run_at": "document_start"
+    }
   ]
 }

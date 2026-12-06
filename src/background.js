@@ -226,6 +226,25 @@ async function importGroups() {
   return result;
 }
 
+// Partage demandé depuis la page d'une carte sur le site (ordinateur) : Facebook s'ouvre
+// au premier plan avec l'image et l'explication dans la fenêtre de publication.
+// L'extension ne clique pas sur « Publier » : l'utilisateur vérifie et publie lui-même.
+async function shareFromSite({ text, imageDataUrl, imageName }) {
+  const { result } = await runInTab('https://www.facebook.com/', 'src/content/fb-poster.js', '__hadithpostPost',
+    { text, imageDataUrl, imageName, dryRun: true, fast: true }, { active: true });
+  if (!result?.ok) throw new Error(result?.error || 'Facebook ne répond pas.');
+  return true;
+}
+
+function fromSite(sender) {
+  try {
+    const host = new URL(sender?.url || sender?.tab?.url || '').hostname;
+    return sender?.id === chrome.runtime.id && (host === 'hadithshare.com' || host.endsWith('.hadithshare.com'));
+  } catch {
+    return false;
+  }
+}
+
 const handlers = {
   async feed({ force }) { return fetchFeed(await getSettings(), force); },
   async status() {
@@ -268,7 +287,14 @@ const handlers = {
   },
 };
 
-chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  // Le site ne peut demander qu'un partage ; les autres actions viennent des pages de l'extension.
+  const viaSite = !!sender?.tab && !sender.url?.startsWith(chrome.runtime.getURL(''));
+  if (viaSite) {
+    if (msg?.type !== 'shareFromSite' || !fromSite(sender)) return false;
+    shareFromSite(msg).then(() => sendResponse({ ok: true })).catch((e) => sendResponse({ ok: false, error: e.message }));
+    return true;
+  }
   const fn = handlers[msg?.type];
   if (!fn) return false;
   Promise.resolve(fn(msg))

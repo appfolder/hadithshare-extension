@@ -10,6 +10,9 @@
   const COMPOSER_LABELS = [
     'écrivez quelque chose', 'exprimez-vous', 'write something', 'create a public post', 'create post',
     'créer une publication', 'اكتب شيئًا', 'اكتب شيئا', 'إنشاء منشور', 'escribe algo', 'schreib etwas',
+    // fil d'accueil (« Quoi de neuf, Prénom ? »)
+    'quoi de neuf', "what's on your mind", 'بم تفكر', 'ما الذي يدور في ذهنك', '¿qué estás pensando', 'was machst du gerade',
+    'o que você está pensando', 'ne düşünüyorsun', 'apa yang anda pikirkan',
   ];
   const POST_LABELS = ['publier', 'post', 'نشر', 'publicar', 'posten', 'pubblica'];
 
@@ -139,33 +142,35 @@
     }, 12000, 1000);
   }
 
-  globalThis.__hadithpostPost = async function post({ text, imageDataUrl, imageName = 'hadithpost.png', dryRun = false }) {
+  globalThis.__hadithpostPost = async function post({ text, imageDataUrl, imageName = 'hadithpost.png', dryRun = false, fast = false }) {
+    // Partage lancé par l'utilisateur depuis le site : pas de pauses « humaines » longues.
+    const pause = (min, max) => (fast ? sleep(150) : human(min, max));
     try {
       if (/\/(login|checkpoint)/.test(location.pathname)) {
         throw new StepError('session', 'Facebook demande une connexion ou une vérification du compte.');
       }
       await waitFor(() => document.readyState === 'complete', 20000);
-      await human(1500, 3500);
+      await pause(1500, 3500);
 
       const trigger = await waitFor(findComposerTrigger, 20000);
       if (!trigger) throw new StepError('composer', 'Zone « Écrivez quelque chose » introuvable (vous n\'êtes peut-être pas membre, ou les publications sont fermées).');
       trigger.scrollIntoView({ block: 'center' });
-      await human(500, 1200);
+      await pause(500, 1200);
       trigger.click();
 
       const dialog = await waitFor(openDialog, 15000);
       if (!dialog) throw new StepError('dialog', "La fenêtre de publication ne s'est pas ouverte.");
       const box = dialog.querySelector('[contenteditable="true"][role="textbox"]');
-      await human(600, 1400);
+      await pause(600, 1400);
 
       await insertText(box, text);
-      await human(800, 1600);
+      await pause(800, 1600);
 
       if (imageDataUrl) {
         await attachImage(dialog, box, dataUrlToFile(imageDataUrl, imageName));
-        await human(1500, 3000);
+        await pause(1500, 3000);
       } else {
-        await human(2500, 4500); // laisse Facebook générer l'aperçu du lien
+        await pause(2500, 4500); // laisse Facebook générer l'aperçu du lien
       }
 
       if (dryRun) return { ok: true, dryRun: true };
@@ -175,12 +180,12 @@
         return b && b.getAttribute('aria-disabled') !== 'true' && !b.disabled ? b : null;
       }, 20000);
       if (!button) throw new StepError('publish', 'Bouton « Publier » introuvable ou désactivé.');
-      await human(500, 1500);
+      await pause(500, 1500);
       button.click();
 
       const closed = await waitFor(() => !document.body.contains(dialog) || !visible(dialog), 45000, 500);
       if (!closed) throw new StepError('confirm', "La publication n'a pas été confirmée (fenêtre toujours ouverte).");
-      await human(1500, 2500);
+      await pause(1500, 2500);
       const postUrl = await findPostUrl(text).catch(() => null);
       return { ok: true, postUrl };
     } catch (e) {

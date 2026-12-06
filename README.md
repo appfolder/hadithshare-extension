@@ -31,6 +31,10 @@ Pour la boutique Chrome : `npm run zip` produit `hadithpost-extension.zip`.
 - Le prochain créneau répartit les publications restantes sur la fin de la plage, jamais sous l'écart minimum, avec ± X % d'aléatoire.
 - Pause automatique : après N erreurs de suite, ou tout de suite si Facebook demande une connexion / vérification (`/login`, `/checkpoint`). Notification Chrome.
 
+## Partage depuis le site (ordinateur)
+
+Sur hadithshare.com, `src/content/site-bridge.js` (script de contenu, seulement sur ce domaine) pose l'attribut `data-hadithshare-ext` sur `<html>`. Le bouton Facebook de la page d'une carte envoie alors l'image rendue et l'explication par `window.postMessage` ; l'extension ouvre Facebook au premier plan et remplit la fenêtre de publication (texte + image) sans cliquer sur « Publier » : l'utilisateur vérifie et publie. Le site ne peut demander que cette action (le service worker refuse tout autre message venant d'un onglet). Sans l'extension, le site partage le lien de la page.
+
 ## Côté site
 
 L'extension lit `GET {site}/api/extension/cards?locale=fr` (Laravel : `routes/api.php`, `App\Http\Controllers\Api\ExtensionFeedController`) : catégories sur 2 niveaux avec nombre de cartes, et cartes publiées (texte arabe, traduction, source, degré, lien, `image_url`).
@@ -42,6 +46,8 @@ Image publiée : si le style est celui par défaut et que le PNG du serveur exis
 - `npm test` : logique de planification (Node, sans navigateur).
 - `npm run test:content` : teste les scripts injectés (publication texte, image, mode essai, erreur, liste des groupes) sur `test/fake-facebook.html` avec Chrome (Playwright). Vérifié le 06/12/2026.
 - `npm run e2e` : charge l'extension dans Chromium (Playwright), remplace facebook.com par `test/fake-facebook.html` et vérifie import des groupes, publication texte + lien, publication avec image, catégorie respectée, mode essai et pause après erreurs. Le site doit répondre sur `http://hadithpost.local`. Ne touche jamais au vrai Facebook. Nécessite un Chromium qui accepte `--load-extension` (pas Google Chrome stable) : `CHROME_PATH=... npm run e2e`.
+
+- `npm run test:site` : partage depuis le site, de bout en bout (extension chargée dans Chromium, faux site, faux Facebook en HTTPS local) : détection de l'extension, fenêtre pré-remplie, rien de publié, demande invalide refusée. `CHROME_PATH=... npm run test:site`.
 
 ## Risques
 
@@ -56,7 +62,7 @@ Facebook interdit l'automatisation des publications et l'API Groups ne permet pl
 | `tabs`, `scripting` | ouvrir l'onglet du groupe et y remplir la publication |
 | `notifications` | prévenir en cas de pause automatique |
 | facebook.com | publier dans les groupes, lire la liste de vos groupes |
-| hadithshare.com | lire les cartes |
+| hadithshare.com | lire les cartes ; signaler l'extension au site et recevoir ses demandes de partage |
 
 ## Licence
 
