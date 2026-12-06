@@ -12,7 +12,7 @@ Pour la boutique Chrome : `npm run zip` produit `hadithpost-extension.zip`.
 
 ## Utilisation
 
-1. **Site et langue** : `hadithpost.local` en développement, `hadithshare.com` en ligne ; langue ar / fr / en.
+1. **Site et langue** : `hadithshare.com` ; langue ar / fr / en.
 2. **Groupes** : « Importer mes groupes Facebook » (lit facebook.com/groups/joins) ou coller l'adresse d'un groupe. Cocher ceux où publier.
 3. **Catégories** : toutes, ou une sélection (grandes catégories et sous-catégories).
 4. **Planning** : jours, plage horaire, publications par jour (20 max), par groupe et par jour, écart minimum (10 min minimum), variation aléatoire.
@@ -54,4 +54,4 @@ Facebook interdit l'automatisation des publications et l'API Groups ne permet pl
 | `tabs`, `scripting` | ouvrir l'onglet du groupe et y remplir la publication |
 | `notifications` | prévenir en cas de pause automatique |
 | facebook.com | publier dans les groupes, lire la liste de vos groupes |
-| hadithshare.com / hadithpost.local | lire les cartes |
+| hadithshare.com | lire les cartes |

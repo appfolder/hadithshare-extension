@@ -68,6 +68,8 @@ export function clampSettings(s) {
   sc.jitterPct = Math.min(80, Math.max(0, Math.round(+sc.jitterPct || 0)));
   s.safety.maxConsecutiveErrors = Math.max(1, Math.round(+s.safety.maxConsecutiveErrors || 3));
   s.siteUrl = String(s.siteUrl || DEFAULT_SETTINGS.siteUrl).replace(/\/+$/, '');
+  // ancienne adresse de développement ou ancien domaine : on passe au site en ligne
+  if (/hadithpost\.(local|com)/.test(s.siteUrl)) s.siteUrl = DEFAULT_SETTINGS.siteUrl;
   return s;
 }
 
