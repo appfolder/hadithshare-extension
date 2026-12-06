@@ -109,6 +109,7 @@ export function renderTemplate(template, card, { hashtags = '', includeLink = tr
     traduction: card.translation || '',
     source: card.attribution || '',
     degre: card.grade || '',
+    explication: card.explanation || '',
     lien: includeLink ? card.url || '' : '',
   };
   const lines = template.split('\n').filter((line) => {

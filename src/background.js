@@ -121,6 +121,22 @@ async function syncFromServer(settings) {
   }
 }
 
+// Explication du hadith pour la variable {explication} (mode serveur uniquement,
+// l'API est protégée par le jeton). Vide en cas d'échec : la ligne disparaît.
+async function fetchExplanation(settings, card) {
+  if (!settings.serverToken) return '';
+  try {
+    const res = await fetch(`${settings.siteUrl}/api/sharing/card/${encodeURIComponent(card.slug)}?locale=${encodeURIComponent(settings.locale)}`, {
+      headers: { 'X-HadithPost-Token': settings.serverToken },
+      cache: 'no-store',
+    });
+    if (!res.ok) return '';
+    return (await res.json()).explanation || '';
+  } catch {
+    return '';
+  }
+}
+
 // Remonte une ligne de journal au panneau admin. Sans effet si le mode serveur est off.
 async function reportToServer(settings, entry) {
   if (!settings.serverSync || !settings.serverToken) return;
@@ -162,6 +178,9 @@ async function runPost({ manual = false, groupId = null } = {}) {
     if (!card) throw Object.assign(new Error('Aucune carte dans les catégories choisies.'), { step: 'feed' });
 
     entry = { ...entry, cardId: card.id, cardSlug: card.slug, mode };
+    if (settings.template.includes('{explication}')) {
+      card = { ...card, explanation: await fetchExplanation(settings, card) };
+    }
     const text = renderTemplate(settings.template, card, { hashtags: settings.hashtags, includeLink: mode !== 'text' });
     const imageDataUrl = mode === 'image' ? await cardImage(settings, card) : null;
 
