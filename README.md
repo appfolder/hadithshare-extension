@@ -57,3 +57,7 @@ Facebook interdit l'automatisation des publications et l'API Groups ne permet pl
 | `notifications` | prévenir en cas de pause automatique |
 | facebook.com | publier dans les groupes, lire la liste de vos groupes |
 | hadithshare.com | lire les cartes |
+
+## Licence
+
+MIT, © 2026 Potiza LLC. Voir [LICENSE](LICENSE).
