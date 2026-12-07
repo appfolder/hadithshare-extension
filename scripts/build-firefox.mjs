@@ -12,6 +12,7 @@ for (const f of ['_locales', 'icons', 'src', 'vendor', 'LICENSE']) fs.cpSync(pat
 
 const m = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
 m.background = { scripts: ['src/background.js'], type: 'module' }; // page d'arrière-plan (pas de service worker dans Firefox)
+m.default_locale = 'en'; // fiche addons.mozilla.org en anglais par défaut (demande d'Amine du 07/12)
 m.options_ui = { page: m.options_page, open_in_tab: true };
 delete m.options_page;
 m.browser_specific_settings = {
