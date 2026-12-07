@@ -17,10 +17,15 @@ export const POST_LOCALES = {
 // Guillemets de la traduction selon la langue.
 const QUOTES = { fr: ['« ', ' »'], es: ['«', '»'], ru: ['«', '»'], fa: ['«', '»'], de: ['„', '“'], zh: ['“', '”'] };
 
-export const DEFAULT_TEMPLATE = Object.fromEntries(Object.keys(POST_LOCALES).map((l) => {
-  if (l === 'ar') return [l, '{texte}\n\n{explication}\n\n📚 {source}'];
+// Modèle par défaut, le même pour toutes les langues (demande d'Amine du 07/12).
+const TEMPLATE = '{intro}\n\n{texte}\n\n{explication}\n\n📚 {source}';
+export const DEFAULT_TEMPLATE = Object.fromEntries(Object.keys(POST_LOCALES).map((l) => [l, TEMPLATE]));
+
+// Anciens modèles par défaut : remplacés par le nouveau s'ils n'ont pas été modifiés.
+const OLD_TEMPLATES = new Set(Object.keys(POST_LOCALES).map((l) => {
+  if (l === 'ar') return '{texte}\n\n{explication}\n\n📚 {source}';
   const [o, c] = QUOTES[l] || ['“', '”'];
-  return [l, `{texte}\n\n${o}{traduction}${c}\n\n{explication}\n\n📚 {source}`];
+  return `{texte}\n\n${o}{traduction}${c}\n\n{explication}\n\n📚 {source}`;
 }));
 
 /** Langue des publications par défaut : celle du navigateur si le site la propose, sinon le français. */
@@ -85,6 +90,7 @@ export function clampSettings(s) {
   s.siteUrl = String(s.siteUrl || DEFAULT_SETTINGS.siteUrl).replace(/\/+$/, '');
   // ancienne adresse de développement ou ancien domaine : on passe au site en ligne
   if (/hadithpost\.(local|com)/.test(s.siteUrl)) s.siteUrl = DEFAULT_SETTINGS.siteUrl;
+  if (OLD_TEMPLATES.has(s.template)) s.template = TEMPLATE;
   return s;
 }
 
