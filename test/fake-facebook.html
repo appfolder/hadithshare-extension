@@ -10,6 +10,11 @@
   <a href="https://www.facebook.com/groups/joins/">Vos groupes</a>
 </div>
 <script>
+// Comme le vrai Facebook pour certains comptes : www.facebook.com redirige par script
+// vers web.facebook.com juste après le chargement (?rd=1 pour l'activer dans les tests).
+if (location.hostname === 'www.facebook.com' && location.search.includes('rd=1')) {
+  addEventListener('load', () => setTimeout(() => location.replace('https://web.facebook.com' + location.pathname + '?_rdc=1&_rdr'), 400));
+}
 document.getElementById('trigger').addEventListener('click', () => {
   setTimeout(() => {
     const d = document.createElement('div');
@@ -46,14 +51,17 @@ document.getElementById('trigger').addEventListener('click', () => {
     });
     btn.addEventListener('click', async () => {
       if (btn.getAttribute('aria-disabled') === 'true') return;
+      const sent = box.innerText;
       await fetch('/__test/posted', { method: 'POST', body: JSON.stringify({ text: box.innerText, image: image ? { name: image.name, size: image.size, type: image.type } : null }) });
-      setTimeout(() => d.remove(), 1000);
+      // Comme le vrai Facebook (07/12/2026) : la fenêtre n'est pas retirée du DOM,
+      // elle est vidée et masquée (aria-hidden + opacité 0).
+      setTimeout(() => { box.textContent = ''; d.setAttribute('aria-hidden', 'true'); d.style.opacity = '0'; }, 1000);
       // comme Facebook : le post apparaît en haut du fil (sauf groupe avec validation),
       // et le lien de sa date n'est rempli qu'au survol
       if (!location.search.includes('pending')) setTimeout(() => {
         const art = document.createElement('div'); art.setAttribute('role', 'article');
         art.innerHTML = '<a href="#" role="link" class="ts">À l\'instant</a><div class="msg"></div>';
-        art.querySelector('.msg').innerText = box.innerText;
+        art.querySelector('.msg').innerText = sent;
         art.querySelector('.ts').addEventListener('mouseover', (e) => { e.target.href = '/groups/111/posts/987654321/?__cft__[0]=x'; });
         document.body.prepend(art);
       }, 1800);

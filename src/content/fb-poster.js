@@ -63,6 +63,31 @@
     });
   }
 
+  // Vraiment affiché : dans l'écran, opaque, ni aria-hidden ni inert.
+  function shown(el) {
+    if (!el || !el.isConnected || !visible(el)) return false;
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2 || r.bottom <= 0 || r.right <= 0 || r.top >= innerHeight || r.left >= innerWidth) return false;
+    for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+      if (n.getAttribute('aria-hidden') === 'true' || n.hasAttribute('inert')) return false;
+      const cs = getComputedStyle(n);
+      if (+cs.opacity < 0.1 || cs.display === 'none') return false;
+    }
+    return true;
+  }
+
+  function composerGone(dialog, text) {
+    if (!shown(dialog)) return true;
+    const box = dialog.querySelector('[contenteditable="true"][role="textbox"]');
+    if (!box || !shown(box)) return true;
+    return !hasText(box, text);
+  }
+
+  function feedHas(snip) {
+    return [...document.querySelectorAll('[role="article"]')].slice(0, 6)
+      .some((a) => !a.closest('[role="dialog"]') && norm(a.innerText).includes(snip));
+  }
+
   function dataUrlToFile(dataUrl, name) {
     const [head, b64] = dataUrl.split(',');
     const mime = head.match(/data:([^;]+)/)[1];
@@ -220,13 +245,24 @@
       }, 20000);
       if (!button) throw new StepError('publish', 'Bouton « Publier » introuvable ou désactivé.');
       await pause(500, 1500);
-      button.click();
+      try { await chrome.runtime.sendMessage({ type: 'publishClicked' }); } catch {}
+      button.click(); // un simple clic : c'est ce qui publiait déjà correctement
 
-      const closed = await waitFor(() => !document.body.contains(dialog) || !visible(dialog), 45000, 500);
-      if (!closed) throw new StepError('confirm', "La publication n'a pas été confirmée (fenêtre toujours ouverte).");
+      // Facebook ne retire pas toujours la fenêtre du DOM : elle peut rester, vidée, masquée
+      // (opacité, aria-hidden) ou sortie de l'écran. On considère la publication partie dès
+      // que la zone de texte avec notre texte n'est plus affichée, ou que le post est dans le fil.
+      const snip = snippetOf(text);
+      const gone = await waitFor(() => composerGone(dialog, text) || (snip && feedHas(snip)), 60000, 500);
+      if (!gone) {
+        const still = openDialog();
+        const box2 = still && still.querySelector('[contenteditable="true"][role="textbox"]');
+        if (box2 && hasText(box2, text) && shown(still)) {
+          throw new StepError('confirm', 'Facebook n\'a pas envoyé la publication : la fenêtre est restée ouverte avec le texte (1 min).');
+        }
+      }
       await pause(1500, 2500);
       const postUrl = await findPostUrl(text).catch(() => null);
-      return { ok: true, postUrl };
+      return { ok: true, postUrl, ...(gone ? {} : { unconfirmed: true }) };
     } catch (e) {
       return { ok: false, step: e.step || 'script', error: e.message || String(e) };
     }

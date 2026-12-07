@@ -79,7 +79,7 @@ const imp = await send('importGroups');
 check('import des groupes', imp.ok && imp.data.length === 2, JSON.stringify(imp.data?.map((g) => g.id)));
 
 // 3. Publication en mode lien (vrai site, pas d'image)
-await setSettings({ groups: [{ id: '111', name: 'Groupe Un', url: 'https://www.facebook.com/groups/111/', enabled: true }], mode: 'link', template: '{texte}\n\n{lien}' });
+await setSettings({ groups: [{ id: '111', name: 'Groupe Un', url: 'https://www.facebook.com/groups/111/?rd=1', enabled: true }], mode: 'link', template: '{texte}\n\n{lien}' });
 // groupId explicite : le quota d'une publication par groupe et par jour ne bloque pas les essais suivants.
 let r = await send('postNow', { groupId: '111' });
 check('publication texte + lien', r.ok && r.data.ok && posted.length === 1 && /\/fr\/card\//.test(posted[0].text) && !posted[0].image, JSON.stringify(r.data));
@@ -91,6 +91,10 @@ r = await send('postNow', { groupId: '111' });
 const p2 = posted[1];
 check('publication avec image', r.ok && r.data.ok && p2?.image?.type === 'image/png' && p2.image.size === png.length, JSON.stringify(p2?.image));
 check('catégorie respectée', real.cards.find((c) => c.id === r.data.cardId)?.category_ids.includes(3));
+const host = await page.evaluate(async () => (await chrome.storage.local.get('fbHost')).fbHost);
+check('redirection www → web suivie et retenue', host === 'web.facebook.com', host);
+const fbTabs = () => ctx.pages().filter((pg) => pg.url().includes('facebook.com/groups/'));
+check('onglets fermés après publication', fbTabs().length === 0, `(${fbTabs().length} ouverts)`);
 
 // 5. Mode essai : rien n'est publié
 await setSettings({ safety: { dryRun: true, foreground: false, maxConsecutiveErrors: 2 } });
@@ -103,6 +107,18 @@ fbPage = '<html><body><div role="main">Vide</div></body></html>';
 await send('start');
 r = await send('postNow'); r = await send('postNow');
 const st = (await send('status')).data;
+// L'onglet en échec reste 1 min puis est fermé par le balayage (même si le service worker a redémarré).
+const errTabs = () => ctx.pages().filter((pg) => pg.url().includes('/groups/x/'));
+check('onglet en échec gardé 1 min', errTabs().length === 1, `(${errTabs().length})`);
+await page.evaluate(async () => {
+  const { ownedTabs = {} } = await chrome.storage.session.get('ownedTabs');
+  for (const t of Object.values(ownedTabs)) t.closeAt = 0;
+  await chrome.storage.session.set({ ownedTabs });
+});
+await send('sweepTabs');
+await new Promise((res) => setTimeout(res, 500));
+check('onglet en échec fermé ensuite', errTabs().length === 0, `(${errTabs().length})`);
+check('onglet du mode essai laissé ouvert', ctx.pages().some((pg) => pg.url().includes('/groups/111/')));
 check('groupe en échec sauté sans pause', !st.state.pausedReason && st.state.history.at(-1)?.skipped && r.data.error?.includes('Aucun groupe'), JSON.stringify(r.data));
 
 await ctx.close();

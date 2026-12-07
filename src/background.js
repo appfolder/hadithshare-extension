@@ -8,13 +8,88 @@ const LOCK_MS = 5 * 60000;
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   await chrome.alarms.create(TICK, { periodInMinutes: 1 });
   if (reason === 'install') chrome.runtime.openOptionsPage();
+  if (reason === 'update') await fixFalseFailures();
   updateBadge();
 });
+
+// Versions ≤ 1.1.3 : des publications bien parties étaient notées en échec
+// (« fenêtre toujours ouverte ») et le groupe sauté 24 h ; et la redirection
+// www → web.facebook.com faisait échouer l'injection. On corrige l'historique.
+async function fixFalseFailures() {
+  const state = await getState();
+  let changed = false;
+  for (const h of state.history) {
+    if (h.ok || h.dryRun) continue;
+    if (h.step === 'confirm' && /fenêtre toujours ouverte/.test(h.error || '')) {
+      Object.assign(h, { ok: true, unconfirmed: true, skipped: false, error: undefined, step: undefined,
+        contentUrl: `https://www.facebook.com/groups/${h.groupId}/my_posted_content` });
+      changed = true;
+    } else if (h.step === 'tab' && /frame with id \d+ was removed/i.test(h.error || '')) {
+      Object.assign(h, { step: 'redirect', skipped: false });
+      changed = true;
+    }
+  }
+  if (changed) await saveState(state);
+}
 chrome.runtime.onStartup.addListener(async () => {
   await chrome.alarms.create(TICK, { periodInMinutes: 1 });
   updateBadge();
 });
-chrome.alarms.onAlarm.addListener((a) => a.name === TICK && tick());
+chrome.alarms.onAlarm.addListener((a) => {
+  if (a.name !== TICK) return;
+  sweepTabs();
+  tick();
+});
+
+// ---------- Onglets ouverts par l'extension ----------
+// Chaque onglet de publication est noté dans storage.session avec l'heure à laquelle
+// le fermer. Un setTimeout ne suffit pas : Chrome arrête le service worker au bout
+// de ~30 s d'inactivité et le minuteur est perdu (les onglets s'accumulaient).
+const TAB_MAX_AGE = 10 * 60000; // filet de sécurité : un onglet de publication ne vit pas plus
+
+async function ownedTabs() {
+  return (await chrome.storage.session.get('ownedTabs')).ownedTabs || {};
+}
+async function setOwnedTabs(map) {
+  await chrome.storage.session.set({ ownedTabs: map });
+}
+async function trackTab(tabId) {
+  const map = await ownedTabs();
+  map[tabId] = { openedAt: Date.now(), closeAt: Date.now() + TAB_MAX_AGE };
+  await setOwnedTabs(map);
+}
+/** Laisse l'onglet à l'utilisateur (mode essai, partage depuis le site). */
+async function releaseTab(tabId) {
+  const map = await ownedTabs();
+  delete map[tabId];
+  await setOwnedTabs(map);
+}
+async function closeTab(tabId, delayMs = 0) {
+  if (delayMs <= 0) {
+    await releaseTab(tabId);
+    return chrome.tabs.remove(tabId).catch(() => {});
+  }
+  const map = await ownedTabs();
+  map[tabId] = { ...(map[tabId] || { openedAt: Date.now() }), closeAt: Date.now() + delayMs };
+  await setOwnedTabs(map);
+}
+async function sweepTabs() {
+  const map = await ownedTabs();
+  const now = Date.now();
+  let changed = false;
+  for (const [id, t] of Object.entries(map)) {
+    if (t.closeAt <= now) {
+      chrome.tabs.remove(Number(id)).catch(() => {});
+      delete map[id];
+      changed = true;
+    }
+  }
+  if (changed) await setOwnedTabs(map);
+}
+chrome.tabs.onRemoved.addListener(async (tabId) => {
+  const map = await ownedTabs();
+  if (map[tabId]) { delete map[tabId]; await setOwnedTabs(map); }
+});
 
 // ---------- Flux de cartes ----------
 
@@ -44,7 +119,7 @@ async function toDataUrl(url) {
 async function renderCardImage(settings, slug, { active = false } = {}) {
   const url = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${styleQuery(settings.cardStyle)}`;
   const { tab, result } = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {}, { active });
-  chrome.tabs.remove(tab.id).catch(() => {});
+  await closeTab(tab.id);
   if (!result?.ok) throw Object.assign(new Error(result?.error || 'Rendu de la carte impossible.'), { step: 'render' });
   return result.dataUrl;
 }
@@ -81,19 +156,76 @@ async function waitTabReady(tabId, timeout = 60000) {
   throw new Error('La page Facebook ne se charge pas.');
 }
 
+// Facebook redirige parfois www.facebook.com vers web.facebook.com (selon le pays du
+// compte) par un script, juste après le chargement : si on injecte trop tôt, la page
+// disparaît sous nos pieds (« Frame with ID 0 was removed »). On attend que l'adresse
+// de l'onglet ne bouge plus, et on retient l'hôte final pour les fois suivantes.
+async function waitUrlSettled(tabId, stableMs = 2500, timeout = 20000) {
+  const end = Date.now() + timeout;
+  let last = null;
+  let since = Date.now();
+  while (Date.now() < end) {
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (!tab) throw new Error("L'onglet Facebook a été fermé.");
+    const url = tab.pendingUrl || tab.url;
+    if (url !== last) { last = url; since = Date.now(); }
+    else if (Date.now() - since >= stableMs && tab.status !== 'loading') return url;
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  return last;
+}
+
+const FB_HOST = /^https:\/\/(www|web|m)\.facebook\.com\//;
+
+async function preferredFbUrl(url) {
+  const { fbHost } = await chrome.storage.local.get('fbHost');
+  return fbHost && FB_HOST.test(url) ? url.replace(/^https:\/\/(www|web)\.facebook\.com\//, `https://${fbHost}/`) : url;
+}
+
+async function rememberFbHost(url) {
+  const m = String(url || '').match(/^https:\/\/((?:www|web)\.facebook\.com)\//);
+  if (m) await chrome.storage.local.set({ fbHost: m[1] });
+}
+
+// Le script de publication prévient juste avant de cliquer « Publier » : si l'onglet
+// disparaît ou change de page ensuite, la publication est partie.
+const clickedTabs = new Set();
+const isFrameGone = (e) => /frame|removed|navigat|closed|no tab|receiving end/i.test(e?.message || '');
+
 async function runInTab(url, files, fnName, arg, { active = false } = {}) {
-  const tab = await chrome.tabs.create({ url, active });
+  const isFb = FB_HOST.test(url);
+  const tab = await chrome.tabs.create({ url: isFb ? await preferredFbUrl(url) : url, active });
+  await trackTab(tab.id);
+  clickedTabs.delete(tab.id);
   try {
     await waitTabReady(tab.id);
-    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: [].concat(files) });
-    const [{ result }] = await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      func: (name, a) => globalThis[name](a),
-      args: [fnName, arg],
-    });
-    return { tab, result };
+    if (isFb) await rememberFbHost(await waitUrlSettled(tab.id));
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: [].concat(files) });
+        const [{ result }] = await chrome.scripting.executeScript({
+          target: { tabId: tab.id },
+          func: (name, a) => globalThis[name](a),
+          args: [fnName, arg],
+        });
+        return { tab, result };
+      } catch (e) {
+        if (clickedTabs.has(tab.id)) {
+          return { tab, result: { ok: true, unconfirmed: true } };
+        }
+        // Page remplacée avant d'avoir publié : on attend qu'elle se stabilise et on recommence.
+        if (attempt < 3 && isFrameGone(e)) {
+          await waitTabReady(tab.id);
+          if (isFb) await waitUrlSettled(tab.id);
+          continue;
+        }
+        throw e;
+      }
+    }
   } catch (e) {
     return { tab, result: { ok: false, step: 'tab', error: e.message } };
+  } finally {
+    clickedTabs.delete(tab.id);
   }
 }
 
@@ -150,8 +282,8 @@ async function runPost({ manual = false, groupId = null } = {}) {
       { text, imageDataUrl, imageName: `${card.slug}.png`, dryRun: settings.safety.dryRun },
       { active: settings.safety.foreground || settings.safety.dryRun });
 
-    if (!settings.safety.dryRun && result?.ok) chrome.tabs.remove(tab.id).catch(() => {});
-    if (!result?.ok && !settings.safety.dryRun) setTimeout(() => chrome.tabs.remove(tab.id).catch(() => {}), 60000);
+    if (settings.safety.dryRun) await releaseTab(tab.id); // l'utilisateur vérifie, puis ferme lui-même
+    else await closeTab(tab.id, result?.ok ? 0 : 60000); // en échec : visible 1 min pour comprendre
     entry = { ...entry, ...(result || { ok: false, error: 'Pas de réponse du script.' }) };
     // Post introuvable dans le fil (souvent : en attente de validation par un admin) :
     // on garde au moins le lien vers « Votre contenu » dans ce groupe.
@@ -239,7 +371,7 @@ async function updateBadge() {
 
 async function importGroups() {
   const { tab, result } = await runInTab('https://www.facebook.com/groups/joins/', 'src/content/fb-groups.js', '__hadithpostListGroups', {}, { active: true });
-  chrome.tabs.remove(tab.id).catch(() => {});
+  await closeTab(tab.id);
   if (!Array.isArray(result)) throw new Error(result?.error || 'Lecture de la liste des groupes impossible. Êtes-vous connecté à Facebook ?');
   return result;
 }
@@ -248,8 +380,9 @@ async function importGroups() {
 // au premier plan avec l'image et l'explication dans la fenêtre de publication.
 // L'extension ne clique pas sur « Publier » : l'utilisateur vérifie et publie lui-même.
 async function shareFromSite({ text, imageDataUrl, imageName }) {
-  const { result } = await runInTab('https://www.facebook.com/', 'src/content/fb-poster.js', '__hadithpostPost',
+  const { tab, result } = await runInTab('https://www.facebook.com/', 'src/content/fb-poster.js', '__hadithpostPost',
     { text, imageDataUrl, imageName, dryRun: true, fast: true }, { active: true });
+  await releaseTab(tab.id); // fenêtre pré-remplie : c'est l'utilisateur qui publie
   if (!result?.ok) throw new Error(result?.error || 'Facebook ne répond pas.');
   return true;
 }
@@ -264,6 +397,7 @@ function fromSite(sender) {
 }
 
 const handlers = {
+  sweepTabs,
   async feed({ force }) { return fetchFeed(await getSettings(), force); },
   async status() {
     const settings = await getSettings();
@@ -308,6 +442,11 @@ const handlers = {
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   // Le site ne peut demander qu'un partage ; les autres actions viennent des pages de l'extension.
   const viaSite = !!sender?.tab && !sender.url?.startsWith(chrome.runtime.getURL(''));
+  if (viaSite && msg?.type === 'publishClicked' && FB_HOST.test(sender.url || '')) {
+    clickedTabs.add(sender.tab.id);
+    sendResponse({ ok: true });
+    return false;
+  }
   if (viaSite) {
     if (msg?.type !== 'shareFromSite' || !fromSite(sender)) return false;
     shareFromSite(msg).then(() => sendResponse({ ok: true })).catch((e) => sendResponse({ ok: false, error: e.message }));
