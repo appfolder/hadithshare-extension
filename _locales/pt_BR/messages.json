@@ -12,5 +12,603 @@
   "extDescription": {
     "message": "Publica os cartões de hadiths do HadithShare nos grupos do Facebook que você escolher, pela sua conta, no seu horário.",
     "description": "Résumé (132 caractères max)"
+  },
+  "statusPaused": {
+    "message": "pausado (erro)"
+  },
+  "statusActive": {
+    "message": "ativo"
+  },
+  "statusStopped": {
+    "message": "parado"
+  },
+  "pausedNotice": {
+    "message": "Pausado automaticamente: $p1$. Verifique sua conta do Facebook e clique em “Iniciar”.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "today": {
+    "message": "Hoje"
+  },
+  "nextPost": {
+    "message": "Próxima publicação"
+  },
+  "runningNow": {
+    "message": "em andamento…"
+  },
+  "start": {
+    "message": "Iniciar"
+  },
+  "pause": {
+    "message": "Pausar"
+  },
+  "postNow": {
+    "message": "Publicar agora"
+  },
+  "postNowTitle": {
+    "message": "Publica um cartão agora mesmo no próximo grupo"
+  },
+  "recentPosts": {
+    "message": "Últimas publicações"
+  },
+  "settingsLink": {
+    "message": "Configurações"
+  },
+  "noneYet": {
+    "message": "Nenhuma por enquanto."
+  },
+  "postingNow": {
+    "message": "Publicando… (uma aba do Facebook vai abrir)"
+  },
+  "dryRunDone": {
+    "message": "Teste concluído: confira a aba aberta."
+  },
+  "postedIn": {
+    "message": "Publicado em “$p1$”.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noResponse": {
+    "message": "Sem resposta da extensão."
+  },
+  "pillDry": {
+    "message": "teste"
+  },
+  "pillPosted": {
+    "message": "publicado"
+  },
+  "pillSkipped": {
+    "message": "falha · grupo pulado por 24 h"
+  },
+  "pillSkippedTitle": {
+    "message": "Grupo deixado de lado por 24 h, a extensão passa para o próximo"
+  },
+  "pillFailed": {
+    "message": "falha"
+  },
+  "viewPost": {
+    "message": "ver a publicação"
+  },
+  "myGroupPosts": {
+    "message": "minhas publicações no grupo"
+  },
+  "myGroupPostsTitle": {
+    "message": "Publicação não encontrada no feed (talvez aguardando aprovação)"
+  },
+  "optionsTitle": {
+    "message": "HadithShare – Configurações"
+  },
+  "optionsIntro": {
+    "message": "Publicação programada de cartões nos seus grupos do Facebook. As configurações são salvas automaticamente."
+  },
+  "noticeWhatLabel": {
+    "message": "O que a extensão faz:"
+  },
+  "noticeWhat": {
+    "message": "nos horários previstos, ela abre um dos seus grupos em uma aba, preenche a caixa de publicação com um cartão do site e clica em “Publicar”, a partir da sua conta, como você faria manualmente. Ela não lê suas mensagens nem seus contatos, e não envia nada para nenhum lugar além do Facebook (o site HadithShare é lido apenas para obter os cartões)."
+  },
+  "noticeWarnLabel": {
+    "message": "Atenção:"
+  },
+  "noticeWarn": {
+    "message": "O Facebook proíbe publicações automatizadas e pode restringir uma conta que publica demais ou em grupos demais. Mantenha um ritmo moderado, publique apenas em grupos que aceitam esse conteúdo e comece pelo modo de teste."
+  },
+  "secSite": {
+    "message": "Site e idioma"
+  },
+  "siteUrl": {
+    "message": "Endereço do site"
+  },
+  "reloadCards": {
+    "message": "Recarregar os cartões"
+  },
+  "postLang": {
+    "message": "Idioma das publicações"
+  },
+  "secGroups": {
+    "message": "Grupos"
+  },
+  "importGroups": {
+    "message": "Importar meus grupos do Facebook"
+  },
+  "importGroupsTitle": {
+    "message": "Abre facebook.com/groups/joins e lê a lista dos seus grupos"
+  },
+  "removeAll": {
+    "message": "Remover todos"
+  },
+  "removeAllTitle": {
+    "message": "Remove todos os grupos da lista (clique duas vezes para confirmar)"
+  },
+  "groupNamePh": {
+    "message": "Nome (opcional)"
+  },
+  "add": {
+    "message": "Adicionar"
+  },
+  "allGroupsTitle": {
+    "message": "Marcar ou desmarcar todos os grupos"
+  },
+  "colGroup": {
+    "message": "Grupo"
+  },
+  "colLastPost": {
+    "message": "Última publicação"
+  },
+  "groupsHelp": {
+    "message": "Marque os grupos onde publicar. “Testar” publica um cartão agora mesmo nesse grupo (respeita o modo de teste)."
+  },
+  "secCats": {
+    "message": "Categorias de cartões"
+  },
+  "allCats": {
+    "message": "Todas"
+  },
+  "loading": {
+    "message": "Carregando…"
+  },
+  "secSchedule": {
+    "message": "Programação"
+  },
+  "days": {
+    "message": "Dias"
+  },
+  "timeRange": {
+    "message": "Faixa de horário"
+  },
+  "timeFrom": {
+    "message": "das"
+  },
+  "timeTo": {
+    "message": "às"
+  },
+  "postsPerDay": {
+    "message": "Publicações por dia (total)"
+  },
+  "max20": {
+    "message": "máximo 20"
+  },
+  "perGroupPerDay": {
+    "message": "Por grupo e por dia"
+  },
+  "minGap": {
+    "message": "Intervalo mínimo entre duas publicações"
+  },
+  "minutes": {
+    "message": "minutos"
+  },
+  "min10": {
+    "message": "(mínimo 10)"
+  },
+  "jitter": {
+    "message": "Variação aleatória do horário"
+  },
+  "scheduleHelp": {
+    "message": "As publicações são distribuídas na faixa de horário, com um deslocamento aleatório para não cair em horários fixos."
+  },
+  "secContent": {
+    "message": "Conteúdo da publicação"
+  },
+  "format": {
+    "message": "Formato"
+  },
+  "modeImage": {
+    "message": "Imagem do cartão + texto"
+  },
+  "modeLink": {
+    "message": "Texto + link (prévia do Facebook)"
+  },
+  "modeText": {
+    "message": "Só texto"
+  },
+  "template": {
+    "message": "Modelo do texto"
+  },
+  "variables": {
+    "message": "Variáveis:"
+  },
+  "templateHelp": {
+    "message": "Uma linha cujas variáveis estão vazias é removida."
+  },
+  "defaultTemplate": {
+    "message": "Modelo padrão"
+  },
+  "hashtags": {
+    "message": "Hashtags (fim do texto)"
+  },
+  "avoidRepeat": {
+    "message": "Não republicar um cartão no mesmo grupo antes de"
+  },
+  "daysUnit": {
+    "message": "dias"
+  },
+  "preview": {
+    "message": "Prévia"
+  },
+  "otherCard": {
+    "message": "(outro cartão)"
+  },
+  "secStyle": {
+    "message": "Personalização dos cartões"
+  },
+  "styleHelp": {
+    "message": "As mesmas configurações do botão “Personalizar” do site. A imagem publicada é gerada com este estilo (formato “Imagem do cartão”)."
+  },
+  "font": {
+    "message": "Fonte"
+  },
+  "fontAmiriBold": {
+    "message": "Amiri (negrito)"
+  },
+  "fontAmiriRegular": {
+    "message": "Amiri (normal)"
+  },
+  "fontModern": {
+    "message": "Moderna (Plex)"
+  },
+  "textSize": {
+    "message": "Tamanho do texto"
+  },
+  "color": {
+    "message": "Cor"
+  },
+  "colorDefault": {
+    "message": "padrão (#A34728)"
+  },
+  "background": {
+    "message": "Fundo"
+  },
+  "bgCream": {
+    "message": "Creme"
+  },
+  "bgWhite": {
+    "message": "Branco"
+  },
+  "bgSand": {
+    "message": "Areia"
+  },
+  "bgNight": {
+    "message": "Noite"
+  },
+  "bgGreen": {
+    "message": "Verde"
+  },
+  "show": {
+    "message": "Mostrar"
+  },
+  "showTitle": {
+    "message": "título"
+  },
+  "showIntro": {
+    "message": "introdução"
+  },
+  "showRef": {
+    "message": "referência"
+  },
+  "showGrade": {
+    "message": "grau"
+  },
+  "showQuotes": {
+    "message": "aspas"
+  },
+  "showPattern": {
+    "message": "padrão decorativo"
+  },
+  "showFrame": {
+    "message": "moldura"
+  },
+  "styleLink": {
+    "message": "Link de configurações do site"
+  },
+  "styleLinkPh": {
+    "message": "Cole o “Link das minhas configurações”"
+  },
+  "apply": {
+    "message": "Aplicar"
+  },
+  "styleReset": {
+    "message": "Estilo padrão"
+  },
+  "viewOnSite": {
+    "message": "Ver no site"
+  },
+  "testRender": {
+    "message": "Testar a geração da imagem"
+  },
+  "cardPreview": {
+    "message": "Prévia do cartão"
+  },
+  "secSafety": {
+    "message": "Segurança"
+  },
+  "dryRun": {
+    "message": "Modo de teste"
+  },
+  "dryRunHelp": {
+    "message": "Preencher a publicação sem clicar em “Publicar” (a aba fica aberta para conferir)"
+  },
+  "foreground": {
+    "message": "Aba em primeiro plano"
+  },
+  "foregroundHelp": {
+    "message": "Abrir o grupo em uma aba visível (mais confiável se o Facebook não reagir em segundo plano)"
+  },
+  "autoPause": {
+    "message": "Pausa automática após"
+  },
+  "errorsInRow": {
+    "message": "erros seguidos"
+  },
+  "secHistory": {
+    "message": "Histórico"
+  },
+  "clearHistory": {
+    "message": "Limpar"
+  },
+  "colDate": {
+    "message": "Data"
+  },
+  "colCard": {
+    "message": "Cartão"
+  },
+  "colResult": {
+    "message": "Resultado"
+  },
+  "saved": {
+    "message": "Salvo"
+  },
+  "testGroup": {
+    "message": "Testar"
+  },
+  "removeGroup": {
+    "message": "Remover"
+  },
+  "noGroups": {
+    "message": "Nenhum grupo. Importe seus grupos ou cole o endereço de um grupo."
+  },
+  "groupsChecked": {
+    "message": "($p1$/$p2$ marcados)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "confirmRemoveAll": {
+    "message": "Confirmar: remover os $p1$ grupos",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupsRemoved": {
+    "message": "Grupos removidos: $p1$. O histórico de publicações é mantido.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "testPosting": {
+    "message": "Publicação de teste em “$p1$”…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dryRunFilled": {
+    "message": "Teste preenchido: confira a aba do Facebook aberta."
+  },
+  "posted": {
+    "message": "Publicado."
+  },
+  "failedStep": {
+    "message": "Falha ($p1$): $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "badGroupUrl": {
+    "message": "Endereço de grupo inválido (esperado: https://www.facebook.com/groups/…)."
+  },
+  "groupExists": {
+    "message": "Este grupo já está na lista."
+  },
+  "readingGroups": {
+    "message": "Lendo seus grupos no Facebook… (uma aba abre por alguns segundos)"
+  },
+  "groupsImported": {
+    "message": "$p1$ grupos encontrados, $p2$ adicionados (desmarcados: marque aqueles onde publicar).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "cardsCount": {
+    "message": "$p1$ cartões ($p2$ com imagem)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "catsLoadFailed": {
+    "message": "Não foi possível carregar as categorias."
+  },
+  "noCardsInCats": {
+    "message": "Nenhum cartão nessas categorias."
+  },
+  "imageAttached": {
+    "message": "[ imagem do cartão anexada, com sua personalização ]"
+  },
+  "styleApplied": {
+    "message": "Configurações do site aplicadas."
+  },
+  "invalidLink": {
+    "message": "Link inválido."
+  },
+  "renderingImage": {
+    "message": "Gerando a imagem… (uma aba abre por um segundo)"
+  },
+  "renderedInfo": {
+    "message": "Esta é a imagem que será publicada (1080 × 1080)."
+  },
+  "nothingYet": {
+    "message": "Nada por enquanto."
+  },
+  "errTabClosed": {
+    "message": "A aba do Facebook foi fechada."
+  },
+  "errPageNotLoading": {
+    "message": "A página do Facebook não carrega."
+  },
+  "errSiteUnreachable": {
+    "message": "Site HadithShare inacessível (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageNotFound": {
+    "message": "Imagem não encontrada (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRender": {
+    "message": "Não foi possível gerar o cartão."
+  },
+  "errBusy": {
+    "message": "Já há uma publicação em andamento."
+  },
+  "errNoGroup": {
+    "message": "Nenhum grupo disponível (ative um, ou a cota diária foi atingida)."
+  },
+  "errNoCard": {
+    "message": "Nenhum cartão nas categorias escolhidas."
+  },
+  "errNoScriptReply": {
+    "message": "Sem resposta do script."
+  },
+  "pausedVerify": {
+    "message": "O Facebook pede a verificação da conta."
+  },
+  "pausedErrors": {
+    "message": "$p1$ erros seguidos: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "notifPausedTitle": {
+    "message": "HadithShare pausado"
+  },
+  "errImportGroups": {
+    "message": "Não foi possível ler a lista de grupos. Você está conectado ao Facebook?"
+  },
+  "errFbNoReply": {
+    "message": "O Facebook não responde."
+  },
+  "errChooseGroup": {
+    "message": "Escolha pelo menos um grupo nas configurações."
+  },
+  "errShareInvalid": {
+    "message": "Pedido de compartilhamento inválido."
+  },
+  "errUnknown": {
+    "message": "Erro desconhecido."
+  },
+  "errTextIncomplete": {
+    "message": "Não foi possível digitar o texto completo da publicação."
+  },
+  "errImageMissing": {
+    "message": "A imagem não aparece na publicação."
+  },
+  "errSession": {
+    "message": "O Facebook pede login ou verificação da conta."
+  },
+  "errComposer": {
+    "message": "Caixa de publicação não encontrada (talvez você não seja membro, ou as publicações estejam fechadas)."
+  },
+  "errDialog": {
+    "message": "A janela de publicação não abriu."
+  },
+  "errTextGone": {
+    "message": "O texto sumiu da publicação: nada foi publicado."
+  },
+  "errPublishButton": {
+    "message": "Botão “Publicar” não encontrado ou desativado."
+  },
+  "errNotSent": {
+    "message": "O Facebook não enviou a publicação: a janela ficou aberta com o texto (1 min)."
+  },
+  "errCardNotFound": {
+    "message": "Cartão não encontrado na página de geração."
+  },
+  "errRenderDetail": {
+    "message": "Não foi possível gerar o cartão: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiLang": {
+    "message": "pt-BR",
+    "description": "Code de langue (attribut lang)"
+  },
+  "uiDir": {
+    "message": "ltr",
+    "description": "Sens d'écriture : rtl ou ltr"
   }
 }

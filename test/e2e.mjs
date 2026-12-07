@@ -51,7 +51,7 @@ const ctx = await chromium.launchPersistentContext(userDir, {
   headless: true,
   executablePath: process.env.CHROME_PATH || undefined, // ex. /usr/bin/google-chrome
   ignoreDefaultArgs: ['--disable-extensions'],
-  args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`, '--disable-features=DisableLoadExtensionCommandLineSwitch',
+  args: ['--lang=fr', `--disable-extensions-except=${root}`, `--load-extension=${root}`, '--disable-features=DisableLoadExtensionCommandLineSwitch',
     '--host-resolver-rules=MAP www.facebook.com:443 127.0.0.1:8443, MAP web.facebook.com:443 127.0.0.1:8443', '--ignore-certificate-errors'],
 });
 

@@ -12,5 +12,603 @@
   "extDescription": {
     "message": "Posts HadithShare hadith cards to the Facebook groups you choose, from your own account, on your schedule.",
     "description": "Résumé (132 caractères max)"
+  },
+  "statusPaused": {
+    "message": "paused (error)"
+  },
+  "statusActive": {
+    "message": "active"
+  },
+  "statusStopped": {
+    "message": "stopped"
+  },
+  "pausedNotice": {
+    "message": "Paused automatically: $p1$. Check your Facebook account, then click “Start”.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "today": {
+    "message": "Today"
+  },
+  "nextPost": {
+    "message": "Next post"
+  },
+  "runningNow": {
+    "message": "in progress…"
+  },
+  "start": {
+    "message": "Start"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "postNow": {
+    "message": "Post now"
+  },
+  "postNowTitle": {
+    "message": "Posts a card right away in the next group"
+  },
+  "recentPosts": {
+    "message": "Recent posts"
+  },
+  "settingsLink": {
+    "message": "Settings"
+  },
+  "noneYet": {
+    "message": "None yet."
+  },
+  "postingNow": {
+    "message": "Posting… (a Facebook tab will open)"
+  },
+  "dryRunDone": {
+    "message": "Test finished: check the open tab."
+  },
+  "postedIn": {
+    "message": "Posted in “$p1$”.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noResponse": {
+    "message": "No response from the extension."
+  },
+  "pillDry": {
+    "message": "test"
+  },
+  "pillPosted": {
+    "message": "posted"
+  },
+  "pillSkipped": {
+    "message": "failed · group skipped 24 h"
+  },
+  "pillSkippedTitle": {
+    "message": "Group set aside for 24 h, the extension moves on to the next one"
+  },
+  "pillFailed": {
+    "message": "failed"
+  },
+  "viewPost": {
+    "message": "view post"
+  },
+  "myGroupPosts": {
+    "message": "my posts in the group"
+  },
+  "myGroupPostsTitle": {
+    "message": "Post not found in the feed (maybe awaiting approval)"
+  },
+  "optionsTitle": {
+    "message": "HadithShare – Settings"
+  },
+  "optionsIntro": {
+    "message": "Scheduled posting of cards in your Facebook groups. Settings are saved automatically."
+  },
+  "noticeWhatLabel": {
+    "message": "What the extension does:"
+  },
+  "noticeWhat": {
+    "message": "at the scheduled times, it opens one of your groups in a tab, fills the post box with a card from the site and clicks “Post”, from your account, just as you would by hand. It does not read your messages or contacts, and sends nothing anywhere except Facebook (the HadithShare site is only read to fetch the cards)."
+  },
+  "noticeWarnLabel": {
+    "message": "Warning:"
+  },
+  "noticeWarn": {
+    "message": "Facebook forbids automated posting and may restrict an account that posts too much or in too many groups. Keep a moderate pace, only post in groups that welcome this content, and start with test mode."
+  },
+  "secSite": {
+    "message": "Site and language"
+  },
+  "siteUrl": {
+    "message": "Site address"
+  },
+  "reloadCards": {
+    "message": "Reload cards"
+  },
+  "postLang": {
+    "message": "Language of posts"
+  },
+  "secGroups": {
+    "message": "Groups"
+  },
+  "importGroups": {
+    "message": "Import my Facebook groups"
+  },
+  "importGroupsTitle": {
+    "message": "Opens facebook.com/groups/joins and reads the list of your groups"
+  },
+  "removeAll": {
+    "message": "Remove all"
+  },
+  "removeAllTitle": {
+    "message": "Removes all groups from the list (click twice to confirm)"
+  },
+  "groupNamePh": {
+    "message": "Name (optional)"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "allGroupsTitle": {
+    "message": "Check or uncheck all groups"
+  },
+  "colGroup": {
+    "message": "Group"
+  },
+  "colLastPost": {
+    "message": "Last post"
+  },
+  "groupsHelp": {
+    "message": "Check the groups to post in. “Test” posts a card right away in that group (test mode applies)."
+  },
+  "secCats": {
+    "message": "Card categories"
+  },
+  "allCats": {
+    "message": "All"
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "secSchedule": {
+    "message": "Schedule"
+  },
+  "days": {
+    "message": "Days"
+  },
+  "timeRange": {
+    "message": "Time range"
+  },
+  "timeFrom": {
+    "message": "from"
+  },
+  "timeTo": {
+    "message": "to"
+  },
+  "postsPerDay": {
+    "message": "Posts per day (total)"
+  },
+  "max20": {
+    "message": "maximum 20"
+  },
+  "perGroupPerDay": {
+    "message": "Per group per day"
+  },
+  "minGap": {
+    "message": "Minimum gap between two posts"
+  },
+  "minutes": {
+    "message": "minutes"
+  },
+  "min10": {
+    "message": "(10 minimum)"
+  },
+  "jitter": {
+    "message": "Random time variation"
+  },
+  "scheduleHelp": {
+    "message": "Posts are spread over the time range, with a random offset so they do not fall at fixed times."
+  },
+  "secContent": {
+    "message": "Post content"
+  },
+  "format": {
+    "message": "Format"
+  },
+  "modeImage": {
+    "message": "Card image + text"
+  },
+  "modeLink": {
+    "message": "Text + link (Facebook preview)"
+  },
+  "modeText": {
+    "message": "Text only"
+  },
+  "template": {
+    "message": "Text template"
+  },
+  "variables": {
+    "message": "Variables:"
+  },
+  "templateHelp": {
+    "message": "A line whose variables are empty is removed."
+  },
+  "defaultTemplate": {
+    "message": "Default template"
+  },
+  "hashtags": {
+    "message": "Hashtags (end of text)"
+  },
+  "avoidRepeat": {
+    "message": "Do not repost a card in the same group before"
+  },
+  "daysUnit": {
+    "message": "days"
+  },
+  "preview": {
+    "message": "Preview"
+  },
+  "otherCard": {
+    "message": "(another card)"
+  },
+  "secStyle": {
+    "message": "Card customization"
+  },
+  "styleHelp": {
+    "message": "The same settings as the site's “Customize” button. The posted image is rendered with this style (“Card image” format)."
+  },
+  "font": {
+    "message": "Font"
+  },
+  "fontAmiriBold": {
+    "message": "Amiri (bold)"
+  },
+  "fontAmiriRegular": {
+    "message": "Amiri (regular)"
+  },
+  "fontModern": {
+    "message": "Modern (Plex)"
+  },
+  "textSize": {
+    "message": "Text size"
+  },
+  "color": {
+    "message": "Color"
+  },
+  "colorDefault": {
+    "message": "default (#A34728)"
+  },
+  "background": {
+    "message": "Background"
+  },
+  "bgCream": {
+    "message": "Cream"
+  },
+  "bgWhite": {
+    "message": "White"
+  },
+  "bgSand": {
+    "message": "Sand"
+  },
+  "bgNight": {
+    "message": "Night"
+  },
+  "bgGreen": {
+    "message": "Green"
+  },
+  "show": {
+    "message": "Show"
+  },
+  "showTitle": {
+    "message": "title"
+  },
+  "showIntro": {
+    "message": "introduction"
+  },
+  "showRef": {
+    "message": "reference"
+  },
+  "showGrade": {
+    "message": "grade"
+  },
+  "showQuotes": {
+    "message": "quotation marks"
+  },
+  "showPattern": {
+    "message": "pattern"
+  },
+  "showFrame": {
+    "message": "frame"
+  },
+  "styleLink": {
+    "message": "Site settings link"
+  },
+  "styleLinkPh": {
+    "message": "Paste the “Link to my settings”"
+  },
+  "apply": {
+    "message": "Apply"
+  },
+  "styleReset": {
+    "message": "Default style"
+  },
+  "viewOnSite": {
+    "message": "View on the site"
+  },
+  "testRender": {
+    "message": "Test the image rendering"
+  },
+  "cardPreview": {
+    "message": "Card preview"
+  },
+  "secSafety": {
+    "message": "Safety"
+  },
+  "dryRun": {
+    "message": "Test mode"
+  },
+  "dryRunHelp": {
+    "message": "Fill in the post without clicking “Post” (the tab stays open so you can check)"
+  },
+  "foreground": {
+    "message": "Tab in the foreground"
+  },
+  "foregroundHelp": {
+    "message": "Open the group in a visible tab (more reliable if Facebook does not respond in the background)"
+  },
+  "autoPause": {
+    "message": "Pause automatically after"
+  },
+  "errorsInRow": {
+    "message": "errors in a row"
+  },
+  "secHistory": {
+    "message": "History"
+  },
+  "clearHistory": {
+    "message": "Clear"
+  },
+  "colDate": {
+    "message": "Date"
+  },
+  "colCard": {
+    "message": "Card"
+  },
+  "colResult": {
+    "message": "Result"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "testGroup": {
+    "message": "Test"
+  },
+  "removeGroup": {
+    "message": "Remove"
+  },
+  "noGroups": {
+    "message": "No groups. Import your groups or paste a group's address."
+  },
+  "groupsChecked": {
+    "message": "($p1$/$p2$ checked)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "confirmRemoveAll": {
+    "message": "Confirm: remove the $p1$ groups",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupsRemoved": {
+    "message": "Groups removed: $p1$. The post history is kept.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "testPosting": {
+    "message": "Test post in “$p1$”…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dryRunFilled": {
+    "message": "Test filled in: check the open Facebook tab."
+  },
+  "posted": {
+    "message": "Posted."
+  },
+  "failedStep": {
+    "message": "Failed ($p1$): $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "badGroupUrl": {
+    "message": "Invalid group address (expected: https://www.facebook.com/groups/…)."
+  },
+  "groupExists": {
+    "message": "This group is already in the list."
+  },
+  "readingGroups": {
+    "message": "Reading your groups on Facebook… (a tab opens for a few seconds)"
+  },
+  "groupsImported": {
+    "message": "$p1$ groups found, $p2$ added (unchecked: check the ones to post in).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "cardsCount": {
+    "message": "$p1$ cards ($p2$ with image)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "catsLoadFailed": {
+    "message": "Could not load the categories."
+  },
+  "noCardsInCats": {
+    "message": "No cards in these categories."
+  },
+  "imageAttached": {
+    "message": "[ card image attached, with your customization ]"
+  },
+  "styleApplied": {
+    "message": "Site settings applied."
+  },
+  "invalidLink": {
+    "message": "Invalid link."
+  },
+  "renderingImage": {
+    "message": "Rendering the image… (a tab opens for a second)"
+  },
+  "renderedInfo": {
+    "message": "Here is the image that will be posted (1080 × 1080)."
+  },
+  "nothingYet": {
+    "message": "Nothing yet."
+  },
+  "errTabClosed": {
+    "message": "The Facebook tab was closed."
+  },
+  "errPageNotLoading": {
+    "message": "The Facebook page does not load."
+  },
+  "errSiteUnreachable": {
+    "message": "HadithShare site unreachable (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageNotFound": {
+    "message": "Image not found (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRender": {
+    "message": "Could not render the card."
+  },
+  "errBusy": {
+    "message": "A post is already in progress."
+  },
+  "errNoGroup": {
+    "message": "No group available (enable one, or the daily quota is reached)."
+  },
+  "errNoCard": {
+    "message": "No cards in the chosen categories."
+  },
+  "errNoScriptReply": {
+    "message": "No response from the script."
+  },
+  "pausedVerify": {
+    "message": "Facebook is asking to verify the account."
+  },
+  "pausedErrors": {
+    "message": "$p1$ errors in a row: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "notifPausedTitle": {
+    "message": "HadithShare paused"
+  },
+  "errImportGroups": {
+    "message": "Could not read the list of groups. Are you logged in to Facebook?"
+  },
+  "errFbNoReply": {
+    "message": "Facebook is not responding."
+  },
+  "errChooseGroup": {
+    "message": "Choose at least one group in the settings."
+  },
+  "errShareInvalid": {
+    "message": "Invalid share request."
+  },
+  "errUnknown": {
+    "message": "Unknown error."
+  },
+  "errTextIncomplete": {
+    "message": "The post text could not be entered in full."
+  },
+  "errImageMissing": {
+    "message": "The image does not appear in the post."
+  },
+  "errSession": {
+    "message": "Facebook is asking you to log in or verify the account."
+  },
+  "errComposer": {
+    "message": "Post box not found (you may not be a member, or posting is closed)."
+  },
+  "errDialog": {
+    "message": "The post window did not open."
+  },
+  "errTextGone": {
+    "message": "The text disappeared from the post: nothing was posted."
+  },
+  "errPublishButton": {
+    "message": "“Post” button not found or disabled."
+  },
+  "errNotSent": {
+    "message": "Facebook did not send the post: the window stayed open with the text (1 min)."
+  },
+  "errCardNotFound": {
+    "message": "Card not found on the rendering page."
+  },
+  "errRenderDetail": {
+    "message": "Could not render the card: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiLang": {
+    "message": "en",
+    "description": "Code de langue (attribut lang)"
+  },
+  "uiDir": {
+    "message": "ltr",
+    "description": "Sens d'écriture : rtl ou ltr"
   }
 }

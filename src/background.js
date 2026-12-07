@@ -1,5 +1,6 @@
 // Service worker : planification et publication.
 import { getSettings, saveSettings, getState, saveState } from './lib/settings.js';
+import { t } from './lib/i18n.js';
 import { isActiveNow, postsToday, pickGroup, pickCard, computeNextAt, renderTemplate, styleQuery, isGroupError } from './lib/scheduler.js';
 
 const TICK = 'hadithpost-tick';
@@ -99,7 +100,7 @@ async function fetchFeed(settings, force = false) {
   const key = `${settings.siteUrl}|${settings.locale}`;
   if (!force && feedCache && feedCache.key === key && Date.now() - feedCache.at < 10 * 60000) return feedCache.data;
   const res = await fetch(`${settings.siteUrl}/api/extension/cards?locale=${encodeURIComponent(settings.locale)}`, { cache: 'no-store' });
-  if (!res.ok) throw new Error(`Site HadithShare injoignable (HTTP ${res.status})`);
+  if (!res.ok) throw new Error(t('errSiteUnreachable', res.status));
   const data = await res.json();
   feedCache = { key, at: Date.now(), data };
   return data;
@@ -107,7 +108,7 @@ async function fetchFeed(settings, force = false) {
 
 async function toDataUrl(url) {
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`Image introuvable (HTTP ${res.status})`);
+  if (!res.ok) throw new Error(t('errImageNotFound', res.status));
   const buf = new Uint8Array(await res.arrayBuffer());
   let bin = '';
   for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
@@ -120,7 +121,7 @@ async function renderCardImage(settings, slug, { active = false } = {}) {
   const url = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${styleQuery(settings.cardStyle)}`;
   const { tab, result } = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {}, { active });
   await closeTab(tab.id);
-  if (!result?.ok) throw Object.assign(new Error(result?.error || 'Rendu de la carte impossible.'), { step: 'render' });
+  if (!result?.ok) throw Object.assign(new Error(result?.error || t('errRender')), { step: 'render' });
   return result.dataUrl;
 }
 
@@ -143,7 +144,7 @@ async function waitTabReady(tabId, timeout = 60000) {
   const end = Date.now() + timeout;
   while (Date.now() < end) {
     const tab = await chrome.tabs.get(tabId).catch(() => null);
-    if (!tab) throw new Error("L'onglet Facebook a été fermé.");
+    if (!tab) throw new Error(t('errTabClosed'));
     if (tab.status === 'complete') return;
     // Seulement pour Facebook : la page de rendu du site doit être complète (images, polices).
     if (tab.url && /^https:\/\/(www|web|m)\.facebook\.com\//.test(tab.url)) {
@@ -153,7 +154,7 @@ async function waitTabReady(tabId, timeout = 60000) {
     }
     await new Promise((r) => setTimeout(r, 1000));
   }
-  throw new Error('La page Facebook ne se charge pas.');
+  throw new Error(t('errPageNotLoading'));
 }
 
 // Facebook redirige parfois www.facebook.com vers web.facebook.com (selon le pays du
@@ -166,7 +167,7 @@ async function waitUrlSettled(tabId, stableMs = 2500, timeout = 20000) {
   let since = Date.now();
   while (Date.now() < end) {
     const tab = await chrome.tabs.get(tabId).catch(() => null);
-    if (!tab) throw new Error("L'onglet Facebook a été fermé.");
+    if (!tab) throw new Error(t('errTabClosed'));
     const url = tab.pendingUrl || tab.url;
     if (url !== last) { last = url; since = Date.now(); }
     else if (Date.now() - since >= stableMs && tab.status !== 'loading') return url;
@@ -252,11 +253,11 @@ async function runPost({ manual = false, groupId = null } = {}) {
   const state = await getState();
   const now = Date.now();
 
-  if (state.running && now - state.running.since < LOCK_MS) return { ok: false, error: 'Une publication est déjà en cours.' };
+  if (state.running && now - state.running.since < LOCK_MS) return { ok: false, error: t('errBusy') };
 
   const groups = groupId ? settings.groups.filter((g) => g.id === groupId) : settings.groups;
   const group = groupId ? groups[0] : pickGroup(groups, state.history, now, settings.schedule.perGroupPerDay);
-  if (!group) return { ok: false, error: manual ? 'Aucun groupe disponible (activez-en un, ou quota du jour atteint).' : null };
+  if (!group) return { ok: false, error: manual ? t('errNoGroup') : null };
 
   state.running = { since: now, groupId: group.id };
   await saveState(state);
@@ -269,7 +270,7 @@ async function runPost({ manual = false, groupId = null } = {}) {
       categories: settings.categories, history: state.history, groupId: group.id, now,
       avoidRepeatDays: settings.avoidRepeatDays,
     });
-    if (!card) throw Object.assign(new Error('Aucune carte dans les catégories choisies.'), { step: 'feed' });
+    if (!card) throw Object.assign(new Error(t('errNoCard')), { step: 'feed' });
 
     entry = { ...entry, cardId: card.id, cardSlug: card.slug, mode };
     if (settings.template.includes('{explication}')) {
@@ -284,7 +285,7 @@ async function runPost({ manual = false, groupId = null } = {}) {
 
     if (settings.safety.dryRun) await releaseTab(tab.id); // l'utilisateur vérifie, puis ferme lui-même
     else await closeTab(tab.id, result?.ok ? 0 : 60000); // en échec : visible 1 min pour comprendre
-    entry = { ...entry, ...(result || { ok: false, error: 'Pas de réponse du script.' }) };
+    entry = { ...entry, ...(result || { ok: false, error: t('errNoScriptReply') }) };
     // Post introuvable dans le fil (souvent : en attente de validation par un admin) :
     // on garde au moins le lien vers « Votre contenu » dans ce groupe.
     if (entry.ok && !entry.dryRun && !entry.postUrl) entry.contentUrl = `https://www.facebook.com/groups/${group.id}/my_posted_content`;
@@ -306,9 +307,9 @@ async function runPost({ manual = false, groupId = null } = {}) {
     const fatal = entry.step === 'session';
     if (fatal || fresh.consecutiveErrors >= settings.safety.maxConsecutiveErrors) {
       fresh.pausedReason = fatal
-        ? 'Facebook demande une vérification du compte.'
-        : `${fresh.consecutiveErrors} erreurs de suite : ${entry.error}`;
-      notify('HadithShare mis en pause', fresh.pausedReason);
+        ? t('pausedVerify')
+        : t('pausedErrors', fresh.consecutiveErrors, entry.error);
+      notify(t('notifPausedTitle'), fresh.pausedReason);
     }
   }
   fresh.nextAt = computeNextAt(Date.now(), settings.schedule, postsToday(fresh.history, Date.now()));
@@ -372,7 +373,7 @@ async function updateBadge() {
 async function importGroups() {
   const { tab, result } = await runInTab('https://www.facebook.com/groups/joins/', 'src/content/fb-groups.js', '__hadithpostListGroups', {}, { active: true });
   await closeTab(tab.id);
-  if (!Array.isArray(result)) throw new Error(result?.error || 'Lecture de la liste des groupes impossible. Êtes-vous connecté à Facebook ?');
+  if (!Array.isArray(result)) throw new Error(result?.error || t('errImportGroups'));
   return result;
 }
 
@@ -383,7 +384,7 @@ async function shareFromSite({ text, imageDataUrl, imageName }) {
   const { tab, result } = await runInTab('https://www.facebook.com/', 'src/content/fb-poster.js', '__hadithpostPost',
     { text, imageDataUrl, imageName, dryRun: true, fast: true }, { active: true });
   await releaseTab(tab.id); // fenêtre pré-remplie : c'est l'utilisateur qui publie
-  if (!result?.ok) throw new Error(result?.error || 'Facebook ne répond pas.');
+  if (!result?.ok) throw new Error(result?.error || t('errFbNoReply'));
   return true;
 }
 
@@ -406,7 +407,7 @@ const handlers = {
   },
   async start() {
     const settings = await getSettings();
-    if (!settings.groups.some((g) => g.enabled)) throw new Error('Choisissez au moins un groupe dans les réglages.');
+    if (!settings.groups.some((g) => g.enabled)) throw new Error(t('errChooseGroup'));
     settings.enabled = true;
     await saveSettings(settings);
     const state = await getState();

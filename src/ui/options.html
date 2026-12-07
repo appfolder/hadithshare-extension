@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>HadithShare – Réglages</title>
+  <title data-i18n="optionsTitle">HadithShare – Réglages</title>
   <link rel="stylesheet" href="style.css">
   <style>
     main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
@@ -29,145 +29,142 @@
   <div class="row">
     <img src="../../icons/icon-48.png" width="40" height="40" alt="">
     <div class="grow">
-      <h1>HadithShare – Réglages</h1>
-      <div class="muted">Publication planifiée des cartes dans vos groupes Facebook. Les réglages sont enregistrés automatiquement.</div>
+      <h1 data-i18n="optionsTitle">HadithShare – Réglages</h1>
+      <div class="muted" data-i18n="optionsIntro">Publication planifiée des cartes dans vos groupes Facebook. Les réglages sont enregistrés automatiquement.</div>
     </div>
   </div>
 
   <div class="notice">
-    <b>Ce que fait l'extension :</b> aux heures prévues, elle ouvre l'un de vos groupes dans un onglet, remplit la zone
-    « Écrivez quelque chose » avec une carte du site et clique sur « Publier », depuis votre compte, comme vous le feriez à la main.
-    Elle ne lit ni vos messages ni vos contacts, et n'envoie rien ailleurs que sur Facebook (le site HadithShare n'est lu que pour récupérer les cartes).<br>
-    <b>Attention :</b> Facebook interdit la publication automatisée et peut restreindre un compte qui publie trop ou dans trop de groupes.
-    Gardez un rythme modéré, ne publiez que dans des groupes qui acceptent ce contenu, et commencez par le <b>mode essai</b>.
+    <b data-i18n="noticeWhatLabel">Ce que fait l'extension :</b> <span data-i18n="noticeWhat"></span><br>
+    <b data-i18n="noticeWarnLabel">Attention :</b> <span data-i18n="noticeWarn"></span>
   </div>
 
   <section class="card">
-    <h2>Site et langue</h2>
+    <h2 data-i18n="secSite">Site et langue</h2>
     <div class="field">
-      <label for="siteUrl">Adresse du site</label>
+      <label for="sitePreset" data-i18n="siteUrl">Adresse du site</label>
       <div class="row">
         <select id="sitePreset">
           <option value="https://hadithshare.com">hadithshare.com</option>
         </select>
-        <button id="reloadFeed">Recharger les cartes</button>
+        <button id="reloadFeed" data-i18n="reloadCards">Recharger les cartes</button>
         <span id="feedInfo" class="small muted"></span>
       </div>
     </div>
     <div class="field">
-      <label for="locale">Langue des publications</label>
-      <select id="locale"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
+      <label for="locale" data-i18n="postLang">Langue des publications</label>
+      <select id="locale"></select>
     </div>
   </section>
 
   <section class="card">
-    <div class="row"><h2 class="grow">Groupes</h2>
-      <button id="importGroups" title="Ouvre facebook.com/groups/joins et lit la liste de vos groupes">Importer mes groupes Facebook</button>
-      <button id="removeAllGroups" class="danger" title="Retire tous les groupes de la liste (cliquez deux fois pour confirmer)">Tout retirer</button>
+    <div class="row"><h2 class="grow" data-i18n="secGroups">Groupes</h2>
+      <button id="importGroups" data-i18n-title="importGroupsTitle" data-i18n="importGroups">Importer mes groupes Facebook</button>
+      <button id="removeAllGroups" class="danger" data-i18n-title="removeAllTitle" data-i18n="removeAll">Tout retirer</button>
     </div>
     <div class="row" style="margin-bottom:10px">
-      <input type="url" id="groupUrl" class="grow" placeholder="https://www.facebook.com/groups/nom-du-groupe/">
-      <input type="text" id="groupName" placeholder="Nom (facultatif)">
-      <button id="addGroup">Ajouter</button>
+      <input type="url" dir="ltr" id="groupUrl" class="grow" placeholder="https://www.facebook.com/groups/123456789/">
+      <input type="text" id="groupName" data-i18n-placeholder="groupNamePh" placeholder="Nom (facultatif)">
+      <button id="addGroup" data-i18n="add">Ajouter</button>
     </div>
     <div id="groupMsg" class="small"></div>
     <table class="groups">
-      <thead><tr><th><input type="checkbox" id="allGroups" title="Cocher ou décocher tous les groupes"></th><th>Groupe <span id="groupCount" class="small muted"></span></th><th>Dernière publication</th><th></th></tr></thead>
+      <thead><tr><th><input type="checkbox" id="allGroups" data-i18n-title="allGroupsTitle"></th><th><span data-i18n="colGroup">Groupe</span> <span id="groupCount" class="small muted"></span></th><th data-i18n="colLastPost">Dernière publication</th><th></th></tr></thead>
       <tbody id="groups"></tbody>
     </table>
-    <p class="small muted">Cochez les groupes où publier. « Tester » publie une carte tout de suite dans ce groupe (respecte le mode essai).</p>
+    <p class="small muted" data-i18n="groupsHelp">Cochez les groupes où publier. « Tester » publie une carte tout de suite dans ce groupe (respecte le mode essai).</p>
   </section>
 
   <section class="card">
-    <div class="row"><h2 class="grow">Catégories de cartes</h2>
-      <label><input type="checkbox" id="allCats"> Toutes</label>
+    <div class="row"><h2 class="grow" data-i18n="secCats">Catégories de cartes</h2>
+      <label><input type="checkbox" id="allCats"> <span data-i18n="allCats">Toutes</span></label>
     </div>
-    <div id="cats" class="cats"><span class="muted">Chargement…</span></div>
+    <div id="cats" class="cats"><span class="muted" data-i18n="loading">Chargement…</span></div>
   </section>
 
   <section class="card">
-    <h2>Planning</h2>
-    <div class="field"><span>Jours</span><div class="days" id="days"></div></div>
-    <div class="field"><span>Plage horaire</span><div class="row">de <input type="time" id="start"> à <input type="time" id="end"></div></div>
-    <div class="field"><label for="postsPerDay">Publications par jour (total)</label><div class="row"><input type="number" id="postsPerDay" min="1" max="20"> <span class="small muted">maximum 20</span></div></div>
-    <div class="field"><label for="perGroupPerDay">Par groupe et par jour</label><input type="number" id="perGroupPerDay" min="1" max="10"></div>
-    <div class="field"><label for="minGapMinutes">Écart minimum entre deux publications</label><div class="row"><input type="number" id="minGapMinutes" min="10"> minutes <span class="small muted">(10 minimum)</span></div></div>
-    <div class="field"><label for="jitterPct">Variation aléatoire de l'horaire</label><div class="row">± <input type="number" id="jitterPct" min="0" max="80"> %</div></div>
-    <p class="small muted">Les publications sont réparties sur la plage horaire, avec un décalage aléatoire pour ne pas tomber à heures fixes.</p>
+    <h2 data-i18n="secSchedule">Planning</h2>
+    <div class="field"><span data-i18n="days">Jours</span><div class="days" id="days"></div></div>
+    <div class="field"><span data-i18n="timeRange">Plage horaire</span><div class="row"><span data-i18n="timeFrom">de</span> <input type="time" id="start"> <span data-i18n="timeTo">à</span> <input type="time" id="end"></div></div>
+    <div class="field"><label for="postsPerDay" data-i18n="postsPerDay">Publications par jour (total)</label><div class="row"><input type="number" id="postsPerDay" min="1" max="20"> <span class="small muted" data-i18n="max20">maximum 20</span></div></div>
+    <div class="field"><label for="perGroupPerDay" data-i18n="perGroupPerDay">Par groupe et par jour</label><input type="number" id="perGroupPerDay" min="1" max="10"></div>
+    <div class="field"><label for="minGapMinutes" data-i18n="minGap">Écart minimum entre deux publications</label><div class="row"><input type="number" id="minGapMinutes" min="10"> <span data-i18n="minutes">minutes</span> <span class="small muted" data-i18n="min10">(10 minimum)</span></div></div>
+    <div class="field"><label for="jitterPct" data-i18n="jitter">Variation aléatoire de l'horaire</label><div class="row">± <input type="number" id="jitterPct" min="0" max="80"> %</div></div>
+    <p class="small muted" data-i18n="scheduleHelp">Les publications sont réparties sur la plage horaire, avec un décalage aléatoire pour ne pas tomber à heures fixes.</p>
   </section>
 
   <section class="card">
-    <h2>Contenu de la publication</h2>
-    <div class="field"><span>Format</span>
+    <h2 data-i18n="secContent">Contenu de la publication</h2>
+    <div class="field"><span data-i18n="format">Format</span>
       <div class="row">
-        <label><input type="radio" name="mode" value="image"> Image de la carte + texte</label>
-        <label><input type="radio" name="mode" value="link"> Texte + lien (aperçu Facebook)</label>
-        <label><input type="radio" name="mode" value="text"> Texte seul</label>
+        <label><input type="radio" name="mode" value="image"> <span data-i18n="modeImage">Image de la carte + texte</span></label>
+        <label><input type="radio" name="mode" value="link"> <span data-i18n="modeLink">Texte + lien (aperçu Facebook)</span></label>
+        <label><input type="radio" name="mode" value="text"> <span data-i18n="modeText">Texte seul</span></label>
       </div>
     </div>
-    <div class="field" style="align-items:start"><label for="template">Modèle du texte</label>
+    <div class="field" style="align-items:start"><label for="template" data-i18n="template">Modèle du texte</label>
       <div>
         <textarea id="template" dir="auto"></textarea>
-        <div class="small muted">Variables : <code>{intro}</code> <code>{texte}</code> <code>{traduction}</code> <code>{source}</code> <code>{degre}</code> <code>{explication}</code> <code>{lien}</code>. Une ligne dont les variables sont vides est retirée. <a href="#" id="resetTemplate">Modèle par défaut</a></div>
+        <div class="small muted"><span data-i18n="variables">Variables :</span> <code>{intro}</code> <code>{texte}</code> <code>{traduction}</code> <code>{source}</code> <code>{degre}</code> <code>{explication}</code> <code>{lien}</code>. <span data-i18n="templateHelp">Une ligne dont les variables sont vides est retirée.</span> <a href="#" id="resetTemplate" data-i18n="defaultTemplate">Modèle par défaut</a></div>
       </div>
     </div>
-    <div class="field"><label for="hashtags">Hashtags (fin du texte)</label><input type="text" id="hashtags" placeholder="#hadith #islam"></div>
-    <div class="field"><label for="avoidRepeatDays">Ne pas reposter une carte dans le même groupe avant</label><div class="row"><input type="number" id="avoidRepeatDays" min="1"> jours</div></div>
-    <div class="field" style="align-items:start"><span>Aperçu <a href="#" id="shuffle" class="small">(autre carte)</a></span><pre id="preview" class="preview muted" dir="auto">…</pre></div>
+    <div class="field"><label for="hashtags" data-i18n="hashtags">Hashtags (fin du texte)</label><input type="text" id="hashtags" placeholder="#hadith #islam"></div>
+    <div class="field"><label for="avoidRepeatDays" data-i18n="avoidRepeat">Ne pas reposter une carte dans le même groupe avant</label><div class="row"><input type="number" id="avoidRepeatDays" min="1"> <span data-i18n="daysUnit">jours</span></div></div>
+    <div class="field" style="align-items:start"><span><span data-i18n="preview">Aperçu</span> <a href="#" id="shuffle" class="small" data-i18n="otherCard">(autre carte)</a></span><pre id="preview" class="preview muted" dir="auto">…</pre></div>
   </section>
 
   <section class="card">
-    <h2>Personnalisation des cartes</h2>
-    <p class="small muted" style="margin-top:-6px">Les mêmes réglages que le bouton « Personnaliser » du site. L'image publiée est rendue avec ce style (format « Image de la carte »).</p>
+    <h2 data-i18n="secStyle">Personnalisation des cartes</h2>
+    <p class="small muted" style="margin-top:-6px" data-i18n="styleHelp">Les mêmes réglages que le bouton « Personnaliser » du site. L'image publiée est rendue avec ce style (format « Image de la carte »).</p>
     <div class="style-grid">
       <div>
-        <div class="field"><span>Police</span>
+        <div class="field"><span data-i18n="font">Police</span>
           <select id="st-font">
-            <option value="amiri">Amiri (gras)</option><option value="amiri-regular">Amiri (normal)</option>
-            <option value="kufi">Noto Kufi</option><option value="modern">Moderne (Plex)</option>
+            <option value="amiri" data-i18n="fontAmiriBold">Amiri (gras)</option><option value="amiri-regular" data-i18n="fontAmiriRegular">Amiri (normal)</option>
+            <option value="kufi">Noto Kufi</option><option value="modern" data-i18n="fontModern">Moderne (Plex)</option>
           </select>
         </div>
-        <div class="field"><label for="st-size">Taille du texte</label><div class="row"><input type="range" id="st-size" min="75" max="130" step="5"> <span id="st-size-label" class="small"></span></div></div>
-        <div class="field"><span>Couleur</span>
-          <div class="row"><label><input type="checkbox" id="st-color-default"> par défaut (#A34728)</label><input type="color" id="st-color" value="#a34728"></div>
+        <div class="field"><label for="st-size" data-i18n="textSize">Taille du texte</label><div class="row"><input type="range" id="st-size" min="75" max="130" step="5"> <span id="st-size-label" class="small"></span></div></div>
+        <div class="field"><span data-i18n="color">Couleur</span>
+          <div class="row"><label><input type="checkbox" id="st-color-default"> <span data-i18n="colorDefault">par défaut (#A34728)</span></label><input type="color" id="st-color" value="#a34728"></div>
         </div>
-        <div class="field"><label for="st-bg">Fond</label>
-          <select id="st-bg"><option value="cream">Crème</option><option value="white">Blanc</option><option value="sand">Sable</option><option value="night">Nuit</option><option value="green">Vert</option></select>
+        <div class="field"><label for="st-bg" data-i18n="background">Fond</label>
+          <select id="st-bg"><option value="cream" data-i18n="bgCream">Crème</option><option value="white" data-i18n="bgWhite">Blanc</option><option value="sand" data-i18n="bgSand">Sable</option><option value="night" data-i18n="bgNight">Nuit</option><option value="green" data-i18n="bgGreen">Vert</option></select>
         </div>
-        <div class="field" style="align-items:start"><span>Afficher</span>
+        <div class="field" style="align-items:start"><span data-i18n="show">Afficher</span>
           <div id="st-show" class="row small">
-            <label><input type="checkbox" value="title"> titre</label><label><input type="checkbox" value="intro"> introduction</label>
-            <label><input type="checkbox" value="ref"> référence</label><label><input type="checkbox" value="grade"> degré</label>
-            <label><input type="checkbox" value="quotes"> guillemets</label><label><input type="checkbox" value="pattern"> motif</label>
-            <label><input type="checkbox" value="frame"> cadre</label>
+            <label><input type="checkbox" value="title"> <span data-i18n="showTitle">titre</span></label><label><input type="checkbox" value="intro"> <span data-i18n="showIntro">introduction</span></label>
+            <label><input type="checkbox" value="ref"> <span data-i18n="showRef">référence</span></label><label><input type="checkbox" value="grade"> <span data-i18n="showGrade">degré</span></label>
+            <label><input type="checkbox" value="quotes"> <span data-i18n="showQuotes">guillemets</span></label><label><input type="checkbox" value="pattern"> <span data-i18n="showPattern">motif</span></label>
+            <label><input type="checkbox" value="frame"> <span data-i18n="showFrame">cadre</span></label>
           </div>
         </div>
-        <div class="field"><label for="st-import">Lien de réglages du site</label>
-          <div class="row"><input type="url" id="st-import" class="grow" placeholder="Coller le « Lien de mes réglages »"><button id="st-import-btn">Appliquer</button></div>
+        <div class="field"><label for="st-import" data-i18n="styleLink">Lien de réglages du site</label>
+          <div class="row"><input type="url" dir="ltr" id="st-import" class="grow" data-i18n-placeholder="styleLinkPh" placeholder="Coller le « Lien de mes réglages »"><button id="st-import-btn" data-i18n="apply">Appliquer</button></div>
         </div>
-        <div class="row small" style="margin-top:10px"><a href="#" id="st-reset">Style par défaut</a> · <a href="#" id="st-open" target="_blank" rel="noopener">Voir sur le site</a> · <a href="#" id="st-test">Tester le rendu de l'image</a></div>
+        <div class="row small" style="margin-top:10px"><a href="#" id="st-reset" data-i18n="styleReset">Style par défaut</a> · <a href="#" id="st-open" target="_blank" rel="noopener" data-i18n="viewOnSite">Voir sur le site</a> · <a href="#" id="st-test" data-i18n="testRender">Tester le rendu de l'image</a></div>
         <div id="st-msg" class="small muted"></div>
       </div>
       <div>
-        <div class="preview-box"><iframe id="st-preview" title="Aperçu de la carte" scrolling="no"></iframe></div>
+        <div class="preview-box"><iframe id="st-preview" data-i18n-title="cardPreview" title="Aperçu de la carte" scrolling="no"></iframe></div>
         <img id="st-rendered" alt="" hidden>
       </div>
     </div>
   </section>
 
   <section class="card">
-    <h2>Sécurité</h2>
-    <div class="field"><label for="dryRun">Mode essai</label><label><input type="checkbox" id="dryRun"> Remplir la publication sans cliquer « Publier » (l'onglet reste ouvert pour vérifier)</label></div>
-    <div class="field"><label for="foreground">Onglet au premier plan</label><label><input type="checkbox" id="foreground"> Ouvrir le groupe dans un onglet visible (plus fiable si Facebook ne réagit pas en arrière-plan)</label></div>
-    <div class="field"><label for="maxConsecutiveErrors">Pause automatique après</label><div class="row"><input type="number" id="maxConsecutiveErrors" min="1"> erreurs de suite</div></div>
+    <h2 data-i18n="secSafety">Sécurité</h2>
+    <div class="field"><label for="dryRun" data-i18n="dryRun">Mode essai</label><label><input type="checkbox" id="dryRun"> <span data-i18n="dryRunHelp"></span></label></div>
+    <div class="field"><label for="foreground" data-i18n="foreground">Onglet au premier plan</label><label><input type="checkbox" id="foreground"> <span data-i18n="foregroundHelp"></span></label></div>
+    <div class="field"><label for="maxConsecutiveErrors" data-i18n="autoPause">Pause automatique après</label><div class="row"><input type="number" id="maxConsecutiveErrors" min="1"> <span data-i18n="errorsInRow">erreurs de suite</span></div></div>
   </section>
 
   <section class="card">
-    <div class="row"><h2 class="grow">Historique</h2><button id="clearHistory" class="danger">Vider</button></div>
-    <table><thead><tr><th>Date</th><th>Groupe</th><th>Carte</th><th>Résultat</th></tr></thead><tbody id="history"></tbody></table>
+    <div class="row"><h2 class="grow" data-i18n="secHistory">Historique</h2><button id="clearHistory" class="danger" data-i18n="clearHistory">Vider</button></div>
+    <table><thead><tr><th data-i18n="colDate">Date</th><th data-i18n="colGroup">Groupe</th><th data-i18n="colCard">Carte</th><th data-i18n="colResult">Résultat</th></tr></thead><tbody id="history"></tbody></table>
   </section>
 </main>
-<div id="toast" class="toast">Enregistré</div>
+<div id="toast" class="toast" data-i18n="saved">Enregistré</div>
 <script type="module" src="options.js"></script>
 </body>
 </html>

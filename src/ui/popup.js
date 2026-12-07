@@ -1,24 +1,27 @@
 import { send, fmtTime, esc, historyLabel, postLink } from './common.js';
+import { t, applyI18n } from '../lib/i18n.js';
+
+applyI18n();
 
 const $ = (id) => document.getElementById(id);
 
 async function render() {
   const { settings, state, today } = await send('status');
   const paused = !!state.pausedReason;
-  $('status').textContent = paused ? 'en pause (erreur)' : settings.enabled ? 'actif' : 'arrêté';
+  $('status').textContent = t(paused ? 'statusPaused' : settings.enabled ? 'statusActive' : 'statusStopped');
   $('status').className = 'pill' + (paused ? ' err' : settings.enabled ? '' : ' off');
   $('paused').hidden = !paused;
-  $('paused').textContent = paused ? `Mis en pause automatiquement : ${state.pausedReason}. Vérifiez votre compte Facebook puis cliquez « Démarrer ».` : '';
+  $('paused').textContent = paused ? t('pausedNotice', state.pausedReason) : '';
   $('today').textContent = today;
   $('perDay').textContent = settings.schedule.postsPerDay;
-  $('next').textContent = state.running ? 'en cours…' : settings.enabled && !paused ? fmtTime(state.nextAt) : '–';
-  $('toggle').textContent = settings.enabled && !paused ? 'Pause' : 'Démarrer';
+  $('next').textContent = state.running ? t('runningNow') : settings.enabled && !paused ? fmtTime(state.nextAt) : '–';
+  $('toggle').textContent = t(settings.enabled && !paused ? 'pause' : 'start');
   $('toggle').dataset.action = settings.enabled && !paused ? 'pause' : 'start';
 
   const items = state.history.slice(-5).reverse();
   $('history').innerHTML = items.length
     ? items.map((h) => `<li>${historyLabel(h)} ${fmtTime(h.ts)} · <b>${esc(h.groupName)}</b>${postLink(h)}${h.ok ? '' : `<div class="error">${esc(h.error)}</div>`}</li>`).join('')
-    : '<li class="muted">Aucune pour l\'instant.</li>';
+    : `<li class="muted">${esc(t('noneYet'))}</li>`;
 }
 
 function say(text, isError = false) {
@@ -36,10 +39,10 @@ $('toggle').addEventListener('click', async () => {
 
 $('postNow').addEventListener('click', async () => {
   $('postNow').disabled = true;
-  say('Publication en cours… (un onglet Facebook va s\'ouvrir)');
+  say(t('postingNow'));
   try {
     const r = await send('postNow');
-    say(r.ok ? (r.dryRun ? 'Essai terminé : vérifiez l\'onglet ouvert.' : `Publié dans « ${r.groupName} ».`) : r.error, !r.ok);
+    say(r.ok ? (r.dryRun ? t('dryRunDone') : t('postedIn', r.groupName)) : r.error, !r.ok);
   } catch (e) { say(e.message, true); }
   $('postNow').disabled = false;
   render();

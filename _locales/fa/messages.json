@@ -12,5 +12,603 @@
   "extDescription": {
     "message": "کارت‌های حدیث HadithShare را از حساب خودتان و طبق برنامهٔ شما در گروه‌های فیسبوک دلخواهتان منتشر می‌کند.",
     "description": "Résumé (132 caractères max)"
+  },
+  "statusPaused": {
+    "message": "متوقف (خطا)"
+  },
+  "statusActive": {
+    "message": "فعال"
+  },
+  "statusStopped": {
+    "message": "متوقف"
+  },
+  "pausedNotice": {
+    "message": "به‌طور خودکار متوقف شد: $p1$. حساب فیسبوک خود را بررسی کنید و سپس «شروع» را بزنید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "today": {
+    "message": "امروز"
+  },
+  "nextPost": {
+    "message": "انتشار بعدی"
+  },
+  "runningNow": {
+    "message": "در حال انجام…"
+  },
+  "start": {
+    "message": "شروع"
+  },
+  "pause": {
+    "message": "توقف"
+  },
+  "postNow": {
+    "message": "همین حالا منتشر کن"
+  },
+  "postNowTitle": {
+    "message": "یک کارت را همین حالا در گروه بعدی منتشر می‌کند"
+  },
+  "recentPosts": {
+    "message": "آخرین انتشارها"
+  },
+  "settingsLink": {
+    "message": "تنظیمات"
+  },
+  "noneYet": {
+    "message": "هنوز چیزی نیست."
+  },
+  "postingNow": {
+    "message": "در حال انتشار… (یک زبانه فیسبوک باز می‌شود)"
+  },
+  "dryRunDone": {
+    "message": "آزمایش تمام شد: زبانه باز را بررسی کنید."
+  },
+  "postedIn": {
+    "message": "در «$p1$» منتشر شد.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noResponse": {
+    "message": "افزونه پاسخ نمی‌دهد."
+  },
+  "pillDry": {
+    "message": "آزمایشی"
+  },
+  "pillPosted": {
+    "message": "منتشر شد"
+  },
+  "pillSkipped": {
+    "message": "ناموفق · گروه ۲۴ ساعت رد شد"
+  },
+  "pillSkippedTitle": {
+    "message": "گروه ۲۴ ساعت کنار گذاشته شد و افزونه به گروه بعدی می‌رود"
+  },
+  "pillFailed": {
+    "message": "ناموفق"
+  },
+  "viewPost": {
+    "message": "دیدن پست"
+  },
+  "myGroupPosts": {
+    "message": "پست‌های من در گروه"
+  },
+  "myGroupPostsTitle": {
+    "message": "پست در فید پیدا نشد (شاید در انتظار تأیید است)"
+  },
+  "optionsTitle": {
+    "message": "HadithShare – تنظیمات"
+  },
+  "optionsIntro": {
+    "message": "انتشار زمان‌بندی‌شده کارت‌ها در گروه‌های فیسبوک شما. تنظیمات به‌طور خودکار ذخیره می‌شوند."
+  },
+  "noticeWhatLabel": {
+    "message": "کاری که افزونه انجام می‌دهد:"
+  },
+  "noticeWhat": {
+    "message": "در ساعت‌های تعیین‌شده یکی از گروه‌های شما را در یک زبانه باز می‌کند، کادر انتشار را با کارتی از سایت پر می‌کند و از حساب شما «انتشار» را می‌زند، همان‌طور که خودتان دستی انجام می‌دادید. پیام‌ها و مخاطبان شما را نمی‌خواند و جز به فیسبوک چیزی به جایی نمی‌فرستد (سایت HadithShare فقط برای دریافت کارت‌ها خوانده می‌شود)."
+  },
+  "noticeWarnLabel": {
+    "message": "هشدار:"
+  },
+  "noticeWarn": {
+    "message": "فیسبوک انتشار خودکار را ممنوع کرده و ممکن است حسابی را که زیاد یا در گروه‌های زیادی منتشر می‌کند محدود کند. ریتم معتدلی داشته باشید، فقط در گروه‌هایی منتشر کنید که این محتوا را می‌پذیرند و با حالت آزمایشی شروع کنید."
+  },
+  "secSite": {
+    "message": "سایت و زبان"
+  },
+  "siteUrl": {
+    "message": "نشانی سایت"
+  },
+  "reloadCards": {
+    "message": "بارگذاری دوباره کارت‌ها"
+  },
+  "postLang": {
+    "message": "زبان انتشارها"
+  },
+  "secGroups": {
+    "message": "گروه‌ها"
+  },
+  "importGroups": {
+    "message": "وارد کردن گروه‌های فیسبوک من"
+  },
+  "importGroupsTitle": {
+    "message": "facebook.com/groups/joins را باز می‌کند و فهرست گروه‌های شما را می‌خواند"
+  },
+  "removeAll": {
+    "message": "حذف همه"
+  },
+  "removeAllTitle": {
+    "message": "همه گروه‌ها را از فهرست حذف می‌کند (برای تأیید دو بار کلیک کنید)"
+  },
+  "groupNamePh": {
+    "message": "نام (اختیاری)"
+  },
+  "add": {
+    "message": "افزودن"
+  },
+  "allGroupsTitle": {
+    "message": "انتخاب یا لغو انتخاب همه گروه‌ها"
+  },
+  "colGroup": {
+    "message": "گروه"
+  },
+  "colLastPost": {
+    "message": "آخرین انتشار"
+  },
+  "groupsHelp": {
+    "message": "گروه‌هایی را که می‌خواهید در آن‌ها منتشر شود علامت بزنید. «آزمایش» همین حالا یک کارت در آن گروه منتشر می‌کند (با رعایت حالت آزمایشی)."
+  },
+  "secCats": {
+    "message": "دسته‌بندی کارت‌ها"
+  },
+  "allCats": {
+    "message": "همه"
+  },
+  "loading": {
+    "message": "در حال بارگذاری…"
+  },
+  "secSchedule": {
+    "message": "زمان‌بندی"
+  },
+  "days": {
+    "message": "روزها"
+  },
+  "timeRange": {
+    "message": "بازه زمانی"
+  },
+  "timeFrom": {
+    "message": "از"
+  },
+  "timeTo": {
+    "message": "تا"
+  },
+  "postsPerDay": {
+    "message": "تعداد انتشار در روز (کل)"
+  },
+  "max20": {
+    "message": "حداکثر ۲۰"
+  },
+  "perGroupPerDay": {
+    "message": "برای هر گروه در روز"
+  },
+  "minGap": {
+    "message": "حداقل فاصله بین دو انتشار"
+  },
+  "minutes": {
+    "message": "دقیقه"
+  },
+  "min10": {
+    "message": "(حداقل ۱۰)"
+  },
+  "jitter": {
+    "message": "تغییر تصادفی زمان"
+  },
+  "scheduleHelp": {
+    "message": "انتشارها در بازه زمانی پخش می‌شوند و با جابه‌جایی تصادفی، در ساعت‌های ثابت نمی‌افتند."
+  },
+  "secContent": {
+    "message": "محتوای انتشار"
+  },
+  "format": {
+    "message": "قالب"
+  },
+  "modeImage": {
+    "message": "تصویر کارت + متن"
+  },
+  "modeLink": {
+    "message": "متن + پیوند (پیش‌نمایش فیسبوک)"
+  },
+  "modeText": {
+    "message": "فقط متن"
+  },
+  "template": {
+    "message": "الگوی متن"
+  },
+  "variables": {
+    "message": "متغیرها:"
+  },
+  "templateHelp": {
+    "message": "خطی که متغیرهایش خالی باشد حذف می‌شود."
+  },
+  "defaultTemplate": {
+    "message": "الگوی پیش‌فرض"
+  },
+  "hashtags": {
+    "message": "هشتگ‌ها (پایان متن)"
+  },
+  "avoidRepeat": {
+    "message": "انتشار دوباره یک کارت در همان گروه نه زودتر از"
+  },
+  "daysUnit": {
+    "message": "روز"
+  },
+  "preview": {
+    "message": "پیش‌نمایش"
+  },
+  "otherCard": {
+    "message": "(کارت دیگر)"
+  },
+  "secStyle": {
+    "message": "سفارشی‌سازی کارت‌ها"
+  },
+  "styleHelp": {
+    "message": "همان تنظیمات دکمه «سفارشی‌سازی» سایت. تصویر منتشرشده با این سبک ساخته می‌شود (قالب «تصویر کارت»)."
+  },
+  "font": {
+    "message": "قلم"
+  },
+  "fontAmiriBold": {
+    "message": "Amiri (ضخیم)"
+  },
+  "fontAmiriRegular": {
+    "message": "Amiri (معمولی)"
+  },
+  "fontModern": {
+    "message": "مدرن (Plex)"
+  },
+  "textSize": {
+    "message": "اندازه متن"
+  },
+  "color": {
+    "message": "رنگ"
+  },
+  "colorDefault": {
+    "message": "پیش‌فرض (#A34728)"
+  },
+  "background": {
+    "message": "پس‌زمینه"
+  },
+  "bgCream": {
+    "message": "کرم"
+  },
+  "bgWhite": {
+    "message": "سفید"
+  },
+  "bgSand": {
+    "message": "شنی"
+  },
+  "bgNight": {
+    "message": "شب"
+  },
+  "bgGreen": {
+    "message": "سبز"
+  },
+  "show": {
+    "message": "نمایش"
+  },
+  "showTitle": {
+    "message": "عنوان"
+  },
+  "showIntro": {
+    "message": "مقدمه"
+  },
+  "showRef": {
+    "message": "منبع"
+  },
+  "showGrade": {
+    "message": "درجه"
+  },
+  "showQuotes": {
+    "message": "گیومه"
+  },
+  "showPattern": {
+    "message": "نقش"
+  },
+  "showFrame": {
+    "message": "قاب"
+  },
+  "styleLink": {
+    "message": "پیوند تنظیمات سایت"
+  },
+  "styleLinkPh": {
+    "message": "«پیوند تنظیمات من» را جای‌گذاری کنید"
+  },
+  "apply": {
+    "message": "اعمال"
+  },
+  "styleReset": {
+    "message": "سبک پیش‌فرض"
+  },
+  "viewOnSite": {
+    "message": "دیدن در سایت"
+  },
+  "testRender": {
+    "message": "آزمایش ساخت تصویر"
+  },
+  "cardPreview": {
+    "message": "پیش‌نمایش کارت"
+  },
+  "secSafety": {
+    "message": "ایمنی"
+  },
+  "dryRun": {
+    "message": "حالت آزمایشی"
+  },
+  "dryRunHelp": {
+    "message": "پر کردن پست بدون زدن «انتشار» (زبانه برای بررسی باز می‌ماند)"
+  },
+  "foreground": {
+    "message": "زبانه در پیش‌زمینه"
+  },
+  "foregroundHelp": {
+    "message": "باز کردن گروه در زبانه‌ای قابل دیدن (اگر فیسبوک در پس‌زمینه واکنش نشان ندهد، مطمئن‌تر است)"
+  },
+  "autoPause": {
+    "message": "توقف خودکار پس از"
+  },
+  "errorsInRow": {
+    "message": "خطای پیاپی"
+  },
+  "secHistory": {
+    "message": "تاریخچه"
+  },
+  "clearHistory": {
+    "message": "پاک کردن"
+  },
+  "colDate": {
+    "message": "تاریخ"
+  },
+  "colCard": {
+    "message": "کارت"
+  },
+  "colResult": {
+    "message": "نتیجه"
+  },
+  "saved": {
+    "message": "ذخیره شد"
+  },
+  "testGroup": {
+    "message": "آزمایش"
+  },
+  "removeGroup": {
+    "message": "حذف"
+  },
+  "noGroups": {
+    "message": "گروهی نیست. گروه‌های خود را وارد کنید یا نشانی یک گروه را جای‌گذاری کنید."
+  },
+  "groupsChecked": {
+    "message": "($p1$/$p2$ انتخاب‌شده)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "confirmRemoveAll": {
+    "message": "تأیید: حذف $p1$ گروه",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupsRemoved": {
+    "message": "گروه‌های حذف‌شده: $p1$. تاریخچه انتشارها حفظ می‌شود.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "testPosting": {
+    "message": "انتشار آزمایشی در «$p1$»…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dryRunFilled": {
+    "message": "آزمایش پر شد: زبانه باز فیسبوک را بررسی کنید."
+  },
+  "posted": {
+    "message": "منتشر شد."
+  },
+  "failedStep": {
+    "message": "ناموفق ($p1$): $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "badGroupUrl": {
+    "message": "نشانی گروه نامعتبر است (مورد انتظار: https://www.facebook.com/groups/…)."
+  },
+  "groupExists": {
+    "message": "این گروه از قبل در فهرست است."
+  },
+  "readingGroups": {
+    "message": "در حال خواندن گروه‌های شما در فیسبوک… (یک زبانه چند ثانیه باز می‌شود)"
+  },
+  "groupsImported": {
+    "message": "$p1$ گروه پیدا شد، $p2$ افزوده شد (بدون علامت: گروه‌های مورد نظر برای انتشار را علامت بزنید).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "cardsCount": {
+    "message": "$p1$ کارت ($p2$ با تصویر)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "catsLoadFailed": {
+    "message": "بارگذاری دسته‌بندی‌ها ممکن نشد."
+  },
+  "noCardsInCats": {
+    "message": "در این دسته‌بندی‌ها کارتی نیست."
+  },
+  "imageAttached": {
+    "message": "[ تصویر کارت پیوست است، با سفارشی‌سازی شما ]"
+  },
+  "styleApplied": {
+    "message": "تنظیمات سایت اعمال شد."
+  },
+  "invalidLink": {
+    "message": "پیوند نامعتبر است."
+  },
+  "renderingImage": {
+    "message": "در حال ساخت تصویر… (یک زبانه یک ثانیه باز می‌شود)"
+  },
+  "renderedInfo": {
+    "message": "این تصویری است که منتشر خواهد شد (1080 × 1080)."
+  },
+  "nothingYet": {
+    "message": "هنوز چیزی نیست."
+  },
+  "errTabClosed": {
+    "message": "زبانه فیسبوک بسته شد."
+  },
+  "errPageNotLoading": {
+    "message": "صفحه فیسبوک بارگذاری نمی‌شود."
+  },
+  "errSiteUnreachable": {
+    "message": "سایت HadithShare در دسترس نیست (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageNotFound": {
+    "message": "تصویر پیدا نشد (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRender": {
+    "message": "ساخت کارت ممکن نشد."
+  },
+  "errBusy": {
+    "message": "یک انتشار در حال انجام است."
+  },
+  "errNoGroup": {
+    "message": "گروهی در دسترس نیست (یکی را فعال کنید، یا سهمیه روزانه پر شده است)."
+  },
+  "errNoCard": {
+    "message": "در دسته‌بندی‌های انتخاب‌شده کارتی نیست."
+  },
+  "errNoScriptReply": {
+    "message": "اسکریپت پاسخ نداد."
+  },
+  "pausedVerify": {
+    "message": "فیسبوک تأیید حساب را درخواست می‌کند."
+  },
+  "pausedErrors": {
+    "message": "$p1$ خطای پیاپی: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "notifPausedTitle": {
+    "message": "HadithShare متوقف شد"
+  },
+  "errImportGroups": {
+    "message": "خواندن فهرست گروه‌ها ممکن نشد. آیا وارد فیسبوک شده‌اید؟"
+  },
+  "errFbNoReply": {
+    "message": "فیسبوک پاسخ نمی‌دهد."
+  },
+  "errChooseGroup": {
+    "message": "در تنظیمات دست‌کم یک گروه انتخاب کنید."
+  },
+  "errShareInvalid": {
+    "message": "درخواست اشتراک‌گذاری نامعتبر است."
+  },
+  "errUnknown": {
+    "message": "خطای ناشناخته."
+  },
+  "errTextIncomplete": {
+    "message": "متن پست به‌طور کامل وارد نشد."
+  },
+  "errImageMissing": {
+    "message": "تصویر در پست دیده نمی‌شود."
+  },
+  "errSession": {
+    "message": "فیسبوک ورود یا تأیید حساب را درخواست می‌کند."
+  },
+  "errComposer": {
+    "message": "کادر انتشار پیدا نشد (شاید عضو نیستید، یا انتشار بسته است)."
+  },
+  "errDialog": {
+    "message": "پنجره انتشار باز نشد."
+  },
+  "errTextGone": {
+    "message": "متن از پست ناپدید شد: چیزی منتشر نشد."
+  },
+  "errPublishButton": {
+    "message": "دکمه «انتشار» پیدا نشد یا غیرفعال است."
+  },
+  "errNotSent": {
+    "message": "فیسبوک پست را نفرستاد: پنجره با متن باز ماند (۱ دقیقه)."
+  },
+  "errCardNotFound": {
+    "message": "کارت در صفحه ساخت پیدا نشد."
+  },
+  "errRenderDetail": {
+    "message": "ساخت کارت ممکن نشد: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiLang": {
+    "message": "fa",
+    "description": "Code de langue (attribut lang)"
+  },
+  "uiDir": {
+    "message": "rtl",
+    "description": "Sens d'écriture : rtl ou ltr"
   }
 }

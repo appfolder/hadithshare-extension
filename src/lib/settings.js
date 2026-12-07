@@ -8,16 +8,31 @@ export const LIMITS = {
   historyMax: 500,
 };
 
-export const DEFAULT_TEMPLATE = {
-  ar: '{texte}\n\n{explication}\n\n📚 {source}',
-  fr: '{texte}\n\n« {traduction} »\n\n{explication}\n\n📚 {source}',
-  en: '{texte}\n\n“{traduction}”\n\n{explication}\n\n📚 {source}',
+/** Langues des cartes, les mêmes que sur hadithshare.com (nom affiché dans la langue elle-même). */
+export const POST_LOCALES = {
+  ar: 'العربية', fr: 'Français', en: 'English', ur: 'اردو', id: 'Bahasa Indonesia', tr: 'Türkçe', es: 'Español',
+  bn: 'বাংলা', ru: 'Русский', zh: '中文', fa: 'فارسی', hi: 'हिन्दी', pt: 'Português', de: 'Deutsch',
 };
+
+// Guillemets de la traduction selon la langue.
+const QUOTES = { fr: ['« ', ' »'], es: ['«', '»'], ru: ['«', '»'], fa: ['«', '»'], de: ['„', '“'], zh: ['“', '”'] };
+
+export const DEFAULT_TEMPLATE = Object.fromEntries(Object.keys(POST_LOCALES).map((l) => {
+  if (l === 'ar') return [l, '{texte}\n\n{explication}\n\n📚 {source}'];
+  const [o, c] = QUOTES[l] || ['“', '”'];
+  return [l, `{texte}\n\n${o}{traduction}${c}\n\n{explication}\n\n📚 {source}`];
+}));
+
+/** Langue des publications par défaut : celle du navigateur si le site la propose, sinon le français. */
+function defaultLocale() {
+  const ui = (globalThis.chrome?.i18n?.getUILanguage?.() || 'fr').slice(0, 2).toLowerCase();
+  return ui in POST_LOCALES ? ui : 'fr';
+}
 
 export const DEFAULT_SETTINGS = {
   enabled: false, // rien ne part tant que l'utilisateur n'a pas cliqué « Démarrer »
   siteUrl: 'https://hadithshare.com',
-  locale: 'fr',
+  locale: defaultLocale(),
   categories: [], // vide = toutes les catégories
   groups: [], // [{ id, name, url, enabled }]
   schedule: {
@@ -31,7 +46,7 @@ export const DEFAULT_SETTINGS = {
   },
   mode: 'image', // image | link | text
   cardStyle: { font: 'amiri', size: 100, color: '', bg: 'cream', hide: [] }, // mêmes réglages que « Personnaliser » sur le site
-  template: DEFAULT_TEMPLATE.fr,
+  template: DEFAULT_TEMPLATE[defaultLocale()],
   hashtags: '',
   avoidRepeatDays: 30, // ne pas reposter la même carte dans le même groupe avant N jours
   safety: {

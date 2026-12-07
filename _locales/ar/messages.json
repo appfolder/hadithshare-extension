@@ -12,5 +12,603 @@
   "extDescription": {
     "message": "ينشر بطاقات الأحاديث من HadithShare في مجموعات فيسبوك التي تختارها، من حسابك، وفق جدولك.",
     "description": "Résumé (132 caractères max)"
+  },
+  "statusPaused": {
+    "message": "متوقف (خطأ)"
+  },
+  "statusActive": {
+    "message": "يعمل"
+  },
+  "statusStopped": {
+    "message": "متوقف"
+  },
+  "pausedNotice": {
+    "message": "توقف تلقائيًا: $p1$. تحقّق من حسابك على فيسبوك ثم اضغط «تشغيل».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "today": {
+    "message": "اليوم"
+  },
+  "nextPost": {
+    "message": "المنشور التالي"
+  },
+  "runningNow": {
+    "message": "جارٍ…"
+  },
+  "start": {
+    "message": "تشغيل"
+  },
+  "pause": {
+    "message": "إيقاف مؤقت"
+  },
+  "postNow": {
+    "message": "انشر الآن"
+  },
+  "postNowTitle": {
+    "message": "ينشر بطاقة فورًا في المجموعة التالية"
+  },
+  "recentPosts": {
+    "message": "آخر المنشورات"
+  },
+  "settingsLink": {
+    "message": "الإعدادات"
+  },
+  "noneYet": {
+    "message": "لا شيء حتى الآن."
+  },
+  "postingNow": {
+    "message": "جارٍ النشر… (سيُفتح تبويب فيسبوك)"
+  },
+  "dryRunDone": {
+    "message": "انتهت التجربة: تحقّق من التبويب المفتوح."
+  },
+  "postedIn": {
+    "message": "نُشر في «$p1$».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noResponse": {
+    "message": "لا ردّ من الإضافة."
+  },
+  "pillDry": {
+    "message": "تجربة"
+  },
+  "pillPosted": {
+    "message": "منشور"
+  },
+  "pillSkipped": {
+    "message": "فشل · تخطّي المجموعة 24 ساعة"
+  },
+  "pillSkippedTitle": {
+    "message": "وُضعت المجموعة جانبًا 24 ساعة، وتنتقل الإضافة إلى التالية"
+  },
+  "pillFailed": {
+    "message": "فشل"
+  },
+  "viewPost": {
+    "message": "عرض المنشور"
+  },
+  "myGroupPosts": {
+    "message": "منشوراتي في المجموعة"
+  },
+  "myGroupPostsTitle": {
+    "message": "لم يُعثر على المنشور في الصفحة (ربما بانتظار الموافقة)"
+  },
+  "optionsTitle": {
+    "message": "HadithShare – الإعدادات"
+  },
+  "optionsIntro": {
+    "message": "نشر مجدول للبطاقات في مجموعاتك على فيسبوك. تُحفظ الإعدادات تلقائيًا."
+  },
+  "noticeWhatLabel": {
+    "message": "ما تفعله الإضافة:"
+  },
+  "noticeWhat": {
+    "message": "في الأوقات المحددة تفتح إحدى مجموعاتك في تبويب، وتملأ خانة النشر ببطاقة من الموقع وتضغط «نشر»، من حسابك، كما تفعل أنت يدويًا. لا تقرأ رسائلك ولا جهات اتصالك، ولا ترسل شيئًا إلا إلى فيسبوك (لا يُقرأ موقع HadithShare إلا لجلب البطاقات)."
+  },
+  "noticeWarnLabel": {
+    "message": "تنبيه:"
+  },
+  "noticeWarn": {
+    "message": "يمنع فيسبوك النشر الآلي وقد يقيّد حسابًا ينشر كثيرًا أو في مجموعات كثيرة. حافظ على وتيرة معتدلة، ولا تنشر إلا في مجموعات تقبل هذا المحتوى، وابدأ بوضع التجربة."
+  },
+  "secSite": {
+    "message": "الموقع واللغة"
+  },
+  "siteUrl": {
+    "message": "عنوان الموقع"
+  },
+  "reloadCards": {
+    "message": "إعادة تحميل البطاقات"
+  },
+  "postLang": {
+    "message": "لغة المنشورات"
+  },
+  "secGroups": {
+    "message": "المجموعات"
+  },
+  "importGroups": {
+    "message": "استيراد مجموعاتي على فيسبوك"
+  },
+  "importGroupsTitle": {
+    "message": "يفتح facebook.com/groups/joins ويقرأ قائمة مجموعاتك"
+  },
+  "removeAll": {
+    "message": "إزالة الكل"
+  },
+  "removeAllTitle": {
+    "message": "يزيل كل المجموعات من القائمة (اضغط مرتين للتأكيد)"
+  },
+  "groupNamePh": {
+    "message": "الاسم (اختياري)"
+  },
+  "add": {
+    "message": "إضافة"
+  },
+  "allGroupsTitle": {
+    "message": "تحديد كل المجموعات أو إلغاء تحديدها"
+  },
+  "colGroup": {
+    "message": "المجموعة"
+  },
+  "colLastPost": {
+    "message": "آخر منشور"
+  },
+  "groupsHelp": {
+    "message": "حدّد المجموعات التي تريد النشر فيها. «اختبار» ينشر بطاقة فورًا في تلك المجموعة (مع احترام وضع التجربة)."
+  },
+  "secCats": {
+    "message": "تصنيفات البطاقات"
+  },
+  "allCats": {
+    "message": "الكل"
+  },
+  "loading": {
+    "message": "جارٍ التحميل…"
+  },
+  "secSchedule": {
+    "message": "الجدولة"
+  },
+  "days": {
+    "message": "الأيام"
+  },
+  "timeRange": {
+    "message": "الفترة الزمنية"
+  },
+  "timeFrom": {
+    "message": "من"
+  },
+  "timeTo": {
+    "message": "إلى"
+  },
+  "postsPerDay": {
+    "message": "عدد المنشورات يوميًا (الإجمالي)"
+  },
+  "max20": {
+    "message": "20 كحد أقصى"
+  },
+  "perGroupPerDay": {
+    "message": "لكل مجموعة يوميًا"
+  },
+  "minGap": {
+    "message": "أقل فاصل بين منشورين"
+  },
+  "minutes": {
+    "message": "دقيقة"
+  },
+  "min10": {
+    "message": "(10 على الأقل)"
+  },
+  "jitter": {
+    "message": "تفاوت عشوائي في التوقيت"
+  },
+  "scheduleHelp": {
+    "message": "تُوزَّع المنشورات على الفترة الزمنية مع إزاحة عشوائية حتى لا تقع في أوقات ثابتة."
+  },
+  "secContent": {
+    "message": "محتوى المنشور"
+  },
+  "format": {
+    "message": "الشكل"
+  },
+  "modeImage": {
+    "message": "صورة البطاقة + نص"
+  },
+  "modeLink": {
+    "message": "نص + رابط (معاينة فيسبوك)"
+  },
+  "modeText": {
+    "message": "نص فقط"
+  },
+  "template": {
+    "message": "قالب النص"
+  },
+  "variables": {
+    "message": "المتغيرات:"
+  },
+  "templateHelp": {
+    "message": "يُحذف السطر الذي تكون متغيراته فارغة."
+  },
+  "defaultTemplate": {
+    "message": "القالب الافتراضي"
+  },
+  "hashtags": {
+    "message": "وسوم (في آخر النص)"
+  },
+  "avoidRepeat": {
+    "message": "لا تُعِد نشر بطاقة في المجموعة نفسها قبل"
+  },
+  "daysUnit": {
+    "message": "يوم"
+  },
+  "preview": {
+    "message": "معاينة"
+  },
+  "otherCard": {
+    "message": "(بطاقة أخرى)"
+  },
+  "secStyle": {
+    "message": "تخصيص البطاقات"
+  },
+  "styleHelp": {
+    "message": "الإعدادات نفسها التي في زر «تخصيص» على الموقع. تُرسم الصورة المنشورة بهذا النمط (شكل «صورة البطاقة»)."
+  },
+  "font": {
+    "message": "الخط"
+  },
+  "fontAmiriBold": {
+    "message": "Amiri (عريض)"
+  },
+  "fontAmiriRegular": {
+    "message": "Amiri (عادي)"
+  },
+  "fontModern": {
+    "message": "حديث (Plex)"
+  },
+  "textSize": {
+    "message": "حجم النص"
+  },
+  "color": {
+    "message": "اللون"
+  },
+  "colorDefault": {
+    "message": "افتراضي (#A34728)"
+  },
+  "background": {
+    "message": "الخلفية"
+  },
+  "bgCream": {
+    "message": "كريمي"
+  },
+  "bgWhite": {
+    "message": "أبيض"
+  },
+  "bgSand": {
+    "message": "رملي"
+  },
+  "bgNight": {
+    "message": "ليلي"
+  },
+  "bgGreen": {
+    "message": "أخضر"
+  },
+  "show": {
+    "message": "إظهار"
+  },
+  "showTitle": {
+    "message": "العنوان"
+  },
+  "showIntro": {
+    "message": "المقدمة"
+  },
+  "showRef": {
+    "message": "المرجع"
+  },
+  "showGrade": {
+    "message": "الدرجة"
+  },
+  "showQuotes": {
+    "message": "علامات التنصيص"
+  },
+  "showPattern": {
+    "message": "الزخرفة"
+  },
+  "showFrame": {
+    "message": "الإطار"
+  },
+  "styleLink": {
+    "message": "رابط إعدادات الموقع"
+  },
+  "styleLinkPh": {
+    "message": "الصق «رابط إعداداتي»"
+  },
+  "apply": {
+    "message": "تطبيق"
+  },
+  "styleReset": {
+    "message": "النمط الافتراضي"
+  },
+  "viewOnSite": {
+    "message": "عرض على الموقع"
+  },
+  "testRender": {
+    "message": "اختبار رسم الصورة"
+  },
+  "cardPreview": {
+    "message": "معاينة البطاقة"
+  },
+  "secSafety": {
+    "message": "الأمان"
+  },
+  "dryRun": {
+    "message": "وضع التجربة"
+  },
+  "dryRunHelp": {
+    "message": "ملء المنشور دون الضغط على «نشر» (يبقى التبويب مفتوحًا للتحقق)"
+  },
+  "foreground": {
+    "message": "التبويب في الواجهة"
+  },
+  "foregroundHelp": {
+    "message": "فتح المجموعة في تبويب ظاهر (أكثر موثوقية إن لم يستجب فيسبوك في الخلفية)"
+  },
+  "autoPause": {
+    "message": "إيقاف تلقائي بعد"
+  },
+  "errorsInRow": {
+    "message": "أخطاء متتالية"
+  },
+  "secHistory": {
+    "message": "السجل"
+  },
+  "clearHistory": {
+    "message": "مسح"
+  },
+  "colDate": {
+    "message": "التاريخ"
+  },
+  "colCard": {
+    "message": "البطاقة"
+  },
+  "colResult": {
+    "message": "النتيجة"
+  },
+  "saved": {
+    "message": "تم الحفظ"
+  },
+  "testGroup": {
+    "message": "اختبار"
+  },
+  "removeGroup": {
+    "message": "إزالة"
+  },
+  "noGroups": {
+    "message": "لا توجد مجموعات. استورد مجموعاتك أو الصق عنوان مجموعة."
+  },
+  "groupsChecked": {
+    "message": "($p1$/$p2$ محددة)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "confirmRemoveAll": {
+    "message": "تأكيد: إزالة المجموعات الـ $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupsRemoved": {
+    "message": "المجموعات المُزالة: $p1$. يبقى سجل المنشورات محفوظًا.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "testPosting": {
+    "message": "منشور تجريبي في «$p1$»…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dryRunFilled": {
+    "message": "مُلئت التجربة: تحقّق من تبويب فيسبوك المفتوح."
+  },
+  "posted": {
+    "message": "تم النشر."
+  },
+  "failedStep": {
+    "message": "فشل ($p1$): $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "badGroupUrl": {
+    "message": "عنوان مجموعة غير صالح (المتوقع: https://www.facebook.com/groups/…)."
+  },
+  "groupExists": {
+    "message": "هذه المجموعة موجودة في القائمة."
+  },
+  "readingGroups": {
+    "message": "جارٍ قراءة مجموعاتك على فيسبوك… (يُفتح تبويب لبضع ثوانٍ)"
+  },
+  "groupsImported": {
+    "message": "عُثر على $p1$ مجموعة، وأضيفت $p2$ (غير محددة: حدّد ما تريد النشر فيه).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "cardsCount": {
+    "message": "$p1$ بطاقة ($p2$ بصورة)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "catsLoadFailed": {
+    "message": "تعذّر تحميل التصنيفات."
+  },
+  "noCardsInCats": {
+    "message": "لا بطاقات في هذه التصنيفات."
+  },
+  "imageAttached": {
+    "message": "[ صورة البطاقة مرفقة، مع تخصيصك ]"
+  },
+  "styleApplied": {
+    "message": "طُبّقت إعدادات الموقع."
+  },
+  "invalidLink": {
+    "message": "رابط غير صالح."
+  },
+  "renderingImage": {
+    "message": "جارٍ رسم الصورة… (يُفتح تبويب لثانية)"
+  },
+  "renderedInfo": {
+    "message": "هذه هي الصورة التي ستُنشر (1080 × 1080)."
+  },
+  "nothingYet": {
+    "message": "لا شيء حتى الآن."
+  },
+  "errTabClosed": {
+    "message": "أُغلق تبويب فيسبوك."
+  },
+  "errPageNotLoading": {
+    "message": "صفحة فيسبوك لا تُحمَّل."
+  },
+  "errSiteUnreachable": {
+    "message": "تعذّر الوصول إلى موقع HadithShare (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageNotFound": {
+    "message": "الصورة غير موجودة (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRender": {
+    "message": "تعذّر رسم البطاقة."
+  },
+  "errBusy": {
+    "message": "هناك منشور قيد التنفيذ."
+  },
+  "errNoGroup": {
+    "message": "لا توجد مجموعة متاحة (فعّل واحدة، أو بلغت الحصة اليومية)."
+  },
+  "errNoCard": {
+    "message": "لا بطاقات في التصنيفات المختارة."
+  },
+  "errNoScriptReply": {
+    "message": "لا ردّ من السكربت."
+  },
+  "pausedVerify": {
+    "message": "يطلب فيسبوك التحقق من الحساب."
+  },
+  "pausedErrors": {
+    "message": "$p1$ أخطاء متتالية: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "notifPausedTitle": {
+    "message": "توقف HadithShare مؤقتًا"
+  },
+  "errImportGroups": {
+    "message": "تعذّرت قراءة قائمة المجموعات. هل سجّلت الدخول إلى فيسبوك؟"
+  },
+  "errFbNoReply": {
+    "message": "فيسبوك لا يستجيب."
+  },
+  "errChooseGroup": {
+    "message": "اختر مجموعة واحدة على الأقل في الإعدادات."
+  },
+  "errShareInvalid": {
+    "message": "طلب مشاركة غير صالح."
+  },
+  "errUnknown": {
+    "message": "خطأ غير معروف."
+  },
+  "errTextIncomplete": {
+    "message": "تعذّر إدخال نص المنشور كاملًا."
+  },
+  "errImageMissing": {
+    "message": "الصورة لا تظهر في المنشور."
+  },
+  "errSession": {
+    "message": "يطلب فيسبوك تسجيل الدخول أو التحقق من الحساب."
+  },
+  "errComposer": {
+    "message": "لم يُعثر على خانة النشر (ربما لست عضوًا، أو النشر مغلق)."
+  },
+  "errDialog": {
+    "message": "لم تُفتح نافذة النشر."
+  },
+  "errTextGone": {
+    "message": "اختفى النص من المنشور: لم يُنشر شيء."
+  },
+  "errPublishButton": {
+    "message": "زر «نشر» غير موجود أو معطّل."
+  },
+  "errNotSent": {
+    "message": "لم يرسل فيسبوك المنشور: بقيت النافذة مفتوحة مع النص (دقيقة)."
+  },
+  "errCardNotFound": {
+    "message": "البطاقة غير موجودة في صفحة الرسم."
+  },
+  "errRenderDetail": {
+    "message": "تعذّر رسم البطاقة: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiLang": {
+    "message": "ar",
+    "description": "Code de langue (attribut lang)"
+  },
+  "uiDir": {
+    "message": "rtl",
+    "description": "Sens d'écriture : rtl ou ltr"
   }
 }

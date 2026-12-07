@@ -12,5 +12,603 @@
   "extDescription": {
     "message": "আপনার বেছে নেওয়া ফেসবুক গ্রুপে HadithShare-এর হাদিস কার্ড আপনার নিজের অ্যাকাউন্ট থেকে, আপনার সময়সূচি অনুযায়ী পোস্ট করে।",
     "description": "Résumé (132 caractères max)"
+  },
+  "statusPaused": {
+    "message": "বিরতিতে (ত্রুটি)"
+  },
+  "statusActive": {
+    "message": "চালু"
+  },
+  "statusStopped": {
+    "message": "বন্ধ"
+  },
+  "pausedNotice": {
+    "message": "স্বয়ংক্রিয়ভাবে বিরতি: $p1$। আপনার Facebook অ্যাকাউন্ট দেখুন, তারপর “শুরু করুন” চাপুন।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "today": {
+    "message": "আজ"
+  },
+  "nextPost": {
+    "message": "পরের পোস্ট"
+  },
+  "runningNow": {
+    "message": "চলছে…"
+  },
+  "start": {
+    "message": "শুরু করুন"
+  },
+  "pause": {
+    "message": "বিরতি"
+  },
+  "postNow": {
+    "message": "এখনই পোস্ট করুন"
+  },
+  "postNowTitle": {
+    "message": "পরের গ্রুপে এখনই একটি কার্ড পোস্ট করে"
+  },
+  "recentPosts": {
+    "message": "সাম্প্রতিক পোস্ট"
+  },
+  "settingsLink": {
+    "message": "সেটিংস"
+  },
+  "noneYet": {
+    "message": "এখনও কিছু নেই।"
+  },
+  "postingNow": {
+    "message": "পোস্ট হচ্ছে… (একটি Facebook ট্যাব খুলবে)"
+  },
+  "dryRunDone": {
+    "message": "পরীক্ষা শেষ: খোলা ট্যাবটি দেখুন।"
+  },
+  "postedIn": {
+    "message": "“$p1$”-এ পোস্ট হয়েছে।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noResponse": {
+    "message": "এক্সটেনশন থেকে কোনো সাড়া নেই।"
+  },
+  "pillDry": {
+    "message": "পরীক্ষা"
+  },
+  "pillPosted": {
+    "message": "পোস্ট হয়েছে"
+  },
+  "pillSkipped": {
+    "message": "ব্যর্থ · গ্রুপ ২৪ ঘণ্টা বাদ"
+  },
+  "pillSkippedTitle": {
+    "message": "গ্রুপটি ২৪ ঘণ্টার জন্য সরিয়ে রাখা হয়েছে, এক্সটেনশন পরেরটিতে যাচ্ছে"
+  },
+  "pillFailed": {
+    "message": "ব্যর্থ"
+  },
+  "viewPost": {
+    "message": "পোস্ট দেখুন"
+  },
+  "myGroupPosts": {
+    "message": "গ্রুপে আমার পোস্ট"
+  },
+  "myGroupPostsTitle": {
+    "message": "ফিডে পোস্টটি পাওয়া যায়নি (সম্ভবত অনুমোদনের অপেক্ষায়)"
+  },
+  "optionsTitle": {
+    "message": "HadithShare – সেটিংস"
+  },
+  "optionsIntro": {
+    "message": "আপনার Facebook গ্রুপে কার্ডের নির্ধারিত পোস্টিং। সেটিংস স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।"
+  },
+  "noticeWhatLabel": {
+    "message": "এক্সটেনশনটি যা করে:"
+  },
+  "noticeWhat": {
+    "message": "নির্ধারিত সময়ে এটি আপনার একটি গ্রুপ ট্যাবে খোলে, পোস্ট বক্সে সাইটের একটি কার্ড বসায় এবং আপনার অ্যাকাউন্ট থেকে “পোস্ট করুন” চাপে, ঠিক যেমন আপনি নিজে হাতে করতেন। এটি আপনার বার্তা বা পরিচিতি পড়ে না, এবং Facebook ছাড়া কোথাও কিছু পাঠায় না (HadithShare সাইট শুধু কার্ড আনার জন্য পড়া হয়)।"
+  },
+  "noticeWarnLabel": {
+    "message": "সতর্কতা:"
+  },
+  "noticeWarn": {
+    "message": "Facebook স্বয়ংক্রিয় পোস্টিং নিষিদ্ধ করে এবং যে অ্যাকাউন্ট খুব বেশি বা অনেক গ্রুপে পোস্ট করে তাকে সীমিত করতে পারে। পরিমিত গতি রাখুন, শুধু সেই গ্রুপে পোস্ট করুন যেখানে এই কনটেন্ট গ্রহণযোগ্য, এবং পরীক্ষা মোড দিয়ে শুরু করুন।"
+  },
+  "secSite": {
+    "message": "সাইট ও ভাষা"
+  },
+  "siteUrl": {
+    "message": "সাইটের ঠিকানা"
+  },
+  "reloadCards": {
+    "message": "কার্ড আবার লোড করুন"
+  },
+  "postLang": {
+    "message": "পোস্টের ভাষা"
+  },
+  "secGroups": {
+    "message": "গ্রুপ"
+  },
+  "importGroups": {
+    "message": "আমার Facebook গ্রুপ আমদানি করুন"
+  },
+  "importGroupsTitle": {
+    "message": "facebook.com/groups/joins খোলে এবং আপনার গ্রুপের তালিকা পড়ে"
+  },
+  "removeAll": {
+    "message": "সব সরান"
+  },
+  "removeAllTitle": {
+    "message": "তালিকা থেকে সব গ্রুপ সরায় (নিশ্চিত করতে দুবার ক্লিক করুন)"
+  },
+  "groupNamePh": {
+    "message": "নাম (ঐচ্ছিক)"
+  },
+  "add": {
+    "message": "যোগ করুন"
+  },
+  "allGroupsTitle": {
+    "message": "সব গ্রুপ বাছাই বা বাতিল করুন"
+  },
+  "colGroup": {
+    "message": "গ্রুপ"
+  },
+  "colLastPost": {
+    "message": "শেষ পোস্ট"
+  },
+  "groupsHelp": {
+    "message": "যেসব গ্রুপে পোস্ট করবেন সেগুলো বাছাই করুন। “পরীক্ষা” সেই গ্রুপে এখনই একটি কার্ড পোস্ট করে (পরীক্ষা মোড মেনে)।"
+  },
+  "secCats": {
+    "message": "কার্ডের বিভাগ"
+  },
+  "allCats": {
+    "message": "সব"
+  },
+  "loading": {
+    "message": "লোড হচ্ছে…"
+  },
+  "secSchedule": {
+    "message": "সময়সূচি"
+  },
+  "days": {
+    "message": "দিন"
+  },
+  "timeRange": {
+    "message": "সময়ের পরিসর"
+  },
+  "timeFrom": {
+    "message": "থেকে"
+  },
+  "timeTo": {
+    "message": "পর্যন্ত"
+  },
+  "postsPerDay": {
+    "message": "দিনে পোস্ট (মোট)"
+  },
+  "max20": {
+    "message": "সর্বোচ্চ ২০"
+  },
+  "perGroupPerDay": {
+    "message": "প্রতি গ্রুপে দিনে"
+  },
+  "minGap": {
+    "message": "দুটি পোস্টের মধ্যে ন্যূনতম ব্যবধান"
+  },
+  "minutes": {
+    "message": "মিনিট"
+  },
+  "min10": {
+    "message": "(কমপক্ষে ১০)"
+  },
+  "jitter": {
+    "message": "সময়ে এলোমেলো পরিবর্তন"
+  },
+  "scheduleHelp": {
+    "message": "পোস্টগুলো সময়ের পরিসরে ছড়িয়ে দেওয়া হয়, এলোমেলো ব্যবধানসহ, যাতে নির্দিষ্ট সময়ে না পড়ে।"
+  },
+  "secContent": {
+    "message": "পোস্টের বিষয়বস্তু"
+  },
+  "format": {
+    "message": "ফরম্যাট"
+  },
+  "modeImage": {
+    "message": "কার্ডের ছবি + লেখা"
+  },
+  "modeLink": {
+    "message": "লেখা + লিংক (Facebook প্রিভিউ)"
+  },
+  "modeText": {
+    "message": "শুধু লেখা"
+  },
+  "template": {
+    "message": "লেখার টেমপ্লেট"
+  },
+  "variables": {
+    "message": "ভেরিয়েবল:"
+  },
+  "templateHelp": {
+    "message": "যে লাইনের ভেরিয়েবল খালি, সেটি বাদ দেওয়া হয়।"
+  },
+  "defaultTemplate": {
+    "message": "ডিফল্ট টেমপ্লেট"
+  },
+  "hashtags": {
+    "message": "হ্যাশট্যাগ (লেখার শেষে)"
+  },
+  "avoidRepeat": {
+    "message": "একই গ্রুপে একটি কার্ড আবার পোস্ট করার আগে অন্তত"
+  },
+  "daysUnit": {
+    "message": "দিন"
+  },
+  "preview": {
+    "message": "প্রিভিউ"
+  },
+  "otherCard": {
+    "message": "(অন্য কার্ড)"
+  },
+  "secStyle": {
+    "message": "কার্ড কাস্টমাইজেশন"
+  },
+  "styleHelp": {
+    "message": "সাইটের “কাস্টমাইজ” বোতামের একই সেটিংস। পোস্ট করা ছবি এই স্টাইলে তৈরি হয় (“কার্ডের ছবি” ফরম্যাট)।"
+  },
+  "font": {
+    "message": "ফন্ট"
+  },
+  "fontAmiriBold": {
+    "message": "Amiri (বোল্ড)"
+  },
+  "fontAmiriRegular": {
+    "message": "Amiri (সাধারণ)"
+  },
+  "fontModern": {
+    "message": "আধুনিক (Plex)"
+  },
+  "textSize": {
+    "message": "লেখার আকার"
+  },
+  "color": {
+    "message": "রং"
+  },
+  "colorDefault": {
+    "message": "ডিফল্ট (#A34728)"
+  },
+  "background": {
+    "message": "পটভূমি"
+  },
+  "bgCream": {
+    "message": "ক্রিম"
+  },
+  "bgWhite": {
+    "message": "সাদা"
+  },
+  "bgSand": {
+    "message": "বালি"
+  },
+  "bgNight": {
+    "message": "রাত"
+  },
+  "bgGreen": {
+    "message": "সবুজ"
+  },
+  "show": {
+    "message": "দেখান"
+  },
+  "showTitle": {
+    "message": "শিরোনাম"
+  },
+  "showIntro": {
+    "message": "ভূমিকা"
+  },
+  "showRef": {
+    "message": "সূত্র"
+  },
+  "showGrade": {
+    "message": "মান"
+  },
+  "showQuotes": {
+    "message": "উদ্ধৃতি চিহ্ন"
+  },
+  "showPattern": {
+    "message": "নকশা"
+  },
+  "showFrame": {
+    "message": "ফ্রেম"
+  },
+  "styleLink": {
+    "message": "সাইট সেটিংসের লিংক"
+  },
+  "styleLinkPh": {
+    "message": "“আমার সেটিংসের লিংক” পেস্ট করুন"
+  },
+  "apply": {
+    "message": "প্রয়োগ করুন"
+  },
+  "styleReset": {
+    "message": "ডিফল্ট স্টাইল"
+  },
+  "viewOnSite": {
+    "message": "সাইটে দেখুন"
+  },
+  "testRender": {
+    "message": "ছবি তৈরি পরীক্ষা করুন"
+  },
+  "cardPreview": {
+    "message": "কার্ডের প্রিভিউ"
+  },
+  "secSafety": {
+    "message": "নিরাপত্তা"
+  },
+  "dryRun": {
+    "message": "পরীক্ষা মোড"
+  },
+  "dryRunHelp": {
+    "message": "“পোস্ট করুন” না চেপে পোস্ট পূরণ করুন (যাচাইয়ের জন্য ট্যাব খোলা থাকে)"
+  },
+  "foreground": {
+    "message": "সামনের ট্যাব"
+  },
+  "foregroundHelp": {
+    "message": "গ্রুপটি দৃশ্যমান ট্যাবে খুলুন (Facebook পটভূমিতে সাড়া না দিলে বেশি নির্ভরযোগ্য)"
+  },
+  "autoPause": {
+    "message": "স্বয়ংক্রিয় বিরতি, এতগুলো"
+  },
+  "errorsInRow": {
+    "message": "টানা ত্রুটির পরে"
+  },
+  "secHistory": {
+    "message": "ইতিহাস"
+  },
+  "clearHistory": {
+    "message": "মুছুন"
+  },
+  "colDate": {
+    "message": "তারিখ"
+  },
+  "colCard": {
+    "message": "কার্ড"
+  },
+  "colResult": {
+    "message": "ফলাফল"
+  },
+  "saved": {
+    "message": "সংরক্ষিত"
+  },
+  "testGroup": {
+    "message": "পরীক্ষা"
+  },
+  "removeGroup": {
+    "message": "সরান"
+  },
+  "noGroups": {
+    "message": "কোনো গ্রুপ নেই। আপনার গ্রুপ আমদানি করুন বা একটি গ্রুপের ঠিকানা পেস্ট করুন।"
+  },
+  "groupsChecked": {
+    "message": "($p1$/$p2$ বাছাই করা)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "confirmRemoveAll": {
+    "message": "নিশ্চিত করুন: $p1$টি গ্রুপ সরান",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupsRemoved": {
+    "message": "সরানো গ্রুপ: $p1$। পোস্টের ইতিহাস রাখা হয়েছে।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "testPosting": {
+    "message": "“$p1$”-এ পরীক্ষামূলক পোস্ট…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dryRunFilled": {
+    "message": "পরীক্ষা পূরণ হয়েছে: খোলা Facebook ট্যাবটি দেখুন।"
+  },
+  "posted": {
+    "message": "পোস্ট হয়েছে।"
+  },
+  "failedStep": {
+    "message": "ব্যর্থ ($p1$): $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "badGroupUrl": {
+    "message": "গ্রুপের ঠিকানা অবৈধ (প্রত্যাশিত: https://www.facebook.com/groups/…)।"
+  },
+  "groupExists": {
+    "message": "এই গ্রুপটি আগে থেকেই তালিকায় আছে।"
+  },
+  "readingGroups": {
+    "message": "Facebook-এ আপনার গ্রুপগুলো পড়া হচ্ছে… (কয়েক সেকেন্ডের জন্য একটি ট্যাব খোলে)"
+  },
+  "groupsImported": {
+    "message": "$p1$টি গ্রুপ পাওয়া গেছে, $p2$টি যোগ হয়েছে (বাছাই করা নেই: যেগুলোতে পোস্ট করবেন সেগুলো বাছাই করুন)।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "cardsCount": {
+    "message": "$p1$টি কার্ড ($p2$টি ছবিসহ)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "catsLoadFailed": {
+    "message": "বিভাগগুলো লোড করা যায়নি।"
+  },
+  "noCardsInCats": {
+    "message": "এই বিভাগগুলোতে কোনো কার্ড নেই।"
+  },
+  "imageAttached": {
+    "message": "[ কার্ডের ছবি সংযুক্ত, আপনার কাস্টমাইজেশনসহ ]"
+  },
+  "styleApplied": {
+    "message": "সাইটের সেটিংস প্রয়োগ হয়েছে।"
+  },
+  "invalidLink": {
+    "message": "অবৈধ লিংক।"
+  },
+  "renderingImage": {
+    "message": "ছবি তৈরি হচ্ছে… (এক সেকেন্ডের জন্য একটি ট্যাব খোলে)"
+  },
+  "renderedInfo": {
+    "message": "এই ছবিটিই পোস্ট হবে (1080 × 1080)।"
+  },
+  "nothingYet": {
+    "message": "এখনও কিছু নেই।"
+  },
+  "errTabClosed": {
+    "message": "Facebook ট্যাব বন্ধ করা হয়েছে।"
+  },
+  "errPageNotLoading": {
+    "message": "Facebook পেজ লোড হচ্ছে না।"
+  },
+  "errSiteUnreachable": {
+    "message": "HadithShare সাইটে পৌঁছানো যাচ্ছে না (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageNotFound": {
+    "message": "ছবি পাওয়া যায়নি (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRender": {
+    "message": "কার্ড তৈরি করা যায়নি।"
+  },
+  "errBusy": {
+    "message": "একটি পোস্ট ইতিমধ্যে চলছে।"
+  },
+  "errNoGroup": {
+    "message": "কোনো গ্রুপ পাওয়া যাচ্ছে না (একটি চালু করুন, অথবা আজকের কোটা শেষ)।"
+  },
+  "errNoCard": {
+    "message": "বাছাই করা বিভাগগুলোতে কোনো কার্ড নেই।"
+  },
+  "errNoScriptReply": {
+    "message": "স্ক্রিপ্ট থেকে কোনো সাড়া নেই।"
+  },
+  "pausedVerify": {
+    "message": "Facebook অ্যাকাউন্ট যাচাই চাইছে।"
+  },
+  "pausedErrors": {
+    "message": "টানা $p1$টি ত্রুটি: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "notifPausedTitle": {
+    "message": "HadithShare বিরতিতে"
+  },
+  "errImportGroups": {
+    "message": "গ্রুপের তালিকা পড়া যায়নি। আপনি কি Facebook-এ লগ ইন করেছেন?"
+  },
+  "errFbNoReply": {
+    "message": "Facebook সাড়া দিচ্ছে না।"
+  },
+  "errChooseGroup": {
+    "message": "সেটিংসে অন্তত একটি গ্রুপ বাছাই করুন।"
+  },
+  "errShareInvalid": {
+    "message": "শেয়ারের অনুরোধ অবৈধ।"
+  },
+  "errUnknown": {
+    "message": "অজানা ত্রুটি।"
+  },
+  "errTextIncomplete": {
+    "message": "পোস্টের পুরো লেখা লেখা যায়নি।"
+  },
+  "errImageMissing": {
+    "message": "ছবিটি পোস্টে দেখা যাচ্ছে না।"
+  },
+  "errSession": {
+    "message": "Facebook লগ ইন বা অ্যাকাউন্ট যাচাই চাইছে।"
+  },
+  "errComposer": {
+    "message": "পোস্ট বক্স পাওয়া যায়নি (হয়তো আপনি সদস্য নন, অথবা পোস্ট বন্ধ)।"
+  },
+  "errDialog": {
+    "message": "পোস্টের উইন্ডো খোলেনি।"
+  },
+  "errTextGone": {
+    "message": "লেখাটি পোস্ট থেকে হারিয়ে গেছে: কিছুই পোস্ট হয়নি।"
+  },
+  "errPublishButton": {
+    "message": "“পোস্ট করুন” বোতাম পাওয়া যায়নি বা নিষ্ক্রিয়।"
+  },
+  "errNotSent": {
+    "message": "Facebook পোস্টটি পাঠায়নি: উইন্ডোটি লেখাসহ খোলা ছিল (১ মিনিট)।"
+  },
+  "errCardNotFound": {
+    "message": "তৈরির পেজে কার্ড পাওয়া যায়নি।"
+  },
+  "errRenderDetail": {
+    "message": "কার্ড তৈরি করা যায়নি: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiLang": {
+    "message": "bn",
+    "description": "Code de langue (attribut lang)"
+  },
+  "uiDir": {
+    "message": "ltr",
+    "description": "Sens d'écriture : rtl ou ltr"
   }
 }

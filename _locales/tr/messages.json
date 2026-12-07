@@ -12,5 +12,603 @@
   "extDescription": {
     "message": "HadithShare hadis kartlarını seçtiğiniz Facebook gruplarında, kendi hesabınızdan, planınıza göre paylaşır.",
     "description": "Résumé (132 caractères max)"
+  },
+  "statusPaused": {
+    "message": "duraklatıldı (hata)"
+  },
+  "statusActive": {
+    "message": "etkin"
+  },
+  "statusStopped": {
+    "message": "durduruldu"
+  },
+  "pausedNotice": {
+    "message": "Otomatik olarak duraklatıldı: $p1$. Facebook hesabınızı kontrol edin, ardından “Başlat”a tıklayın.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "today": {
+    "message": "Bugün"
+  },
+  "nextPost": {
+    "message": "Sonraki paylaşım"
+  },
+  "runningNow": {
+    "message": "sürüyor…"
+  },
+  "start": {
+    "message": "Başlat"
+  },
+  "pause": {
+    "message": "Duraklat"
+  },
+  "postNow": {
+    "message": "Şimdi paylaş"
+  },
+  "postNowTitle": {
+    "message": "Sıradaki gruba hemen bir kart paylaşır"
+  },
+  "recentPosts": {
+    "message": "Son paylaşımlar"
+  },
+  "settingsLink": {
+    "message": "Ayarlar"
+  },
+  "noneYet": {
+    "message": "Henüz yok."
+  },
+  "postingNow": {
+    "message": "Paylaşılıyor… (bir Facebook sekmesi açılacak)"
+  },
+  "dryRunDone": {
+    "message": "Deneme bitti: açık sekmeyi kontrol edin."
+  },
+  "postedIn": {
+    "message": "“$p1$” grubunda paylaşıldı.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noResponse": {
+    "message": "Uzantıdan yanıt yok."
+  },
+  "pillDry": {
+    "message": "deneme"
+  },
+  "pillPosted": {
+    "message": "paylaşıldı"
+  },
+  "pillSkipped": {
+    "message": "başarısız · grup 24 saat atlandı"
+  },
+  "pillSkippedTitle": {
+    "message": "Grup 24 saat kenara alındı, uzantı bir sonrakine geçiyor"
+  },
+  "pillFailed": {
+    "message": "başarısız"
+  },
+  "viewPost": {
+    "message": "paylaşımı gör"
+  },
+  "myGroupPosts": {
+    "message": "gruptaki paylaşımlarım"
+  },
+  "myGroupPostsTitle": {
+    "message": "Paylaşım akışta bulunamadı (onay bekliyor olabilir)"
+  },
+  "optionsTitle": {
+    "message": "HadithShare – Ayarlar"
+  },
+  "optionsIntro": {
+    "message": "Kartların Facebook gruplarınızda planlı paylaşımı. Ayarlar otomatik olarak kaydedilir."
+  },
+  "noticeWhatLabel": {
+    "message": "Uzantının yaptığı:"
+  },
+  "noticeWhat": {
+    "message": "planlanan saatlerde gruplarınızdan birini bir sekmede açar, paylaşım kutusunu siteden bir kartla doldurur ve hesabınızdan “Paylaş”a tıklar; tıpkı sizin elle yapacağınız gibi. Mesajlarınızı veya kişilerinizi okumaz, Facebook dışında hiçbir yere bir şey göndermez (HadithShare sitesi yalnızca kartları almak için okunur)."
+  },
+  "noticeWarnLabel": {
+    "message": "Dikkat:"
+  },
+  "noticeWarn": {
+    "message": "Facebook otomatik paylaşımı yasaklar ve çok fazla ya da çok sayıda grupta paylaşım yapan bir hesabı kısıtlayabilir. Ölçülü bir tempo tutun, yalnızca bu içeriği kabul eden gruplarda paylaşın ve deneme moduyla başlayın."
+  },
+  "secSite": {
+    "message": "Site ve dil"
+  },
+  "siteUrl": {
+    "message": "Site adresi"
+  },
+  "reloadCards": {
+    "message": "Kartları yeniden yükle"
+  },
+  "postLang": {
+    "message": "Paylaşım dili"
+  },
+  "secGroups": {
+    "message": "Gruplar"
+  },
+  "importGroups": {
+    "message": "Facebook gruplarımı içe aktar"
+  },
+  "importGroupsTitle": {
+    "message": "facebook.com/groups/joins sayfasını açar ve gruplarınızın listesini okur"
+  },
+  "removeAll": {
+    "message": "Tümünü kaldır"
+  },
+  "removeAllTitle": {
+    "message": "Tüm grupları listeden kaldırır (onaylamak için iki kez tıklayın)"
+  },
+  "groupNamePh": {
+    "message": "Ad (isteğe bağlı)"
+  },
+  "add": {
+    "message": "Ekle"
+  },
+  "allGroupsTitle": {
+    "message": "Tüm grupları işaretle veya işareti kaldır"
+  },
+  "colGroup": {
+    "message": "Grup"
+  },
+  "colLastPost": {
+    "message": "Son paylaşım"
+  },
+  "groupsHelp": {
+    "message": "Paylaşım yapılacak grupları işaretleyin. “Dene” o gruba hemen bir kart paylaşır (deneme moduna uyar)."
+  },
+  "secCats": {
+    "message": "Kart kategorileri"
+  },
+  "allCats": {
+    "message": "Tümü"
+  },
+  "loading": {
+    "message": "Yükleniyor…"
+  },
+  "secSchedule": {
+    "message": "Planlama"
+  },
+  "days": {
+    "message": "Günler"
+  },
+  "timeRange": {
+    "message": "Saat aralığı"
+  },
+  "timeFrom": {
+    "message": "başlangıç"
+  },
+  "timeTo": {
+    "message": "bitiş"
+  },
+  "postsPerDay": {
+    "message": "Günlük paylaşım (toplam)"
+  },
+  "max20": {
+    "message": "en fazla 20"
+  },
+  "perGroupPerDay": {
+    "message": "Grup başına günlük"
+  },
+  "minGap": {
+    "message": "İki paylaşım arasındaki en kısa süre"
+  },
+  "minutes": {
+    "message": "dakika"
+  },
+  "min10": {
+    "message": "(en az 10)"
+  },
+  "jitter": {
+    "message": "Saatte rastgele sapma"
+  },
+  "scheduleHelp": {
+    "message": "Paylaşımlar saat aralığına yayılır; sabit saatlere denk gelmemesi için rastgele kaydırılır."
+  },
+  "secContent": {
+    "message": "Paylaşım içeriği"
+  },
+  "format": {
+    "message": "Biçim"
+  },
+  "modeImage": {
+    "message": "Kart görseli + metin"
+  },
+  "modeLink": {
+    "message": "Metin + bağlantı (Facebook önizlemesi)"
+  },
+  "modeText": {
+    "message": "Yalnızca metin"
+  },
+  "template": {
+    "message": "Metin şablonu"
+  },
+  "variables": {
+    "message": "Değişkenler:"
+  },
+  "templateHelp": {
+    "message": "Değişkenleri boş olan satır kaldırılır."
+  },
+  "defaultTemplate": {
+    "message": "Varsayılan şablon"
+  },
+  "hashtags": {
+    "message": "Hashtag'ler (metnin sonunda)"
+  },
+  "avoidRepeat": {
+    "message": "Aynı grupta bir kartı yeniden paylaşmadan önce bekle"
+  },
+  "daysUnit": {
+    "message": "gün"
+  },
+  "preview": {
+    "message": "Önizleme"
+  },
+  "otherCard": {
+    "message": "(başka kart)"
+  },
+  "secStyle": {
+    "message": "Kart özelleştirme"
+  },
+  "styleHelp": {
+    "message": "Sitedeki “Özelleştir” düğmesiyle aynı ayarlar. Paylaşılan görsel bu stille oluşturulur (“Kart görseli” biçimi)."
+  },
+  "font": {
+    "message": "Yazı tipi"
+  },
+  "fontAmiriBold": {
+    "message": "Amiri (kalın)"
+  },
+  "fontAmiriRegular": {
+    "message": "Amiri (normal)"
+  },
+  "fontModern": {
+    "message": "Modern (Plex)"
+  },
+  "textSize": {
+    "message": "Metin boyutu"
+  },
+  "color": {
+    "message": "Renk"
+  },
+  "colorDefault": {
+    "message": "varsayılan (#A34728)"
+  },
+  "background": {
+    "message": "Arka plan"
+  },
+  "bgCream": {
+    "message": "Krem"
+  },
+  "bgWhite": {
+    "message": "Beyaz"
+  },
+  "bgSand": {
+    "message": "Kum"
+  },
+  "bgNight": {
+    "message": "Gece"
+  },
+  "bgGreen": {
+    "message": "Yeşil"
+  },
+  "show": {
+    "message": "Göster"
+  },
+  "showTitle": {
+    "message": "başlık"
+  },
+  "showIntro": {
+    "message": "giriş"
+  },
+  "showRef": {
+    "message": "kaynak"
+  },
+  "showGrade": {
+    "message": "derece"
+  },
+  "showQuotes": {
+    "message": "tırnak işaretleri"
+  },
+  "showPattern": {
+    "message": "desen"
+  },
+  "showFrame": {
+    "message": "çerçeve"
+  },
+  "styleLink": {
+    "message": "Site ayarları bağlantısı"
+  },
+  "styleLinkPh": {
+    "message": "“Ayarlarımın bağlantısı”nı yapıştırın"
+  },
+  "apply": {
+    "message": "Uygula"
+  },
+  "styleReset": {
+    "message": "Varsayılan stil"
+  },
+  "viewOnSite": {
+    "message": "Sitede gör"
+  },
+  "testRender": {
+    "message": "Görsel oluşturmayı dene"
+  },
+  "cardPreview": {
+    "message": "Kart önizlemesi"
+  },
+  "secSafety": {
+    "message": "Güvenlik"
+  },
+  "dryRun": {
+    "message": "Deneme modu"
+  },
+  "dryRunHelp": {
+    "message": "Paylaşımı “Paylaş”a tıklamadan doldur (kontrol için sekme açık kalır)"
+  },
+  "foreground": {
+    "message": "Sekme ön planda"
+  },
+  "foregroundHelp": {
+    "message": "Grubu görünür bir sekmede aç (Facebook arka planda tepki vermiyorsa daha güvenilir)"
+  },
+  "autoPause": {
+    "message": "Şu kadar hatadan sonra otomatik duraklat:"
+  },
+  "errorsInRow": {
+    "message": "art arda hata"
+  },
+  "secHistory": {
+    "message": "Geçmiş"
+  },
+  "clearHistory": {
+    "message": "Temizle"
+  },
+  "colDate": {
+    "message": "Tarih"
+  },
+  "colCard": {
+    "message": "Kart"
+  },
+  "colResult": {
+    "message": "Sonuç"
+  },
+  "saved": {
+    "message": "Kaydedildi"
+  },
+  "testGroup": {
+    "message": "Dene"
+  },
+  "removeGroup": {
+    "message": "Kaldır"
+  },
+  "noGroups": {
+    "message": "Grup yok. Gruplarınızı içe aktarın veya bir grup adresi yapıştırın."
+  },
+  "groupsChecked": {
+    "message": "($p1$/$p2$ işaretli)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "confirmRemoveAll": {
+    "message": "Onayla: $p1$ grubu kaldır",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupsRemoved": {
+    "message": "Kaldırılan gruplar: $p1$. Paylaşım geçmişi korunur.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "testPosting": {
+    "message": "“$p1$” grubunda deneme paylaşımı…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dryRunFilled": {
+    "message": "Deneme dolduruldu: açık Facebook sekmesini kontrol edin."
+  },
+  "posted": {
+    "message": "Paylaşıldı."
+  },
+  "failedStep": {
+    "message": "Başarısız ($p1$): $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "badGroupUrl": {
+    "message": "Geçersiz grup adresi (beklenen: https://www.facebook.com/groups/…)."
+  },
+  "groupExists": {
+    "message": "Bu grup zaten listede."
+  },
+  "readingGroups": {
+    "message": "Facebook'taki gruplarınız okunuyor… (birkaç saniyeliğine bir sekme açılır)"
+  },
+  "groupsImported": {
+    "message": "$p1$ grup bulundu, $p2$ eklendi (işaretsiz: paylaşım yapılacakları işaretleyin).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "cardsCount": {
+    "message": "$p1$ kart ($p2$ görselli)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "catsLoadFailed": {
+    "message": "Kategoriler yüklenemedi."
+  },
+  "noCardsInCats": {
+    "message": "Bu kategorilerde kart yok."
+  },
+  "imageAttached": {
+    "message": "[ kart görseli ekli, özelleştirmenizle ]"
+  },
+  "styleApplied": {
+    "message": "Site ayarları uygulandı."
+  },
+  "invalidLink": {
+    "message": "Geçersiz bağlantı."
+  },
+  "renderingImage": {
+    "message": "Görsel oluşturuluyor… (bir saniyeliğine bir sekme açılır)"
+  },
+  "renderedInfo": {
+    "message": "Paylaşılacak görsel bu (1080 × 1080)."
+  },
+  "nothingYet": {
+    "message": "Henüz bir şey yok."
+  },
+  "errTabClosed": {
+    "message": "Facebook sekmesi kapatıldı."
+  },
+  "errPageNotLoading": {
+    "message": "Facebook sayfası yüklenmiyor."
+  },
+  "errSiteUnreachable": {
+    "message": "HadithShare sitesine ulaşılamıyor (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageNotFound": {
+    "message": "Görsel bulunamadı (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRender": {
+    "message": "Kart oluşturulamadı."
+  },
+  "errBusy": {
+    "message": "Zaten bir paylaşım sürüyor."
+  },
+  "errNoGroup": {
+    "message": "Uygun grup yok (birini etkinleştirin ya da günlük kotaya ulaşıldı)."
+  },
+  "errNoCard": {
+    "message": "Seçilen kategorilerde kart yok."
+  },
+  "errNoScriptReply": {
+    "message": "Betikten yanıt yok."
+  },
+  "pausedVerify": {
+    "message": "Facebook hesap doğrulaması istiyor."
+  },
+  "pausedErrors": {
+    "message": "Art arda $p1$ hata: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "notifPausedTitle": {
+    "message": "HadithShare duraklatıldı"
+  },
+  "errImportGroups": {
+    "message": "Grup listesi okunamadı. Facebook'ta oturum açık mı?"
+  },
+  "errFbNoReply": {
+    "message": "Facebook yanıt vermiyor."
+  },
+  "errChooseGroup": {
+    "message": "Ayarlarda en az bir grup seçin."
+  },
+  "errShareInvalid": {
+    "message": "Geçersiz paylaşım isteği."
+  },
+  "errUnknown": {
+    "message": "Bilinmeyen hata."
+  },
+  "errTextIncomplete": {
+    "message": "Paylaşım metni tam olarak girilemedi."
+  },
+  "errImageMissing": {
+    "message": "Görsel paylaşımda görünmüyor."
+  },
+  "errSession": {
+    "message": "Facebook oturum açmanızı veya hesabı doğrulamanızı istiyor."
+  },
+  "errComposer": {
+    "message": "Paylaşım kutusu bulunamadı (üye olmayabilirsiniz ya da paylaşımlar kapalı)."
+  },
+  "errDialog": {
+    "message": "Paylaşım penceresi açılmadı."
+  },
+  "errTextGone": {
+    "message": "Metin paylaşımdan kayboldu: hiçbir şey paylaşılmadı."
+  },
+  "errPublishButton": {
+    "message": "“Paylaş” düğmesi bulunamadı veya devre dışı."
+  },
+  "errNotSent": {
+    "message": "Facebook paylaşımı göndermedi: pencere metinle açık kaldı (1 dk)."
+  },
+  "errCardNotFound": {
+    "message": "Kart oluşturma sayfasında bulunamadı."
+  },
+  "errRenderDetail": {
+    "message": "Kart oluşturulamadı: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiLang": {
+    "message": "tr",
+    "description": "Code de langue (attribut lang)"
+  },
+  "uiDir": {
+    "message": "ltr",
+    "description": "Sens d'écriture : rtl ou ltr"
   }
 }

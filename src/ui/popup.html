@@ -23,24 +23,24 @@
 
   <div class="card row">
     <div class="grow">
-      <div class="muted small">Aujourd'hui</div>
+      <div class="muted small" data-i18n="today">Aujourd'hui</div>
       <div class="stat"><span id="today">0</span><span class="muted small"> / <span id="perDay">0</span></span></div>
     </div>
     <div class="grow">
-      <div class="muted small">Prochaine publication</div>
+      <div class="muted small" data-i18n="nextPost">Prochaine publication</div>
       <div id="next">–</div>
     </div>
   </div>
 
   <div class="row">
-    <button id="toggle" class="primary grow">Démarrer</button>
-    <button id="postNow" class="grow" title="Publie une carte tout de suite dans le prochain groupe">Publier maintenant</button>
+    <button id="toggle" class="primary grow" data-i18n="start">Démarrer</button>
+    <button id="postNow" class="grow" data-i18n-title="postNowTitle" data-i18n="postNow">Publier maintenant</button>
   </div>
   <div id="msg" class="small"></div>
 
   <div>
-    <div class="row"><h2 class="grow" style="margin:0">Dernières publications</h2><a href="#" id="options" class="small">Réglages</a></div>
-    <ul id="history"><li class="muted">Aucune pour l'instant.</li></ul>
+    <div class="row"><h2 class="grow" style="margin:0" data-i18n="recentPosts">Dernières publications</h2><a href="#" id="options" class="small" data-i18n="settingsLink">Réglages</a></div>
+    <ul id="history"><li class="muted" data-i18n="noneYet">Aucune pour l'instant.</li></ul>
   </div>
   <script type="module" src="popup.js"></script>
 </body>

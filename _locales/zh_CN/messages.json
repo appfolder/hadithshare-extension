@@ -12,5 +12,603 @@
   "extDescription": {
     "message": "按照您的计划，从您自己的账户将 HadithShare 圣训卡片发布到您选择的 Facebook 群组。",
     "description": "Résumé (132 caractères max)"
+  },
+  "statusPaused": {
+    "message": "已暂停（出错）"
+  },
+  "statusActive": {
+    "message": "运行中"
+  },
+  "statusStopped": {
+    "message": "已停止"
+  },
+  "pausedNotice": {
+    "message": "已自动暂停：$p1$。请检查您的 Facebook 账号，然后点击“开始”。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "today": {
+    "message": "今天"
+  },
+  "nextPost": {
+    "message": "下一次发布"
+  },
+  "runningNow": {
+    "message": "进行中…"
+  },
+  "start": {
+    "message": "开始"
+  },
+  "pause": {
+    "message": "暂停"
+  },
+  "postNow": {
+    "message": "立即发布"
+  },
+  "postNowTitle": {
+    "message": "立即在下一个群组发布一张卡片"
+  },
+  "recentPosts": {
+    "message": "最近发布"
+  },
+  "settingsLink": {
+    "message": "设置"
+  },
+  "noneYet": {
+    "message": "暂无。"
+  },
+  "postingNow": {
+    "message": "正在发布…（将打开一个 Facebook 标签页）"
+  },
+  "dryRunDone": {
+    "message": "试运行完成：请查看打开的标签页。"
+  },
+  "postedIn": {
+    "message": "已发布到“$p1$”。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noResponse": {
+    "message": "扩展没有响应。"
+  },
+  "pillDry": {
+    "message": "试运行"
+  },
+  "pillPosted": {
+    "message": "已发布"
+  },
+  "pillSkipped": {
+    "message": "失败 · 群组跳过 24 小时"
+  },
+  "pillSkippedTitle": {
+    "message": "该群组暂停 24 小时，扩展转到下一个群组"
+  },
+  "pillFailed": {
+    "message": "失败"
+  },
+  "viewPost": {
+    "message": "查看帖子"
+  },
+  "myGroupPosts": {
+    "message": "我在该群组的帖子"
+  },
+  "myGroupPostsTitle": {
+    "message": "在动态中未找到帖子（可能正在等待审核）"
+  },
+  "optionsTitle": {
+    "message": "HadithShare – 设置"
+  },
+  "optionsIntro": {
+    "message": "按计划在您的 Facebook 群组中发布卡片。设置会自动保存。"
+  },
+  "noticeWhatLabel": {
+    "message": "扩展的作用："
+  },
+  "noticeWhat": {
+    "message": "在设定的时间，它会在标签页中打开您的某个群组，用网站上的一张卡片填写发帖框，并以您的账号点击“发布”，就像您手动操作一样。它不会读取您的消息或联系人，除了 Facebook 之外不向任何地方发送内容（只读取 HadithShare 网站来获取卡片）。"
+  },
+  "noticeWarnLabel": {
+    "message": "注意："
+  },
+  "noticeWarn": {
+    "message": "Facebook 禁止自动发布，可能会限制发帖过多或在过多群组发帖的账号。请保持适度的频率，只在接受此类内容的群组发布，并先从试运行模式开始。"
+  },
+  "secSite": {
+    "message": "网站和语言"
+  },
+  "siteUrl": {
+    "message": "网站地址"
+  },
+  "reloadCards": {
+    "message": "重新加载卡片"
+  },
+  "postLang": {
+    "message": "发布语言"
+  },
+  "secGroups": {
+    "message": "群组"
+  },
+  "importGroups": {
+    "message": "导入我的 Facebook 群组"
+  },
+  "importGroupsTitle": {
+    "message": "打开 facebook.com/groups/joins 并读取您的群组列表"
+  },
+  "removeAll": {
+    "message": "全部移除"
+  },
+  "removeAllTitle": {
+    "message": "从列表中移除所有群组（点击两次确认）"
+  },
+  "groupNamePh": {
+    "message": "名称（可选）"
+  },
+  "add": {
+    "message": "添加"
+  },
+  "allGroupsTitle": {
+    "message": "全选或取消全选群组"
+  },
+  "colGroup": {
+    "message": "群组"
+  },
+  "colLastPost": {
+    "message": "最近发布"
+  },
+  "groupsHelp": {
+    "message": "勾选要发布的群组。“测试”会立即在该群组发布一张卡片（遵循试运行模式）。"
+  },
+  "secCats": {
+    "message": "卡片分类"
+  },
+  "allCats": {
+    "message": "全部"
+  },
+  "loading": {
+    "message": "加载中…"
+  },
+  "secSchedule": {
+    "message": "计划"
+  },
+  "days": {
+    "message": "日期"
+  },
+  "timeRange": {
+    "message": "时间段"
+  },
+  "timeFrom": {
+    "message": "从"
+  },
+  "timeTo": {
+    "message": "到"
+  },
+  "postsPerDay": {
+    "message": "每天发布数（总计）"
+  },
+  "max20": {
+    "message": "最多 20"
+  },
+  "perGroupPerDay": {
+    "message": "每个群组每天"
+  },
+  "minGap": {
+    "message": "两次发布的最短间隔"
+  },
+  "minutes": {
+    "message": "分钟"
+  },
+  "min10": {
+    "message": "（至少 10）"
+  },
+  "jitter": {
+    "message": "时间随机浮动"
+  },
+  "scheduleHelp": {
+    "message": "发布会分布在时间段内，并加入随机偏移，避免总在固定时间发布。"
+  },
+  "secContent": {
+    "message": "发布内容"
+  },
+  "format": {
+    "message": "格式"
+  },
+  "modeImage": {
+    "message": "卡片图片 + 文字"
+  },
+  "modeLink": {
+    "message": "文字 + 链接（Facebook 预览）"
+  },
+  "modeText": {
+    "message": "仅文字"
+  },
+  "template": {
+    "message": "文字模板"
+  },
+  "variables": {
+    "message": "变量："
+  },
+  "templateHelp": {
+    "message": "变量为空的行会被删除。"
+  },
+  "defaultTemplate": {
+    "message": "默认模板"
+  },
+  "hashtags": {
+    "message": "话题标签（文末）"
+  },
+  "avoidRepeat": {
+    "message": "同一群组中重复发布同一卡片的最短间隔"
+  },
+  "daysUnit": {
+    "message": "天"
+  },
+  "preview": {
+    "message": "预览"
+  },
+  "otherCard": {
+    "message": "（换一张）"
+  },
+  "secStyle": {
+    "message": "卡片样式"
+  },
+  "styleHelp": {
+    "message": "与网站“自定义”按钮相同的设置。发布的图片按此样式生成（“卡片图片”格式）。"
+  },
+  "font": {
+    "message": "字体"
+  },
+  "fontAmiriBold": {
+    "message": "Amiri（粗体）"
+  },
+  "fontAmiriRegular": {
+    "message": "Amiri（常规）"
+  },
+  "fontModern": {
+    "message": "现代（Plex）"
+  },
+  "textSize": {
+    "message": "文字大小"
+  },
+  "color": {
+    "message": "颜色"
+  },
+  "colorDefault": {
+    "message": "默认（#A34728）"
+  },
+  "background": {
+    "message": "背景"
+  },
+  "bgCream": {
+    "message": "米色"
+  },
+  "bgWhite": {
+    "message": "白色"
+  },
+  "bgSand": {
+    "message": "沙色"
+  },
+  "bgNight": {
+    "message": "夜色"
+  },
+  "bgGreen": {
+    "message": "绿色"
+  },
+  "show": {
+    "message": "显示"
+  },
+  "showTitle": {
+    "message": "标题"
+  },
+  "showIntro": {
+    "message": "引言"
+  },
+  "showRef": {
+    "message": "出处"
+  },
+  "showGrade": {
+    "message": "等级"
+  },
+  "showQuotes": {
+    "message": "引号"
+  },
+  "showPattern": {
+    "message": "花纹"
+  },
+  "showFrame": {
+    "message": "边框"
+  },
+  "styleLink": {
+    "message": "网站设置链接"
+  },
+  "styleLinkPh": {
+    "message": "粘贴“我的设置链接”"
+  },
+  "apply": {
+    "message": "应用"
+  },
+  "styleReset": {
+    "message": "默认样式"
+  },
+  "viewOnSite": {
+    "message": "在网站上查看"
+  },
+  "testRender": {
+    "message": "测试图片生成"
+  },
+  "cardPreview": {
+    "message": "卡片预览"
+  },
+  "secSafety": {
+    "message": "安全"
+  },
+  "dryRun": {
+    "message": "试运行模式"
+  },
+  "dryRunHelp": {
+    "message": "填写帖子但不点击“发布”（标签页保持打开以便检查）"
+  },
+  "foreground": {
+    "message": "前台标签页"
+  },
+  "foregroundHelp": {
+    "message": "在可见的标签页中打开群组（如果 Facebook 在后台没有反应，这样更可靠）"
+  },
+  "autoPause": {
+    "message": "自动暂停：连续"
+  },
+  "errorsInRow": {
+    "message": "次出错后"
+  },
+  "secHistory": {
+    "message": "历史记录"
+  },
+  "clearHistory": {
+    "message": "清空"
+  },
+  "colDate": {
+    "message": "日期"
+  },
+  "colCard": {
+    "message": "卡片"
+  },
+  "colResult": {
+    "message": "结果"
+  },
+  "saved": {
+    "message": "已保存"
+  },
+  "testGroup": {
+    "message": "测试"
+  },
+  "removeGroup": {
+    "message": "移除"
+  },
+  "noGroups": {
+    "message": "没有群组。请导入您的群组或粘贴群组地址。"
+  },
+  "groupsChecked": {
+    "message": "（已勾选 $p1$/$p2$）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "confirmRemoveAll": {
+    "message": "确认：移除 $p1$ 个群组",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupsRemoved": {
+    "message": "已移除 $p1$ 个群组。发布历史仍保留。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "testPosting": {
+    "message": "正在“$p1$”中测试发布…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dryRunFilled": {
+    "message": "试运行已填写：请查看打开的 Facebook 标签页。"
+  },
+  "posted": {
+    "message": "已发布。"
+  },
+  "failedStep": {
+    "message": "失败（$p1$）：$p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "badGroupUrl": {
+    "message": "群组地址无效（应为：https://www.facebook.com/groups/…）。"
+  },
+  "groupExists": {
+    "message": "该群组已在列表中。"
+  },
+  "readingGroups": {
+    "message": "正在读取您在 Facebook 的群组…（将打开一个标签页几秒钟）"
+  },
+  "groupsImported": {
+    "message": "找到 $p1$ 个群组，添加了 $p2$ 个（未勾选：请勾选要发布的群组）。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "cardsCount": {
+    "message": "$p1$ 张卡片（$p2$ 张有图片）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "catsLoadFailed": {
+    "message": "无法加载分类。"
+  },
+  "noCardsInCats": {
+    "message": "这些分类中没有卡片。"
+  },
+  "imageAttached": {
+    "message": "[ 附带卡片图片，使用您的样式 ]"
+  },
+  "styleApplied": {
+    "message": "已应用网站设置。"
+  },
+  "invalidLink": {
+    "message": "链接无效。"
+  },
+  "renderingImage": {
+    "message": "正在生成图片…（将打开一个标签页一秒钟）"
+  },
+  "renderedInfo": {
+    "message": "这是将要发布的图片（1080 × 1080）。"
+  },
+  "nothingYet": {
+    "message": "暂无记录。"
+  },
+  "errTabClosed": {
+    "message": "Facebook 标签页已关闭。"
+  },
+  "errPageNotLoading": {
+    "message": "Facebook 页面无法加载。"
+  },
+  "errSiteUnreachable": {
+    "message": "无法访问 HadithShare 网站（HTTP $p1$）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageNotFound": {
+    "message": "未找到图片（HTTP $p1$）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRender": {
+    "message": "无法生成卡片。"
+  },
+  "errBusy": {
+    "message": "已有发布正在进行。"
+  },
+  "errNoGroup": {
+    "message": "没有可用的群组（请启用一个，或已达到每日上限）。"
+  },
+  "errNoCard": {
+    "message": "所选分类中没有卡片。"
+  },
+  "errNoScriptReply": {
+    "message": "脚本没有响应。"
+  },
+  "pausedVerify": {
+    "message": "Facebook 要求验证账号。"
+  },
+  "pausedErrors": {
+    "message": "连续 $p1$ 次出错：$p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "notifPausedTitle": {
+    "message": "HadithShare 已暂停"
+  },
+  "errImportGroups": {
+    "message": "无法读取群组列表。您是否已登录 Facebook？"
+  },
+  "errFbNoReply": {
+    "message": "Facebook 没有响应。"
+  },
+  "errChooseGroup": {
+    "message": "请在设置中至少选择一个群组。"
+  },
+  "errShareInvalid": {
+    "message": "分享请求无效。"
+  },
+  "errUnknown": {
+    "message": "未知错误。"
+  },
+  "errTextIncomplete": {
+    "message": "无法完整输入帖子文字。"
+  },
+  "errImageMissing": {
+    "message": "图片没有出现在帖子中。"
+  },
+  "errSession": {
+    "message": "Facebook 要求登录或验证账号。"
+  },
+  "errComposer": {
+    "message": "未找到发帖框（您可能不是成员，或该群组已关闭发帖）。"
+  },
+  "errDialog": {
+    "message": "发帖窗口没有打开。"
+  },
+  "errTextGone": {
+    "message": "文字从帖子中消失：未发布任何内容。"
+  },
+  "errPublishButton": {
+    "message": "未找到“发布”按钮或按钮不可用。"
+  },
+  "errNotSent": {
+    "message": "Facebook 未发送帖子：窗口仍带着文字保持打开（1 分钟）。"
+  },
+  "errCardNotFound": {
+    "message": "在生成页面上未找到卡片。"
+  },
+  "errRenderDetail": {
+    "message": "无法生成卡片：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiLang": {
+    "message": "zh-CN",
+    "description": "Code de langue (attribut lang)"
+  },
+  "uiDir": {
+    "message": "ltr",
+    "description": "Sens d'écriture : rtl ou ltr"
   }
 }

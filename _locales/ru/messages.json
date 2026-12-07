@@ -12,5 +12,603 @@
   "extDescription": {
     "message": "Публикует карточки хадисов HadithShare в выбранных вами группах Facebook, с вашего аккаунта, по вашему расписанию.",
     "description": "Résumé (132 caractères max)"
+  },
+  "statusPaused": {
+    "message": "на паузе (ошибка)"
+  },
+  "statusActive": {
+    "message": "работает"
+  },
+  "statusStopped": {
+    "message": "остановлено"
+  },
+  "pausedNotice": {
+    "message": "Автоматическая пауза: $p1$. Проверьте свой аккаунт Facebook и нажмите «Запустить».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "today": {
+    "message": "Сегодня"
+  },
+  "nextPost": {
+    "message": "Следующая публикация"
+  },
+  "runningNow": {
+    "message": "выполняется…"
+  },
+  "start": {
+    "message": "Запустить"
+  },
+  "pause": {
+    "message": "Пауза"
+  },
+  "postNow": {
+    "message": "Опубликовать сейчас"
+  },
+  "postNowTitle": {
+    "message": "Сразу публикует карточку в следующей группе"
+  },
+  "recentPosts": {
+    "message": "Последние публикации"
+  },
+  "settingsLink": {
+    "message": "Настройки"
+  },
+  "noneYet": {
+    "message": "Пока нет."
+  },
+  "postingNow": {
+    "message": "Публикация… (откроется вкладка Facebook)"
+  },
+  "dryRunDone": {
+    "message": "Проверка завершена: посмотрите открытую вкладку."
+  },
+  "postedIn": {
+    "message": "Опубликовано в «$p1$».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noResponse": {
+    "message": "Расширение не отвечает."
+  },
+  "pillDry": {
+    "message": "проверка"
+  },
+  "pillPosted": {
+    "message": "опубликовано"
+  },
+  "pillSkipped": {
+    "message": "ошибка · группа пропущена на 24 ч"
+  },
+  "pillSkippedTitle": {
+    "message": "Группа отложена на 24 ч, расширение переходит к следующей"
+  },
+  "pillFailed": {
+    "message": "ошибка"
+  },
+  "viewPost": {
+    "message": "открыть публикацию"
+  },
+  "myGroupPosts": {
+    "message": "мои публикации в группе"
+  },
+  "myGroupPostsTitle": {
+    "message": "Публикация не найдена в ленте (возможно, ждёт одобрения)"
+  },
+  "optionsTitle": {
+    "message": "HadithShare – Настройки"
+  },
+  "optionsIntro": {
+    "message": "Публикация карточек в ваших группах Facebook по расписанию. Настройки сохраняются автоматически."
+  },
+  "noticeWhatLabel": {
+    "message": "Что делает расширение:"
+  },
+  "noticeWhat": {
+    "message": "в назначенное время оно открывает одну из ваших групп во вкладке, заполняет поле публикации карточкой с сайта и нажимает «Опубликовать» от вашего имени, как вы сделали бы это вручную. Оно не читает ваши сообщения и контакты и ничего не отправляет никуда, кроме Facebook (сайт HadithShare читается только для получения карточек)."
+  },
+  "noticeWarnLabel": {
+    "message": "Внимание:"
+  },
+  "noticeWarn": {
+    "message": "Facebook запрещает автоматические публикации и может ограничить аккаунт, который публикует слишком много или в слишком многих группах. Соблюдайте умеренный темп, публикуйте только в группах, где такой контент приветствуется, и начните с режима проверки."
+  },
+  "secSite": {
+    "message": "Сайт и язык"
+  },
+  "siteUrl": {
+    "message": "Адрес сайта"
+  },
+  "reloadCards": {
+    "message": "Обновить карточки"
+  },
+  "postLang": {
+    "message": "Язык публикаций"
+  },
+  "secGroups": {
+    "message": "Группы"
+  },
+  "importGroups": {
+    "message": "Импортировать мои группы Facebook"
+  },
+  "importGroupsTitle": {
+    "message": "Открывает facebook.com/groups/joins и читает список ваших групп"
+  },
+  "removeAll": {
+    "message": "Удалить все"
+  },
+  "removeAllTitle": {
+    "message": "Удаляет все группы из списка (нажмите дважды для подтверждения)"
+  },
+  "groupNamePh": {
+    "message": "Название (необязательно)"
+  },
+  "add": {
+    "message": "Добавить"
+  },
+  "allGroupsTitle": {
+    "message": "Отметить или снять отметку со всех групп"
+  },
+  "colGroup": {
+    "message": "Группа"
+  },
+  "colLastPost": {
+    "message": "Последняя публикация"
+  },
+  "groupsHelp": {
+    "message": "Отметьте группы для публикации. «Проверить» сразу публикует карточку в этой группе (с учётом режима проверки)."
+  },
+  "secCats": {
+    "message": "Категории карточек"
+  },
+  "allCats": {
+    "message": "Все"
+  },
+  "loading": {
+    "message": "Загрузка…"
+  },
+  "secSchedule": {
+    "message": "Расписание"
+  },
+  "days": {
+    "message": "Дни"
+  },
+  "timeRange": {
+    "message": "Время"
+  },
+  "timeFrom": {
+    "message": "с"
+  },
+  "timeTo": {
+    "message": "до"
+  },
+  "postsPerDay": {
+    "message": "Публикаций в день (всего)"
+  },
+  "max20": {
+    "message": "не более 20"
+  },
+  "perGroupPerDay": {
+    "message": "На группу в день"
+  },
+  "minGap": {
+    "message": "Минимальный интервал между публикациями"
+  },
+  "minutes": {
+    "message": "минут"
+  },
+  "min10": {
+    "message": "(не менее 10)"
+  },
+  "jitter": {
+    "message": "Случайное отклонение времени"
+  },
+  "scheduleHelp": {
+    "message": "Публикации распределяются по временному окну со случайным сдвигом, чтобы не выходить в одно и то же время."
+  },
+  "secContent": {
+    "message": "Содержание публикации"
+  },
+  "format": {
+    "message": "Формат"
+  },
+  "modeImage": {
+    "message": "Изображение карточки + текст"
+  },
+  "modeLink": {
+    "message": "Текст + ссылка (превью Facebook)"
+  },
+  "modeText": {
+    "message": "Только текст"
+  },
+  "template": {
+    "message": "Шаблон текста"
+  },
+  "variables": {
+    "message": "Переменные:"
+  },
+  "templateHelp": {
+    "message": "Строка с пустыми переменными удаляется."
+  },
+  "defaultTemplate": {
+    "message": "Шаблон по умолчанию"
+  },
+  "hashtags": {
+    "message": "Хештеги (в конце текста)"
+  },
+  "avoidRepeat": {
+    "message": "Не публиковать карточку повторно в той же группе раньше чем через"
+  },
+  "daysUnit": {
+    "message": "дней"
+  },
+  "preview": {
+    "message": "Предпросмотр"
+  },
+  "otherCard": {
+    "message": "(другая карточка)"
+  },
+  "secStyle": {
+    "message": "Оформление карточек"
+  },
+  "styleHelp": {
+    "message": "Те же настройки, что у кнопки «Настроить» на сайте. Публикуемое изображение создаётся в этом стиле (формат «Изображение карточки»)."
+  },
+  "font": {
+    "message": "Шрифт"
+  },
+  "fontAmiriBold": {
+    "message": "Amiri (жирный)"
+  },
+  "fontAmiriRegular": {
+    "message": "Amiri (обычный)"
+  },
+  "fontModern": {
+    "message": "Современный (Plex)"
+  },
+  "textSize": {
+    "message": "Размер текста"
+  },
+  "color": {
+    "message": "Цвет"
+  },
+  "colorDefault": {
+    "message": "по умолчанию (#A34728)"
+  },
+  "background": {
+    "message": "Фон"
+  },
+  "bgCream": {
+    "message": "Кремовый"
+  },
+  "bgWhite": {
+    "message": "Белый"
+  },
+  "bgSand": {
+    "message": "Песочный"
+  },
+  "bgNight": {
+    "message": "Ночной"
+  },
+  "bgGreen": {
+    "message": "Зелёный"
+  },
+  "show": {
+    "message": "Показывать"
+  },
+  "showTitle": {
+    "message": "заголовок"
+  },
+  "showIntro": {
+    "message": "вступление"
+  },
+  "showRef": {
+    "message": "источник"
+  },
+  "showGrade": {
+    "message": "степень"
+  },
+  "showQuotes": {
+    "message": "кавычки"
+  },
+  "showPattern": {
+    "message": "узор"
+  },
+  "showFrame": {
+    "message": "рамку"
+  },
+  "styleLink": {
+    "message": "Ссылка на настройки сайта"
+  },
+  "styleLinkPh": {
+    "message": "Вставьте «Ссылку на мои настройки»"
+  },
+  "apply": {
+    "message": "Применить"
+  },
+  "styleReset": {
+    "message": "Стиль по умолчанию"
+  },
+  "viewOnSite": {
+    "message": "Открыть на сайте"
+  },
+  "testRender": {
+    "message": "Проверить создание изображения"
+  },
+  "cardPreview": {
+    "message": "Предпросмотр карточки"
+  },
+  "secSafety": {
+    "message": "Безопасность"
+  },
+  "dryRun": {
+    "message": "Режим проверки"
+  },
+  "dryRunHelp": {
+    "message": "Заполнить публикацию, не нажимая «Опубликовать» (вкладка остаётся открытой для проверки)"
+  },
+  "foreground": {
+    "message": "Вкладка на переднем плане"
+  },
+  "foregroundHelp": {
+    "message": "Открывать группу в видимой вкладке (надёжнее, если Facebook не реагирует в фоне)"
+  },
+  "autoPause": {
+    "message": "Автопауза после"
+  },
+  "errorsInRow": {
+    "message": "ошибок подряд"
+  },
+  "secHistory": {
+    "message": "История"
+  },
+  "clearHistory": {
+    "message": "Очистить"
+  },
+  "colDate": {
+    "message": "Дата"
+  },
+  "colCard": {
+    "message": "Карточка"
+  },
+  "colResult": {
+    "message": "Результат"
+  },
+  "saved": {
+    "message": "Сохранено"
+  },
+  "testGroup": {
+    "message": "Проверить"
+  },
+  "removeGroup": {
+    "message": "Удалить"
+  },
+  "noGroups": {
+    "message": "Групп нет. Импортируйте свои группы или вставьте адрес группы."
+  },
+  "groupsChecked": {
+    "message": "(отмечено $p1$/$p2$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "confirmRemoveAll": {
+    "message": "Подтвердить: удалить группы ($p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupsRemoved": {
+    "message": "Удалено групп: $p1$. История публикаций сохранена.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "testPosting": {
+    "message": "Пробная публикация в «$p1$»…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dryRunFilled": {
+    "message": "Проверка заполнена: посмотрите открытую вкладку Facebook."
+  },
+  "posted": {
+    "message": "Опубликовано."
+  },
+  "failedStep": {
+    "message": "Ошибка ($p1$): $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "badGroupUrl": {
+    "message": "Неверный адрес группы (ожидается: https://www.facebook.com/groups/…)."
+  },
+  "groupExists": {
+    "message": "Эта группа уже в списке."
+  },
+  "readingGroups": {
+    "message": "Чтение ваших групп на Facebook… (вкладка откроется на несколько секунд)"
+  },
+  "groupsImported": {
+    "message": "Найдено групп: $p1$, добавлено: $p2$ (без отметки: отметьте те, где публиковать).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "cardsCount": {
+    "message": "Карточек: $p1$ (с изображением: $p2$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "catsLoadFailed": {
+    "message": "Не удалось загрузить категории."
+  },
+  "noCardsInCats": {
+    "message": "В этих категориях нет карточек."
+  },
+  "imageAttached": {
+    "message": "[ изображение карточки прикреплено, с вашим оформлением ]"
+  },
+  "styleApplied": {
+    "message": "Настройки сайта применены."
+  },
+  "invalidLink": {
+    "message": "Неверная ссылка."
+  },
+  "renderingImage": {
+    "message": "Создание изображения… (вкладка откроется на секунду)"
+  },
+  "renderedInfo": {
+    "message": "Вот изображение, которое будет опубликовано (1080 × 1080)."
+  },
+  "nothingYet": {
+    "message": "Пока ничего."
+  },
+  "errTabClosed": {
+    "message": "Вкладка Facebook была закрыта."
+  },
+  "errPageNotLoading": {
+    "message": "Страница Facebook не загружается."
+  },
+  "errSiteUnreachable": {
+    "message": "Сайт HadithShare недоступен (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageNotFound": {
+    "message": "Изображение не найдено (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRender": {
+    "message": "Не удалось создать карточку."
+  },
+  "errBusy": {
+    "message": "Публикация уже выполняется."
+  },
+  "errNoGroup": {
+    "message": "Нет доступной группы (включите хотя бы одну, или дневной лимит исчерпан)."
+  },
+  "errNoCard": {
+    "message": "В выбранных категориях нет карточек."
+  },
+  "errNoScriptReply": {
+    "message": "Скрипт не отвечает."
+  },
+  "pausedVerify": {
+    "message": "Facebook требует подтвердить аккаунт."
+  },
+  "pausedErrors": {
+    "message": "Ошибок подряд: $p1$. $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "notifPausedTitle": {
+    "message": "HadithShare на паузе"
+  },
+  "errImportGroups": {
+    "message": "Не удалось прочитать список групп. Вы вошли в Facebook?"
+  },
+  "errFbNoReply": {
+    "message": "Facebook не отвечает."
+  },
+  "errChooseGroup": {
+    "message": "Выберите хотя бы одну группу в настройках."
+  },
+  "errShareInvalid": {
+    "message": "Неверный запрос на публикацию."
+  },
+  "errUnknown": {
+    "message": "Неизвестная ошибка."
+  },
+  "errTextIncomplete": {
+    "message": "Не удалось полностью ввести текст публикации."
+  },
+  "errImageMissing": {
+    "message": "Изображение не появилось в публикации."
+  },
+  "errSession": {
+    "message": "Facebook требует войти или подтвердить аккаунт."
+  },
+  "errComposer": {
+    "message": "Поле публикации не найдено (возможно, вы не участник группы или публикации закрыты)."
+  },
+  "errDialog": {
+    "message": "Окно публикации не открылось."
+  },
+  "errTextGone": {
+    "message": "Текст исчез из публикации: ничего не опубликовано."
+  },
+  "errPublishButton": {
+    "message": "Кнопка «Опубликовать» не найдена или неактивна."
+  },
+  "errNotSent": {
+    "message": "Facebook не отправил публикацию: окно осталось открытым с текстом (1 мин)."
+  },
+  "errCardNotFound": {
+    "message": "Карточка не найдена на странице создания."
+  },
+  "errRenderDetail": {
+    "message": "Не удалось создать карточку: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiLang": {
+    "message": "ru",
+    "description": "Code de langue (attribut lang)"
+  },
+  "uiDir": {
+    "message": "ltr",
+    "description": "Sens d'écriture : rtl ou ltr"
   }
 }

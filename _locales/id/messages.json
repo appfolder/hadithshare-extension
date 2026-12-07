@@ -12,5 +12,603 @@
   "extDescription": {
     "message": "Memposting kartu hadis HadithShare ke grup Facebook pilihan Anda, dari akun Anda sendiri, sesuai jadwal Anda.",
     "description": "Résumé (132 caractères max)"
+  },
+  "statusPaused": {
+    "message": "dijeda (galat)"
+  },
+  "statusActive": {
+    "message": "aktif"
+  },
+  "statusStopped": {
+    "message": "berhenti"
+  },
+  "pausedNotice": {
+    "message": "Dijeda otomatis: $p1$. Periksa akun Facebook Anda, lalu klik “Mulai”.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "today": {
+    "message": "Hari ini"
+  },
+  "nextPost": {
+    "message": "Postingan berikutnya"
+  },
+  "runningNow": {
+    "message": "sedang berjalan…"
+  },
+  "start": {
+    "message": "Mulai"
+  },
+  "pause": {
+    "message": "Jeda"
+  },
+  "postNow": {
+    "message": "Posting sekarang"
+  },
+  "postNowTitle": {
+    "message": "Memposting kartu sekarang juga di grup berikutnya"
+  },
+  "recentPosts": {
+    "message": "Postingan terakhir"
+  },
+  "settingsLink": {
+    "message": "Pengaturan"
+  },
+  "noneYet": {
+    "message": "Belum ada."
+  },
+  "postingNow": {
+    "message": "Sedang memposting… (tab Facebook akan terbuka)"
+  },
+  "dryRunDone": {
+    "message": "Uji coba selesai: periksa tab yang terbuka."
+  },
+  "postedIn": {
+    "message": "Diposting di “$p1$”.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noResponse": {
+    "message": "Tidak ada respons dari ekstensi."
+  },
+  "pillDry": {
+    "message": "uji coba"
+  },
+  "pillPosted": {
+    "message": "terposting"
+  },
+  "pillSkipped": {
+    "message": "gagal · grup dilewati 24 jam"
+  },
+  "pillSkippedTitle": {
+    "message": "Grup disisihkan 24 jam, ekstensi beralih ke grup berikutnya"
+  },
+  "pillFailed": {
+    "message": "gagal"
+  },
+  "viewPost": {
+    "message": "lihat postingan"
+  },
+  "myGroupPosts": {
+    "message": "postingan saya di grup"
+  },
+  "myGroupPostsTitle": {
+    "message": "Postingan tidak ditemukan di beranda (mungkin menunggu persetujuan)"
+  },
+  "optionsTitle": {
+    "message": "HadithShare – Pengaturan"
+  },
+  "optionsIntro": {
+    "message": "Posting kartu terjadwal di grup Facebook Anda. Pengaturan disimpan otomatis."
+  },
+  "noticeWhatLabel": {
+    "message": "Yang dilakukan ekstensi:"
+  },
+  "noticeWhat": {
+    "message": "pada jam yang dijadwalkan, ekstensi membuka salah satu grup Anda di tab, mengisi kotak postingan dengan kartu dari situs dan mengklik “Posting”, dari akun Anda, seperti yang Anda lakukan secara manual. Ekstensi tidak membaca pesan atau kontak Anda, dan tidak mengirim apa pun selain ke Facebook (situs HadithShare hanya dibaca untuk mengambil kartu)."
+  },
+  "noticeWarnLabel": {
+    "message": "Perhatian:"
+  },
+  "noticeWarn": {
+    "message": "Facebook melarang posting otomatis dan dapat membatasi akun yang terlalu sering memposting atau di terlalu banyak grup. Jaga ritme yang wajar, posting hanya di grup yang menerima konten ini, dan mulailah dengan mode uji coba."
+  },
+  "secSite": {
+    "message": "Situs dan bahasa"
+  },
+  "siteUrl": {
+    "message": "Alamat situs"
+  },
+  "reloadCards": {
+    "message": "Muat ulang kartu"
+  },
+  "postLang": {
+    "message": "Bahasa postingan"
+  },
+  "secGroups": {
+    "message": "Grup"
+  },
+  "importGroups": {
+    "message": "Impor grup Facebook saya"
+  },
+  "importGroupsTitle": {
+    "message": "Membuka facebook.com/groups/joins dan membaca daftar grup Anda"
+  },
+  "removeAll": {
+    "message": "Hapus semua"
+  },
+  "removeAllTitle": {
+    "message": "Menghapus semua grup dari daftar (klik dua kali untuk konfirmasi)"
+  },
+  "groupNamePh": {
+    "message": "Nama (opsional)"
+  },
+  "add": {
+    "message": "Tambah"
+  },
+  "allGroupsTitle": {
+    "message": "Centang atau hapus centang semua grup"
+  },
+  "colGroup": {
+    "message": "Grup"
+  },
+  "colLastPost": {
+    "message": "Postingan terakhir"
+  },
+  "groupsHelp": {
+    "message": "Centang grup tempat memposting. “Uji” memposting kartu sekarang juga di grup itu (mengikuti mode uji coba)."
+  },
+  "secCats": {
+    "message": "Kategori kartu"
+  },
+  "allCats": {
+    "message": "Semua"
+  },
+  "loading": {
+    "message": "Memuat…"
+  },
+  "secSchedule": {
+    "message": "Jadwal"
+  },
+  "days": {
+    "message": "Hari"
+  },
+  "timeRange": {
+    "message": "Rentang waktu"
+  },
+  "timeFrom": {
+    "message": "dari"
+  },
+  "timeTo": {
+    "message": "sampai"
+  },
+  "postsPerDay": {
+    "message": "Postingan per hari (total)"
+  },
+  "max20": {
+    "message": "maksimal 20"
+  },
+  "perGroupPerDay": {
+    "message": "Per grup per hari"
+  },
+  "minGap": {
+    "message": "Jeda minimum antara dua postingan"
+  },
+  "minutes": {
+    "message": "menit"
+  },
+  "min10": {
+    "message": "(minimal 10)"
+  },
+  "jitter": {
+    "message": "Variasi waktu acak"
+  },
+  "scheduleHelp": {
+    "message": "Postingan disebar dalam rentang waktu, dengan pergeseran acak agar tidak jatuh di jam yang tetap."
+  },
+  "secContent": {
+    "message": "Isi postingan"
+  },
+  "format": {
+    "message": "Format"
+  },
+  "modeImage": {
+    "message": "Gambar kartu + teks"
+  },
+  "modeLink": {
+    "message": "Teks + tautan (pratinjau Facebook)"
+  },
+  "modeText": {
+    "message": "Teks saja"
+  },
+  "template": {
+    "message": "Templat teks"
+  },
+  "variables": {
+    "message": "Variabel:"
+  },
+  "templateHelp": {
+    "message": "Baris yang variabelnya kosong akan dihapus."
+  },
+  "defaultTemplate": {
+    "message": "Templat bawaan"
+  },
+  "hashtags": {
+    "message": "Tagar (di akhir teks)"
+  },
+  "avoidRepeat": {
+    "message": "Jangan posting ulang kartu di grup yang sama sebelum"
+  },
+  "daysUnit": {
+    "message": "hari"
+  },
+  "preview": {
+    "message": "Pratinjau"
+  },
+  "otherCard": {
+    "message": "(kartu lain)"
+  },
+  "secStyle": {
+    "message": "Kustomisasi kartu"
+  },
+  "styleHelp": {
+    "message": "Pengaturan yang sama dengan tombol “Kustomisasi” di situs. Gambar yang diposting dibuat dengan gaya ini (format “Gambar kartu”)."
+  },
+  "font": {
+    "message": "Fon"
+  },
+  "fontAmiriBold": {
+    "message": "Amiri (tebal)"
+  },
+  "fontAmiriRegular": {
+    "message": "Amiri (normal)"
+  },
+  "fontModern": {
+    "message": "Modern (Plex)"
+  },
+  "textSize": {
+    "message": "Ukuran teks"
+  },
+  "color": {
+    "message": "Warna"
+  },
+  "colorDefault": {
+    "message": "bawaan (#A34728)"
+  },
+  "background": {
+    "message": "Latar"
+  },
+  "bgCream": {
+    "message": "Krem"
+  },
+  "bgWhite": {
+    "message": "Putih"
+  },
+  "bgSand": {
+    "message": "Pasir"
+  },
+  "bgNight": {
+    "message": "Malam"
+  },
+  "bgGreen": {
+    "message": "Hijau"
+  },
+  "show": {
+    "message": "Tampilkan"
+  },
+  "showTitle": {
+    "message": "judul"
+  },
+  "showIntro": {
+    "message": "pengantar"
+  },
+  "showRef": {
+    "message": "rujukan"
+  },
+  "showGrade": {
+    "message": "derajat"
+  },
+  "showQuotes": {
+    "message": "tanda kutip"
+  },
+  "showPattern": {
+    "message": "motif"
+  },
+  "showFrame": {
+    "message": "bingkai"
+  },
+  "styleLink": {
+    "message": "Tautan pengaturan situs"
+  },
+  "styleLinkPh": {
+    "message": "Tempel “Tautan pengaturan saya”"
+  },
+  "apply": {
+    "message": "Terapkan"
+  },
+  "styleReset": {
+    "message": "Gaya bawaan"
+  },
+  "viewOnSite": {
+    "message": "Lihat di situs"
+  },
+  "testRender": {
+    "message": "Uji pembuatan gambar"
+  },
+  "cardPreview": {
+    "message": "Pratinjau kartu"
+  },
+  "secSafety": {
+    "message": "Keamanan"
+  },
+  "dryRun": {
+    "message": "Mode uji coba"
+  },
+  "dryRunHelp": {
+    "message": "Isi postingan tanpa mengklik “Posting” (tab tetap terbuka untuk diperiksa)"
+  },
+  "foreground": {
+    "message": "Tab di latar depan"
+  },
+  "foregroundHelp": {
+    "message": "Buka grup di tab yang terlihat (lebih andal jika Facebook tidak merespons di latar belakang)"
+  },
+  "autoPause": {
+    "message": "Jeda otomatis setelah"
+  },
+  "errorsInRow": {
+    "message": "galat berturut-turut"
+  },
+  "secHistory": {
+    "message": "Riwayat"
+  },
+  "clearHistory": {
+    "message": "Kosongkan"
+  },
+  "colDate": {
+    "message": "Tanggal"
+  },
+  "colCard": {
+    "message": "Kartu"
+  },
+  "colResult": {
+    "message": "Hasil"
+  },
+  "saved": {
+    "message": "Tersimpan"
+  },
+  "testGroup": {
+    "message": "Uji"
+  },
+  "removeGroup": {
+    "message": "Hapus"
+  },
+  "noGroups": {
+    "message": "Tidak ada grup. Impor grup Anda atau tempel alamat grup."
+  },
+  "groupsChecked": {
+    "message": "($p1$/$p2$ dicentang)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "confirmRemoveAll": {
+    "message": "Konfirmasi: hapus $p1$ grup",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupsRemoved": {
+    "message": "Grup dihapus: $p1$. Riwayat postingan tetap disimpan.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "testPosting": {
+    "message": "Postingan uji di “$p1$”…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dryRunFilled": {
+    "message": "Uji coba terisi: periksa tab Facebook yang terbuka."
+  },
+  "posted": {
+    "message": "Terposting."
+  },
+  "failedStep": {
+    "message": "Gagal ($p1$): $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "badGroupUrl": {
+    "message": "Alamat grup tidak valid (yang diharapkan: https://www.facebook.com/groups/…)."
+  },
+  "groupExists": {
+    "message": "Grup ini sudah ada di daftar."
+  },
+  "readingGroups": {
+    "message": "Membaca grup Anda di Facebook… (tab terbuka beberapa detik)"
+  },
+  "groupsImported": {
+    "message": "$p1$ grup ditemukan, $p2$ ditambahkan (tidak dicentang: centang yang ingin diposting).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "cardsCount": {
+    "message": "$p1$ kartu ($p2$ bergambar)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "catsLoadFailed": {
+    "message": "Kategori tidak dapat dimuat."
+  },
+  "noCardsInCats": {
+    "message": "Tidak ada kartu di kategori ini."
+  },
+  "imageAttached": {
+    "message": "[ gambar kartu terlampir, dengan kustomisasi Anda ]"
+  },
+  "styleApplied": {
+    "message": "Pengaturan situs diterapkan."
+  },
+  "invalidLink": {
+    "message": "Tautan tidak valid."
+  },
+  "renderingImage": {
+    "message": "Membuat gambar… (tab terbuka sedetik)"
+  },
+  "renderedInfo": {
+    "message": "Inilah gambar yang akan diposting (1080 × 1080)."
+  },
+  "nothingYet": {
+    "message": "Belum ada apa-apa."
+  },
+  "errTabClosed": {
+    "message": "Tab Facebook ditutup."
+  },
+  "errPageNotLoading": {
+    "message": "Halaman Facebook tidak termuat."
+  },
+  "errSiteUnreachable": {
+    "message": "Situs HadithShare tidak dapat dijangkau (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageNotFound": {
+    "message": "Gambar tidak ditemukan (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRender": {
+    "message": "Kartu tidak dapat dibuat."
+  },
+  "errBusy": {
+    "message": "Sudah ada postingan yang berjalan."
+  },
+  "errNoGroup": {
+    "message": "Tidak ada grup tersedia (aktifkan satu, atau kuota harian tercapai)."
+  },
+  "errNoCard": {
+    "message": "Tidak ada kartu di kategori yang dipilih."
+  },
+  "errNoScriptReply": {
+    "message": "Tidak ada respons dari skrip."
+  },
+  "pausedVerify": {
+    "message": "Facebook meminta verifikasi akun."
+  },
+  "pausedErrors": {
+    "message": "$p1$ galat berturut-turut: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "notifPausedTitle": {
+    "message": "HadithShare dijeda"
+  },
+  "errImportGroups": {
+    "message": "Daftar grup tidak dapat dibaca. Apakah Anda sudah masuk ke Facebook?"
+  },
+  "errFbNoReply": {
+    "message": "Facebook tidak merespons."
+  },
+  "errChooseGroup": {
+    "message": "Pilih setidaknya satu grup di pengaturan."
+  },
+  "errShareInvalid": {
+    "message": "Permintaan berbagi tidak valid."
+  },
+  "errUnknown": {
+    "message": "Galat tidak dikenal."
+  },
+  "errTextIncomplete": {
+    "message": "Teks postingan tidak dapat dimasukkan seluruhnya."
+  },
+  "errImageMissing": {
+    "message": "Gambar tidak muncul di postingan."
+  },
+  "errSession": {
+    "message": "Facebook meminta Anda masuk atau memverifikasi akun."
+  },
+  "errComposer": {
+    "message": "Kotak postingan tidak ditemukan (mungkin Anda bukan anggota, atau postingan ditutup)."
+  },
+  "errDialog": {
+    "message": "Jendela postingan tidak terbuka."
+  },
+  "errTextGone": {
+    "message": "Teks hilang dari postingan: tidak ada yang diposting."
+  },
+  "errPublishButton": {
+    "message": "Tombol “Posting” tidak ditemukan atau nonaktif."
+  },
+  "errNotSent": {
+    "message": "Facebook tidak mengirim postingan: jendela tetap terbuka dengan teksnya (1 menit)."
+  },
+  "errCardNotFound": {
+    "message": "Kartu tidak ditemukan di halaman pembuatan."
+  },
+  "errRenderDetail": {
+    "message": "Kartu tidak dapat dibuat: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiLang": {
+    "message": "id",
+    "description": "Code de langue (attribut lang)"
+  },
+  "uiDir": {
+    "message": "ltr",
+    "description": "Sens d'écriture : rtl ou ltr"
   }
 }

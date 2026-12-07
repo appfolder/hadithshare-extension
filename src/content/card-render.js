@@ -3,6 +3,7 @@
 // Rend la carte personnalisée en PNG 1080 × 1080 et renvoie son data URL.
 
 (() => {
+  const t = (k, ...s) => globalThis.chrome?.i18n?.getMessage?.(k, s.map(String)) || k; // textes traduits (_locales)
   globalThis.__hadithpostRenderCard = async function renderCard() {
     try {
       // La page applique déjà les paramètres GET ; on les réapplique au cas où
@@ -20,12 +21,12 @@
       await document.fonts.ready;
       await new Promise((res) => setTimeout(res, 300));
       const node = document.querySelector('[data-card-face]') || document.querySelector('.hp-card');
-      if (!node) return { ok: false, error: 'Carte introuvable sur la page de rendu.' };
+      if (!node) return { ok: false, error: t('errCardNotFound') };
       const ratio = 1080 / node.offsetWidth;
       const dataUrl = await htmlToImage.toPng(node, { pixelRatio: ratio, cacheBust: true, style: { borderRadius: '0', margin: '0' } });
       return { ok: true, dataUrl };
     } catch (e) {
-      return { ok: false, error: `Rendu de la carte impossible : ${e.message || e}` };
+      return { ok: false, error: t('errRenderDetail', e.message || e) };
     }
   };
 })();

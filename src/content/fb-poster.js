@@ -5,6 +5,7 @@
 // libellé (fr, en, ar…) plutôt que par classes CSS.
 
 (() => {
+  const t = (k, ...s) => globalThis.chrome?.i18n?.getMessage?.(k, s.map(String)) || k; // textes traduits (_locales)
   if (globalThis.__hadithpostPost) return;
 
   const COMPOSER_LABELS = [
@@ -141,7 +142,7 @@
     clearBox(box);
     await typeLines(box, text);
     if (!(await waitFor(() => hasText(box, text), 2000))) {
-      throw new StepError('text', 'Le texte de la publication n\'a pas pu être saisi en entier.');
+      throw new StepError('text', t('errTextIncomplete'));
     }
   }
 
@@ -158,7 +159,7 @@
       box.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
     }
     const ok = await waitFor(() => dialog.querySelectorAll('img').length > before || dialog.querySelector('img[src^="blob:"]'), 20000);
-    if (!ok) throw new StepError('image', "L'image n'apparaît pas dans la publication.");
+    if (!ok) throw new StepError('image', t('errImageMissing'));
   }
 
   // ---------- Lien du post publié ----------
@@ -202,19 +203,19 @@
     const pause = (min, max) => (fast ? sleep(150) : human(min, max));
     try {
       if (/\/(login|checkpoint)/.test(location.pathname)) {
-        throw new StepError('session', 'Facebook demande une connexion ou une vérification du compte.');
+        throw new StepError('session', t('errSession'));
       }
       await waitFor(() => document.readyState === 'complete', 20000);
       await pause(1500, 3500);
 
       const trigger = await waitFor(findComposerTrigger, 20000);
-      if (!trigger) throw new StepError('composer', 'Zone « Écrivez quelque chose » introuvable (vous n\'êtes peut-être pas membre, ou les publications sont fermées).');
+      if (!trigger) throw new StepError('composer', t('errComposer'));
       trigger.scrollIntoView({ block: 'center' });
       await pause(500, 1200);
       trigger.click();
 
       const dialog = await waitFor(openDialog, 15000);
-      if (!dialog) throw new StepError('dialog', "La fenêtre de publication ne s'est pas ouverte.");
+      if (!dialog) throw new StepError('dialog', t('errDialog'));
       const box = dialog.querySelector('[contenteditable="true"][role="textbox"]');
       await pause(600, 1400);
 
@@ -235,7 +236,7 @@
       }
 
       const finalBox = dialog.querySelector('[contenteditable="true"][role="textbox"]') || box;
-      if (!hasText(finalBox, text)) throw new StepError('text', 'Le texte a disparu de la publication : rien n\'a été publié.');
+      if (!hasText(finalBox, text)) throw new StepError('text', t('errTextGone'));
 
       if (dryRun) return { ok: true, dryRun: true };
 
@@ -243,7 +244,7 @@
         const b = findPostButton(dialog);
         return b && b.getAttribute('aria-disabled') !== 'true' && !b.disabled ? b : null;
       }, 20000);
-      if (!button) throw new StepError('publish', 'Bouton « Publier » introuvable ou désactivé.');
+      if (!button) throw new StepError('publish', t('errPublishButton'));
       await pause(500, 1500);
       try { await chrome.runtime.sendMessage({ type: 'publishClicked' }); } catch {}
       button.click(); // un simple clic : c'est ce qui publiait déjà correctement
@@ -257,7 +258,7 @@
         const still = openDialog();
         const box2 = still && still.querySelector('[contenteditable="true"][role="textbox"]');
         if (box2 && hasText(box2, text) && shown(still)) {
-          throw new StepError('confirm', 'Facebook n\'a pas envoyé la publication : la fenêtre est restée ouverte avec le texte (1 min).');
+          throw new StepError('confirm', t('errNotSent'));
         }
       }
       await pause(1500, 2500);

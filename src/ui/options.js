@@ -1,14 +1,18 @@
-import { getSettings, saveSettings, getState, DEFAULT_TEMPLATE } from '../lib/settings.js';
+import { getSettings, saveSettings, getState, DEFAULT_TEMPLATE, POST_LOCALES } from '../lib/settings.js';
 import { renderTemplate, styleQuery, parseStyleUrl, DEFAULT_STYLE } from '../lib/scheduler.js';
 import { send, fmtTime, esc, historyLabel, postLink } from './common.js';
+import { t, uiLang, applyI18n } from '../lib/i18n.js';
+
+applyI18n();
 
 const $ = (id) => document.getElementById(id);
-const DAYS = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+// Noms courts des jours dans la langue du navigateur (2024-01-07 était un dimanche).
+const DAYS = [0, 1, 2, 3, 4, 5, 6].map((d) => new Date(2024, 0, 7 + d).toLocaleDateString(uiLang(), { weekday: 'short' }));
 let settings;
 let feed = null;
 let previewCard = null;
 
-function toast(text = 'Enregistré') {
+function toast(text = t('saved')) {
   $('toast').textContent = text;
   $('toast').classList.add('show');
   clearTimeout(toast.t);
@@ -38,9 +42,9 @@ async function renderGroups() {
         <td><input type="checkbox" data-i="${i}" class="g-enable" ${g.enabled ? 'checked' : ''}></td>
         <td><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></td>
         <td class="muted">${last(g.id) ? fmtTime(last(g.id)) : '–'}</td>
-        <td class="row" style="justify-content:end"><button data-i="${i}" class="g-test">Tester</button><button data-i="${i}" class="g-del danger">Retirer</button></td>
+        <td class="row" style="justify-content:end"><button data-i="${i}" class="g-test">${esc(t('testGroup'))}</button><button data-i="${i}" class="g-del danger">${esc(t('removeGroup'))}</button></td>
       </tr>`).join('')
-    : '<tr><td></td><td class="muted" colspan="3">Aucun groupe. Importez vos groupes ou collez l\'adresse d\'un groupe.</td></tr>';
+    : `<tr><td></td><td class="muted" colspan="3">${esc(t('noGroups'))}</td></tr>`;
   syncAllGroups();
 }
 
@@ -51,7 +55,7 @@ function syncAllGroups() {
   $('allGroups').checked = total > 0 && on === total;
   $('allGroups').indeterminate = on > 0 && on < total;
   $('allGroups').disabled = total === 0;
-  $('groupCount').textContent = total ? `(${on}/${total} cochés)` : '';
+  $('groupCount').textContent = total ? t('groupsChecked', on, total) : '';
   $('removeAllGroups').disabled = total === 0;
 }
 
@@ -60,18 +64,18 @@ let removeAllArmed = null;
 $('removeAllGroups').addEventListener('click', async () => {
   const btn = $('removeAllGroups');
   if (!removeAllArmed) {
-    btn.textContent = `Confirmer : retirer les ${settings.groups.length} groupes`;
-    removeAllArmed = setTimeout(() => { removeAllArmed = null; btn.textContent = 'Tout retirer'; }, 5000);
+    btn.textContent = t('confirmRemoveAll', settings.groups.length);
+    removeAllArmed = setTimeout(() => { removeAllArmed = null; btn.textContent = t('removeAll'); }, 5000);
     return;
   }
   clearTimeout(removeAllArmed);
   removeAllArmed = null;
-  btn.textContent = 'Tout retirer';
+  btn.textContent = t('removeAll');
   const n = settings.groups.length;
   settings.groups = [];
   await persist();
   renderGroups();
-  groupMsg(`${n} groupe${n > 1 ? 's' : ''} retiré${n > 1 ? 's' : ''}. L'historique des publications est conservé.`);
+  groupMsg(t('groupsRemoved', n));
 });
 
 $('allGroups').addEventListener('change', async () => {
@@ -101,10 +105,10 @@ $('groups').addEventListener('click', async (e) => {
   } else if (e.target.classList.contains('g-test')) {
     const g = settings.groups[i];
     e.target.disabled = true;
-    groupMsg(`Publication de test dans « ${g.name} »…`);
+    groupMsg(t('testPosting', g.name));
     try {
       const r = await send('postNow', { groupId: g.id });
-      groupMsg(r.ok ? (r.dryRun ? 'Essai rempli : vérifiez l\'onglet Facebook ouvert.' : 'Publié.') : `Échec (${r.step}) : ${r.error}`, !r.ok);
+      groupMsg(r.ok ? (r.dryRun ? t('dryRunFilled') : t('posted')) : t('failedStep', r.step, r.error), !r.ok);
     } catch (err) { groupMsg(err.message, true); }
     e.target.disabled = false;
     renderGroups();
@@ -115,8 +119,8 @@ $('groups').addEventListener('click', async (e) => {
 $('addGroup').addEventListener('click', async () => {
   const url = $('groupUrl').value.trim();
   const id = groupIdFromUrl(url);
-  if (!id) return groupMsg('Adresse de groupe invalide (attendu : https://www.facebook.com/groups/…).', true);
-  if (settings.groups.some((g) => g.id === id)) return groupMsg('Ce groupe est déjà dans la liste.', true);
+  if (!id) return groupMsg(t('badGroupUrl'), true);
+  if (settings.groups.some((g) => g.id === id)) return groupMsg(t('groupExists'), true);
   settings.groups.push({ id, name: $('groupName').value.trim() || id, url: `https://www.facebook.com/groups/${id}/`, enabled: true });
   $('groupUrl').value = $('groupName').value = '';
   groupMsg('');
@@ -126,7 +130,7 @@ $('addGroup').addEventListener('click', async () => {
 
 $('importGroups').addEventListener('click', async () => {
   $('importGroups').disabled = true;
-  groupMsg('Lecture de vos groupes sur Facebook… (un onglet s\'ouvre quelques secondes)');
+  groupMsg(t('readingGroups'));
   try {
     const list = await send('importGroups');
     let added = 0;
@@ -134,7 +138,7 @@ $('importGroups').addEventListener('click', async () => {
       if (!settings.groups.some((x) => x.id === g.id)) { settings.groups.push({ ...g, enabled: false }); added++; }
     }
     await persist();
-    groupMsg(`${list.length} groupes trouvés, ${added} ajoutés (décochés : cochez ceux où publier).`);
+    groupMsg(t('groupsImported', list.length, added));
   } catch (e) { groupMsg(e.message, true); }
   $('importGroups').disabled = false;
   renderGroups();
@@ -168,11 +172,11 @@ $('allCats').addEventListener('change', async () => {
 });
 
 async function loadFeed(force = false) {
-  $('feedInfo').textContent = 'Chargement…';
+  $('feedInfo').textContent = t('loading');
   try {
     feed = await send('feed', { force });
     const withImage = feed.cards.filter((c) => c.image_url).length;
-    $('feedInfo').textContent = `${feed.cards.length} cartes (${withImage} avec image)`;
+    $('feedInfo').textContent = t('cardsCount', feed.cards.length, withImage);
     $('feedInfo').className = 'small muted';
     renderCats();
     pickPreview();
@@ -180,7 +184,7 @@ async function loadFeed(force = false) {
     feed = null;
     $('feedInfo').textContent = e.message;
     $('feedInfo').className = 'small error';
-    $('cats').innerHTML = '<span class="error">Impossible de charger les catégories.</span>';
+    $('cats').innerHTML = `<span class="error">${esc(t('catsLoadFailed'))}</span>`;
   }
 }
 $('reloadFeed').addEventListener('click', () => loadFeed(true));
@@ -197,9 +201,9 @@ function pickPreview() {
 }
 
 function renderPreview() {
-  if (!previewCard) { $('preview').textContent = 'Aucune carte dans ces catégories.'; return; }
+  if (!previewCard) { $('preview').textContent = t('noCardsInCats'); return; }
   const text = renderTemplate(settings.template, previewCard, { hashtags: settings.hashtags, includeLink: settings.mode !== 'text' });
-  const img = settings.mode === 'image' ? '\n\n[ image de la carte jointe, avec votre personnalisation ]' : '';
+  const img = settings.mode === 'image' ? '\n\n' + t('imageAttached') : '';
   $('preview').textContent = text + img;
 }
 $('shuffle').addEventListener('click', (e) => { e.preventDefault(); pickPreview(); });
@@ -212,6 +216,7 @@ function bindFields() {
     $('sitePreset').add(new Option(settings.siteUrl, settings.siteUrl));
     $('sitePreset').value = settings.siteUrl;
   }
+  $('locale').replaceChildren(...Object.entries(POST_LOCALES).map(([code, name]) => new Option(name, code)));
   $('locale').value = settings.locale;
   const sc = settings.schedule;
   $('days').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `<label><input type="checkbox" value="${d}" ${sc.days.includes(d) ? 'checked' : ''}> ${DAYS[d]}</label>`).join('');
@@ -316,19 +321,19 @@ $('st-import-btn').addEventListener('click', () => {
   try {
     saveStyle(parseStyleUrl($('st-import').value.trim()));
     $('st-import').value = '';
-    $('st-msg').textContent = 'Réglages du site appliqués.';
-  } catch { $('st-msg').textContent = 'Lien invalide.'; }
+    $('st-msg').textContent = t('styleApplied');
+  } catch { $('st-msg').textContent = t('invalidLink'); }
 });
 $('st-test').addEventListener('click', async (e) => {
   e.preventDefault();
   const slug = previewCard?.slug || feed?.cards?.[0]?.slug;
   if (!slug) return;
-  $('st-msg').textContent = 'Rendu de l\'image… (un onglet s\'ouvre une seconde)';
+  $('st-msg').textContent = t('renderingImage');
   try {
     await persist();
     $('st-rendered').src = await send('renderTest', { slug });
     $('st-rendered').hidden = false;
-    $('st-msg').textContent = 'Voici l\'image qui sera publiée (1080 × 1080).';
+    $('st-msg').textContent = t('renderedInfo');
   } catch (err) { $('st-msg').textContent = err.message; }
 });
 
@@ -339,7 +344,7 @@ async function renderHistory() {
   const rows = state.history.slice(-100).reverse();
   $('history').innerHTML = rows.length
     ? rows.map((h) => `<tr><td>${fmtTime(h.ts)}</td><td>${esc(h.groupName)}</td><td class="small">${esc(h.cardSlug || '–')}</td><td>${historyLabel(h)}${postLink(h)}${h.ok ? '' : ` <span class="error small">${esc(h.step || '')} : ${esc(h.error)}</span>`}</td></tr>`).join('')
-    : '<tr><td colspan="4" class="muted">Rien pour l\'instant.</td></tr>';
+    : `<tr><td colspan="4" class="muted">${esc(t('nothingYet'))}</td></tr>`;
 }
 $('clearHistory').addEventListener('click', async () => { await send('clearHistory'); renderHistory(); renderGroups(); });
 
