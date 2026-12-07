@@ -227,6 +227,8 @@ function bindFields() {
   $('avoidRepeatDays').value = settings.avoidRepeatDays;
   $('dryRun').checked = settings.safety.dryRun;
   $('foreground').checked = settings.safety.foreground;
+  // Firefox : toujours au premier plan (voir IS_FIREFOX dans background.js).
+  if (chrome.runtime.getURL('').startsWith('moz-extension:')) { $('foreground').checked = true; $('foreground').disabled = true; }
   $('maxConsecutiveErrors').value = settings.safety.maxConsecutiveErrors;
 }
 

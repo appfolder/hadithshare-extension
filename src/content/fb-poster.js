@@ -109,6 +109,13 @@
     return textMarkers(text).every((m) => content.includes(m));
   };
 
+  // Firefox : les événements et DataTransfer créés dans le script de contenu ne sont pas
+  // lisibles par la page ; on les crée donc côté page (wrappedJSObject + cloneInto).
+  const pageWin = globalThis.wrappedJSObject || window;
+  const pageOpts = (o) => (typeof cloneInto === 'function' ? cloneInto(o, window, { wrapReflectors: true }) : o);
+  const newDataTransfer = () => new pageWin.DataTransfer();
+  const pasteEvent = (dt) => new pageWin.ClipboardEvent('paste', pageOpts({ clipboardData: dt, bubbles: true, cancelable: true }));
+
   function clearBox(box) {
     box.focus();
     document.execCommand('selectAll');
@@ -117,9 +124,9 @@
 
   function pasteText(box, text) {
     box.focus();
-    const dt = new DataTransfer();
+    const dt = newDataTransfer();
     dt.setData('text/plain', text);
-    box.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+    box.dispatchEvent(pasteEvent(dt));
   }
 
   async function typeLines(box, text) {
@@ -150,13 +157,13 @@
     const before = dialog.querySelectorAll('img').length;
     const input = [...dialog.querySelectorAll('input[type="file"]')].find((i) => /image/.test(i.accept || 'image'))
       || [...document.querySelectorAll('input[type="file"][accept*="image"]')].pop();
-    const dt = new DataTransfer();
+    const dt = newDataTransfer();
     dt.items.add(file);
     if (input) {
       input.files = dt.files;
-      input.dispatchEvent(new Event('change', { bubbles: true }));
+      input.dispatchEvent(new pageWin.Event('change', pageOpts({ bubbles: true })));
     } else {
-      box.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+      box.dispatchEvent(pasteEvent(dt));
     }
     const ok = await waitFor(() => dialog.querySelectorAll('img').length > before || dialog.querySelector('img[src^="blob:"]'), 20000);
     if (!ok) throw new StepError('image', t('errImageMissing'));

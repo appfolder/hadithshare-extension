@@ -8,6 +8,8 @@
     "e2e": "node test/e2e.mjs",
     "test:content": "node test/content.mjs",
     "test:site": "node test/site-share.mjs",
-    "zip": "rm -f hadithpost-extension.zip && zip -r hadithpost-extension.zip manifest.json _locales icons src vendor LICENSE -x '*.DS_Store'"
+    "zip": "rm -f hadithpost-extension.zip && zip -r hadithpost-extension.zip manifest.json _locales icons src vendor LICENSE -x '*.DS_Store'",
+    "build:firefox": "node scripts/build-firefox.mjs",
+    "e2e:firefox": "node test/e2e-firefox.mjs"
   }
 }

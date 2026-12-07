@@ -4,6 +4,8 @@ import { t } from './lib/i18n.js';
 import { isActiveNow, postsToday, pickGroup, pickCard, computeNextAt, renderTemplate, styleQuery, isGroupError } from './lib/scheduler.js';
 
 const TICK = 'hadithpost-tick';
+// Firefox ne laisse pas saisir de texte dans un onglet en arrière-plan : l'onglet du groupe y est toujours ouvert au premier plan.
+const IS_FIREFOX = chrome.runtime.getURL('').startsWith('moz-extension:');
 const LOCK_MS = 5 * 60000;
 
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
@@ -248,7 +250,14 @@ async function fetchExplanation(settings, card) {
 
 // ---------- Publication ----------
 
-async function runPost({ manual = false, groupId = null } = {}) {
+// Garde le script d'arrière-plan éveillé pendant une publication (jusqu'à 1 à 2 min) :
+// Chrome et Firefox l'arrêtent après ~30 s sans appel d'API.
+function runPost(opts) {
+  const keepAlive = setInterval(() => chrome.runtime.getPlatformInfo().catch(() => {}), 20000);
+  return runPostInner(opts).finally(() => clearInterval(keepAlive));
+}
+
+async function runPostInner({ manual = false, groupId = null } = {}) {
   const settings = await getSettings();
   const state = await getState();
   const now = Date.now();
@@ -281,7 +290,7 @@ async function runPost({ manual = false, groupId = null } = {}) {
 
     const { tab, result } = await runInTab(group.url, 'src/content/fb-poster.js', '__hadithpostPost',
       { text, imageDataUrl, imageName: `${card.slug}.png`, dryRun: settings.safety.dryRun },
-      { active: settings.safety.foreground || settings.safety.dryRun });
+      { active: IS_FIREFOX || settings.safety.foreground || settings.safety.dryRun });
 
     if (settings.safety.dryRun) await releaseTab(tab.id); // l'utilisateur vérifie, puis ferme lui-même
     else await closeTab(tab.id, result?.ok ? 0 : 60000); // en échec : visible 1 min pour comprendre
