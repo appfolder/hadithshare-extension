@@ -1,0 +1,16 @@
+{
+  "appName": {
+    "message": "HadithShare"
+  },
+  "extName": {
+    "message": "HadithShare – In Gruppen teilen",
+    "description": "Nom de l'extension"
+  },
+  "extShortName": {
+    "message": "HadithShare"
+  },
+  "extDescription": {
+    "message": "Veröffentlicht HadithShare-Hadith-Karten in den von dir gewählten Facebook-Gruppen, von deinem Konto, nach deinem Zeitplan.",
+    "description": "Résumé (132 caractères max)"
+  }
+}

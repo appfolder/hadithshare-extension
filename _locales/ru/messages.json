@@ -1,0 +1,16 @@
+{
+  "appName": {
+    "message": "HadithShare"
+  },
+  "extName": {
+    "message": "HadithShare – публикация в группах",
+    "description": "Nom de l'extension"
+  },
+  "extShortName": {
+    "message": "HadithShare"
+  },
+  "extDescription": {
+    "message": "Публикует карточки хадисов HadithShare в выбранных вами группах Facebook, с вашего аккаунта, по вашему расписанию.",
+    "description": "Résumé (132 caractères max)"
+  }
+}

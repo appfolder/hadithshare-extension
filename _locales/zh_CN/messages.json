@@ -1,0 +1,16 @@
+{
+  "appName": {
+    "message": "HadithShare"
+  },
+  "extName": {
+    "message": "HadithShare – 分享到群组",
+    "description": "Nom de l'extension"
+  },
+  "extShortName": {
+    "message": "HadithShare"
+  },
+  "extDescription": {
+    "message": "按照您的计划，从您自己的账户将 HadithShare 圣训卡片发布到您选择的 Facebook 群组。",
+    "description": "Résumé (132 caractères max)"
+  }
+}

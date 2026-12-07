@@ -1,0 +1,16 @@
+{
+  "appName": {
+    "message": "HadithShare"
+  },
+  "extName": {
+    "message": "HadithShare – গ্রুপে শেয়ার",
+    "description": "Nom de l'extension"
+  },
+  "extShortName": {
+    "message": "HadithShare"
+  },
+  "extDescription": {
+    "message": "আপনার বেছে নেওয়া ফেসবুক গ্রুপে HadithShare-এর হাদিস কার্ড আপনার নিজের অ্যাকাউন্ট থেকে, আপনার সময়সূচি অনুযায়ী পোস্ট করে।",
+    "description": "Résumé (132 caractères max)"
+  }
+}

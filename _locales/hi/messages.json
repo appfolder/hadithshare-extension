@@ -1,0 +1,16 @@
+{
+  "appName": {
+    "message": "HadithShare"
+  },
+  "extName": {
+    "message": "HadithShare – समूहों में साझा करें",
+    "description": "Nom de l'extension"
+  },
+  "extShortName": {
+    "message": "HadithShare"
+  },
+  "extDescription": {
+    "message": "HadithShare के हदीस कार्ड आपके चुने हुए Facebook समूहों में, आपके अपने खाते से, आपके शेड्यूल के अनुसार पोस्ट करता है।",
+    "description": "Résumé (132 caractères max)"
+  }
+}

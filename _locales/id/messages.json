@@ -1,0 +1,16 @@
+{
+  "appName": {
+    "message": "HadithShare"
+  },
+  "extName": {
+    "message": "HadithShare – Bagikan ke grup",
+    "description": "Nom de l'extension"
+  },
+  "extShortName": {
+    "message": "HadithShare"
+  },
+  "extDescription": {
+    "message": "Memposting kartu hadis HadithShare ke grup Facebook pilihan Anda, dari akun Anda sendiri, sesuai jadwal Anda.",
+    "description": "Résumé (132 caractères max)"
+  }
+}

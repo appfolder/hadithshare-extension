@@ -1,0 +1,16 @@
+{
+  "appName": {
+    "message": "HadithShare"
+  },
+  "extName": {
+    "message": "HadithShare – النشر في المجموعات",
+    "description": "Nom de l'extension"
+  },
+  "extShortName": {
+    "message": "HadithShare"
+  },
+  "extDescription": {
+    "message": "ينشر بطاقات الأحاديث من HadithShare في مجموعات فيسبوك التي تختارها، من حسابك، وفق جدولك.",
+    "description": "Résumé (132 caractères max)"
+  }
+}

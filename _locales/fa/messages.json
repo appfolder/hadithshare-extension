@@ -1,0 +1,16 @@
+{
+  "appName": {
+    "message": "HadithShare"
+  },
+  "extName": {
+    "message": "HadithShare – انتشار در گروه‌ها",
+    "description": "Nom de l'extension"
+  },
+  "extShortName": {
+    "message": "HadithShare"
+  },
+  "extDescription": {
+    "message": "کارت‌های حدیث HadithShare را از حساب خودتان و طبق برنامهٔ شما در گروه‌های فیسبوک دلخواهتان منتشر می‌کند.",
+    "description": "Résumé (132 caractères max)"
+  }
+}
