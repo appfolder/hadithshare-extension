@@ -353,6 +353,12 @@
   "dryRunHelp": {
     "message": "Remplir la publication sans cliquer « Publier » (l'onglet reste ouvert pour vérifier)"
   },
+  "ownWindow": {
+    "message": "Fenêtre séparée"
+  },
+  "ownWindowHelp": {
+    "message": "Publier dans une fenêtre à part, laissée derrière la vôtre : vous continuez à naviguer pendant la publication"
+  },
   "foreground": {
     "message": "Onglet au premier plan"
   },

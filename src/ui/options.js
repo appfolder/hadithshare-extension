@@ -227,6 +227,8 @@ function bindFields() {
   $('avoidRepeatDays').value = settings.avoidRepeatDays;
   $('dryRun').checked = settings.safety.dryRun;
   $('foreground').checked = settings.safety.foreground;
+  $('ownWindow').checked = settings.safety.ownWindow;
+  $('foregroundField').hidden = settings.safety.ownWindow;
   // Firefox : toujours au premier plan (voir IS_FIREFOX dans background.js).
   if (chrome.runtime.getURL('').startsWith('moz-extension:')) { $('foreground').checked = true; $('foreground').disabled = true; }
   $('maxConsecutiveErrors').value = settings.safety.maxConsecutiveErrors;
@@ -274,8 +276,12 @@ $('resetTemplate').addEventListener('click', async (e) => {
   renderPreview();
 });
 $('avoidRepeatDays').addEventListener('change', async () => { settings.avoidRepeatDays = Math.max(1, +$('avoidRepeatDays').value || 30); await persist(); });
-for (const k of ['dryRun', 'foreground']) {
-  $(k).addEventListener('change', async () => { settings.safety[k] = $(k).checked; await persist(); });
+for (const k of ['dryRun', 'foreground', 'ownWindow']) {
+  $(k).addEventListener('change', async () => {
+    settings.safety[k] = $(k).checked;
+    $('foregroundField').hidden = settings.safety.ownWindow;
+    await persist();
+  });
 }
 $('maxConsecutiveErrors').addEventListener('change', async () => { settings.safety.maxConsecutiveErrors = +$('maxConsecutiveErrors').value; await persist(); });
 

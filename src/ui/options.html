@@ -9,6 +9,7 @@
     main > * + * { margin-top: 16px; }
     .field { display: grid; grid-template-columns: 220px 1fr; gap: 8px 14px; align-items: center; }
     .field + .field { margin-top: 10px; }
+    .field[hidden] { display: none; }
     @media (max-width: 640px) { .field { grid-template-columns: 1fr; } }
     .cats { columns: 2; column-gap: 24px; }
     .cats label { display: block; break-inside: avoid; padding: 2px 0; }
@@ -155,7 +156,8 @@
   <section class="card">
     <h2 data-i18n="secSafety">Sécurité</h2>
     <div class="field"><label for="dryRun" data-i18n="dryRun">Mode essai</label><label><input type="checkbox" id="dryRun"> <span data-i18n="dryRunHelp"></span></label></div>
-    <div class="field"><label for="foreground" data-i18n="foreground">Onglet au premier plan</label><label><input type="checkbox" id="foreground"> <span data-i18n="foregroundHelp"></span></label></div>
+    <div class="field"><label for="ownWindow" data-i18n="ownWindow">Fenêtre séparée</label><label><input type="checkbox" id="ownWindow"> <span data-i18n="ownWindowHelp"></span></label></div>
+    <div class="field" id="foregroundField"><label for="foreground" data-i18n="foreground">Onglet au premier plan</label><label><input type="checkbox" id="foreground"> <span data-i18n="foregroundHelp"></span></label></div>
     <div class="field"><label for="maxConsecutiveErrors" data-i18n="autoPause">Pause automatique après</label><div class="row"><input type="number" id="maxConsecutiveErrors" min="1"> <span data-i18n="errorsInRow">erreurs de suite</span></div></div>
   </section>
 

@@ -353,6 +353,12 @@
   "dryRunHelp": {
     "message": "Isi postingan tanpa mengklik “Posting” (tab tetap terbuka untuk diperiksa)"
   },
+  "ownWindow": {
+    "message": "Jendela terpisah"
+  },
+  "ownWindowHelp": {
+    "message": "Memposting di jendela terpisah di belakang jendela Anda, agar Anda tetap bisa menjelajah selama posting"
+  },
   "foreground": {
     "message": "Tab di latar depan"
   },

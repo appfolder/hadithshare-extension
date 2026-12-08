@@ -353,6 +353,12 @@
   "dryRunHelp": {
     "message": "Rellenar la publicación sin hacer clic en «Publicar» (la pestaña queda abierta para revisar)"
   },
+  "ownWindow": {
+    "message": "Ventana aparte"
+  },
+  "ownWindowHelp": {
+    "message": "Publicar en una ventana aparte, detrás de la suya, para que pueda seguir navegando mientras se publica"
+  },
   "foreground": {
     "message": "Pestaña en primer plano"
   },

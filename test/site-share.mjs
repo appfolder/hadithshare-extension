@@ -36,6 +36,7 @@ const fbServer = https.createServer({ key: fs.readFileSync(path.join(certDir, 'k
 const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hp-ext-'));
 const ctx = await chromium.launchPersistentContext(userDir, {
   headless: true,
+  channel: process.env.CHROME_PATH ? undefined : 'chromium',
   executablePath: process.env.CHROME_PATH || undefined,
   ignoreDefaultArgs: ['--disable-extensions'],
   args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`, '--disable-features=DisableLoadExtensionCommandLineSwitch',

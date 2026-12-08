@@ -353,6 +353,12 @@
   "dryRunHelp": {
     "message": "Beitrag ausfüllen, ohne auf „Posten“ zu klicken (der Tab bleibt zur Prüfung offen)"
   },
+  "ownWindow": {
+    "message": "Separates Fenster"
+  },
+  "ownWindowHelp": {
+    "message": "In einem separaten Fenster hinter Ihrem posten, damit Sie währenddessen weitersurfen können"
+  },
   "foreground": {
     "message": "Tab im Vordergrund"
   },

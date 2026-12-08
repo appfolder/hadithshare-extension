@@ -353,6 +353,12 @@
   "dryRunHelp": {
     "message": "Preencher a publicação sem clicar em “Publicar” (o separador fica aberto para verificar)"
   },
+  "ownWindow": {
+    "message": "Janela separada"
+  },
+  "ownWindowHelp": {
+    "message": "Publicar numa janela separada, atrás da sua, para continuar a navegar durante a publicação"
+  },
   "foreground": {
     "message": "Separador em primeiro plano"
   },

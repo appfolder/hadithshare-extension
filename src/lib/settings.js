@@ -58,6 +58,7 @@ export const DEFAULT_SETTINGS = {
     maxConsecutiveErrors: 3,
     dryRun: false, // remplit la publication sans cliquer sur « Publier »
     foreground: false, // ouvre l'onglet du groupe au premier plan
+    ownWindow: true, // publie dans une fenêtre à part, laissée derrière celle de l'utilisateur
   },
 };
 

@@ -353,6 +353,12 @@
   "dryRunHelp": {
     "message": "Fill in the post without clicking “Post” (the tab stays open so you can check)"
   },
+  "ownWindow": {
+    "message": "Separate window"
+  },
+  "ownWindowHelp": {
+    "message": "Post in a separate window kept behind yours, so you can keep browsing while it posts"
+  },
   "foreground": {
     "message": "Tab in the foreground"
   },

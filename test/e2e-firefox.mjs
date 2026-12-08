@@ -33,7 +33,7 @@ fs.writeFileSync(path.join(prof, 'user.js'), ['intl.locale.requested","fr', 'int
 user_pref("network.proxy.type", 1); user_pref("network.proxy.ssl", "127.0.0.1"); user_pref("network.proxy.ssl_port", 8899);
 user_pref("network.proxy.http", "127.0.0.1"); user_pref("network.proxy.http_port", 8899); user_pref("network.proxy.no_proxies_on", "127.0.0.1,localhost");
 `);
-const ff = spawn('firefox', ['--headless', '--no-remote', '--profile', prof, '--remote-debugging-port=9445', 'about:blank'], { stdio: 'ignore' });
+const ff = spawn('firefox', [...(process.env.HEADFUL ? [] : ['--headless']), '--no-remote', '--profile', prof, '--remote-debugging-port=9445', 'about:blank'], { stdio: 'ignore' });
 await new Promise(r => setTimeout(r, 6000));
 const ws = new WebSocket('ws://127.0.0.1:9445/session'); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
 let id = 0; const pend = {};
@@ -49,11 +49,17 @@ let fails = 0; const check = (n, c, i = '') => { console.log(`${c ? 'OK  ' : 'FA
 const set = (p) => ev(`(async () => { const { settings = {} } = await chrome.storage.local.get('settings'); await chrome.storage.local.set({ settings: { ...settings, ...${JSON.stringify(p)} } }); return 'ok'; })()`);
 const post = (gid) => ev(`chrome.runtime.sendMessage({ type: 'postNow', groupId: '${gid}' }).then(r => JSON.stringify(r))`);
 
-await set({ safety: { dryRun: false, foreground: process.env.FG === '1', maxConsecutiveErrors: 9 }, siteUrl: 'http://127.0.0.1:8765', mode: 'link', template: '{texte}\n\n{lien}', groups: [{ id: '111', name: 'Groupe Un', url: 'https://www.facebook.com/groups/111/', enabled: true }] });
+await set({ safety: { dryRun: false, foreground: process.env.FG === '1', maxConsecutiveErrors: 9 }, siteUrl: 'http://127.0.0.1:8765', mode: 'link', template: '{texte}\n\n{lien}', groups: [{ id: '111', name: 'Groupe Un', url: 'https://www.facebook.com/groups/111/' + (process.env.FBQ || ''), enabled: true }] });
 const imp = JSON.parse(await ev("chrome.runtime.sendMessage({ type: 'importGroups' }).then(r => JSON.stringify(r))"));
 check('Firefox : import des groupes', imp.ok && imp.data.length === 2, JSON.stringify(imp.data?.map(g => g.id) || imp));
 let r = JSON.parse(await post('111'));
 check('Firefox : publication texte', r.ok && r.data.ok && posted.length === 1 && posted[0].text.length > 20, JSON.stringify(r.data).slice(0, 300));
+const focusBack = await ev(`(async () => { const w = await chrome.windows.getLastFocused(); const t = await chrome.tabs.getCurrent(); return String(w.id === t.windowId); })()`);
+check('Firefox : le focus revient à la fenêtre de l’utilisateur', focusBack === 'true', focusBack);
+if (process.env.DBG) {
+const fbc = (await cmd('browsingContext.getTree', {})).result.contexts.filter(c => c.url.includes('facebook.com'));
+for (const c of fbc) { const r = await cmd('script.evaluate', { target: { context: c.context }, awaitPromise: false, expression: "JSON.stringify({u: location.href, f: document.hasFocus(), v: document.visibilityState, t: (document.querySelector('[role=textbox]')||{}).innerText, d: !!document.querySelector('[role=dialog]')})" }); console.log('DBG', JSON.stringify(r.result?.result?.value)); }
+}
 await set({ mode: 'image' });
 r = JSON.parse(await post('111'));
 check('Firefox : publication avec image', r.ok && r.data.ok && posted[1]?.image?.type === 'image/png' && posted[1].image.size === png.length, JSON.stringify(posted[1]?.image || r.data).slice(0, 300));

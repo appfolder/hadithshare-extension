@@ -353,6 +353,12 @@
   "dryRunHelp": {
     "message": "Paylaşımı “Paylaş”a tıklamadan doldur (kontrol için sekme açık kalır)"
   },
+  "ownWindow": {
+    "message": "Ayrı pencere"
+  },
+  "ownWindowHelp": {
+    "message": "Sizinkinin arkasında duran ayrı bir pencerede paylaşın; paylaşım sırasında gezinmeye devam edebilirsiniz"
+  },
   "foreground": {
     "message": "Sekme ön planda"
   },

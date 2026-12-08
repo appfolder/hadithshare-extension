@@ -353,6 +353,12 @@
   "dryRunHelp": {
     "message": "填写帖子但不点击“发布”（标签页保持打开以便检查）"
   },
+  "ownWindow": {
+    "message": "独立窗口"
+  },
+  "ownWindowHelp": {
+    "message": "在您窗口后方的独立窗口中发布，发布时您可以继续浏览"
+  },
   "foreground": {
     "message": "前台标签页"
   },

@@ -129,25 +129,39 @@
     box.dispatchEvent(pasteEvent(dt));
   }
 
-  async function typeLines(box, text) {
+  async function typeLines(box, text, quick = false) {
     box.focus();
     const lines = text.split('\n');
     for (let i = 0; i < lines.length; i++) {
       if (lines[i]) document.execCommand('insertText', false, lines[i]);
       if (i < lines.length - 1) document.execCommand('insertLineBreak');
-      await human(40, 120);
+      if (!quick) await human(40, 120);
     }
   }
 
   // Le texte entier est collé d'un coup (l'éditeur de Facebook, Lexical, gère ainsi les
   // retours à la ligne) ; s'il n'est pas complet, on efface et on le tape ligne par ligne.
   async function insertText(box, text) {
+    // Firefox, fenêtre séparée : la saisie exige le focus, emprunté le moins longtemps possible.
+    if (needFocus && !document.hasFocus()) {
+      await chrome.runtime.sendMessage({ type: 'postWindowFocus', on: true }).catch(() => {});
+      await waitFor(() => document.hasFocus(), 2000);
+      try {
+        return await insertTextNow(box, text, true);
+      } finally {
+        await chrome.runtime.sendMessage({ type: 'postWindowFocus', on: false }).catch(() => {});
+      }
+    }
+    return insertTextNow(box, text, false);
+  }
+
+  async function insertTextNow(box, text, quick) {
     box.focus();
-    await human(300, 700);
+    if (!quick) await human(300, 700);
     pasteText(box, text);
-    if (await waitFor(() => hasText(box, text), 2000)) return;
+    if (await waitFor(() => hasText(box, text), quick ? 600 : 2000)) return;
     clearBox(box);
-    await typeLines(box, text);
+    await typeLines(box, text, quick);
     if (!(await waitFor(() => hasText(box, text), 2000))) {
       throw new StepError('text', t('errTextIncomplete'));
     }
@@ -205,7 +219,9 @@
     }, 12000, 1000);
   }
 
-  globalThis.__hadithpostPost = async function post({ text, imageDataUrl, imageName = 'hadithpost.png', dryRun = false, fast = false }) {
+  let needFocus = false;
+  globalThis.__hadithpostPost = async function post({ text, imageDataUrl, imageName = 'hadithpost.png', dryRun = false, fast = false, needFocus: nf = false }) {
+    needFocus = nf;
     // Partage lancé par l'utilisateur depuis le site : pas de pauses « humaines » longues.
     const pause = (min, max) => (fast ? sleep(150) : human(min, max));
     try {

@@ -353,6 +353,12 @@
   "dryRunHelp": {
     "message": "Preencher a publicação sem clicar em “Publicar” (a aba fica aberta para conferir)"
   },
+  "ownWindow": {
+    "message": "Janela separada"
+  },
+  "ownWindowHelp": {
+    "message": "Publicar em uma janela separada, atrás da sua, para você continuar navegando durante a publicação"
+  },
   "foreground": {
     "message": "Aba em primeiro plano"
   },

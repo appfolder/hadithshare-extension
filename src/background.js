@@ -190,14 +190,40 @@ async function rememberFbHost(url) {
   if (m) await chrome.storage.local.set({ fbHost: m[1] });
 }
 
+// Fenêtre à part pour la publication : l'utilisateur garde la sienne et continue à naviguer.
+// Elle n'est pas réduite (Facebook cesse alors de réagir) mais reste derrière la fenêtre
+// courante, qui reprend le focus. Elle se ferme avec son unique onglet (closeTab).
+async function openInOwnWindow(url, focused) {
+  const current = await chrome.windows.getLastFocused().catch(() => null);
+  const win = await chrome.windows.create({ url, focused: true, type: 'normal', width: 1000, height: 800 });
+  if (!focused && current?.id != null) await chrome.windows.update(current.id, { focused: true }).catch(() => {});
+  return win.tabs[0];
+}
+
+// Firefox ne saisit le texte que dans une fenêtre qui a le focus : le script de publication
+// demande le focus le temps de coller le texte (une seconde environ), puis on le rend.
+let focusReturn = null; // fenêtre à qui rendre le focus
+async function focusPostWindow(tab, on) {
+  if (on) {
+    const current = await chrome.windows.getLastFocused().catch(() => null);
+    if (current?.id != null && current.id !== tab.windowId) focusReturn = current.id;
+    await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {});
+  } else if (focusReturn != null) {
+    const id = focusReturn;
+    focusReturn = null;
+    await chrome.windows.update(id, { focused: true }).catch(() => {});
+  }
+}
+
 // Le script de publication prévient juste avant de cliquer « Publier » : si l'onglet
 // disparaît ou change de page ensuite, la publication est partie.
 const clickedTabs = new Set();
 const isFrameGone = (e) => /frame|removed|navigat|closed|no tab|receiving end/i.test(e?.message || '');
 
-async function runInTab(url, files, fnName, arg, { active = false } = {}) {
+async function runInTab(url, files, fnName, arg, { active = false, ownWindow = false } = {}) {
   const isFb = FB_HOST.test(url);
-  const tab = await chrome.tabs.create({ url: isFb ? await preferredFbUrl(url) : url, active });
+  const target = isFb ? await preferredFbUrl(url) : url;
+  const tab = ownWindow ? await openInOwnWindow(target, active) : await chrome.tabs.create({ url: target, active });
   await trackTab(tab.id);
   clickedTabs.delete(tab.id);
   try {
@@ -229,6 +255,7 @@ async function runInTab(url, files, fnName, arg, { active = false } = {}) {
     return { tab, result: { ok: false, step: 'tab', error: e.message } };
   } finally {
     clickedTabs.delete(tab.id);
+    if (focusReturn != null) await focusPostWindow(tab, false);
   }
 }
 
@@ -289,8 +316,11 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
     const imageDataUrl = mode === 'image' ? await cardImage(settings, card) : null;
 
     const { tab, result } = await runInTab(group.url, 'src/content/fb-poster.js', '__hadithpostPost',
-      { text, imageDataUrl, imageName: `${card.slug}.png`, dryRun: settings.safety.dryRun },
-      { active: IS_FIREFOX || settings.safety.foreground || settings.safety.dryRun });
+      { text, imageDataUrl, imageName: `${card.slug}.png`, dryRun: settings.safety.dryRun,
+        needFocus: IS_FIREFOX && settings.safety.ownWindow && !settings.safety.dryRun },
+      settings.safety.ownWindow
+        ? { ownWindow: true, active: settings.safety.dryRun }
+        : { active: IS_FIREFOX || settings.safety.foreground || settings.safety.dryRun });
 
     if (settings.safety.dryRun) await releaseTab(tab.id); // l'utilisateur vérifie, puis ferme lui-même
     else await closeTab(tab.id, result?.ok ? 0 : 60000); // en échec : visible 1 min pour comprendre
@@ -456,6 +486,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     clickedTabs.add(sender.tab.id);
     sendResponse({ ok: true });
     return false;
+  }
+  if (viaSite && msg?.type === 'postWindowFocus' && FB_HOST.test(sender.url || '')) {
+    focusPostWindow(sender.tab, !!msg.on).then(() => sendResponse({ ok: true }));
+    return true;
   }
   if (viaSite) {
     if (msg?.type !== 'shareFromSite' || !fromSite(sender)) return false;
