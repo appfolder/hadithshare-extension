@@ -616,5 +616,90 @@
   "uiDir": {
     "message": "ltr",
     "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "HadithShare অ্যাকাউন্ট"
+  },
+  "accountNotConnected": {
+    "message": "সংযুক্ত নয়"
+  },
+  "accountConnectedPill": {
+    "message": "সংযুক্ত"
+  },
+  "accountIntro": {
+    "message": "ঐচ্ছিক: hadithshare.com-এ আপনার পোস্টের পরিসংখ্যান রাখতে লগ ইন করুন।"
+  },
+  "accountConnect": {
+    "message": "লগ ইন / অ্যাকাউন্ট তৈরি"
+  },
+  "accountConnectHelp": {
+    "message": "hadithshare.com খোলে: লগ ইন করুন বা অ্যাকাউন্ট তৈরি করুন, এক্সটেনশনটি স্বয়ংক্রিয়ভাবে যুক্ত হবে।"
+  },
+  "accountConnected": {
+    "message": "সংযুক্ত: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "$p1$টি পোস্ট, $p2$টি ব্যর্থ",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "সিঙ্ক করুন"
+  },
+  "accountSynced": {
+    "message": "পরিসংখ্যান পাঠানো হয়েছে"
+  },
+  "accountLogout": {
+    "message": "লগ আউট"
+  },
+  "accountViewStats": {
+    "message": "আমার সব পরিসংখ্যান দেখুন"
+  },
+  "accountViewStatsShort": {
+    "message": "আমার পরিসংখ্যান"
+  },
+  "accountConnectShort": {
+    "message": "লগ ইন"
+  },
+  "accountLastSync": {
+    "message": "শেষ পাঠানো: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "$p1$টি পোস্ট পাঠানোর অপেক্ষায়",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "এখন পাঠানো যাচ্ছে না ($p1$): স্বয়ংক্রিয়ভাবে আবার চেষ্টা হবে।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "ওয়েবসাইট থেকে এক্সটেনশনের সংযোগ বিচ্ছিন্ন করা হয়েছে।"
+  },
+  "popupAccountCta": {
+    "message": "আপনার পরিসংখ্যান রাখতে লগ ইন করুন"
   }
 }

@@ -616,5 +616,90 @@
   "uiDir": {
     "message": "ltr",
     "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "HadithShare account"
+  },
+  "accountNotConnected": {
+    "message": "Not signed in"
+  },
+  "accountConnectedPill": {
+    "message": "Signed in"
+  },
+  "accountIntro": {
+    "message": "Optional: sign in to keep the statistics of your posts on hadithshare.com."
+  },
+  "accountConnect": {
+    "message": "Sign in / create an account"
+  },
+  "accountConnectHelp": {
+    "message": "Opens hadithshare.com: sign in or create an account, and the extension is linked automatically."
+  },
+  "accountConnected": {
+    "message": "Signed in: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "$p1$ posts, $p2$ failures",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "Sync"
+  },
+  "accountSynced": {
+    "message": "Statistics sent"
+  },
+  "accountLogout": {
+    "message": "Sign out"
+  },
+  "accountViewStats": {
+    "message": "View all my statistics"
+  },
+  "accountViewStatsShort": {
+    "message": "My statistics"
+  },
+  "accountConnectShort": {
+    "message": "Sign in"
+  },
+  "accountLastSync": {
+    "message": "Last sync: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "$p1$ post(s) waiting to be sent",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "Can't send right now ($p1$): will retry automatically.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "The extension was unlinked from the website."
+  },
+  "popupAccountCta": {
+    "message": "Sign in to keep your statistics"
   }
 }

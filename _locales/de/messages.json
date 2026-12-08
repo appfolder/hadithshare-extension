@@ -616,5 +616,90 @@
   "uiDir": {
     "message": "ltr",
     "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "HadithShare-Konto"
+  },
+  "accountNotConnected": {
+    "message": "Nicht angemeldet"
+  },
+  "accountConnectedPill": {
+    "message": "Angemeldet"
+  },
+  "accountIntro": {
+    "message": "Optional: Melde dich an, um die Statistiken deiner Beiträge auf hadithshare.com zu behalten."
+  },
+  "accountConnect": {
+    "message": "Anmelden / Konto erstellen"
+  },
+  "accountConnectHelp": {
+    "message": "Öffnet hadithshare.com: Melde dich an oder erstelle ein Konto, die Erweiterung wird automatisch verknüpft."
+  },
+  "accountConnected": {
+    "message": "Angemeldet: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "$p1$ Beiträge, $p2$ Fehler",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "Synchronisieren"
+  },
+  "accountSynced": {
+    "message": "Statistiken gesendet"
+  },
+  "accountLogout": {
+    "message": "Abmelden"
+  },
+  "accountViewStats": {
+    "message": "Alle meine Statistiken ansehen"
+  },
+  "accountViewStatsShort": {
+    "message": "Meine Statistiken"
+  },
+  "accountConnectShort": {
+    "message": "Anmelden"
+  },
+  "accountLastSync": {
+    "message": "Zuletzt gesendet: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "$p1$ Beitrag/Beiträge warten auf Versand",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "Senden gerade nicht möglich ($p1$): neuer Versuch erfolgt automatisch.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "Die Erweiterung wurde auf der Website getrennt."
+  },
+  "popupAccountCta": {
+    "message": "Melde dich an, um deine Statistiken zu behalten"
   }
 }

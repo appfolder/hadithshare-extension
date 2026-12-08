@@ -1,6 +1,7 @@
 // Service worker : planification et publication.
 import { getSettings, saveSettings, getState, saveState } from './lib/settings.js';
 import { t } from './lib/i18n.js';
+import { getAccount, saveAccount, pendingPosts, toApiPost } from './lib/account.js';
 import { isActiveNow, postsToday, pickGroup, pickCard, computeNextAt, renderTemplate, styleQuery, isGroupError } from './lib/scheduler.js';
 
 const TICK = 'hadithpost-tick';
@@ -358,10 +359,12 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
   }
   await saveState(fresh);
   updateBadge();
+  syncAccount().catch(() => {}); // statistiques du compte (si lié), sans bloquer
   return entry;
 }
 
 async function tick() {
+  retrySyncIfDue().catch(() => {});
   const settings = await getSettings();
   const state = await getState();
   if (!settings.enabled || state.pausedReason) return updateBadge();
@@ -387,6 +390,79 @@ async function tick() {
     state.nextAt = computeNextAt(now, settings.schedule, postsToday(state.history, now));
     await saveState(state);
   }
+}
+
+// ---------- Compte HadithShare ----------
+
+let syncing = null;
+
+/** Envoie au compte les publications pas encore transmises (file : historique + curseur). */
+function syncAccount() {
+  syncing ||= syncAccountInner().finally(() => { syncing = null; });
+  return syncing;
+}
+
+async function syncAccountInner() {
+  const account = await getAccount();
+  if (!account?.token) return null;
+  const settings = await getSettings();
+  const state = await getState();
+  const pending = pendingPosts(state.history, account.syncedTs || 0);
+  const headers = { Authorization: `Bearer ${account.token}`, Accept: 'application/json', 'Content-Type': 'application/json' };
+  try {
+    for (let i = 0; i < pending.length; i += 200) {
+      const chunk = pending.slice(i, i + 200);
+      const res = await fetch(`${settings.siteUrl}/api/extension/posts`, {
+        method: 'POST', headers, body: JSON.stringify({ posts: chunk.map((h) => toApiPost(h, settings.locale)) }),
+      });
+      if (res.status === 401) return unlinked(account);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      account.syncedTs = Math.max(account.syncedTs || 0, ...chunk.map((h) => h.ts));
+    }
+    const me = await fetch(`${settings.siteUrl}/api/extension/me`, { headers });
+    if (me.status === 401) return unlinked(account);
+    if (me.ok) Object.assign(account, await me.json());
+    account.lastSyncAt = Date.now();
+    account.lastError = null;
+  } catch (e) {
+    account.lastError = e.message; // hors ligne ou site indisponible : nouvel essai plus tard
+  }
+  await saveAccount(account);
+  return account;
+}
+
+// Jeton révoqué sur le site (« Délier ») : l'extension repasse sans compte.
+async function unlinked(account) {
+  await saveAccount(null);
+  return { ...account, token: null, revoked: true };
+}
+
+async function retrySyncIfDue() {
+  const account = await getAccount();
+  if (!account?.token) return;
+  const state = await getState();
+  const due = pendingPosts(state.history, account.syncedTs || 0).length > 0 || Date.now() - (account.lastSyncAt || 0) > 6 * 3600000;
+  if (due && Date.now() - (account.lastTryAt || 0) > 10 * 60000) {
+    account.lastTryAt = Date.now();
+    await saveAccount(account);
+    await syncAccount();
+  }
+}
+
+/** Jeton remis par le site (page « Mon compte » ouverte depuis l'extension). */
+async function linkAccount({ token, name }) {
+  if (typeof token !== 'string' || !/^[A-Za-z0-9]{40,100}$/.test(token)) throw new Error(t('errUnknown'));
+  const previous = await getAccount();
+  // Nouveau compte : tout l'historique est renvoyé (le site ignore les doublons).
+  await saveAccount({ token, name: String(name || '').slice(0, 80), linkedAt: Date.now(), syncedTs: 0 });
+  if (previous?.token && previous.token !== token) await revoke(previous.token);
+  await syncAccount();
+  return true;
+}
+
+async function revoke(token) {
+  const settings = await getSettings();
+  await fetch(`${settings.siteUrl}/api/extension/logout`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } }).catch(() => {});
 }
 
 // ---------- Divers ----------
@@ -470,6 +546,26 @@ const handlers = {
   async postNow({ groupId }) { return runPost({ manual: true, groupId }); },
   importGroups,
   async renderTest({ slug }) { return renderCardImage(await getSettings(), slug); },
+  async accountStatus() {
+    const account = await getAccount();
+    if (!account) return null;
+    const state = await getState();
+    const { token, ...rest } = account; // le jeton ne sort pas du service worker
+    return { ...rest, pending: pendingPosts(state.history, account.syncedTs || 0).length };
+  },
+  // Ouvre « Mon compte » sur le site : connexion ou inscription, puis liaison automatique.
+  async accountConnect() {
+    const settings = await getSettings();
+    await chrome.tabs.create({ url: `${settings.siteUrl}/${settings.locale}/account?connect=extension`, active: true });
+    return true;
+  },
+  async accountSync() { const a = await syncAccount(); return a ? { lastError: a.lastError || null, revoked: !!a.revoked } : null; },
+  async accountLogout() {
+    const account = await getAccount();
+    if (account?.token) await revoke(account.token);
+    await saveAccount(null);
+    return true;
+  },
   async clearHistory() {
     const state = await getState();
     state.history = [];
@@ -489,6 +585,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (viaSite && msg?.type === 'postWindowFocus' && FB_HOST.test(sender.url || '')) {
     focusPostWindow(sender.tab, !!msg.on).then(() => sendResponse({ ok: true }));
+    return true;
+  }
+  if (viaSite && fromSite(sender) && msg?.type === 'linkAccount') {
+    linkAccount(msg).then(() => sendResponse({ ok: true })).catch((e) => sendResponse({ ok: false, error: e.message }));
+    return true;
+  }
+  if (viaSite && fromSite(sender) && msg?.type === 'unlinkAccount') {
+    saveAccount(null).then(() => sendResponse({ ok: true }));
     return true;
   }
   if (viaSite) {

@@ -616,5 +616,90 @@
   "uiDir": {
     "message": "ltr",
     "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "Compte HadithShare"
+  },
+  "accountNotConnected": {
+    "message": "Pas connecté"
+  },
+  "accountConnectedPill": {
+    "message": "Connecté"
+  },
+  "accountIntro": {
+    "message": "Facultatif : connectez-vous pour garder les statistiques de vos publications sur hadithshare.com."
+  },
+  "accountConnect": {
+    "message": "Se connecter / créer un compte"
+  },
+  "accountConnectHelp": {
+    "message": "Ouvre hadithshare.com : connectez-vous ou créez un compte, l'extension est liée automatiquement."
+  },
+  "accountConnected": {
+    "message": "Connecté : $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "$p1$ publications, $p2$ échecs",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "Synchroniser"
+  },
+  "accountSynced": {
+    "message": "Statistiques envoyées"
+  },
+  "accountLogout": {
+    "message": "Se déconnecter"
+  },
+  "accountViewStats": {
+    "message": "Voir toutes mes statistiques"
+  },
+  "accountViewStatsShort": {
+    "message": "Mes statistiques"
+  },
+  "accountConnectShort": {
+    "message": "Se connecter"
+  },
+  "accountLastSync": {
+    "message": "Dernier envoi : $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "$p1$ publication(s) en attente d'envoi",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "Envoi impossible pour l'instant ($p1$) : nouvel essai automatique.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "L'extension a été déliée depuis le site."
+  },
+  "popupAccountCta": {
+    "message": "Connectez-vous pour garder vos statistiques"
   }
 }

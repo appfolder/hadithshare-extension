@@ -32,3 +32,23 @@ export function postLink(h) {
   if (h.contentUrl) return ` <a href="${esc(h.contentUrl)}" target="_blank" rel="noopener" class="muted" title="${esc(t('myGroupPostsTitle'))}">${esc(t('myGroupPosts'))}</a>`;
   return '';
 }
+
+// ---------- Compte HadithShare (options et fenêtre) ----------
+
+/** Firefox : la collecte « activité » doit être acceptée avant d'envoyer des données au site. */
+export async function allowDataSharing() {
+  const api = globalThis.browser?.permissions;
+  if (!api?.request || !chrome.runtime.getURL('').startsWith('moz-extension:')) return true;
+  try { return await api.request({ data_collection: ['websiteActivity'] }); } catch { return true; } // ancien Firefox : pas de cette permission
+}
+
+export async function connectAccount() {
+  if (!(await allowDataSharing())) return false;
+  await send('accountConnect');
+  return true;
+}
+
+/** Ligne de résumé : « 12 publications, 1 échec ». */
+export function accountTotals(a) {
+  return t('accountTotals', a?.stats?.posts ?? 0, a?.stats?.failed ?? 0);
+}

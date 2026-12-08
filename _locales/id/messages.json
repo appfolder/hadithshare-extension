@@ -616,5 +616,90 @@
   "uiDir": {
     "message": "ltr",
     "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "Akun HadithShare"
+  },
+  "accountNotConnected": {
+    "message": "Belum masuk"
+  },
+  "accountConnectedPill": {
+    "message": "Masuk"
+  },
+  "accountIntro": {
+    "message": "Opsional: masuk untuk menyimpan statistik postingan Anda di hadithshare.com."
+  },
+  "accountConnect": {
+    "message": "Masuk / buat akun"
+  },
+  "accountConnectHelp": {
+    "message": "Membuka hadithshare.com: masuk atau buat akun, ekstensi akan tertaut otomatis."
+  },
+  "accountConnected": {
+    "message": "Masuk: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "$p1$ postingan, $p2$ gagal",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "Sinkronkan"
+  },
+  "accountSynced": {
+    "message": "Statistik terkirim"
+  },
+  "accountLogout": {
+    "message": "Keluar"
+  },
+  "accountViewStats": {
+    "message": "Lihat semua statistik saya"
+  },
+  "accountViewStatsShort": {
+    "message": "Statistik saya"
+  },
+  "accountConnectShort": {
+    "message": "Masuk"
+  },
+  "accountLastSync": {
+    "message": "Terakhir dikirim: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "$p1$ postingan menunggu dikirim",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "Belum bisa mengirim ($p1$): akan dicoba lagi otomatis.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "Ekstensi telah dilepas dari situs."
+  },
+  "popupAccountCta": {
+    "message": "Masuk untuk menyimpan statistik Anda"
   }
 }

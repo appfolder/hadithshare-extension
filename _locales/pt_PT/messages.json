@@ -616,5 +616,90 @@
   "uiDir": {
     "message": "ltr",
     "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "Conta HadithShare"
+  },
+  "accountNotConnected": {
+    "message": "Sem sessão iniciada"
+  },
+  "accountConnectedPill": {
+    "message": "Ligado"
+  },
+  "accountIntro": {
+    "message": "Opcional: inicie sessão para guardar as estatísticas das suas publicações em hadithshare.com."
+  },
+  "accountConnect": {
+    "message": "Iniciar sessão / criar conta"
+  },
+  "accountConnectHelp": {
+    "message": "Abre hadithshare.com: inicie sessão ou crie uma conta, e a extensão fica associada automaticamente."
+  },
+  "accountConnected": {
+    "message": "Ligado: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "$p1$ publicações, $p2$ falhas",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "Sincronizar"
+  },
+  "accountSynced": {
+    "message": "Estatísticas enviadas"
+  },
+  "accountLogout": {
+    "message": "Terminar sessão"
+  },
+  "accountViewStats": {
+    "message": "Ver todas as minhas estatísticas"
+  },
+  "accountViewStatsShort": {
+    "message": "As minhas estatísticas"
+  },
+  "accountConnectShort": {
+    "message": "Iniciar sessão"
+  },
+  "accountLastSync": {
+    "message": "Último envio: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "$p1$ publicação(ões) a aguardar envio",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "Não é possível enviar agora ($p1$): nova tentativa automática.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "A extensão foi desassociada a partir do site."
+  },
+  "popupAccountCta": {
+    "message": "Inicie sessão para guardar as suas estatísticas"
   }
 }

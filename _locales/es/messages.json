@@ -616,5 +616,90 @@
   "uiDir": {
     "message": "ltr",
     "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "Cuenta de HadithShare"
+  },
+  "accountNotConnected": {
+    "message": "Sin sesión"
+  },
+  "accountConnectedPill": {
+    "message": "Conectado"
+  },
+  "accountIntro": {
+    "message": "Opcional: inicia sesión para guardar las estadísticas de tus publicaciones en hadithshare.com."
+  },
+  "accountConnect": {
+    "message": "Iniciar sesión / crear una cuenta"
+  },
+  "accountConnectHelp": {
+    "message": "Abre hadithshare.com: inicia sesión o crea una cuenta y la extensión se vincula automáticamente."
+  },
+  "accountConnected": {
+    "message": "Conectado: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "$p1$ publicaciones, $p2$ fallos",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "Sincronizar"
+  },
+  "accountSynced": {
+    "message": "Estadísticas enviadas"
+  },
+  "accountLogout": {
+    "message": "Cerrar sesión"
+  },
+  "accountViewStats": {
+    "message": "Ver todas mis estadísticas"
+  },
+  "accountViewStatsShort": {
+    "message": "Mis estadísticas"
+  },
+  "accountConnectShort": {
+    "message": "Iniciar sesión"
+  },
+  "accountLastSync": {
+    "message": "Último envío: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "$p1$ publicación(es) pendiente(s) de envío",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "No se puede enviar ahora ($p1$): se reintentará automáticamente.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "La extensión se desvinculó desde el sitio."
+  },
+  "popupAccountCta": {
+    "message": "Inicia sesión para guardar tus estadísticas"
   }
 }

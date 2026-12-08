@@ -19,7 +19,8 @@ m.browser_specific_settings = {
   gecko: {
     id: 'hadithshare@hadithshare.com',
     strict_min_version: '128.0', // permissions d'hôte accordées à l'installation, storage.session, scripting
-    data_collection_permissions: { required: ['none'] }, // aucune donnée envoyée au développeur
+    // Rien n'est envoyé sans compte lié ; avec un compte, l'historique des publications part sur hadithshare.com.
+    data_collection_permissions: { required: ['none'], optional: ['websiteActivity'] },
   },
 };
 fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(m, null, 2) + '\n');

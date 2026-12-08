@@ -616,5 +616,90 @@
   "uiDir": {
     "message": "ltr",
     "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "Conta HadithShare"
+  },
+  "accountNotConnected": {
+    "message": "Não conectado"
+  },
+  "accountConnectedPill": {
+    "message": "Conectado"
+  },
+  "accountIntro": {
+    "message": "Opcional: entre para guardar as estatísticas das suas publicações no hadithshare.com."
+  },
+  "accountConnect": {
+    "message": "Entrar / criar uma conta"
+  },
+  "accountConnectHelp": {
+    "message": "Abre o hadithshare.com: entre ou crie uma conta, e a extensão é vinculada automaticamente."
+  },
+  "accountConnected": {
+    "message": "Conectado: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "$p1$ publicações, $p2$ falhas",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "Sincronizar"
+  },
+  "accountSynced": {
+    "message": "Estatísticas enviadas"
+  },
+  "accountLogout": {
+    "message": "Sair"
+  },
+  "accountViewStats": {
+    "message": "Ver todas as minhas estatísticas"
+  },
+  "accountViewStatsShort": {
+    "message": "Minhas estatísticas"
+  },
+  "accountConnectShort": {
+    "message": "Entrar"
+  },
+  "accountLastSync": {
+    "message": "Último envio: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "$p1$ publicação(ões) aguardando envio",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "Não foi possível enviar agora ($p1$): nova tentativa automática.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "A extensão foi desvinculada pelo site."
+  },
+  "popupAccountCta": {
+    "message": "Entre para guardar suas estatísticas"
   }
 }

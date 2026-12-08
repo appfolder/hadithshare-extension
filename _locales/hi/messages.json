@@ -616,5 +616,90 @@
   "uiDir": {
     "message": "ltr",
     "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "HadithShare खाता"
+  },
+  "accountNotConnected": {
+    "message": "लॉग इन नहीं"
+  },
+  "accountConnectedPill": {
+    "message": "लॉग इन"
+  },
+  "accountIntro": {
+    "message": "वैकल्पिक: hadithshare.com पर अपनी पोस्ट के आँकड़े रखने के लिए लॉग इन करें।"
+  },
+  "accountConnect": {
+    "message": "लॉग इन / खाता बनाएँ"
+  },
+  "accountConnectHelp": {
+    "message": "hadithshare.com खोलता है: लॉग इन करें या खाता बनाएँ, एक्सटेंशन अपने आप जुड़ जाएगा।"
+  },
+  "accountConnected": {
+    "message": "लॉग इन: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "$p1$ पोस्ट, $p2$ विफल",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "सिंक करें"
+  },
+  "accountSynced": {
+    "message": "आँकड़े भेजे गए"
+  },
+  "accountLogout": {
+    "message": "लॉग आउट"
+  },
+  "accountViewStats": {
+    "message": "मेरे सभी आँकड़े देखें"
+  },
+  "accountViewStatsShort": {
+    "message": "मेरे आँकड़े"
+  },
+  "accountConnectShort": {
+    "message": "लॉग इन"
+  },
+  "accountLastSync": {
+    "message": "आख़िरी भेजा: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "$p1$ पोस्ट भेजे जाने की प्रतीक्षा में",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "अभी भेजा नहीं जा सकता ($p1$): अपने आप फिर कोशिश होगी।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "वेबसाइट से एक्सटेंशन का जुड़ाव हटा दिया गया।"
+  },
+  "popupAccountCta": {
+    "message": "अपने आँकड़े रखने के लिए लॉग इन करें"
   }
 }

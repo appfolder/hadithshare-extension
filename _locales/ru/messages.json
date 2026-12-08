@@ -616,5 +616,90 @@
   "uiDir": {
     "message": "ltr",
     "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "Аккаунт HadithShare"
+  },
+  "accountNotConnected": {
+    "message": "Вход не выполнен"
+  },
+  "accountConnectedPill": {
+    "message": "Вход выполнен"
+  },
+  "accountIntro": {
+    "message": "Необязательно: войдите, чтобы сохранять статистику ваших публикаций на hadithshare.com."
+  },
+  "accountConnect": {
+    "message": "Войти / создать аккаунт"
+  },
+  "accountConnectHelp": {
+    "message": "Откроется hadithshare.com: войдите или создайте аккаунт, и расширение будет привязано автоматически."
+  },
+  "accountConnected": {
+    "message": "Вход выполнен: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "Публикаций: $p1$, ошибок: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "Синхронизировать"
+  },
+  "accountSynced": {
+    "message": "Статистика отправлена"
+  },
+  "accountLogout": {
+    "message": "Выйти"
+  },
+  "accountViewStats": {
+    "message": "Вся моя статистика"
+  },
+  "accountViewStatsShort": {
+    "message": "Моя статистика"
+  },
+  "accountConnectShort": {
+    "message": "Войти"
+  },
+  "accountLastSync": {
+    "message": "Последняя отправка: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "Ожидают отправки: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "Сейчас отправить не удалось ($p1$): повтор будет автоматически.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "Расширение отвязано на сайте."
+  },
+  "popupAccountCta": {
+    "message": "Войдите, чтобы сохранять статистику"
   }
 }

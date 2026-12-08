@@ -1,6 +1,6 @@
 import { getSettings, saveSettings, getState, DEFAULT_TEMPLATE, POST_LOCALES } from '../lib/settings.js';
 import { renderTemplate, styleQuery, parseStyleUrl, DEFAULT_STYLE } from '../lib/scheduler.js';
-import { send, fmtTime, esc, historyLabel, postLink } from './common.js';
+import { send, fmtTime, esc, historyLabel, postLink, connectAccount, accountTotals } from './common.js';
 import { t, uiLang, applyI18n } from '../lib/i18n.js';
 
 applyI18n();
@@ -365,3 +365,37 @@ renderGroups();
 renderHistory();
 loadFeed();
 chrome.storage.onChanged.addListener((changes) => { if (changes.state) { renderHistory(); renderGroups(); } });
+
+// ---------- Compte HadithShare ----------
+
+async function renderAccount() {
+  const a = await send('accountStatus');
+  $('accountOut').hidden = !!a;
+  $('accountIn').hidden = !a;
+  $('accountPill').textContent = a ? t('accountConnectedPill') : t('accountNotConnected');
+  $('accountPill').className = 'pill' + (a ? '' : ' off');
+  if (!a) return;
+  $('accountName').textContent = t('accountConnected', a.name || '');
+  $('accountTotals').textContent = accountTotals(a);
+  $('accountStats').href = a.accountUrl || `${settings.siteUrl}/${settings.locale}/account`;
+  $('accountSyncInfo').textContent = [
+    a.lastSyncAt ? t('accountLastSync', fmtTime(a.lastSyncAt)) : '',
+    a.pending ? t('accountPending', a.pending) : '',
+    a.lastError ? t('accountSyncError', a.lastError) : '',
+  ].filter(Boolean).join(' · ');
+}
+
+$('accountConnect').addEventListener('click', () => connectAccount().catch((e) => toast(e.message)));
+$('accountSync').addEventListener('click', async () => {
+  $('accountSync').disabled = true;
+  try {
+    const r = await send('accountSync');
+    toast(r?.revoked ? t('accountRevoked') : r?.lastError ? t('accountSyncError', r.lastError) : t('accountSynced'));
+  } catch (e) { toast(e.message); }
+  $('accountSync').disabled = false;
+  renderAccount();
+});
+$('accountLogout').addEventListener('click', async () => { await send('accountLogout'); renderAccount(); });
+// Liaison faite dans un onglet du site : mise à jour sans recharger la page.
+chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes.account) renderAccount(); });
+getSettings().then((s) => { settings ||= s; renderAccount(); });

@@ -40,6 +40,24 @@
     <b data-i18n="noticeWarnLabel">Attention :</b> <span data-i18n="noticeWarn"></span>
   </div>
 
+  <section class="card" id="accountCard">
+    <div class="row"><h2 class="grow" data-i18n="secAccount">Compte HadithShare</h2><span id="accountPill" class="pill off" data-i18n="accountNotConnected">Pas connecté</span></div>
+    <div id="accountOut">
+      <p class="muted" data-i18n="accountIntro">Facultatif : connectez-vous pour garder les statistiques de vos publications sur hadithshare.com.</p>
+      <div class="row"><button id="accountConnect" class="primary" data-i18n="accountConnect">Se connecter / créer un compte</button><span class="small muted" data-i18n="accountConnectHelp"></span></div>
+    </div>
+    <div id="accountIn" hidden>
+      <p><b id="accountName"></b> · <span id="accountTotals" class="muted"></span></p>
+      <p class="small muted" id="accountSyncInfo"></p>
+      <div class="row">
+        <a id="accountStats" class="small" target="_blank" rel="noopener" href="#" data-i18n="accountViewStats">Voir toutes mes statistiques</a>
+        <span class="grow"></span>
+        <button id="accountSync" data-i18n="accountSync">Synchroniser</button>
+        <button id="accountLogout" class="danger" data-i18n="accountLogout">Se déconnecter</button>
+      </div>
+    </div>
+  </section>
+
   <section class="card">
     <h2 data-i18n="secSite">Site et langue</h2>
     <div class="field">

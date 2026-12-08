@@ -616,5 +616,90 @@
   "uiDir": {
     "message": "ltr",
     "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "HadithShare hesabı"
+  },
+  "accountNotConnected": {
+    "message": "Giriş yapılmadı"
+  },
+  "accountConnectedPill": {
+    "message": "Giriş yapıldı"
+  },
+  "accountIntro": {
+    "message": "İsteğe bağlı: paylaşımlarınızın istatistiklerini hadithshare.com'da saklamak için giriş yapın."
+  },
+  "accountConnect": {
+    "message": "Giriş yap / hesap oluştur"
+  },
+  "accountConnectHelp": {
+    "message": "hadithshare.com açılır: giriş yapın veya hesap oluşturun, eklenti otomatik olarak bağlanır."
+  },
+  "accountConnected": {
+    "message": "Giriş yapıldı: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "$p1$ paylaşım, $p2$ başarısız",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "Eşitle"
+  },
+  "accountSynced": {
+    "message": "İstatistikler gönderildi"
+  },
+  "accountLogout": {
+    "message": "Çıkış yap"
+  },
+  "accountViewStats": {
+    "message": "Tüm istatistiklerimi gör"
+  },
+  "accountViewStatsShort": {
+    "message": "İstatistiklerim"
+  },
+  "accountConnectShort": {
+    "message": "Giriş yap"
+  },
+  "accountLastSync": {
+    "message": "Son gönderim: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "$p1$ paylaşım gönderilmeyi bekliyor",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "Şu an gönderilemiyor ($p1$): otomatik olarak yeniden denenecek.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "Eklentinin bağlantısı siteden kaldırıldı."
+  },
+  "popupAccountCta": {
+    "message": "İstatistiklerinizi saklamak için giriş yapın"
   }
 }

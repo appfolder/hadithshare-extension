@@ -616,5 +616,90 @@
   "uiDir": {
     "message": "rtl",
     "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "حساب HadithShare"
+  },
+  "accountNotConnected": {
+    "message": "غير متصل"
+  },
+  "accountConnectedPill": {
+    "message": "متصل"
+  },
+  "accountIntro": {
+    "message": "اختياري: سجّل الدخول للاحتفاظ بإحصائيات منشوراتك على hadithshare.com."
+  },
+  "accountConnect": {
+    "message": "تسجيل الدخول / إنشاء حساب"
+  },
+  "accountConnectHelp": {
+    "message": "يفتح hadithshare.com: سجّل الدخول أو أنشئ حسابًا، وتُربط الإضافة تلقائيًا."
+  },
+  "accountConnected": {
+    "message": "متصل: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "$p1$ منشورًا، $p2$ إخفاقًا",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "مزامنة"
+  },
+  "accountSynced": {
+    "message": "أُرسلت الإحصائيات"
+  },
+  "accountLogout": {
+    "message": "تسجيل الخروج"
+  },
+  "accountViewStats": {
+    "message": "عرض كل إحصائياتي"
+  },
+  "accountViewStatsShort": {
+    "message": "إحصائياتي"
+  },
+  "accountConnectShort": {
+    "message": "تسجيل الدخول"
+  },
+  "accountLastSync": {
+    "message": "آخر إرسال: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "$p1$ منشور بانتظار الإرسال",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "تعذّر الإرسال حاليًا ($p1$): ستُعاد المحاولة تلقائيًا.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "فُكّ ربط الإضافة من الموقع."
+  },
+  "popupAccountCta": {
+    "message": "سجّل الدخول للاحتفاظ بإحصائياتك"
   }
 }

@@ -616,5 +616,90 @@
   "uiDir": {
     "message": "ltr",
     "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "HadithShare 账户"
+  },
+  "accountNotConnected": {
+    "message": "未登录"
+  },
+  "accountConnectedPill": {
+    "message": "已登录"
+  },
+  "accountIntro": {
+    "message": "可选：登录后可在 hadithshare.com 保存您的发布统计。"
+  },
+  "accountConnect": {
+    "message": "登录 / 创建账户"
+  },
+  "accountConnectHelp": {
+    "message": "打开 hadithshare.com：登录或创建账户后，扩展会自动关联。"
+  },
+  "accountConnected": {
+    "message": "已登录：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "$p1$ 条发布，$p2$ 次失败",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "同步"
+  },
+  "accountSynced": {
+    "message": "统计已发送"
+  },
+  "accountLogout": {
+    "message": "退出登录"
+  },
+  "accountViewStats": {
+    "message": "查看我的全部统计"
+  },
+  "accountViewStatsShort": {
+    "message": "我的统计"
+  },
+  "accountConnectShort": {
+    "message": "登录"
+  },
+  "accountLastSync": {
+    "message": "上次发送：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "$p1$ 条发布等待发送",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "暂时无法发送（$p1$）：将自动重试。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "已在网站上解除扩展关联。"
+  },
+  "popupAccountCta": {
+    "message": "登录以保存您的统计"
   }
 }

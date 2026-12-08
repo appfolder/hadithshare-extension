@@ -616,5 +616,90 @@
   "uiDir": {
     "message": "rtl",
     "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "حساب HadithShare"
+  },
+  "accountNotConnected": {
+    "message": "وارد نشده"
+  },
+  "accountConnectedPill": {
+    "message": "وارد شده"
+  },
+  "accountIntro": {
+    "message": "اختیاری: برای نگه‌داشتن آمار انتشارهای خود در hadithshare.com وارد شوید."
+  },
+  "accountConnect": {
+    "message": "ورود / ساخت حساب"
+  },
+  "accountConnectHelp": {
+    "message": "hadithshare.com را باز می‌کند: وارد شوید یا حساب بسازید، افزونه خودکار پیوند می‌خورد."
+  },
+  "accountConnected": {
+    "message": "وارد شده: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "$p1$ انتشار، $p2$ ناموفق",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "همگام‌سازی"
+  },
+  "accountSynced": {
+    "message": "آمار فرستاده شد"
+  },
+  "accountLogout": {
+    "message": "خروج"
+  },
+  "accountViewStats": {
+    "message": "دیدن همهٔ آمار من"
+  },
+  "accountViewStatsShort": {
+    "message": "آمار من"
+  },
+  "accountConnectShort": {
+    "message": "ورود"
+  },
+  "accountLastSync": {
+    "message": "آخرین ارسال: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "$p1$ انتشار در انتظار ارسال",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "فعلاً ارسال ممکن نیست ($p1$): دوباره خودکار تلاش می‌شود.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "پیوند افزونه از سایت برداشته شد."
+  },
+  "popupAccountCta": {
+    "message": "برای نگه‌داشتن آمارتان وارد شوید"
   }
 }
