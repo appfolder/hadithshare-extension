@@ -726,5 +726,16 @@
   },
   "updateWhilePosting": {
     "message": "正在发布帖子：请一分钟后再试。"
+  },
+  "errRateLimited": {
+    "message": "Facebook 正在暂时限制您发帖（防垃圾信息保护）。"
+  },
+  "pausedRateLimit": {
+    "message": "Facebook 正在暂时限制您发帖（防垃圾信息保护）。扩展已暂停，将于 $p1$ 自动恢复。在此之前请避免手动发帖。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

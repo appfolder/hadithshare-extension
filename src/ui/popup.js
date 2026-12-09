@@ -11,7 +11,7 @@ async function render() {
   $('status').textContent = t(paused ? 'statusPaused' : settings.enabled ? 'statusActive' : 'statusStopped');
   $('status').className = 'pill' + (paused ? ' err' : settings.enabled ? '' : ' off');
   $('paused').hidden = !paused;
-  $('paused').textContent = paused ? t('pausedNotice', state.pausedReason) : '';
+  $('paused').textContent = paused ? (state.pausedUntil ? state.pausedReason : t('pausedNotice', state.pausedReason)) : '';
   $('today').textContent = today;
   $('perDay').textContent = settings.schedule.postsPerDay;
   $('next').textContent = state.running ? t('runningNow') : settings.enabled && !paused ? fmtTime(state.nextAt) : '–';

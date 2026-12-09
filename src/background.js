@@ -348,6 +348,13 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
     // Refus propre à ce groupe : il est mis de côté 24 h et on passe au suivant
     // (sans compter l'erreur pour la pause automatique).
     entry.skipped = true;
+  } else if (entry.step === 'ratelimit') {
+    // Limite anti-spam de Facebook : tout s'arrête et reprend seul plus tard (24 h, 48 h si la
+    // précédente date de moins de 3 jours, 72 h au plus). Le groupe n'y est pour rien.
+    const recent = fresh.history.filter((h) => h.step === 'ratelimit' && h !== entry && Date.now() - h.ts < 3 * 86400000).length;
+    fresh.pausedUntil = Date.now() + Math.min(24 * (recent + 1), 72) * 3600000;
+    fresh.pausedReason = t('pausedRateLimit', fmtDateTime(fresh.pausedUntil));
+    notify(t('notifPausedTitle'), fresh.pausedReason);
   } else {
     fresh.consecutiveErrors += 1;
     const fatal = entry.step === 'session';
@@ -373,6 +380,11 @@ async function tick() {
   retrySyncIfDue().catch(() => {});
   const settings = await getSettings();
   const state = await getState();
+  // Pause pour limite Facebook terminée : reprise automatique.
+  if (state.pausedUntil && Date.now() >= state.pausedUntil) {
+    Object.assign(state, { pausedUntil: null, pausedReason: null, consecutiveErrors: 0, nextAt: null });
+    await saveState(state);
+  }
   if (!settings.enabled || state.pausedReason) return updateBadge();
 
   const now = Date.now();
@@ -473,6 +485,8 @@ async function revoke(token) {
 
 // ---------- Divers ----------
 
+const fmtDateTime = (ts) => new Date(ts).toLocaleString(chrome.i18n.getUILanguage(), { weekday: 'long', hour: '2-digit', minute: '2-digit' });
+
 function notify(title, message) {
   chrome.notifications.create({ type: 'basic', iconUrl: chrome.runtime.getURL('icons/icon-128.png'), title, message });
 }
@@ -547,6 +561,7 @@ const handlers = {
     await saveSettings(settings);
     const state = await getState();
     state.pausedReason = null;
+    state.pausedUntil = null;
     state.consecutiveErrors = 0;
     state.nextAt = computeNextAt(Date.now(), settings.schedule, postsToday(state.history, Date.now()));
     await saveState(state);

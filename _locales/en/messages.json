@@ -726,5 +726,16 @@
   },
   "updateWhilePosting": {
     "message": "A post is in progress: try again in a minute."
+  },
+  "errRateLimited": {
+    "message": "Facebook is temporarily limiting your posts (spam protection)."
+  },
+  "pausedRateLimit": {
+    "message": "Facebook is temporarily limiting your posts (spam protection). The extension is paused and will resume on its own $p1$. Avoid posting by hand until then.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

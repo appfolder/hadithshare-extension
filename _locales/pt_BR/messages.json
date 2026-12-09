@@ -726,5 +726,16 @@
   },
   "updateWhilePosting": {
     "message": "Uma publicação está em andamento: tente de novo em um minuto."
+  },
+  "errRateLimited": {
+    "message": "O Facebook está limitando temporariamente suas publicações (proteção contra spam)."
+  },
+  "pausedRateLimit": {
+    "message": "O Facebook está limitando temporariamente suas publicações (proteção contra spam). A extensão está pausada e voltará sozinha $p1$. Evite publicar manualmente até lá.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -67,6 +67,7 @@ export const DEFAULT_STATE = {
   nextAt: null,
   consecutiveErrors: 0,
   pausedReason: null,
+  pausedUntil: null, // limite Facebook : reprise automatique à cette heure
   running: null, // { since, groupId } pendant une publication
 };
 

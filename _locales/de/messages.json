@@ -726,5 +726,16 @@
   },
   "updateWhilePosting": {
     "message": "Gerade wird ein Beitrag veröffentlicht: Versuchen Sie es in einer Minute erneut."
+  },
+  "errRateLimited": {
+    "message": "Facebook schränkt Ihre Beiträge vorübergehend ein (Spamschutz)."
+  },
+  "pausedRateLimit": {
+    "message": "Facebook schränkt Ihre Beiträge vorübergehend ein (Spamschutz). Die Erweiterung ist pausiert und läuft $p1$ von selbst weiter. Veröffentlichen Sie bis dahin nichts von Hand.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

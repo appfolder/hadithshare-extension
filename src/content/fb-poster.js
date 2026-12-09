@@ -16,6 +16,25 @@
     'o que você está pensando', 'ne düşünüyorsun', 'apa yang anda pikirkan',
   ];
   const POST_LABELS = ['publier', 'post', 'نشر', 'publicar', 'posten', 'pubblica'];
+  // Limite anti-spam de Facebook (« Nous limitons le nombre de fois que vous pouvez publier… »)
+  // ou blocage temporaire du compte : on arrête tout, sans accuser le groupe.
+  const RATE_LIMIT_TEXTS = [
+    'nous limitons le nombre de fois', 'vous êtes temporairement bloqué', 'temporairement bloqué',
+    'we limit how often', "you're temporarily blocked", 'you’re temporarily blocked', 'temporarily blocked',
+    'نحن نحد من عدد المرات', 'نحدّ من عدد المرات', 'تم حظرك مؤقتًا', 'تم حظرك مؤقتا', 'محظور مؤقتًا',
+    'limitamos la frecuencia', 'limitamos la cantidad de veces', 'estás bloqueado temporalmente',
+    'limitamos a frequência', 'limitamos o número de vezes', 'bloqueado temporariamente',
+    'wir begrenzen, wie oft', 'vorübergehend blockiert',
+    'ne sıklıkla', 'geçici olarak engellendin',
+    'kami membatasi seberapa sering', 'diblokir sementara',
+    'мы ограничиваем частоту', 'временно заблокированы',
+  ];
+  function rateLimited() {
+    const texts = [...document.querySelectorAll('[role="dialog"], [role="alertdialog"], [role="alert"]')].filter(visible)
+      .map((d) => d.innerText.toLowerCase());
+    return texts.some((tx) => RATE_LIMIT_TEXTS.some((p) => tx.includes(p)));
+  }
+  const checkRateLimit = () => { if (rateLimited()) throw new StepError('ratelimit', t('errRateLimited')); };
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const human = (min, max) => sleep(min + Math.random() * (max - min));
@@ -246,13 +265,16 @@
       }
       await pause(1500, 3500);
 
-      const trigger = await waitFor(findComposerTrigger, 20000);
+      checkRateLimit();
+      const trigger = await waitFor(() => rateLimited() || findComposerTrigger(), 20000);
+      checkRateLimit();
       if (!trigger) throw new StepError('composer', t('errComposer'));
       trigger.scrollIntoView({ block: 'center' });
       await pause(500, 1200);
       trigger.click();
 
-      const dialog = await waitFor(openDialog, 15000);
+      const dialog = await waitFor(() => rateLimited() || openDialog(), 15000);
+      checkRateLimit();
       if (!dialog) throw new StepError('dialog', t('errDialog'));
       const box = dialog.querySelector('[contenteditable="true"][role="textbox"]');
       await pause(600, 1400);
@@ -291,7 +313,8 @@
       // (opacité, aria-hidden) ou sortie de l'écran. On considère la publication partie dès
       // que la zone de texte avec notre texte n'est plus affichée, ou que le post est dans le fil.
       const snip = snippetOf(text);
-      const gone = await waitFor(() => composerGone(dialog, text) || (snip && feedHas(snip)), 60000, 500);
+      const gone = await waitFor(() => rateLimited() || composerGone(dialog, text) || (snip && feedHas(snip)), 60000, 500);
+      checkRateLimit();
       if (!gone) {
         const still = openDialog();
         const box2 = still && still.querySelector('[contenteditable="true"][role="textbox"]');

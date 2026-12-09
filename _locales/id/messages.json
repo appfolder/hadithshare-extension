@@ -726,5 +726,16 @@
   },
   "updateWhilePosting": {
     "message": "Sebuah postingan sedang dikirim: coba lagi dalam satu menit."
+  },
+  "errRateLimited": {
+    "message": "Facebook untuk sementara membatasi postingan Anda (perlindungan dari spam)."
+  },
+  "pausedRateLimit": {
+    "message": "Facebook untuk sementara membatasi postingan Anda (perlindungan dari spam). Ekstensi dijeda dan akan berjalan lagi sendiri $p1$. Hindari memposting manual sampai saat itu.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -122,6 +122,18 @@ check('onglet en échec fermé ensuite', errTabs().length === 0, `(${errTabs().l
 check('onglet du mode essai laissé ouvert', ctx.pages().some((pg) => pg.url().includes('/groups/111/')));
 check('groupe en échec sauté sans pause', !st.state.pausedReason && st.state.history.at(-1)?.skipped && r.data.error?.includes('Aucun groupe'), JSON.stringify(r.data));
 
+// 7. Limite anti-spam de Facebook : pause générale avec reprise automatique, groupe non accusé
+await setSettings({ groups: [{ id: 'rl', name: 'Limité', url: 'https://www.facebook.com/groups/rl/', enabled: true }] });
+fbPage = '<html><body><div role="dialog"><span>Vous ne pouvez pas utiliser cette fonctionnalité pour le moment</span><p>Nous limitons le nombre de fois que vous pouvez publier, commenter ou faire autre chose dans un laps de temps donné afin de protéger la communauté contre le spam. Vous pouvez réessayer plus tard.</p></div></body></html>';
+await send('start');
+r = await send('postNow');
+const rl = (await send('status')).data.state;
+const hoursLeft = (rl.pausedUntil - Date.now()) / 3600000;
+check('limite Facebook reconnue', r.data.step === 'ratelimit' && !rl.history.at(-1).skipped, JSON.stringify(r.data));
+check('pause générale ~24 h', !!rl.pausedReason && hoursLeft > 23 && hoursLeft <= 24, rl.pausedReason);
+await send('start');
+check('« Démarrer » lève la pause', !(await send('status')).data.state.pausedUntil);
+
 await ctx.close();
 server.close();
 fbServer.close();
