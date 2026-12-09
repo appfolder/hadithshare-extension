@@ -201,8 +201,8 @@ async function openInOwnWindow(url, focused) {
   return win.tabs[0];
 }
 
-// Firefox ne saisit le texte que dans une fenêtre qui a le focus : le script de publication
-// demande le focus le temps de coller le texte (une seconde environ), puis on le rend.
+// Firefox traite une fenêtre cachée derrière une autre comme invisible : Facebook n'y publie
+// pas. Le script de publication demande le focus pendant la publication, puis on le rend.
 let focusReturn = null; // fenêtre à qui rendre le focus
 async function focusPostWindow(tab, on) {
   if (on) {

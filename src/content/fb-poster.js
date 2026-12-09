@@ -142,17 +142,27 @@
   // Le texte entier est collé d'un coup (l'éditeur de Facebook, Lexical, gère ainsi les
   // retours à la ligne) ; s'il n'est pas complet, on efface et on le tape ligne par ligne.
   async function insertText(box, text) {
-    // Firefox, fenêtre séparée : la saisie exige le focus, emprunté le moins longtemps possible.
+    // Firefox, fenêtre séparée : la saisie exige le focus (normalement déjà emprunté par post()).
     if (needFocus && !document.hasFocus()) {
-      await chrome.runtime.sendMessage({ type: 'postWindowFocus', on: true }).catch(() => {});
+      await borrowFocus();
       await waitFor(() => document.hasFocus(), 2000);
-      try {
-        return await insertTextNow(box, text, true);
-      } finally {
-        await chrome.runtime.sendMessage({ type: 'postWindowFocus', on: false }).catch(() => {});
-      }
     }
-    return insertTextNow(box, text, false);
+    return insertTextNow(box, text, needFocus);
+  }
+
+  // Firefox, fenêtre séparée : une fenêtre cachée derrière une autre est traitée comme
+  // invisible (Windows, macOS) ; Facebook n'y ouvre plus la zone de publication et n'envoie
+  // pas le post. Le focus est donc emprunté pendant toute la publication, puis rendu.
+  let holding = false;
+  async function borrowFocus() {
+    if (holding) return;
+    holding = true;
+    await chrome.runtime.sendMessage({ type: 'postWindowFocus', on: true }).catch(() => {});
+  }
+  async function returnFocus() {
+    if (!holding) return;
+    holding = false;
+    await chrome.runtime.sendMessage({ type: 'postWindowFocus', on: false }).catch(() => {});
   }
 
   async function insertTextNow(box, text, quick) {
@@ -223,12 +233,17 @@
   globalThis.__hadithpostPost = async function post({ text, imageDataUrl, imageName = 'hadithpost.png', dryRun = false, fast = false, needFocus: nf = false }) {
     needFocus = nf;
     // Partage lancé par l'utilisateur depuis le site : pas de pauses « humaines » longues.
-    const pause = (min, max) => (fast ? sleep(150) : human(min, max));
+    // Focus emprunté (Firefox) : pauses raccourcies pour le rendre au plus vite.
+    const pause = (min, max) => (fast ? sleep(150) : needFocus ? human(min / 3, max / 3) : human(min, max));
     try {
       if (/\/(login|checkpoint)/.test(location.pathname)) {
         throw new StepError('session', t('errSession'));
       }
       await waitFor(() => document.readyState === 'complete', 20000);
+      if (needFocus && !dryRun) {
+        await borrowFocus();
+        await waitFor(() => document.hasFocus() && document.visibilityState === 'visible', 3000);
+      }
       await pause(1500, 3500);
 
       const trigger = await waitFor(findComposerTrigger, 20000);
@@ -284,11 +299,14 @@
           throw new StepError('confirm', t('errNotSent'));
         }
       }
+      await returnFocus();
       await pause(1500, 2500);
       const postUrl = await findPostUrl(text).catch(() => null);
       return { ok: true, postUrl, ...(gone ? {} : { unconfirmed: true }) };
     } catch (e) {
       return { ok: false, step: e.step || 'script', error: e.message || String(e) };
+    } finally {
+      await returnFocus();
     }
   };
 })();
