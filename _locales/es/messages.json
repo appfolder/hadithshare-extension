@@ -701,5 +701,30 @@
   },
   "popupAccountCta": {
     "message": "Inicia sesión para guardar tus estadísticas"
+  },
+  "updateAvailable": {
+    "message": "Nueva versión $p1$ disponible.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateReady": {
+    "message": "La versión $p1$ está lista para instalarse.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateButton": {
+    "message": "Actualizar"
+  },
+  "updateFromStore": {
+    "message": "Haz clic en «Agregar a Firefox» en la página que se acaba de abrir para instalar la nueva versión."
+  },
+  "updateWhilePosting": {
+    "message": "Hay una publicación en curso: inténtalo de nuevo en un minuto."
   }
 }

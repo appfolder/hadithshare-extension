@@ -701,5 +701,30 @@
   },
   "popupAccountCta": {
     "message": "Masuk untuk menyimpan statistik Anda"
+  },
+  "updateAvailable": {
+    "message": "Versi baru $p1$ tersedia.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateReady": {
+    "message": "Versi $p1$ siap dipasang.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateButton": {
+    "message": "Perbarui"
+  },
+  "updateFromStore": {
+    "message": "Klik “Tambahkan ke Firefox” di halaman yang baru terbuka untuk memasang versi baru."
+  },
+  "updateWhilePosting": {
+    "message": "Sebuah postingan sedang dikirim: coba lagi dalam satu menit."
   }
 }

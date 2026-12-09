@@ -701,5 +701,30 @@
   },
   "popupAccountCta": {
     "message": "İstatistiklerinizi saklamak için giriş yapın"
+  },
+  "updateAvailable": {
+    "message": "Yeni sürüm $p1$ hazır.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateReady": {
+    "message": "$p1$ sürümü kurulmaya hazır.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateButton": {
+    "message": "Güncelle"
+  },
+  "updateFromStore": {
+    "message": "Yeni sürümü kurmak için açılan sayfada “Firefox'a ekle”ye tıklayın."
+  },
+  "updateWhilePosting": {
+    "message": "Bir paylaşım sürüyor: bir dakika sonra yeniden deneyin."
   }
 }

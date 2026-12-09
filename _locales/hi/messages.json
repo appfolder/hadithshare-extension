@@ -701,5 +701,30 @@
   },
   "popupAccountCta": {
     "message": "अपने आँकड़े रखने के लिए लॉग इन करें"
+  },
+  "updateAvailable": {
+    "message": "नया संस्करण $p1$ उपलब्ध है।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateReady": {
+    "message": "संस्करण $p1$ इंस्टॉल के लिए तैयार है।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateButton": {
+    "message": "अपडेट करें"
+  },
+  "updateFromStore": {
+    "message": "नया संस्करण इंस्टॉल करने के लिए अभी खुले पेज पर “Add to Firefox” दबाएँ।"
+  },
+  "updateWhilePosting": {
+    "message": "एक पोस्ट प्रकाशित हो रही है: एक मिनट बाद फिर कोशिश करें।"
   }
 }

@@ -701,5 +701,30 @@
   },
   "popupAccountCta": {
     "message": "Sign in to keep your statistics"
+  },
+  "updateAvailable": {
+    "message": "New version $p1$ available.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateReady": {
+    "message": "Version $p1$ is ready to install.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateButton": {
+    "message": "Update"
+  },
+  "updateFromStore": {
+    "message": "Click “Add to Firefox” on the page that just opened to install the new version."
+  },
+  "updateWhilePosting": {
+    "message": "A post is in progress: try again in a minute."
   }
 }

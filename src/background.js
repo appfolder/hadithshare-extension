@@ -2,6 +2,7 @@
 import { getSettings, saveSettings, getState, saveState } from './lib/settings.js';
 import { t } from './lib/i18n.js';
 import { getAccount, saveAccount, pendingPosts, toApiPost } from './lib/account.js';
+import { checkForUpdate, markReady, getUpdate, STORE_URL } from './lib/update.js';
 import { isActiveNow, postsToday, pickGroup, pickCard, computeNextAt, renderTemplate, styleQuery, isGroupError } from './lib/scheduler.js';
 
 const TICK = 'hadithpost-tick';
@@ -9,8 +10,12 @@ const TICK = 'hadithpost-tick';
 const IS_FIREFOX = chrome.runtime.getURL('').startsWith('moz-extension:');
 const LOCK_MS = 5 * 60000;
 
+// Mise à jour téléchargée (Chrome) : elle attend que l'utilisateur clique « Mettre à jour » dans le popup.
+chrome.runtime.onUpdateAvailable.addListener(({ version }) => { markReady(version); });
+
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   await chrome.alarms.create(TICK, { periodInMinutes: 1 });
+  checkForUpdate({ force: true });
   if (reason === 'install') chrome.runtime.openOptionsPage();
   if (reason === 'update') await fixFalseFailures();
   updateBadge();
@@ -43,6 +48,7 @@ chrome.alarms.onAlarm.addListener((a) => {
   if (a.name !== TICK) return;
   sweepTabs();
   tick();
+  checkForUpdate(); // au plus toutes les 6 h
 });
 
 // ---------- Onglets ouverts par l'extension ----------
@@ -514,6 +520,20 @@ function fromSite(sender) {
 
 const handlers = {
   sweepTabs,
+  async updateStatus() { return (await checkForUpdate()) || null; },
+  // Prête (Chrome) : on recharge l'extension, ce qui l'installe ; jamais pendant une publication.
+  // Sinon (Firefox) : la fiche du store, d'où la nouvelle version s'installe par-dessus.
+  async applyUpdate() {
+    const u = await getUpdate();
+    if (!u) return { done: false };
+    if (u.ready) {
+      if ((await getState()).running) throw new Error(t('updateWhilePosting'));
+      setTimeout(() => chrome.runtime.reload(), 300);
+      return { done: true };
+    }
+    await chrome.tabs.create({ url: STORE_URL });
+    return { done: false, store: true };
+  },
   async feed({ force }) { return fetchFeed(await getSettings(), force); },
   async status() {
     const settings = await getSettings();

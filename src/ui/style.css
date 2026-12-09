@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 :root {
   /* mêmes couleurs que hadithshare.com */
   --bg: #f8f5f0; --card: #fff; --text: #212020; --muted: #6b635c; --line: #e7ddd2;

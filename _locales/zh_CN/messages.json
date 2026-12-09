@@ -701,5 +701,30 @@
   },
   "popupAccountCta": {
     "message": "登录以保存您的统计"
+  },
+  "updateAvailable": {
+    "message": "新版本 $p1$ 可用。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateReady": {
+    "message": "版本 $p1$ 已可安装。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateButton": {
+    "message": "更新"
+  },
+  "updateFromStore": {
+    "message": "请在刚打开的页面上点击“添加到 Firefox”以安装新版本。"
+  },
+  "updateWhilePosting": {
+    "message": "正在发布帖子：请一分钟后再试。"
   }
 }

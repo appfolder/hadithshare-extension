@@ -701,5 +701,30 @@
   },
   "popupAccountCta": {
     "message": "Войдите, чтобы сохранять статистику"
+  },
+  "updateAvailable": {
+    "message": "Доступна новая версия $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateReady": {
+    "message": "Версия $p1$ готова к установке.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateButton": {
+    "message": "Обновить"
+  },
+  "updateFromStore": {
+    "message": "Нажмите «Добавить в Firefox» на открывшейся странице, чтобы установить новую версию."
+  },
+  "updateWhilePosting": {
+    "message": "Идёт публикация: попробуйте через минуту."
   }
 }

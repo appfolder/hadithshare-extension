@@ -701,5 +701,30 @@
   },
   "popupAccountCta": {
     "message": "سجّل الدخول للاحتفاظ بإحصائياتك"
+  },
+  "updateAvailable": {
+    "message": "الإصدار الجديد $p1$ متاح.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateReady": {
+    "message": "الإصدار $p1$ جاهز للتثبيت.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateButton": {
+    "message": "تحديث"
+  },
+  "updateFromStore": {
+    "message": "اضغط «إضافة إلى Firefox» في الصفحة التي فُتحت لتثبيت الإصدار الجديد."
+  },
+  "updateWhilePosting": {
+    "message": "هناك منشور قيد النشر: أعد المحاولة بعد دقيقة."
   }
 }

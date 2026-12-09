@@ -63,7 +63,22 @@ $('accountAction').addEventListener('click', async (e) => {
   else await connectAccount().catch((err) => say(err.message, true));
 });
 
+// Nouvelle version : avis et bouton « Mettre à jour ».
+async function renderUpdate() {
+  const u = await send('updateStatus').catch(() => null);
+  $('update').hidden = !u;
+  if (u) $('updateText').textContent = t(u.ready ? 'updateReady' : 'updateAvailable', u.version);
+}
+
+$('updateBtn').addEventListener('click', async () => {
+  try {
+    const r = await send('applyUpdate');
+    if (r?.store) say(t('updateFromStore'));
+  } catch (e) { say(e.message, true); }
+});
+
 $('options').addEventListener('click', (e) => { e.preventDefault(); chrome.runtime.openOptionsPage(); });
 
 render();
+renderUpdate();
 setInterval(render, 5000);

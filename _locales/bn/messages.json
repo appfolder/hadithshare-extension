@@ -701,5 +701,30 @@
   },
   "popupAccountCta": {
     "message": "আপনার পরিসংখ্যান রাখতে লগ ইন করুন"
+  },
+  "updateAvailable": {
+    "message": "নতুন সংস্করণ $p1$ পাওয়া যাচ্ছে।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateReady": {
+    "message": "সংস্করণ $p1$ ইনস্টলের জন্য প্রস্তুত।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateButton": {
+    "message": "আপডেট করুন"
+  },
+  "updateFromStore": {
+    "message": "নতুন সংস্করণ ইনস্টল করতে সদ্য খোলা পাতায় “Add to Firefox” চাপুন।"
+  },
+  "updateWhilePosting": {
+    "message": "একটি পোস্ট প্রকাশিত হচ্ছে: এক মিনিট পরে আবার চেষ্টা করুন।"
   }
 }

@@ -701,5 +701,30 @@
   },
   "popupAccountCta": {
     "message": "برای نگه‌داشتن آمارتان وارد شوید"
+  },
+  "updateAvailable": {
+    "message": "نسخهٔ جدید $p1$ در دسترس است.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateReady": {
+    "message": "نسخهٔ $p1$ آمادهٔ نصب است.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateButton": {
+    "message": "به‌روزرسانی"
+  },
+  "updateFromStore": {
+    "message": "برای نصب نسخهٔ جدید، در صفحه‌ای که باز شد روی «افزودن به Firefox» بزنید."
+  },
+  "updateWhilePosting": {
+    "message": "یک انتشار در حال انجام است: یک دقیقهٔ دیگر دوباره امتحان کنید."
   }
 }
