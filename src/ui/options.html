@@ -158,14 +158,19 @@
             <label><input type="checkbox" value="frame"> <span data-i18n="showFrame">cadre</span></label>
           </div>
         </div>
+        <div class="field" id="st-translate-field">
+          <label for="st-translate" data-i18n="cardTranslate">Traduction sur l'image</label>
+          <label><input type="checkbox" id="st-translate"> <span data-i18n="cardTranslateHelp">Inclure la traduction sur l'image de la carte</span></label>
+        </div>
         <div class="field"><label for="st-import" data-i18n="styleLink">Lien de réglages du site</label>
           <div class="row"><input type="url" dir="ltr" id="st-import" class="grow" data-i18n-placeholder="styleLinkPh" placeholder="Coller le « Lien de mes réglages »"><button id="st-import-btn" data-i18n="apply">Appliquer</button></div>
         </div>
-        <div class="row small" style="margin-top:10px"><a href="#" id="st-reset" data-i18n="styleReset">Style par défaut</a> · <a href="#" id="st-open" target="_blank" rel="noopener" data-i18n="viewOnSite">Voir sur le site</a> · <a href="#" id="st-test" data-i18n="testRender">Tester le rendu de l'image</a></div>
+        <div class="row small" style="margin-top:10px"><a href="#" id="st-reset" data-i18n="styleReset">Style par défaut</a> · <a href="#" id="st-open" target="_blank" rel="noopener noreferrer" data-i18n="viewOnSite">Voir sur le site</a> · <a href="#" id="st-test" data-i18n="testRender">Tester le rendu de l'image</a></div>
         <div id="st-msg" class="small muted"></div>
       </div>
       <div>
-        <div class="preview-box"><iframe id="st-preview" data-i18n-title="cardPreview" title="Aperçu de la carte" scrolling="no"></iframe></div>
+        <!-- sandbox minimal cross-origin : allow-same-origin (polices locales) + allow-scripts (script de style GET de /render/card) ; bloque top-navigation, popups, forms, modals -->
+        <div class="preview-box"><iframe id="st-preview" sandbox="allow-same-origin allow-scripts" referrerpolicy="no-referrer" data-i18n-title="cardPreview" title="Aperçu de la carte" scrolling="no"></iframe></div>
         <img id="st-rendered" alt="" hidden>
       </div>
     </div>

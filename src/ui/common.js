@@ -1,4 +1,5 @@
 import { t, uiLang } from '../lib/i18n.js';
+import { FB_URL_HOSTS, safeHttpsUrl } from '../lib/security.js';
 
 export async function send(type, payload = {}) {
   const res = await chrome.runtime.sendMessage({ type, ...payload });
@@ -15,22 +16,46 @@ export function fmtTime(ts) {
   return today ? time : `${d.toLocaleDateString(uiLang(), { weekday: 'short', day: 'numeric', month: 'short' })} ${time}`;
 }
 
-export function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === 'className') node.className = v;
+    else if (k === 'textContent') node.textContent = v;
+    else if (k === 'dataset') Object.assign(node.dataset, v);
+    else if (k === 'style' && typeof v === 'string') node.setAttribute('style', v);
+    else if (k === 'checked' || k === 'disabled' || k === 'indeterminate') node[k] = !!v;
+    else if (k === 'value' && ('value' in node)) node.value = String(v);
+    else node.setAttribute(k, String(v));
+  }
+  for (const child of children) {
+    if (child === null || child === undefined || child === false) continue;
+    node.append(typeof child === 'string' ? document.createTextNode(child) : child);
+  }
+  return node;
 }
 
-export function historyLabel(h) {
-  if (h.ok && h.dryRun) return `<span class="pill off">${esc(t('pillDry'))}</span>`;
-  if (h.ok) return `<span class="pill">${esc(t('pillPosted'))}</span>`;
-  if (h.skipped) return `<span class="pill err" title="${esc(t('pillSkippedTitle'))}">${esc(t('pillSkipped'))}</span>`;
-  return `<span class="pill err">${esc(t('pillFailed'))}</span>`;
+export function historyLabelEl(h) {
+  if (h.ok && h.dryRun) return el('span', { className: 'pill off', textContent: t('pillDry') });
+  if (h.ok) return el('span', { className: 'pill', textContent: t('pillPosted') });
+  if (h.skipped) return el('span', { className: 'pill err', title: t('pillSkippedTitle'), textContent: t('pillSkipped') });
+  return el('span', { className: 'pill err', textContent: t('pillFailed') });
 }
 
-/** Lien vers le post publié (ou vers « Votre contenu » du groupe à défaut). */
-export function postLink(h) {
-  if (h.postUrl) return ` <a href="${esc(h.postUrl)}" target="_blank" rel="noopener">${esc(t('viewPost'))}</a>`;
-  if (h.contentUrl) return ` <a href="${esc(h.contentUrl)}" target="_blank" rel="noopener" class="muted" title="${esc(t('myGroupPostsTitle'))}">${esc(t('myGroupPosts'))}</a>`;
-  return '';
+/** Lien sûr (https://facebook.com uniquement) vers le post publié ou « Votre contenu ». */
+export function postLinkEl(h) {
+  const postHref = safeHttpsUrl(h.postUrl, FB_URL_HOSTS);
+  if (postHref) {
+    return el('a', { href: postHref, target: '_blank', rel: 'noopener noreferrer', textContent: t('viewPost') });
+  }
+  const contentHref = safeHttpsUrl(h.contentUrl, FB_URL_HOSTS);
+  if (contentHref) {
+    return el('a', {
+      href: contentHref, target: '_blank', rel: 'noopener noreferrer',
+      className: 'muted', title: t('myGroupPostsTitle'), textContent: t('myGroupPosts'),
+    });
+  }
+  return null;
 }
 
 // ---------- Compte HadithShare (options et fenêtre) ----------

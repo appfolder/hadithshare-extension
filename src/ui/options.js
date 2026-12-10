@@ -1,6 +1,7 @@
 import { getSettings, saveSettings, getState, DEFAULT_TEMPLATE, POST_LOCALES } from '../lib/settings.js';
 import { renderTemplate, styleQuery, parseStyleUrl, DEFAULT_STYLE } from '../lib/scheduler.js';
-import { send, fmtTime, esc, historyLabel, postLink, connectAccount, accountTotals } from './common.js';
+import { ALLOWED_SITE_HOSTS, FB_URL_HOSTS, groupIdFromUrl, isValidGroupId, safeHttpsUrl } from '../lib/security.js';
+import { send, fmtTime, el, historyLabelEl, postLinkEl, connectAccount, accountTotals } from './common.js';
 import { t, uiLang, applyI18n } from '../lib/i18n.js';
 
 applyI18n();
@@ -19,32 +20,45 @@ function toast(text = t('saved')) {
   toast.t = setTimeout(() => $('toast').classList.remove('show'), 1200);
 }
 
-async function persist() {
+async function persist({ reschedule = false } = {}) {
   settings.enabled = (await getSettings()).enabled; // Démarrer/Pause se gère depuis la fenêtre de l'extension
   await saveSettings(settings);
   settings = await getSettings(); // valeurs bornées
+  if (reschedule) await send('reschedule').catch(() => {});
   toast();
 }
 
 // ---------- Groupes ----------
 
-function groupIdFromUrl(url) {
-  const m = String(url).match(/facebook\.com\/groups\/([^/?#]+)/);
-  return m ? m[1] : null;
-}
-
 async function renderGroups() {
   const state = await getState();
-  const last = (id) => Math.max(0, ...state.history.filter((h) => h.groupId === id && h.ok).map((h) => h.ts));
-  $('groups').innerHTML = settings.groups.length
-    ? settings.groups.map((g, i) => `
-      <tr>
-        <td><input type="checkbox" data-i="${i}" class="g-enable" ${g.enabled ? 'checked' : ''}></td>
-        <td><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name)}</a></td>
-        <td class="muted">${last(g.id) ? fmtTime(last(g.id)) : '–'}</td>
-        <td class="row" style="justify-content:end"><button data-i="${i}" class="g-test">${esc(t('testGroup'))}</button><button data-i="${i}" class="g-del danger">${esc(t('removeGroup'))}</button></td>
-      </tr>`).join('')
-    : `<tr><td></td><td class="muted" colspan="3">${esc(t('noGroups'))}</td></tr>`;
+  const last = (id) => Math.max(0, ...state.history.filter((h) => h.groupId === id && h.ok && !h.dryRun).map((h) => h.ts));
+  const tbody = $('groups');
+  if (!settings.groups.length) {
+    tbody.replaceChildren(
+      el('tr', {}, el('td'), el('td', { className: 'muted', colspan: '3', textContent: t('noGroups') })),
+    );
+    syncAllGroups();
+    return;
+  }
+  const rows = settings.groups.map((g, i) => {
+    const href = safeHttpsUrl(g.url, FB_URL_HOSTS) || `https://www.facebook.com/groups/${encodeURIComponent(g.id)}/`;
+    const lastTs = last(g.id);
+    return el(
+      'tr',
+      {},
+      el('td', {}, el('input', { type: 'checkbox', className: 'g-enable', checked: g.enabled, dataset: { i: String(i) } })),
+      el('td', {}, el('a', { href, target: '_blank', rel: 'noopener noreferrer', textContent: g.name })),
+      el('td', { className: 'muted', textContent: lastTs ? fmtTime(lastTs) : '–' }),
+      el(
+        'td',
+        { className: 'row', style: 'justify-content:end' },
+        el('button', { className: 'g-test', dataset: { i: String(i) }, textContent: t('testGroup') }),
+        el('button', { className: 'g-del danger', dataset: { i: String(i) }, textContent: t('removeGroup') }),
+      ),
+    );
+  });
+  tbody.replaceChildren(...rows);
   syncAllGroups();
 }
 
@@ -73,7 +87,7 @@ $('removeAllGroups').addEventListener('click', async () => {
   btn.textContent = t('removeAll');
   const n = settings.groups.length;
   settings.groups = [];
-  await persist();
+  await persist({ reschedule: true });
   renderGroups();
   groupMsg(t('groupsRemoved', n));
 });
@@ -81,7 +95,7 @@ $('removeAllGroups').addEventListener('click', async () => {
 $('allGroups').addEventListener('change', async () => {
   const on = $('allGroups').checked;
   settings.groups.forEach((g) => { g.enabled = on; });
-  await persist();
+  await persist({ reschedule: true });
   renderGroups();
 });
 
@@ -94,13 +108,13 @@ $('groups').addEventListener('change', async (e) => {
   if (!e.target.classList.contains('g-enable')) return;
   settings.groups[+e.target.dataset.i].enabled = e.target.checked;
   syncAllGroups();
-  await persist();
+  await persist({ reschedule: true });
 });
 $('groups').addEventListener('click', async (e) => {
   const i = +e.target.dataset.i;
   if (e.target.classList.contains('g-del')) {
     settings.groups.splice(i, 1);
-    await persist();
+    await persist({ reschedule: true });
     renderGroups();
   } else if (e.target.classList.contains('g-test')) {
     const g = settings.groups[i];
@@ -121,10 +135,10 @@ $('addGroup').addEventListener('click', async () => {
   const id = groupIdFromUrl(url);
   if (!id) return groupMsg(t('badGroupUrl'), true);
   if (settings.groups.some((g) => g.id === id)) return groupMsg(t('groupExists'), true);
-  settings.groups.push({ id, name: $('groupName').value.trim() || id, url: `https://www.facebook.com/groups/${id}/`, enabled: true });
+  settings.groups.push({ id, name: $('groupName').value.trim().slice(0, 120) || id, url: `https://www.facebook.com/groups/${id}/`, enabled: true });
   $('groupUrl').value = $('groupName').value = '';
   groupMsg('');
-  await persist();
+  await persist({ reschedule: true });
   renderGroups();
 });
 
@@ -135,7 +149,17 @@ $('importGroups').addEventListener('click', async () => {
     const list = await send('importGroups');
     let added = 0;
     for (const g of list) {
-      if (!settings.groups.some((x) => x.id === g.id)) { settings.groups.push({ ...g, enabled: false }); added++; }
+      const id = String(g?.id || '');
+      if (!isValidGroupId(id)) continue;
+      if (!settings.groups.some((x) => x.id === id)) {
+        settings.groups.push({
+          id,
+          name: String(g.name || id).slice(0, 120),
+          url: `https://www.facebook.com/groups/${id}/`,
+          enabled: false,
+        });
+        added++;
+      }
     }
     await persist();
     groupMsg(t('groupsImported', list.length, added));
@@ -151,11 +175,21 @@ function renderCats() {
   const roots = feed.categories.filter((c) => !c.parent_id);
   const chosen = new Set(settings.categories);
   $('allCats').checked = !chosen.size;
-  $('cats').innerHTML = roots.map((r) => {
-    const kids = feed.categories.filter((c) => c.parent_id === r.id);
-    const box = (c, cls = '') => `<label class="${cls}"><input type="checkbox" value="${c.id}" ${chosen.has(c.id) ? 'checked' : ''}> ${esc(c.title)} <span class="muted small">(${c.count})</span></label>`;
-    return box(r) + kids.map((k) => box(k, 'child')).join('');
-  }).join('');
+  const nodes = [];
+  const makeBox = (c, cls = '') => el(
+    'label',
+    { className: cls || undefined },
+    el('input', { type: 'checkbox', value: String(c.id), checked: chosen.has(c.id) }),
+    ` ${String(c.title ?? '')} `,
+    el('span', { className: 'muted small', textContent: `(${Number(c.count) || 0})` }),
+  );
+  for (const r of roots) {
+    nodes.push(makeBox(r));
+    for (const k of feed.categories.filter((c) => c.parent_id === r.id)) {
+      nodes.push(makeBox(k, 'child'));
+    }
+  }
+  $('cats').replaceChildren(...nodes);
 }
 
 $('cats').addEventListener('change', async () => {
@@ -184,7 +218,7 @@ async function loadFeed(force = false) {
     feed = null;
     $('feedInfo').textContent = e.message;
     $('feedInfo').className = 'small error';
-    $('cats').innerHTML = `<span class="error">${esc(t('catsLoadFailed'))}</span>`;
+    $('cats').replaceChildren(el('span', { className: 'error', textContent: t('catsLoadFailed') }));
   }
 }
 $('reloadFeed').addEventListener('click', () => loadFeed(true));
@@ -202,7 +236,11 @@ function pickPreview() {
 
 function renderPreview() {
   if (!previewCard) { $('preview').textContent = t('noCardsInCats'); return; }
-  const text = renderTemplate(settings.template, previewCard, { hashtags: settings.hashtags, includeLink: settings.mode !== 'text' });
+  const text = renderTemplate(settings.template, previewCard, {
+    hashtags: settings.hashtags,
+    includeLink: settings.mode !== 'text',
+    locale: settings.locale,
+  });
   const img = settings.mode === 'image' ? '\n\n' + t('imageAttached') : '';
   $('preview').textContent = text + img;
 }
@@ -212,14 +250,15 @@ $('shuffle').addEventListener('click', (e) => { e.preventDefault(); pickPreview(
 
 function bindFields() {
   $('sitePreset').value = settings.siteUrl;
-  if ($('sitePreset').value !== settings.siteUrl) {
-    $('sitePreset').add(new Option(settings.siteUrl, settings.siteUrl));
-    $('sitePreset').value = settings.siteUrl;
-  }
   $('locale').replaceChildren(...Object.entries(POST_LOCALES).map(([code, name]) => new Option(name, code)));
   $('locale').value = settings.locale;
   const sc = settings.schedule;
-  $('days').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `<label><input type="checkbox" value="${d}" ${sc.days.includes(d) ? 'checked' : ''}> ${DAYS[d]}</label>`).join('');
+  $('days').replaceChildren(...[1, 2, 3, 4, 5, 6, 0].map((d) => el(
+    'label',
+    {},
+    el('input', { type: 'checkbox', value: String(d), checked: sc.days.includes(d) }),
+    ` ${DAYS[d]}`,
+  )));
   for (const k of ['start', 'end', 'postsPerDay', 'perGroupPerDay', 'minGapMinutes', 'jitterPct']) $(k).value = sc[k];
   document.querySelector(`input[name=mode][value=${settings.mode}]`).checked = true;
   $('template').value = settings.template;
@@ -232,6 +271,12 @@ function bindFields() {
   // Firefox : toujours au premier plan (voir IS_FIREFOX dans background.js).
   if (chrome.runtime.getURL('').startsWith('moz-extension:')) { $('foreground').checked = true; $('foreground').disabled = true; }
   $('maxConsecutiveErrors').value = settings.safety.maxConsecutiveErrors;
+  syncTranslateImageField();
+}
+
+function syncTranslateImageField() {
+  $('st-translate').checked = !!settings.translateImage;
+  $('st-translate-field').hidden = settings.locale === 'ar';
 }
 
 $('sitePreset').addEventListener('change', async () => { settings.siteUrl = $('sitePreset').value; await persist(); loadFeed(true); });
@@ -240,17 +285,19 @@ $('locale').addEventListener('change', async () => {
   settings.locale = $('locale').value;
   if (settings.template === DEFAULT_TEMPLATE[old]) settings.template = DEFAULT_TEMPLATE[settings.locale];
   $('template').value = settings.template;
+  syncTranslateImageField();
   await persist();
+  updateStylePreview();
   loadFeed(true);
 });
 $('days').addEventListener('change', async () => {
   settings.schedule.days = [...$('days').querySelectorAll('input:checked')].map((i) => +i.value);
-  await persist();
+  await persist({ reschedule: true });
 });
 for (const k of ['start', 'end', 'postsPerDay', 'perGroupPerDay', 'minGapMinutes', 'jitterPct']) {
   $(k).addEventListener('change', async () => {
     settings.schedule[k] = $(k).type === 'number' ? +$(k).value : $(k).value;
-    await persist();
+    await persist({ reschedule: true });
     $(k).value = settings.schedule[k];
   });
 }
@@ -297,16 +344,18 @@ function bindStyle() {
   $('st-color').disabled = !st.color;
   $('st-bg').value = st.bg;
   $('st-show').querySelectorAll('input').forEach((c) => (c.checked = !st.hide.includes(c.value)));
+  syncTranslateImageField();
   updateStylePreview();
 }
 
 function updateStylePreview() {
   const slug = previewCard?.slug || feed?.cards?.[0]?.slug;
-  const q = styleQuery(settings.cardStyle);
+  const renderQ = styleQuery(settings.cardStyle, { translate: settings.translateImage, locale: settings.locale });
+  const siteQ = styleQuery(settings.cardStyle);
   if (slug) {
-    const src = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${q}`;
+    const src = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${renderQ}`;
     if ($('st-preview').src !== src) $('st-preview').src = src;
-    $('st-open').href = `${settings.siteUrl}/${settings.locale}/card/${encodeURIComponent(slug)}${q || '?font=amiri'}`;
+    $('st-open').href = `${settings.siteUrl}/${settings.locale}/card/${encodeURIComponent(slug)}${siteQ || '?font=amiri'}`;
   }
 }
 
@@ -324,7 +373,16 @@ $('st-color-default').addEventListener('change', () => saveStyle({ color: $('st-
 $('st-color').addEventListener('input', () => saveStyle({ color: $('st-color').value.slice(1) }));
 $('st-bg').addEventListener('change', () => saveStyle({ bg: $('st-bg').value }));
 $('st-show').addEventListener('change', () => saveStyle({ hide: [...$('st-show').querySelectorAll('input:not(:checked)')].map((c) => c.value) }));
-$('st-reset').addEventListener('click', (e) => { e.preventDefault(); saveStyle({ ...DEFAULT_STYLE, hide: [] }); });
+$('st-translate').addEventListener('change', async () => {
+  settings.translateImage = $('st-translate').checked;
+  updateStylePreview();
+  await persist();
+});
+$('st-reset').addEventListener('click', (e) => {
+  e.preventDefault();
+  settings.translateImage = false;
+  saveStyle({ ...DEFAULT_STYLE, hide: [] });
+});
 $('st-import-btn').addEventListener('click', () => {
   try {
     saveStyle(parseStyleUrl($('st-import').value.trim()));
@@ -350,9 +408,28 @@ $('st-test').addEventListener('click', async (e) => {
 async function renderHistory() {
   const state = await getState();
   const rows = state.history.slice(-100).reverse();
-  $('history').innerHTML = rows.length
-    ? rows.map((h) => `<tr><td>${fmtTime(h.ts)}</td><td>${esc(h.groupName)}</td><td class="small">${esc(h.cardSlug || '–')}</td><td>${historyLabel(h)}${postLink(h)}${h.ok ? '' : ` <span class="error small">${esc(h.step || '')} : ${esc(h.error)}</span>`}</td></tr>`).join('')
-    : `<tr><td colspan="4" class="muted">${esc(t('nothingYet'))}</td></tr>`;
+  const tbody = $('history');
+  if (!rows.length) {
+    tbody.replaceChildren(el('tr', {}, el('td', { colspan: '4', className: 'muted', textContent: t('nothingYet') })));
+    return;
+  }
+  const trs = rows.map((h) => {
+    const resultCell = el('td', {}, historyLabelEl(h));
+    const link = postLinkEl(h);
+    if (link) resultCell.append(' ', link);
+    if (!h.ok) {
+      resultCell.append(' ', el('span', { className: 'error small', textContent: `${h.step || ''} : ${h.error || ''}` }));
+    }
+    return el(
+      'tr',
+      {},
+      el('td', { textContent: fmtTime(h.ts) }),
+      el('td', { textContent: String(h.groupName || '') }),
+      el('td', { className: 'small', textContent: String(h.cardSlug || '–') }),
+      resultCell,
+    );
+  });
+  tbody.replaceChildren(...trs);
 }
 $('clearHistory').addEventListener('click', async () => { await send('clearHistory'); renderHistory(); renderGroups(); });
 
@@ -377,7 +454,9 @@ async function renderAccount() {
   if (!a) return;
   $('accountName').textContent = t('accountConnected', a.name || '');
   $('accountTotals').textContent = accountTotals(a);
-  $('accountStats').href = a.accountUrl || `${settings.siteUrl}/${settings.locale}/account`;
+  const safeAccountUrl = safeHttpsUrl(a.accountUrl, ALLOWED_SITE_HOSTS) || `${settings.siteUrl}/${settings.locale}/account`;
+  $('accountStats').href = safeAccountUrl;
+  $('accountStats').rel = 'noopener noreferrer';
   $('accountSyncInfo').textContent = [
     a.lastSyncAt ? t('accountLastSync', fmtTime(a.lastSyncAt)) : '',
     a.pending ? t('accountPending', a.pending) : '',
