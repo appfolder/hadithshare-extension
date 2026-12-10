@@ -43,6 +43,7 @@ const ctx = await chromium.launchPersistentContext(userDir, {
     '--host-resolver-rules=MAP www.facebook.com:443 127.0.0.1:8443, MAP web.facebook.com:443 127.0.0.1:8443', '--ignore-certificate-errors'],
 });
 await ctx.route('https://hadithshare.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><html><body><h1>Carte</h1></body></html>' }));
+await ctx.route('https://sub.hadithshare.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><html><body>Sous-domaine</body></html>' }));
 await ctx.route('https://example.org/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><html><body>Autre site</body></html>' }));
 
 let failures = 0;
@@ -52,10 +53,13 @@ let [sw] = ctx.serviceWorkers();
 sw ??= await ctx.waitForEvent('serviceworker');
 if (process.env.DEBUG) { sw.on('console', (m) => console.log('[sw]', m.text())); ctx.on('page', (p) => { p.on('console', (m) => console.log('[page]', p.url().slice(0, 40), m.text())); p.on('framenavigated', (f) => f === p.mainFrame() && console.log('[nav]', f.url().slice(0, 60))); }); }
 
-// 1. Le site voit l'extension ; un autre site non.
+// 1. Le site voit l'extension ; un autre site ou un sous-domaine arbitraire non.
 const other = await ctx.newPage();
 await other.goto('https://example.org/');
 check('autre site : extension invisible', (await other.evaluate(() => document.documentElement.dataset.hadithshareExt)) === undefined);
+const sub = await ctx.newPage();
+await sub.goto('https://sub.hadithshare.com/');
+check('sous-domaine arbitraire : extension invisible', (await sub.evaluate(() => document.documentElement.dataset.hadithshareExt)) === undefined);
 const site = await ctx.newPage();
 await site.goto('https://hadithshare.com/fr/card/test');
 const version = await site.evaluate(() => document.documentElement.dataset.hadithshareExt);
@@ -78,13 +82,41 @@ const dialog = await fb.evaluate(() => {
 check('Facebook ouvert avec texte et image', dialog?.text?.includes('Explication du hadith') && dialog.images > 0, JSON.stringify(dialog));
 check('rien publié automatiquement', posted.length === 0);
 
-// 3. Demande invalide refusée
+// 3. Demandes invalides refusées (javascript:, SVG, > 5 Mo)
 const bad = await site.evaluate(() => new Promise((resolve) => {
   window.addEventListener('message', (e) => { if (e.data?.source === 'hadithshare-ext' && e.data.id === 'bad') resolve(e.data); });
   window.postMessage({ source: 'hadithshare-site', type: 'share', id: 'bad', net: 'facebook', text: 'x', imageDataUrl: 'javascript:alert(1)' }, location.origin);
   setTimeout(() => resolve({ ok: 'timeout' }), 5000);
 }));
 check('demande invalide refusée', bad.ok === false, JSON.stringify(bad));
+
+const svgBad = await site.evaluate(() => new Promise((resolve) => {
+  window.addEventListener('message', (e) => { if (e.data?.source === 'hadithshare-ext' && e.data.id === 'svg') resolve(e.data); });
+  window.postMessage({ source: 'hadithshare-site', type: 'share', id: 'svg', net: 'facebook', text: 'x', imageDataUrl: 'data:image/svg+xml;base64,PHN2Zz4=' }, location.origin);
+  setTimeout(() => resolve({ ok: 'timeout' }), 5000);
+}));
+check('SVG refusé', svgBad.ok === false, JSON.stringify(svgBad));
+
+const bigBad = await site.evaluate(() => new Promise((resolve) => {
+  window.addEventListener('message', (e) => { if (e.data?.source === 'hadithshare-ext' && e.data.id === 'big') resolve(e.data); });
+  window.postMessage({ source: 'hadithshare-site', type: 'share', id: 'big', net: 'facebook', text: 'x', imageDataUrl: 'data:image/png;base64,' + 'A'.repeat(5 * 1024 * 1024 + 100) }, location.origin);
+  setTimeout(() => resolve({ ok: 'timeout' }), 5000);
+}));
+check('image > 5 Mo refusée', bigBad.ok === false, JSON.stringify(bigBad));
+
+// 4. Protection linkAccount : refus d'écraser un compte déjà lié avec un jeton différent
+const tokenA = 'A'.repeat(48);
+const tokenB = 'B'.repeat(48);
+await sw.evaluate(async (tok) => {
+  await chrome.storage.local.set({ account: { token: tok, name: 'Victime', linkedAt: 1000, syncedTs: 2000 } });
+}, tokenA);
+const swap = await site.evaluate((tok) => new Promise((resolve) => {
+  window.addEventListener('message', (e) => { if (e.data?.source === 'hadithshare-ext' && e.data.id === 'swap') resolve(e.data); });
+  window.postMessage({ source: 'hadithshare-site', type: 'link', id: 'swap', token: tok, name: 'Attaquant' }, location.origin);
+  setTimeout(() => resolve({ ok: 'timeout' }), 5000);
+}), tokenB);
+const storedAfter = await sw.evaluate(async () => (await chrome.storage.local.get('account')).account);
+check('usurpation de compte bloquée', swap.ok === false && storedAfter?.token === tokenA && storedAfter?.syncedTs === 2000, JSON.stringify({ swap, storedAfter }));
 
 await ctx.close();
 fbServer.close();

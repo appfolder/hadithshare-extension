@@ -737,5 +737,20 @@
         "content": "$1"
       }
     }
+  },
+  "cardTranslate": {
+    "message": "图片上的翻译"
+  },
+  "cardTranslateHelp": {
+    "message": "在卡片图片中包含翻译"
+  },
+  "errConfirmBlocked": {
+    "message": "Facebook 显示了阻止发布的警告或确认提示。"
+  },
+  "errAccountAlreadyLinked": {
+    "message": "扩展程序已绑定一个账户。请先在扩展程序设置中退出登录。"
+  },
+  "errConsentRequired": {
+    "message": "在绑定账户前，请先在扩展程序（设置 → 登录）中允许数据共享。"
   }
 }

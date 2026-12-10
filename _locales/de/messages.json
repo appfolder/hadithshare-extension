@@ -737,5 +737,20 @@
         "content": "$1"
       }
     }
+  },
+  "cardTranslate": {
+    "message": "Übersetzung auf dem Bild"
+  },
+  "cardTranslateHelp": {
+    "message": "Übersetzung auf dem Kartenbild einfügen"
+  },
+  "errConfirmBlocked": {
+    "message": "Facebook hat eine Warnung oder Bestätigung angezeigt, die den Beitrag blockiert."
+  },
+  "errAccountAlreadyLinked": {
+    "message": "Ein Konto ist bereits mit der Erweiterung verknüpft. Melden Sie sich zuerst in den Erweiterungseinstellungen ab."
+  },
+  "errConsentRequired": {
+    "message": "Erlauben Sie die Datenfreigabe in der Erweiterung (Einstellungen → Anmelden), bevor Sie Ihr Konto verknüpfen."
   }
 }

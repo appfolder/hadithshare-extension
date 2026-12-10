@@ -737,5 +737,20 @@
         "content": "$1"
       }
     }
+  },
+  "cardTranslate": {
+    "message": "Translation on image"
+  },
+  "cardTranslateHelp": {
+    "message": "Include the translation on the card image"
+  },
+  "errConfirmBlocked": {
+    "message": "Facebook displayed an alert or confirmation blocking the post."
+  },
+  "errAccountAlreadyLinked": {
+    "message": "An account is already linked to the extension. Sign out in the extension settings first."
+  },
+  "errConsentRequired": {
+    "message": "Allow data sharing from the extension (Settings → Sign in) before linking your account."
   }
 }

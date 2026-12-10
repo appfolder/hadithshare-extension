@@ -1,29 +1,68 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isActiveNow, postsToday, pickGroup, groupCoolingDown, isGroupError, pickCard, computeNextAt, renderTemplate, styleQuery, parseStyleUrl } from '../src/lib/scheduler.js';
+import {
+  AI_UNREVIEWED_NOTICE,
+  computeNextAt,
+  groupCoolingDown,
+  isActiveNow,
+  isGroupError,
+  nextGroupAvailableAt,
+  parseStyleUrl,
+  pickCard,
+  pickGroup,
+  postsToday,
+  renderTemplate,
+  styleQuery,
+  windowOf,
+} from '../src/lib/scheduler.js';
 
 const sched = { days: [0, 1, 2, 3, 4, 5, 6], start: '09:00', end: '21:00', postsPerDay: 3, perGroupPerDay: 1, minGapMinutes: 60, jitterPct: 30 };
-const at = (h, m = 0, day = 7) => new Date(2026, 11, day, h, m).getTime();
+const at = (h, m = 0, day = 7) => new Date(2026, 11, day, h, m).getTime(); // 07/12/2026 = lundi (1)
 
-test('plage horaire', () => {
+test('plage horaire (normale et passant minuit)', () => {
   assert.equal(isActiveNow(at(8, 59), sched), false);
   assert.equal(isActiveNow(at(9), sched), true);
   assert.equal(isActiveNow(at(21), sched), false);
-  assert.equal(isActiveNow(at(23), { ...sched, start: '22:00', end: '02:00' }), true);
   assert.equal(isActiveNow(at(12), { ...sched, days: [1] }), true); // 07/12/2026 = lundi
   assert.equal(isActiveNow(at(12), { ...sched, days: [2] }), false);
+
+  // Plage passant minuit (22:00 → 02:00)
+  const night = { ...sched, start: '22:00', end: '02:00' };
+  assert.equal(isActiveNow(at(21, 59, 7), night), false);
+  assert.equal(isActiveNow(at(22, 0, 7), night), true);
+  assert.equal(isActiveNow(at(23, 0, 7), night), true);
+  assert.equal(isActiveNow(at(0, 30, 8), night), true); // mardi 00:30 dans la plage de lundi
+  assert.equal(isActiveNow(at(1, 59, 8), night), true);
+  assert.equal(isActiveNow(at(2, 0, 8), night), false);
+
+  // windowOf entre 00:00 et 02:00 renvoie la fenêtre démarrée la veille
+  const w = windowOf(at(1, 0, 8), night);
+  assert.equal(w.start.getTime(), at(22, 0, 7));
+  assert.equal(w.end.getTime(), at(2, 0, 8));
+
+  // Respect du jour de début de la plage (lundi uniquement : actif lundi 23h et mardi 01h, pas lundi 01h)
+  const mondayNight = { ...night, days: [1] };
+  assert.equal(isActiveNow(at(23, 0, 7), mondayNight), true);
+  assert.equal(isActiveNow(at(1, 0, 8), mondayNight), true);
+  assert.equal(isActiveNow(at(2, 0, 8), mondayNight), false);
+  assert.equal(isActiveNow(at(1, 0, 7), mondayNight), false); // dimanche 22h → lundi 02h : dimanche exclu
 });
 
-test('quotas et choix du groupe', () => {
+test('quotas et choix du groupe (dryRun exclu)', () => {
   const groups = [{ id: 'a', enabled: true }, { id: 'b', enabled: true }, { id: 'c', enabled: false }];
-  const history = [{ ts: at(10), groupId: 'a', ok: true }, { ts: at(10, 5, 6), groupId: 'b', ok: true }];
+  const history = [
+    { ts: at(10), groupId: 'a', ok: true },
+    { ts: at(10, 5, 6), groupId: 'b', ok: true },
+    { ts: at(11), groupId: 'b', ok: true, dryRun: true }, // essai à blanc : ne consomme aucun quota
+  ];
   assert.equal(postsToday(history, at(12)), 1);
+  assert.equal(postsToday(history, at(12), 'b'), 0);
   assert.equal(pickGroup(groups, history, at(12), 1).id, 'b');
-  assert.equal(pickGroup(groups, [...history, { ts: at(11), groupId: 'b', ok: true }], at(12), 1), null);
+  assert.equal(pickGroup(groups, [...history, { ts: at(11, 30), groupId: 'b', ok: true }], at(12), 1), null);
   assert.equal(pickGroup(groups, [{ ts: at(11), groupId: 'b', ok: false }], at(12), 1).id, 'a');
 });
 
-test('choix de la carte', () => {
+test('choix de la carte (dryRun ne déclenche pas les 30 jours anti-répétition)', () => {
   const cards = [
     { id: 1, category_ids: [5, 50], image_url: 'x' },
     { id: 2, category_ids: [5], image_url: null },
@@ -32,6 +71,11 @@ test('choix de la carte', () => {
   const opts = { groupId: 'g', now: at(12), random: () => 0 };
   assert.equal(pickCard(cards, { ...opts, categories: [4] }).id, 3);
   assert.equal(pickCard(cards, { ...opts, categories: [5], needImage: true }).id, 1);
+
+  // Essai à blanc sur la carte 1 : elle reste éligible (ne consomme pas l'anti-répétition).
+  const dryOnly = [{ ts: at(11), groupId: 'g', cardId: 1, ok: true, dryRun: true }];
+  assert.equal(pickCard(cards, { ...opts, categories: [5], history: dryOnly }).id, 1);
+
   const history = [{ ts: at(11), groupId: 'g', cardId: 1, ok: true }];
   assert.equal(pickCard(cards, { ...opts, categories: [5], history }).id, 2);
   // Tout déjà posté : la plus ancienne revient.
@@ -40,7 +84,7 @@ test('choix de la carte', () => {
   assert.equal(pickCard(cards, { ...opts, categories: [99] }), null);
 });
 
-test('prochain créneau', () => {
+test('prochain créneau (y compris plage passant minuit)', () => {
   const r = () => 0.5;
   // avant la plage : dans les 30 premières minutes
   const n1 = computeNextAt(at(7), sched, 0, r);
@@ -57,25 +101,48 @@ test('prochain créneau', () => {
   // jamais sous l'écart minimum même avec beaucoup de publications
   const n5 = computeNextAt(at(12), { ...sched, postsPerDay: 20, jitterPct: 80 }, 0, () => 0);
   assert.ok(n5 - at(12) >= 60 * 60000);
+
+  // Plage passant minuit (22:00 → 02:00) : à 00:30 le mardi (lundi actif), créneau avant 02:00
+  const night = { ...sched, days: [1], start: '22:00', end: '02:00', minGapMinutes: 15 };
+  const n6 = computeNextAt(at(0, 30, 8), night, 0, r);
+  assert.ok(n6 >= at(0, 45, 8) && n6 < at(2, 0, 8));
+  // Lundi 01:00 (dimanche inactif) : planifie bien lundi 22:00 (sans sauter lundi)
+  const n7 = computeNextAt(at(1, 0, 7), night, 0, r);
+  assert.ok(n7 >= at(22, 0, 7) && n7 <= at(22, 30, 7));
 });
 
-test('modèle de texte', () => {
-  const card = { intro: 'قال رسول الله ﷺ:', text: 'نص', translation: null, attribution: 'رواه مسلم', url: 'https://h/c' };
-  const t = '{intro}\n{texte}\n\n« {traduction} »\n\n📚 {source}\n🔗 {lien}';
-  assert.equal(renderTemplate(t, card, { hashtags: '#hadith' }), 'قال رسول الله ﷺ:\nنص\n\n📚 رواه مسلم\n🔗 https://h/c\n\n#hadith');
-  assert.equal(renderTemplate(t, card, { includeLink: false }), 'قال رسول الله ﷺ:\nنص\n\n📚 رواه مسلم');
+test('modèle de texte, degré et mention IA non relue', () => {
+  const card = { intro: 'قال رسول الله ﷺ:', text: 'نص', translation: null, attribution: 'رواه مسلم', grade: 'صحيح', url: 'https://h/c' };
+  const tpl = '{intro}\n{texte}\n\n« {traduction} »\n\n📚 {source}\n{degre}\n🔗 {lien}';
+  assert.equal(renderTemplate(tpl, card, { hashtags: '#hadith' }), 'قال رسول الله ﷺ:\nنص\n\n📚 رواه مسلم\nصحيح\n🔗 https://h/c\n\n#hadith');
+  assert.equal(renderTemplate(tpl, card, { includeLink: false }), 'قال رسول الله ﷺ:\nنص\n\n📚 رواه مسلم\nصحيح');
+
+  // Mention IA non relue propagée si ai_unreviewed === true
+  const aiCard = { ...card, translation: 'Traduction IA', ai_unreviewed: true };
+  const frText = renderTemplate(tpl, aiCard, { locale: 'fr', hashtags: '#hadith' });
+  assert.ok(frText.includes(AI_UNREVIEWED_NOTICE.fr));
+  assert.ok(frText.endsWith('#hadith'));
+  const urText = renderTemplate(tpl, aiCard, { locale: 'ur' });
+  assert.ok(urText.includes(AI_UNREVIEWED_NOTICE.ur));
 });
 
-test('personnalisation : paramètres GET', () => {
+test('personnalisation : paramètres GET et traduction sur image (?lang=)', () => {
   assert.equal(styleQuery({}), '');
   assert.equal(styleQuery({ font: 'kufi', size: 120, color: '#A34728', bg: 'night', hide: ['title', 'intro', 'bad'] }), '?font=kufi&size=120&color=a34728&bg=night&hide=title,intro');
   assert.equal(styleQuery({ size: 500 }), '?size=130');
   const s = parseStyleUrl('http://hadithpost.local/fr?font=kufi&size=120&color=a34728&bg=night&hide=title,intro');
   assert.deepEqual(s, { font: 'kufi', size: 120, color: 'a34728', bg: 'night', hide: ['title', 'intro'] });
   assert.equal(styleQuery(s), '?font=kufi&size=120&color=a34728&bg=night&hide=title,intro');
+
+  // Option traduction sur l'image (?lang=) : active hors arabe uniquement
+  assert.equal(styleQuery({}, { translate: true, locale: 'fr' }), '?lang=fr');
+  assert.equal(styleQuery({}, { translate: true, locale: 'ur' }), '?lang=ur');
+  assert.equal(styleQuery({}, { translate: true, locale: 'ar' }), '');
+  assert.equal(styleQuery({}, { translate: false, locale: 'fr' }), '');
+  assert.equal(styleQuery({ bg: 'night' }, { translate: true, locale: 'en' }), '?bg=night&lang=en');
 });
 
-test('groupe refusé : on passe au suivant pendant 24 h', () => {
+test('groupe refusé : cooldown 24 h et réveil à la fin du cooldown', () => {
   const groups = [{ id: 'a', enabled: true }, { id: 'b', enabled: true }];
   // « a » jamais servi passerait en premier, mais sa dernière tentative vient d'échouer.
   const refused = [{ ts: at(10), groupId: 'a', ok: false, step: 'publish' }, { ts: at(9, 0, 6), groupId: 'b', ok: true }];
@@ -84,9 +151,13 @@ test('groupe refusé : on passe au suivant pendant 24 h', () => {
   assert.equal(pickGroup(groups, refused, at(12), 1).id, 'b');
   // Après 24 h, le groupe revient dans la rotation.
   assert.equal(groupCoolingDown(refused, 'a', at(10, 1, 8)), false);
-  // Tous les groupes en échec : rien à publier, pas de boucle sur le même groupe.
-  const all = [{ ts: at(10), groupId: 'a', ok: false, step: 'composer' }, { ts: at(10, 5), groupId: 'b', ok: false, step: 'confirm' }];
-  assert.equal(pickGroup(groups, all, at(12), 1), null);
+  // Tous les groupes en échec : rien à publier, pas de boucle sur le même groupe, mais nextGroupAvailableAt trouve la fin du 1er cooldown.
+  const all = [{ ts: at(10, 0, 7), groupId: 'a', ok: false, step: 'composer' }, { ts: at(10, 30, 7), groupId: 'b', ok: false, step: 'confirm' }];
+  assert.equal(pickGroup(groups, all, at(12, 0, 7), 1), null);
+  assert.equal(nextGroupAvailableAt(groups, all, at(12, 0, 7), 1), at(10, 0, 8));
+  // Si tous les groupes ont atteint leur quota du jour : null.
+  const maxed = [{ ts: at(10, 0, 7), groupId: 'a', ok: true }, { ts: at(11, 0, 7), groupId: 'b', ok: true }];
+  assert.equal(nextGroupAvailableAt(groups, maxed, at(12, 0, 7), 1), null);
   // Erreur de session Facebook : ce n'est pas le groupe, il n'est pas mis de côté.
   const session = [{ ts: at(10), groupId: 'a', ok: false, step: 'session' }];
   assert.equal(groupCoolingDown(session, 'a', at(12)), false);

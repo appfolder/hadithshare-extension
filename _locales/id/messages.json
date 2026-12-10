@@ -737,5 +737,20 @@
         "content": "$1"
       }
     }
+  },
+  "cardTranslate": {
+    "message": "Terjemahan pada gambar"
+  },
+  "cardTranslateHelp": {
+    "message": "Sertakan terjemahan pada gambar kartu"
+  },
+  "errConfirmBlocked": {
+    "message": "Facebook menampilkan peringatan atau konfirmasi yang menghalangi publikasi."
+  },
+  "errAccountAlreadyLinked": {
+    "message": "Sudah ada akun yang terhubung ke ekstensi. Keluar terlebih dahulu di pengaturan ekstensi."
+  },
+  "errConsentRequired": {
+    "message": "Izinkan berbagi data dari ekstensi (Pengaturan → Masuk) sebelum menautkan akun Anda."
   }
 }
