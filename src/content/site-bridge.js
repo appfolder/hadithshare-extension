@@ -1,8 +1,24 @@
 // Script de l'extension sur hadithshare.com : signale au site que l'extension est
 // installée (attribut data-hadithshare-ext sur <html>) et relaie ses demandes de
-// partage vers l'extension. Seuls les messages de la page elle-même sont acceptés.
+// partage vers l'extension. Seuls les messages du cadre principal de la page sont acceptés.
 
 (() => {
+  if (window !== window.top) return;
+  if (location.protocol !== 'https:' || (location.hostname !== 'hadithshare.com' && location.hostname !== 'www.hadithshare.com')) return;
+
+  const MAX_IMAGE_DATA_URL_BYTES = 5 * 1024 * 1024; // 5 Mo max
+  const DATA_URL_PREFIX_RE = /^data:image\/(png|jpeg|webp);base64,/;
+  const BASE64_BODY_RE = /^[A-Za-z0-9+/]+=*$/;
+  const IMAGE_NAME_RE = /^[\w.-]{1,120}\.(png|jpe?g|webp)$/i;
+
+  const isValidImageDataUrl = (raw) => {
+    if (typeof raw !== 'string' || raw.length === 0 || raw.length > MAX_IMAGE_DATA_URL_BYTES) return false;
+    const m = raw.match(DATA_URL_PREFIX_RE);
+    if (!m) return false;
+    const body = raw.slice(m[0].length);
+    return body.length > 0 && BASE64_BODY_RE.test(body);
+  };
+
   const t = (k, ...s) => globalThis.chrome?.i18n?.getMessage?.(k, s.map(String)) || k; // textes traduits (_locales)
   const version = chrome.runtime.getManifest().version;
   document.documentElement.setAttribute('data-hadithshare-ext', version);
@@ -25,7 +41,7 @@
     if (msg.type !== 'share') return;
 
     const reply = (result) => window.postMessage({ source: 'hadithshare-ext', type: 'share-result', id: msg.id, ...result }, location.origin);
-    if (msg.net !== 'facebook' || typeof msg.imageDataUrl !== 'string' || !msg.imageDataUrl.startsWith('data:image/png;base64,')) {
+    if (msg.net !== 'facebook' || !isValidImageDataUrl(msg.imageDataUrl)) {
       reply({ ok: false, error: t('errShareInvalid') });
       return;
     }
@@ -33,7 +49,7 @@
       type: 'shareFromSite',
       text: String(msg.text || '').slice(0, 5000),
       imageDataUrl: msg.imageDataUrl,
-      imageName: /^[\w.-]{1,120}\.png$/.test(msg.imageName || '') ? msg.imageName : 'hadithshare.png',
+      imageName: IMAGE_NAME_RE.test(msg.imageName || '') ? msg.imageName : 'hadithshare.png',
     }).then((res) => reply(res?.ok ? { ok: true } : { ok: false, error: res?.error || t('errUnknown') }))
       .catch((e) => reply({ ok: false, error: e.message }));
   });

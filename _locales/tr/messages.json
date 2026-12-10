@@ -737,5 +737,20 @@
         "content": "$1"
       }
     }
+  },
+  "cardTranslate": {
+    "message": "Görselde çeviri"
+  },
+  "cardTranslateHelp": {
+    "message": "Kart görseline çeviriyi dahil et"
+  },
+  "errConfirmBlocked": {
+    "message": "Facebook gönderiyi engelleyen bir uyarı veya onay penceresi gösterdi."
+  },
+  "errAccountAlreadyLinked": {
+    "message": "Uzantıya zaten bir hesap bağlı. Önce uzantı ayarlarından çıkış yapın."
+  },
+  "errConsentRequired": {
+    "message": "Hesabınızı bağlamadan önce uzantıdan (Ayarlar → Giriş yap) veri paylaşımına izin verin."
   }
 }

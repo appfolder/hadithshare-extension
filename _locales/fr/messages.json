@@ -737,5 +737,20 @@
         "content": "$1"
       }
     }
+  },
+  "cardTranslate": {
+    "message": "Traduction sur l'image"
+  },
+  "cardTranslateHelp": {
+    "message": "Inclure la traduction sur l'image de la carte"
+  },
+  "errConfirmBlocked": {
+    "message": "Facebook a affiché une alerte ou une confirmation empêchant la publication."
+  },
+  "errAccountAlreadyLinked": {
+    "message": "Un compte est déjà lié à l'extension. Déconnectez-le d'abord dans les réglages de l'extension."
+  },
+  "errConsentRequired": {
+    "message": "Autorisez le partage de données depuis l'extension (Réglages → Se connecter) avant de lier votre compte."
   }
 }

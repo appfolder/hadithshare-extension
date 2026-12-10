@@ -10,6 +10,15 @@
   <a href="https://www.facebook.com/groups/joins/">Vos groupes</a>
 </div>
 <script>
+// Libellés localisés (?lang=tr, ?lang=ur) pour tester les 14 langues dans fb-poster.js.
+const langParam = new URLSearchParams(location.search).get('lang');
+const LOCALE_UI = {
+  tr: { trigger: 'Bir şeyler yaz...', post: 'Paylaş' },
+  ur: { trigger: 'کچھ لکھیں...', post: 'پوسٹ کریں' },
+};
+const uiLabels = LOCALE_UI[langParam] || { trigger: 'Écrivez quelque chose...', post: 'Publier' };
+document.querySelector('#trigger span').textContent = uiLabels.trigger;
+
 // Comme le vrai Facebook pour certains comptes : www.facebook.com redirige par script
 // vers web.facebook.com juste après le chargement (?rd=1 pour l'activer dans les tests).
 if (location.hostname === 'www.facebook.com' && location.search.includes('rd=1')) {
@@ -23,9 +32,9 @@ document.getElementById('trigger').addEventListener('click', () => {
       <div contenteditable="true" role="textbox" aria-label="Créer une publication publique…"></div>
       <div class="previews"></div>
       <input type="file" accept="image/*,image/heif,video/*" style="display:none">
-      <div role="button" aria-label="Publier" aria-disabled="true">Publier</div>`;
+      <div role="button" aria-label="${uiLabels.post}" aria-disabled="true">${uiLabels.post}</div>`;
     document.body.appendChild(d);
-    const box = d.querySelector('[role=textbox]'), btn = d.querySelector('[aria-label=Publier]'), input = d.querySelector('input');
+    const box = d.querySelector('[role=textbox]'), btn = d.querySelector(`[aria-label="${uiLabels.post}"]`), input = d.querySelector('input');
     let image = null;
     const mode = location.search;
     // ?lexical : comme l'éditeur de Facebook, un collage insère le texte avec ses paragraphes.
@@ -51,6 +60,17 @@ document.getElementById('trigger').addEventListener('click', () => {
     });
     btn.addEventListener('click', async () => {
       if (btn.getAttribute('aria-disabled') === 'true') return;
+      // ?blocked : une alerte/confirmation bloque la publication (ne doit pas renvoyer ok: true).
+      if (mode.includes('blocked')) {
+        setTimeout(() => {
+          const alertDlg = document.createElement('div');
+          alertDlg.setAttribute('role', 'alertdialog');
+          alertDlg.style.cssText = 'position:fixed;inset:80px;background:#fff;border:2px solid red;padding:20px;z-index:10';
+          alertDlg.textContent = 'Confirmez-vous vouloir quitter sans publier ?';
+          document.body.appendChild(alertDlg);
+        }, 300);
+        return;
+      }
       const sent = box.innerText;
       await fetch('/__test/posted', { method: 'POST', body: JSON.stringify({ text: box.innerText, image: image ? { name: image.name, size: image.size, type: image.type } : null }) });
       // Comme le vrai Facebook (07/12/2026) : la fenêtre n'est pas retirée du DOM,

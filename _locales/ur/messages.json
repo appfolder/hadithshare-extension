@@ -1,0 +1,756 @@
+{
+  "appName": {
+    "message": "HadithShare"
+  },
+  "extName": {
+    "message": "HadithShare – گروپس میں شیئرنگ",
+    "description": "Nom de l'extension"
+  },
+  "extShortName": {
+    "message": "HadithShare"
+  },
+  "extDescription": {
+    "message": "آپ کے منتخب فیس بک گروپس میں، آپ کے اپنے اکاؤنٹ اور شیڈول کے مطابق HadithShare حدیث کارڈز شائع کرتا ہے۔",
+    "description": "Résumé (132 caractères max)"
+  },
+  "statusPaused": {
+    "message": "رکا ہوا (خرابی)"
+  },
+  "statusActive": {
+    "message": "فعال"
+  },
+  "statusStopped": {
+    "message": "بند"
+  },
+  "pausedNotice": {
+    "message": "خودکار طور پر روک دیا گیا: $p1$۔ اپنا فیس بک اکاؤنٹ چیک کریں پھر «شروع کریں» پر کلک کریں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "today": {
+    "message": "آج"
+  },
+  "nextPost": {
+    "message": "اگلی پوسٹ"
+  },
+  "runningNow": {
+    "message": "جاری ہے…"
+  },
+  "start": {
+    "message": "شروع کریں"
+  },
+  "pause": {
+    "message": "روکیں"
+  },
+  "postNow": {
+    "message": "ابھی پوسٹ کریں"
+  },
+  "postNowTitle": {
+    "message": "اگلے گروپ میں فوراً ایک کارڈ شائع کرتا ہے"
+  },
+  "recentPosts": {
+    "message": "حالیہ پوسٹس"
+  },
+  "settingsLink": {
+    "message": "ترتیبات"
+  },
+  "noneYet": {
+    "message": "ابھی تک کوئی نہیں۔"
+  },
+  "postingNow": {
+    "message": "پوسٹ ہو رہا ہے… (فیس بک کا ایک ٹیب کھلے گا)"
+  },
+  "dryRunDone": {
+    "message": "آزمائش مکمل ہوئی: کھلے ہوئے ٹیب کو دیکھیں۔"
+  },
+  "postedIn": {
+    "message": "«$p1$» میں پوسٹ کر دیا گیا۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noResponse": {
+    "message": "ایکسٹینشن کی طرف سے کوئی جواب نہیں ملا۔"
+  },
+  "pillDry": {
+    "message": "آزمائش"
+  },
+  "pillPosted": {
+    "message": "شائع شدہ"
+  },
+  "pillSkipped": {
+    "message": "ناکامی · گروپ 24 گھنٹے کے لیے چھوڑا گیا"
+  },
+  "pillSkippedTitle": {
+    "message": "گروپ 24 گھنٹے کے لیے الگ رکھا گیا، ایکسٹینشن اگلے گروپ پر جاتی ہے"
+  },
+  "pillFailed": {
+    "message": "ناکام"
+  },
+  "viewPost": {
+    "message": "پوسٹ دیکھیں"
+  },
+  "myGroupPosts": {
+    "message": "گروپ میں میری پوسٹس"
+  },
+  "myGroupPostsTitle": {
+    "message": "فیڈ میں پوسٹ نہیں ملی (ممکن ہے منظوری کے انتظار میں ہو)"
+  },
+  "optionsTitle": {
+    "message": "HadithShare – ترتیبات"
+  },
+  "optionsIntro": {
+    "message": "آپ کے فیس بک گروپس میں کارڈز کی شیڈول پوسٹنگ۔ ترتیبات خودکار طور پر محفوظ ہو جاتی ہیں۔"
+  },
+  "noticeWhatLabel": {
+    "message": "ایکسٹینشن کیا کرتی ہے:"
+  },
+  "noticeWhat": {
+    "message": "مقررہ اوقات میں یہ آپ کا کوئی گروپ ایک ٹیب میں کھولتی ہے، ویب سائٹ سے ایک کارڈ پوسٹ باکس میں بھرتی ہے اور آپ کے اکاؤنٹ سے «پوسٹ کریں» پر کلک کرتی ہے، بالکل ویسے جیسے آپ خود کرتے ہیں۔ یہ آپ کے پیغامات یا روابط نہیں پڑھتی اور فیس بک کے علاوہ کہیں کچھ نہیں بھیجتی (HadithShare سائٹ صرف کارڈز حاصل کرنے کے لیے پڑھی جاتی ہے)۔"
+  },
+  "noticeWarnLabel": {
+    "message": "تنبیہ:"
+  },
+  "noticeWarn": {
+    "message": "فیس بک خودکار پوسٹنگ کی ممانعت کرتا ہے اور بہت زیادہ یا بہت سے گروپس میں پوسٹ کرنے والے اکاؤنٹ کو محدود کر سکتا ہے۔ معتدل رفتار رکھیں، صرف ان گروپس میں پوسٹ کریں جو اس مواد کو قبول کرتے ہوں، اور آزمائشی موڈ سے شروع کریں۔"
+  },
+  "secSite": {
+    "message": "ویب سائٹ اور زبان"
+  },
+  "siteUrl": {
+    "message": "ویب سائٹ کا پتہ"
+  },
+  "reloadCards": {
+    "message": "کارڈز دوبارہ لوڈ کریں"
+  },
+  "postLang": {
+    "message": "پوسٹس کی زبان"
+  },
+  "secGroups": {
+    "message": "گروپس"
+  },
+  "importGroups": {
+    "message": "میرے فیس بک گروپس درآمد کریں"
+  },
+  "importGroupsTitle": {
+    "message": "facebook.com/groups/joins کھولتا ہے اور آپ کے گروپس کی فہرست پڑھتا ہے"
+  },
+  "removeAll": {
+    "message": "سب ہٹائیں"
+  },
+  "removeAllTitle": {
+    "message": "فہرست سے تمام گروپس ہٹاتا ہے (تصدیق کے لیے دو بار کلک کریں)"
+  },
+  "groupNamePh": {
+    "message": "نام (اختیاری)"
+  },
+  "add": {
+    "message": "شامل کریں"
+  },
+  "allGroupsTitle": {
+    "message": "تمام گروپس منتخب یا غیر منتخب کریں"
+  },
+  "colGroup": {
+    "message": "گروپ"
+  },
+  "colLastPost": {
+    "message": "آخری پوسٹ"
+  },
+  "groupsHelp": {
+    "message": "وہ گروپس منتخب کریں جن میں پوسٹ کرنا ہے۔ «آزمائیں» فوراً اس گروپ میں ایک کارڈ پوسٹ کرتا ہے (آزمائشی موڈ لاگو ہوتا ہے)۔"
+  },
+  "secCats": {
+    "message": "کارڈز کے زمرے"
+  },
+  "allCats": {
+    "message": "تمام"
+  },
+  "loading": {
+    "message": "لوڈ ہو رہا ہے…"
+  },
+  "secSchedule": {
+    "message": "شیڈول"
+  },
+  "days": {
+    "message": "دن"
+  },
+  "timeRange": {
+    "message": "وقت کا دورانیہ"
+  },
+  "timeFrom": {
+    "message": "از"
+  },
+  "timeTo": {
+    "message": "تا"
+  },
+  "postsPerDay": {
+    "message": "روزانہ پوسٹس (کل)"
+  },
+  "max20": {
+    "message": "زیادہ سے زیادہ 20"
+  },
+  "perGroupPerDay": {
+    "message": "فی گروپ روزانہ"
+  },
+  "minGap": {
+    "message": "دو پوسٹس کے درمیان کم از کم وقفہ"
+  },
+  "minutes": {
+    "message": "منٹ"
+  },
+  "min10": {
+    "message": "(کم از کم 10)"
+  },
+  "jitter": {
+    "message": "وقت میں بے ترتیب تبدیلی"
+  },
+  "scheduleHelp": {
+    "message": "پوسٹس کو وقت کے دورانیے میں بے ترتیب فرق کے ساتھ تقسیم کیا جاتا ہے تاکہ مقررہ اوقات پر نہ گریں۔"
+  },
+  "secContent": {
+    "message": "پوسٹ کا مواد"
+  },
+  "format": {
+    "message": "فارمیٹ"
+  },
+  "modeImage": {
+    "message": "کارڈ کی تصویر + متن"
+  },
+  "modeLink": {
+    "message": "متن + لنک (فیس بک پیش نظارہ)"
+  },
+  "modeText": {
+    "message": "صرف متن"
+  },
+  "template": {
+    "message": "متن کا سانچہ"
+  },
+  "variables": {
+    "message": "متغیرات:"
+  },
+  "templateHelp": {
+    "message": "جس سطر کے متغیرات خالی ہوں وہ ہٹا دی جاتی ہے۔"
+  },
+  "defaultTemplate": {
+    "message": "طے شدہ سانچہ"
+  },
+  "hashtags": {
+    "message": "ہیش ٹیگز (متن کے آخر میں)"
+  },
+  "avoidRepeat": {
+    "message": "اسی گروپ میں کارڈ دوبارہ پوسٹ نہ کریں قبل از"
+  },
+  "daysUnit": {
+    "message": "دن"
+  },
+  "preview": {
+    "message": "پیش نظارہ"
+  },
+  "otherCard": {
+    "message": "(دوسرا کارڈ)"
+  },
+  "secStyle": {
+    "message": "کارڈز کی تخصیص"
+  },
+  "styleHelp": {
+    "message": "ویب سائٹ کے «تخصیص» بٹن جیسی ترتیبات۔ شائع ہونے والی تصویر اسی انداز میں تیار کی جاتی ہے («کارڈ کی تصویر» فارمیٹ)۔"
+  },
+  "font": {
+    "message": "فونٹ"
+  },
+  "fontAmiriBold": {
+    "message": "Amiri (موٹا)"
+  },
+  "fontAmiriRegular": {
+    "message": "Amiri (عام)"
+  },
+  "fontModern": {
+    "message": "جدید (Plex)"
+  },
+  "textSize": {
+    "message": "متن کا سائز"
+  },
+  "color": {
+    "message": "رنگ"
+  },
+  "colorDefault": {
+    "message": "طے شدہ (#A34728)"
+  },
+  "background": {
+    "message": "پس منظر"
+  },
+  "bgCream": {
+    "message": "کریم"
+  },
+  "bgWhite": {
+    "message": "سفید"
+  },
+  "bgSand": {
+    "message": "ریت"
+  },
+  "bgNight": {
+    "message": "رات"
+  },
+  "bgGreen": {
+    "message": "سبز"
+  },
+  "show": {
+    "message": "دکھائیں"
+  },
+  "showTitle": {
+    "message": "عنوان"
+  },
+  "showIntro": {
+    "message": "تمہید"
+  },
+  "showRef": {
+    "message": "حوالہ"
+  },
+  "showGrade": {
+    "message": "درجہ"
+  },
+  "showQuotes": {
+    "message": "واوین"
+  },
+  "showPattern": {
+    "message": "نقش"
+  },
+  "showFrame": {
+    "message": "فریم"
+  },
+  "cardTranslate": {
+    "message": "تصویر پر ترجمہ"
+  },
+  "cardTranslateHelp": {
+    "message": "کارڈ کی تصویر پر ترجمہ شامل کریں"
+  },
+  "styleLink": {
+    "message": "سائٹ کی ترتیبات کا لنک"
+  },
+  "styleLinkPh": {
+    "message": "«میری ترتیبات کا لنک» چسپاں کریں"
+  },
+  "apply": {
+    "message": "لاگو کریں"
+  },
+  "styleReset": {
+    "message": "طے شدہ انداز"
+  },
+  "viewOnSite": {
+    "message": "سائٹ پر دیکھیں"
+  },
+  "testRender": {
+    "message": "تصویر کی تیاری آزمائیں"
+  },
+  "cardPreview": {
+    "message": "کارڈ کا پیش نظارہ"
+  },
+  "secSafety": {
+    "message": "تحفظ"
+  },
+  "dryRun": {
+    "message": "آزمائشی موڈ"
+  },
+  "dryRunHelp": {
+    "message": "«پوسٹ کریں» پر کلک کیے بغیر پوسٹ بھریں (جانچ کے لیے ٹیب کھلا رہتا ہے)"
+  },
+  "ownWindow": {
+    "message": "الگ ونڈو"
+  },
+  "ownWindowHelp": {
+    "message": "آپ کی ونڈو کے پیچھے ایک الگ ونڈو میں پوسٹ کریں تاکہ آپ براؤزنگ جاری رکھ سکیں"
+  },
+  "foreground": {
+    "message": "سامنے والا ٹیب"
+  },
+  "foregroundHelp": {
+    "message": "گروپ کو سامنے والے ٹیب میں کھولیں (اگر فیس بک پس منظر میں جواب نہ دے تو زیادہ قابلِ اعتماد)"
+  },
+  "autoPause": {
+    "message": "خودکار وقفہ بعد از"
+  },
+  "errorsInRow": {
+    "message": "مسلسل خرابیاں"
+  },
+  "secHistory": {
+    "message": "تاریخچہ"
+  },
+  "clearHistory": {
+    "message": "صاف کریں"
+  },
+  "colDate": {
+    "message": "تاریخ"
+  },
+  "colCard": {
+    "message": "کارڈ"
+  },
+  "colResult": {
+    "message": "نتیجہ"
+  },
+  "saved": {
+    "message": "محفوظ ہو گیا"
+  },
+  "testGroup": {
+    "message": "آزمائیں"
+  },
+  "removeGroup": {
+    "message": "ہٹائیں"
+  },
+  "noGroups": {
+    "message": "کوئی گروپ نہیں۔ اپنے گروپس درآمد کریں یا کسی گروپ کا پتہ چسپاں کریں۔"
+  },
+  "groupsChecked": {
+    "message": "($p1$/$p2$ منتخب)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "confirmRemoveAll": {
+    "message": "تصدیق کریں: تمام $p1$ گروپس ہٹائیں",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupsRemoved": {
+    "message": "ہٹائے گئے گروپس: $p1$۔ پوسٹس کا تاریخچہ محفوظ ہے۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "testPosting": {
+    "message": "«$p1$» میں آزمائشی پوسٹ…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dryRunFilled": {
+    "message": "آزمائش بھر دی گئی: کھلا ہوا فیس بک ٹیب دیکھیں۔"
+  },
+  "posted": {
+    "message": "پوسٹ کر دیا گیا۔"
+  },
+  "failedStep": {
+    "message": "ناکامی ($p1$): $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "badGroupUrl": {
+    "message": "گروپ کا پتہ غلط ہے (مطلوب: https://www.facebook.com/groups/…)۔"
+  },
+  "groupExists": {
+    "message": "یہ گروپ پہلے ہی فہرست میں موجود ہے۔"
+  },
+  "readingGroups": {
+    "message": "فیس بک پر آپ کے گروپس پڑھے جا رہے ہیں… (چند سیکنڈ کے لیے ایک ٹیب کھلتا ہے)"
+  },
+  "groupsImported": {
+    "message": "$p1$ گروپس ملے، $p2$ شامل کیے گئے (غیر منتخب: جن میں پوسٹ کرنا ہو انہیں منتخب کریں)۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "cardsCount": {
+    "message": "$p1$ کارڈز ($p2$ تصویر کے ساتھ)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "catsLoadFailed": {
+    "message": "زمرے لوڈ نہیں ہو سکے۔"
+  },
+  "noCardsInCats": {
+    "message": "ان زمروں میں کوئی کارڈ نہیں ہے۔"
+  },
+  "imageAttached": {
+    "message": "[ آپ کی تخصیص کے ساتھ کارڈ کی تصویر منسلک ]"
+  },
+  "styleApplied": {
+    "message": "سائٹ کی ترتیبات لاگو ہو گئیں۔"
+  },
+  "invalidLink": {
+    "message": "غلط لنک۔"
+  },
+  "renderingImage": {
+    "message": "تصویر تیار کی جا رہی ہے… (ایک سیکنڈ کے لیے ایک ٹیب کھلتا ہے)"
+  },
+  "renderedInfo": {
+    "message": "یہ وہ تصویر ہے جو شائع کی جائے گی (1080 × 1080)۔"
+  },
+  "nothingYet": {
+    "message": "ابھی تک کچھ نہیں۔"
+  },
+  "errTabClosed": {
+    "message": "فیس بک کا ٹیب بند کر دیا گیا۔"
+  },
+  "errPageNotLoading": {
+    "message": "فیس بک کا صفحہ لوڈ نہیں ہو رہا۔"
+  },
+  "errSiteUnreachable": {
+    "message": "HadithShare سائٹ تک رسائی ممکن نہیں (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageNotFound": {
+    "message": "تصویر نہیں ملی (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRender": {
+    "message": "کارڈ کی تصویر تیار نہیں ہو سکی۔"
+  },
+  "errBusy": {
+    "message": "ایک پوسٹ پہلے سے جاری ہے۔"
+  },
+  "errNoGroup": {
+    "message": "کوئی گروپ دستیاب نہیں (کسی کو فعال کریں یا روزانہ کی حد پوری ہو چکی ہے)۔"
+  },
+  "errNoCard": {
+    "message": "منتخب زمروں میں کوئی کارڈ نہیں۔"
+  },
+  "errNoScriptReply": {
+    "message": "اسکرپٹ کی طرف سے کوئی جواب نہیں ملا۔"
+  },
+  "pausedVerify": {
+    "message": "فیس بک اکاؤنٹ کی تصدیق طلب کر رہا ہے۔"
+  },
+  "pausedErrors": {
+    "message": "$p1$ مسلسل خرابیاں: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "notifPausedTitle": {
+    "message": "HadithShare روک دیا گیا"
+  },
+  "errImportGroups": {
+    "message": "گروپس کی فہرست نہیں پڑھی جا سکی۔ کیا آپ فیس بک میں لاگ ان ہیں؟"
+  },
+  "errFbNoReply": {
+    "message": "فیس بک جواب نہیں دے رہا۔"
+  },
+  "errChooseGroup": {
+    "message": "ترتیبات میں کم از کم ایک گروپ منتخب کریں۔"
+  },
+  "errShareInvalid": {
+    "message": "شیئر کی درخواست غلط ہے۔"
+  },
+  "errUnknown": {
+    "message": "نامعلوم خرابی۔"
+  },
+  "errTextIncomplete": {
+    "message": "پوسٹ کا پورا متن درج نہیں کیا جا سکا۔"
+  },
+  "errImageMissing": {
+    "message": "پوسٹ میں تصویر ظاہر نہیں ہو رہی۔"
+  },
+  "errSession": {
+    "message": "فیس بک لاگ ان یا اکاؤنٹ کی تصدیق طلب کر رہا ہے۔"
+  },
+  "errComposer": {
+    "message": "پوسٹ باکس نہیں ملا (ممکن ہے آپ رکن نہ ہوں یا پوسٹنگ بند ہو)۔"
+  },
+  "errDialog": {
+    "message": "پوسٹ کی ونڈو نہیں کھلی۔"
+  },
+  "errTextGone": {
+    "message": "پوسٹ سے متن غائب ہو گیا: کچھ شائع نہیں ہوا۔"
+  },
+  "errPublishButton": {
+    "message": "«پوسٹ کریں» بٹن نہیں ملا یا غیر فعال ہے۔"
+  },
+  "errNotSent": {
+    "message": "فیس بک نے پوسٹ نہیں بھیجی: ونڈو متن کے ساتھ کھلی رہی (1 منٹ)۔"
+  },
+  "errConfirmBlocked": {
+    "message": "فیس بک نے ایک انتباہ یا تصدیقی باکس دکھایا جس نے پوسٹ روک دی۔"
+  },
+  "errCardNotFound": {
+    "message": "رینڈر صفحے پر کارڈ نہیں ملا۔"
+  },
+  "errRenderDetail": {
+    "message": "کارڈ کی تیاری ممکن نہیں: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiLang": {
+    "message": "ur",
+    "description": "Code de langue (attribut lang)"
+  },
+  "uiDir": {
+    "message": "rtl",
+    "description": "Sens d'écriture : rtl ou ltr"
+  },
+  "secAccount": {
+    "message": "HadithShare اکاؤنٹ"
+  },
+  "accountNotConnected": {
+    "message": "منسلک نہیں"
+  },
+  "accountConnectedPill": {
+    "message": "منسلک"
+  },
+  "accountIntro": {
+    "message": "اختیاری: hadithshare.com پر اپنی پوسٹس کے اعداد و شمار محفوظ رکھنے کے لیے لاگ ان کریں۔"
+  },
+  "accountConnect": {
+    "message": "لاگ ان کریں / اکاؤنٹ بنائیں"
+  },
+  "accountConnectHelp": {
+    "message": "hadithshare.com کھولتا ہے: لاگ ان کریں یا اکاؤنٹ بنائیں، ایکسٹینشن خودکار طور پر منسلک ہو جائے گی۔"
+  },
+  "accountConnected": {
+    "message": "منسلک: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountTotals": {
+    "message": "$p1$ پوسٹس، $p2$ ناکامیاں",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountSync": {
+    "message": "ہم آہنگ کریں"
+  },
+  "accountSynced": {
+    "message": "اعداد و شمار بھیج دیے گئے"
+  },
+  "accountLogout": {
+    "message": "لاگ آؤٹ"
+  },
+  "accountViewStats": {
+    "message": "میرے تمام اعداد و شمار دیکھیں"
+  },
+  "accountViewStatsShort": {
+    "message": "میرے اعداد و شمار"
+  },
+  "accountConnectShort": {
+    "message": "لاگ ان کریں"
+  },
+  "accountLastSync": {
+    "message": "آخری ہم آہنگی: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountPending": {
+    "message": "$p1$ پوسٹ(س) بھیجنے کی منتظر",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountSyncError": {
+    "message": "ابھی بھیجنا ممکن نہیں ($p1$): خودکار طور پر دوبارہ کوشش کی جائے گی۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "accountRevoked": {
+    "message": "ایکسٹینشن کو ویب سائٹ سے الگ کر دیا گیا ہے۔"
+  },
+  "errAccountAlreadyLinked": {
+    "message": "ایک اکاؤنٹ پہلے ہی ایکسٹینشن سے منسلک ہے۔ دوسرا منسلک کرنے سے پہلے ترتیبات میں اسے لاگ آؤٹ کریں۔"
+  },
+  "errConsentRequired": {
+    "message": "اپنا اکاؤنٹ منسلک کرنے سے پہلے ایکسٹینشن (ترتیبات ← لاگ ان کریں) سے ڈیٹا شیئرنگ کی اجازت دیں۔"
+  },
+  "popupAccountCta": {
+    "message": "اپنے اعداد و شمار محفوظ رکھنے کے لیے لاگ ان کریں"
+  },
+  "updateAvailable": {
+    "message": "نیا ورژن $p1$ دستیاب ہے۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateReady": {
+    "message": "ورژن $p1$ انسٹال کے لیے تیار ہے۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateButton": {
+    "message": "اپ ڈیٹ کریں"
+  },
+  "updateFromStore": {
+    "message": "نیا ورژن انسٹال کرنے کے لیے ابھی کھلنے والے صفحے پر «Add to Firefox» پر کلک کریں۔"
+  },
+  "updateWhilePosting": {
+    "message": "ایک پوسٹ جاری ہے: ایک منٹ بعد دوبارہ کوشش کریں۔"
+  },
+  "errRateLimited": {
+    "message": "فیس بک عارضی طور پر آپ کی پوسٹس کو محدود کر رہا ہے (اسپام سے تحفظ)۔"
+  },
+  "pausedRateLimit": {
+    "message": "فیس بک عارضی طور پر آپ کی پوسٹس کو محدود کر رہا ہے (اسپام سے تحفظ)۔ ایکسٹینشن رکی ہوئی ہے اور $p1$ پر خودکار طور پر دوبارہ شروع ہو جائے گی۔ تب تک دستی طور پر پوسٹ کرنے سے گریز کریں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  }
+}

@@ -36,13 +36,13 @@
     "https://www.facebook.com/*",
     "https://web.facebook.com/*",
     "https://hadithshare.com/*",
-    "https://*.hadithshare.com/*"
+    "https://www.hadithshare.com/*"
   ],
   "content_scripts": [
     {
       "matches": [
         "https://hadithshare.com/*",
-        "https://*.hadithshare.com/*"
+        "https://www.hadithshare.com/*"
       ],
       "js": [
         "src/content/site-bridge.js"

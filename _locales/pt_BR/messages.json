@@ -737,5 +737,20 @@
         "content": "$1"
       }
     }
+  },
+  "cardTranslate": {
+    "message": "Tradução na imagem"
+  },
+  "cardTranslateHelp": {
+    "message": "Incluir a tradução na imagem do cartão"
+  },
+  "errConfirmBlocked": {
+    "message": "O Facebook exibiu um alerta ou confirmação que impediu a publicação."
+  },
+  "errAccountAlreadyLinked": {
+    "message": "Já existe uma conta vinculada à extensão. Saia primeiro nas configurações da extensão."
+  },
+  "errConsentRequired": {
+    "message": "Autorize o compartilhamento de dados pela extensão (Configurações → Entrar) antes de vincular sua conta."
   }
 }

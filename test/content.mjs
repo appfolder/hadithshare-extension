@@ -70,17 +70,49 @@ page = await open('https://www.facebook.com/groups/x/?nocomposer', 'src/content/
 r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text });
 check('erreur sans compositeur', !r.ok && r.step === 'composer', r.error);
 
-// Rendu d'une carte personnalisée sur la vraie page de rendu du site (hadithpost.local)
-const slug = (await (await fetch('http://hadithpost.local/api/extension/cards?locale=fr')).json()).cards[0].slug;
-page = await browser.newPage();
-await page.goto(`http://hadithpost.local/render/card/${slug}?font=kufi&size=120&color=1f7a5a&bg=night&hide=title,pattern`);
+// Publication en interface turque et ourdou (8 langues ajoutées)
+page = await open('https://www.facebook.com/groups/111/?lang=tr&pending', 'src/content/fb-poster.js');
+r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text });
+check('publication interface turque (Paylaş)', r.ok, JSON.stringify(r));
+
+page = await open('https://www.facebook.com/groups/111/?lang=ur&pending', 'src/content/fb-poster.js');
+r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text });
+check('publication interface ourdou (پوسٹ کریں)', r.ok, JSON.stringify(r));
+
+// Alerte/confirmation bloquante après clic sur Publier : ne doit pas renvoyer ok: true
+page = await open('https://www.facebook.com/groups/111/?blocked', 'src/content/fb-poster.js');
+r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text });
+check('alerte bloquante refusée (pas de faux positif)', !r.ok && r.step === 'confirm', JSON.stringify(r));
+
+// Rendu d'une carte personnalisée : 1080×1080, whitelist de hide, protection offsetWidth === 0
+await ctx.route('https://hadithshare.com/render/card/**', (route) => {
+  const zero = route.request().url().includes('zero-width');
+  const style = zero ? 'width:0;height:0;overflow:hidden' : 'width:540px;height:540px;background:#f8f5f0;color:#212020';
+  return route.fulfill({
+    status: 200,
+    contentType: 'text/html; charset=utf-8',
+    body: `<!doctype html><html lang="ar" dir="rtl"><body style="margin:0"><div data-card-face class="hp-card" style="${style}">حديث</div></body></html>`,
+  });
+});
+
+page = await ctx.newPage();
+await page.goto('https://hadithshare.com/render/card/test-slug?font=kufi&size=120&color=1f7a5a&bg=night&hide=title,evil_param,pattern');
 await page.addScriptTag({ path: path.join(root, 'vendor/html-to-image.js') });
 await page.addScriptTag({ path: path.join(root, 'src/content/card-render.js') });
 r = await page.evaluate(() => globalThis.__hadithpostRenderCard());
+const hpHide = await page.evaluate(() => document.documentElement.dataset.hpHide);
 const buf = r.ok ? Buffer.from(r.dataUrl.split(',')[1], 'base64') : null;
 const dims = buf ? [buf.readUInt32BE(16), buf.readUInt32BE(20)] : null;
-check('rendu de la carte personnalisée', r.ok && dims[0] === 1080 && dims[1] === 1080, r.ok ? JSON.stringify(dims) : r.error);
+check('rendu de la carte personnalisée (1080×1080)', r.ok && dims[0] === 1080 && dims[1] === 1080, r.ok ? JSON.stringify(dims) : r.error);
+check('card-render.js : whitelist de hide respectée', hpHide === 'title pattern', JSON.stringify(hpHide));
 if (buf && process.env.RENDER_OUT) fs.writeFileSync(process.env.RENDER_OUT, buf);
+
+page = await ctx.newPage();
+await page.goto('https://hadithshare.com/render/card/zero-width');
+await page.addScriptTag({ path: path.join(root, 'vendor/html-to-image.js') });
+await page.addScriptTag({ path: path.join(root, 'src/content/card-render.js') });
+r = await page.evaluate(() => globalThis.__hadithpostRenderCard());
+check('card-render.js : offsetWidth === 0 géré proprement', r.ok === false, JSON.stringify(r));
 
 await browser.close();
 console.log(failures ? `\n${failures} échec(s)` : '\nTout est bon.');

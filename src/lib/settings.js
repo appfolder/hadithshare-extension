@@ -2,6 +2,8 @@
 // Les valeurs par défaut sont volontairement prudentes : Facebook limite
 // (voire restreint) les comptes qui publient trop souvent ou à intervalles réguliers.
 
+import { DEFAULT_SITE_URL, isValidGroupId, sanitizeSiteUrl } from './security.js';
+
 export const LIMITS = {
   postsPerDayMax: 20, // plafond dur, quel que soit le réglage
   minGapMinutesMin: 10, // écart minimum dur entre deux publications
@@ -17,16 +19,19 @@ export const POST_LOCALES = {
 // Guillemets de la traduction selon la langue.
 const QUOTES = { fr: ['« ', ' »'], es: ['«', '»'], ru: ['«', '»'], fa: ['«', '»'], de: ['„', '“'], zh: ['“', '”'] };
 
-// Modèle par défaut, le même pour toutes les langues (demande d'Amine du 07/12).
-const TEMPLATE = '{intro}\n\n{texte}\n\n{explication}\n\n📚 {source}';
+// Modèle par défaut : inclut systématiquement le degré d'authenticité ({degre}).
+const TEMPLATE = '{intro}\n\n{texte}\n\n{explication}\n\n📚 {source}\n{degre}';
 export const DEFAULT_TEMPLATE = Object.fromEntries(Object.keys(POST_LOCALES).map((l) => [l, TEMPLATE]));
 
-// Anciens modèles par défaut : remplacés par le nouveau s'ils n'ont pas été modifiés.
-const OLD_TEMPLATES = new Set(Object.keys(POST_LOCALES).map((l) => {
-  if (l === 'ar') return '{texte}\n\n{explication}\n\n📚 {source}';
-  const [o, c] = QUOTES[l] || ['“', '”'];
-  return `{texte}\n\n${o}{traduction}${c}\n\n{explication}\n\n📚 {source}`;
-}));
+// Anciens modèles par défaut : migrés automatiquement s'ils n'ont pas été personnalisés.
+const OLD_TEMPLATES = new Set([
+  '{intro}\n\n{texte}\n\n{explication}\n\n📚 {source}',
+  ...Object.keys(POST_LOCALES).map((l) => {
+    if (l === 'ar') return '{texte}\n\n{explication}\n\n📚 {source}';
+    const [o, c] = QUOTES[l] || ['“', '”'];
+    return `{texte}\n\n${o}{traduction}${c}\n\n{explication}\n\n📚 {source}`;
+  }),
+]);
 
 /** Langue des publications par défaut : celle du navigateur si le site la propose, sinon le français. */
 function defaultLocale() {
@@ -36,7 +41,7 @@ function defaultLocale() {
 
 export const DEFAULT_SETTINGS = {
   enabled: false, // rien ne part tant que l'utilisateur n'a pas cliqué « Démarrer »
-  siteUrl: 'https://hadithshare.com',
+  siteUrl: DEFAULT_SITE_URL,
   locale: defaultLocale(),
   categories: [], // vide = toutes les catégories
   groups: [], // [{ id, name, url, enabled }]
@@ -50,6 +55,7 @@ export const DEFAULT_SETTINGS = {
     jitterPct: 30,
   },
   mode: 'image', // image | link | text
+  translateImage: false, // ajoute ?lang=<locale> au rendu de la carte lorsque locale !== 'ar'
   cardStyle: { font: 'amiri', size: 100, color: '', bg: 'cream', hide: [] }, // mêmes réglages que « Personnaliser » sur le site
   template: DEFAULT_TEMPLATE[defaultLocale()],
   hashtags: '',
@@ -77,6 +83,7 @@ function merge(defaults, value) {
   }
   const out = { ...defaults };
   for (const key of Object.keys(value || {})) {
+    if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue;
     out[key] = key in defaults ? merge(defaults[key], value[key]) : value[key];
   }
   return out;
@@ -89,9 +96,21 @@ export function clampSettings(s) {
   sc.minGapMinutes = Math.max(LIMITS.minGapMinutesMin, Math.round(+sc.minGapMinutes || LIMITS.minGapMinutesMin));
   sc.jitterPct = Math.min(80, Math.max(0, Math.round(+sc.jitterPct || 0)));
   s.safety.maxConsecutiveErrors = Math.max(1, Math.round(+s.safety.maxConsecutiveErrors || 3));
-  s.siteUrl = String(s.siteUrl || DEFAULT_SETTINGS.siteUrl).replace(/\/+$/, '');
-  // ancienne adresse de développement ou ancien domaine : on passe au site en ligne
-  if (/hadithpost\.(local|com)/.test(s.siteUrl)) s.siteUrl = DEFAULT_SETTINGS.siteUrl;
+  // Restreint strictement siteUrl à https://hadithshare.com ou https://www.hadithshare.com
+  // afin d'empêcher tout envoi du jeton Bearer vers un domaine arbitraire.
+  s.siteUrl = sanitizeSiteUrl(s.siteUrl, DEFAULT_SETTINGS.siteUrl);
+  if (!(s.locale in POST_LOCALES)) s.locale = DEFAULT_SETTINGS.locale;
+  s.translateImage = !!s.translateImage;
+  if (Array.isArray(s.groups)) {
+    s.groups = s.groups
+      .filter((g) => g && isValidGroupId(String(g.id || '')))
+      .map((g) => ({
+        id: String(g.id),
+        name: String(g.name || g.id).slice(0, 120),
+        url: `https://www.facebook.com/groups/${String(g.id)}/`,
+        enabled: !!g.enabled,
+      }));
+  }
   if (OLD_TEMPLATES.has(s.template)) s.template = TEMPLATE;
   return s;
 }

@@ -5,15 +5,22 @@
   globalThis.__hadithpostListGroups = async function listGroups({ scrolls = 8 } = {}) {
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const skip = new Set(['joins', 'feed', 'discover', 'create', 'notifications', 'search', 'you', 'requests']);
+    const allowedHosts = new Set(['facebook.com', 'www.facebook.com', 'web.facebook.com', 'm.facebook.com']);
+    const validId = /^[A-Za-z0-9._-]+$/;
     const found = new Map();
 
     const collect = () => {
       for (const a of document.querySelectorAll('a[href*="/groups/"]')) {
-        const m = a.href.match(/facebook\.com\/groups\/([^/?#]+)\/?(?:[?#]|$)/);
-        if (!m || skip.has(m[1])) continue;
+        let u;
+        try { u = new URL(a.href); } catch { continue; }
+        if (u.protocol !== 'https:' || !allowedHosts.has(u.hostname.toLowerCase())) continue;
+        const m = u.pathname.match(/^\/groups\/([^/?#]+)(?:\/|$)/);
+        if (!m) continue;
+        const id = m[1];
+        if (!validId.test(id) || id === '.' || id === '..' || skip.has(id.toLowerCase())) continue;
         const name = (a.innerText || a.getAttribute('aria-label') || '').split('\n')[0].trim();
         if (!name || name.length > 120) continue;
-        if (!found.has(m[1])) found.set(m[1], { id: m[1], name, url: `https://www.facebook.com/groups/${m[1]}/` });
+        if (!found.has(id)) found.set(id, { id, name, url: `https://www.facebook.com/groups/${id}/` });
       }
     };
 
