@@ -1,6 +1,26 @@
 // Logique de planification, sans API Chrome (testable avec Node : npm test).
 
+import { POST_LOCALES } from './settings.js';
+
 const DAY = 24 * 3600 * 1000;
+
+/** Mention obligatoire ajoutée lorsqu'une traduction ou explication provient d'une IA non relue. */
+export const AI_UNREVIEWED_NOTICE = {
+  fr: 'Traduction automatique (IA), non relue',
+  en: 'Automatic translation (AI), unreviewed',
+  ar: 'ترجمة آلية (ذكاء اصطناعي)، غير مراجعة',
+  ur: 'خودکار ترجمہ (AI)، غیر نظر ثانی شدہ',
+  id: 'Terjemahan otomatis (AI), belum ditinjau',
+  tr: 'Otomatik çeviri (YZ), gözden geçirilmemiş',
+  es: 'Traducción automática (IA), sin revisar',
+  bn: 'স্বয়ংক্রিয় অনুবাদ (AI), পর্যালোচিত নয়',
+  ru: 'Автоматический перевод (ИИ), не проверен',
+  zh: '自动翻译（AI），未经审校',
+  fa: 'ترجمه خودکار (هوش مصنوعی)، بازبینی‌نشده',
+  hi: 'स्वचालित अनुवाद (AI), असमीक्षित',
+  pt: 'Tradução automática (IA), não revisada',
+  de: 'Automatische Übersetzung (KI), ungeprüft',
+};
 
 export function parseHM(hm) {
   const [h, m] = String(hm || '0:0').split(':').map((n) => parseInt(n, 10) || 0);
@@ -13,31 +33,52 @@ function atMinutes(date, minutes) {
   return d;
 }
 
+function addCalendarDays(date, offset) {
+  const d = new Date(date);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + offset);
+}
+
 export function dayKey(date) {
   const d = new Date(date);
   return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 }
 
-/** Bornes de la plage horaire du jour de `now` (fin exclue). */
+/**
+ * Bornes de la plage horaire couvrant ou suivant `now` (fin exclue).
+ * Pour une plage passant minuit (ex. 22:00 → 02:00), entre 00:00 et 02:00
+ * la plage active est celle démarrée la veille (veille 22:00 → aujourd'hui 02:00).
+ */
 export function windowOf(now, schedule) {
-  const start = atMinutes(now, parseHM(schedule.start));
-  let end = atMinutes(now, parseHM(schedule.end));
-  if (end <= start) end = new Date(end.getTime() + DAY); // plage qui passe minuit
-  return { start, end };
+  const d = new Date(now);
+  const startMin = parseHM(schedule.start);
+  const endMin = parseHM(schedule.end);
+  const todayStart = atMinutes(d, startMin);
+  const todayEnd = atMinutes(d, endMin);
+
+  if (endMin > startMin) {
+    return { start: todayStart, end: todayEnd };
+  }
+  // Plage passant minuit (ou 24h si endMin === startMin)
+  if (d < todayEnd) {
+    const yesterday = addCalendarDays(d, -1);
+    return { start: atMinutes(yesterday, startMin), end: todayEnd };
+  }
+  const tomorrow = addCalendarDays(d, 1);
+  return { start: todayStart, end: atMinutes(tomorrow, endMin) };
 }
 
 export function isActiveNow(now, schedule) {
   const d = new Date(now);
-  if (!schedule.days.includes(d.getDay())) return false;
   const { start, end } = windowOf(now, schedule);
+  if (!schedule.days.includes(start.getDay())) return false;
   return d >= start && d < end;
 }
 
-/** Publications réussies (ou essais à blanc) du jour, toutes ou pour un groupe. */
+/** Publications réelles réussies (hors essais à blanc) du jour, toutes ou pour un groupe. */
 export function postsToday(history, now, groupId = null) {
   const key = dayKey(now);
   return history.filter(
-    (h) => h.ok && dayKey(h.ts) === key && (groupId === null || h.groupId === groupId),
+    (h) => h.ok && !h.dryRun && dayKey(h.ts) === key && (groupId === null || h.groupId === groupId),
   ).length;
 }
 
@@ -53,10 +94,31 @@ export const isGroupError = (entry) => !entry.ok && GROUP_ERROR_STEPS.includes(e
 /** Un groupe dont la dernière tentative a échoué est mis de côté pendant ce délai. */
 export const GROUP_COOLDOWN_MS = DAY;
 
+function lastRealGroupAttempt(history, groupId) {
+  return history.filter((h) => h.groupId === groupId && !h.dryRun).sort((a, b) => b.ts - a.ts)[0] || null;
+}
+
 /** Groupe en pause après un échec : dernière tentative ratée il y a moins de GROUP_COOLDOWN_MS. */
 export function groupCoolingDown(history, groupId, now, cooldown = GROUP_COOLDOWN_MS) {
-  const last = history.filter((h) => h.groupId === groupId && !h.dryRun).sort((a, b) => b.ts - a.ts)[0];
+  const last = lastRealGroupAttempt(history, groupId);
   return !!last && isGroupError(last) && now - last.ts < cooldown;
+}
+
+/**
+ * Horodatage auquel au moins un groupe activé (avec quota journalier restant) sortira de cooldown.
+ * Retourne `now` si un groupe est déjà disponible, ou `null` si aucun groupe n'a de quota restant.
+ */
+export function nextGroupAvailableAt(groups, history, now, perGroupPerDay, cooldown = GROUP_COOLDOWN_MS) {
+  let earliest = null;
+  for (const g of groups) {
+    if (!g.enabled) continue;
+    if (postsToday(history, now, g.id) >= perGroupPerDay) continue;
+    const last = lastRealGroupAttempt(history, g.id);
+    if (!last || !isGroupError(last) || now - last.ts >= cooldown) return now;
+    const end = last.ts + cooldown;
+    if (earliest === null || end < earliest) earliest = end;
+  }
+  return earliest;
 }
 
 /**
@@ -64,14 +126,14 @@ export function groupCoolingDown(history, groupId, now, cooldown = GROUP_COOLDOW
  * Les groupes qui viennent d'échouer sont sautés pendant 24 h.
  */
 export function pickGroup(groups, history, now, perGroupPerDay) {
-  const lastTs = (id) => Math.max(0, ...history.filter((h) => h.groupId === id).map((h) => h.ts));
+  const lastTs = (id) => Math.max(0, ...history.filter((h) => h.groupId === id && !h.dryRun).map((h) => h.ts));
   const candidates = groups
     .filter((g) => g.enabled && postsToday(history, now, g.id) < perGroupPerDay && !groupCoolingDown(history, g.id, now))
     .sort((a, b) => lastTs(a.id) - lastTs(b.id));
   return candidates[0] || null;
 }
 
-/** Carte au hasard dans les catégories choisies, pas déjà postée récemment dans ce groupe. */
+/** Carte au hasard dans les catégories choisies, pas déjà postée récemment dans ce groupe (hors essais). */
 export function pickCard(cards, { categories = [], history = [], groupId, now, avoidRepeatDays = 30, needImage = false, random = Math.random }) {
   const wanted = new Set(categories.map(Number));
   let pool = cards.filter((c) => !wanted.size || c.category_ids.some((id) => wanted.has(id)));
@@ -79,12 +141,14 @@ export function pickCard(cards, { categories = [], history = [], groupId, now, a
   if (!pool.length) return null;
 
   const since = now - avoidRepeatDays * DAY;
-  const recentHere = new Set(history.filter((h) => h.ok && h.groupId === groupId && h.ts >= since).map((h) => h.cardId));
+  const recentHere = new Set(
+    history.filter((h) => h.ok && !h.dryRun && h.groupId === groupId && h.ts >= since).map((h) => h.cardId),
+  );
   const fresh = pool.filter((c) => !recentHere.has(c.id));
   // Si tout a déjà été posté, on reprend la carte la plus ancienne dans ce groupe.
   if (!fresh.length) {
-    const lastUse = (c) => Math.max(0, ...history.filter((h) => h.groupId === groupId && h.cardId === c.id).map((h) => h.ts));
-    return pool.sort((a, b) => lastUse(a) - lastUse(b))[0];
+    const lastUse = (c) => Math.max(0, ...history.filter((h) => h.ok && !h.dryRun && h.groupId === groupId && h.cardId === c.id).map((h) => h.ts));
+    return [...pool].sort((a, b) => lastUse(a) - lastUse(b))[0];
   }
   return fresh[Math.floor(random() * fresh.length)];
 }
@@ -103,27 +167,30 @@ export function computeNextAt(now, schedule, doneToday, random = Math.random) {
   const minGap = schedule.minGapMinutes * 60000;
   const remaining = schedule.postsPerDay - doneToday;
   const { start, end } = windowOf(now, schedule);
-  const today = new Date(now);
 
-  if (remaining > 0 && schedule.days.includes(today.getDay()) && now < end.getTime()) {
+  if (remaining > 0 && schedule.days.includes(start.getDay()) && now < end.getTime()) {
     const from = Math.max(now, start.getTime());
     const slot = Math.max(minGap, (end.getTime() - from) / remaining);
     const delay = now < start.getTime() ? random() * Math.min(slot, 30 * 60000) : jitter(slot, schedule.jitterPct, random);
     const at = from + Math.max(minGap * (now < start.getTime() ? 0 : 1), delay);
     if (at < end.getTime()) return at;
   }
-  // Sinon : prochain jour actif, au début de la plage + 0 à 30 min.
-  for (let i = 1; i <= 7; i++) {
-    const d = new Date(now + i * DAY);
-    if (schedule.days.includes(d.getDay())) {
-      return windowOf(d, schedule).start.getTime() + Math.round(random() * 30 * 60000);
-    }
+  // Sinon : prochaine plage active commençant strictement après `now` (+ 0 à 30 min).
+  const startMin = parseHM(schedule.start);
+  const nowDayKey = dayKey(now);
+  for (let i = 0; i <= 7; i++) {
+    const d = addCalendarDays(now, i);
+    const dayStart = atMinutes(d, startMin);
+    if (dayStart.getTime() <= now) continue;
+    if (!schedule.days.includes(d.getDay())) continue;
+    if (remaining <= 0 && dayKey(dayStart) === nowDayKey) continue;
+    return dayStart.getTime() + Math.round(random() * 30 * 60000);
   }
   return null;
 }
 
 /** Texte de la publication à partir du modèle. Les lignes dont la variable est vide disparaissent. */
-export function renderTemplate(template, card, { hashtags = '', includeLink = true } = {}) {
+export function renderTemplate(template, card, { hashtags = '', includeLink = true, locale = 'fr', aiNotice = null } = {}) {
   const vars = {
     intro: card.intro || '',
     texte: card.text || '',
@@ -139,6 +206,12 @@ export function renderTemplate(template, card, { hashtags = '', includeLink = tr
   });
   let text = lines.join('\n').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
   text = text.replace(/\n{3,}/g, '\n\n').trim();
+  if (card.ai_unreviewed === true) {
+    const notice = aiNotice || AI_UNREVIEWED_NOTICE[locale] || AI_UNREVIEWED_NOTICE.fr;
+    if (notice && !text.includes(notice)) {
+      text = text ? `${text}\n\n${notice}` : notice;
+    }
+  }
   if (hashtags.trim()) text += '\n\n' + hashtags.trim();
   return text;
 }
@@ -150,8 +223,8 @@ export const STYLE_BGS = ['cream', 'white', 'sand', 'night', 'green'];
 export const STYLE_HIDE = ['title', 'intro', 'ref', 'grade', 'quotes', 'pattern', 'frame'];
 export const DEFAULT_STYLE = { font: 'amiri', size: 100, color: '', bg: 'cream', hide: [] };
 
-/** « ?font=kufi&size=120… », ou « » si tout est par défaut. */
-export function styleQuery(style = {}) {
+/** « ?font=kufi&size=120…&lang=fr », ou « » si tout est par défaut (et sans traduction sur image). */
+export function styleQuery(style = {}, { translate = false, locale = null } = {}) {
   const s = { ...DEFAULT_STYLE, ...style };
   const q = new URLSearchParams();
   if (s.font !== 'amiri' && STYLE_FONTS.includes(s.font)) q.set('font', s.font);
@@ -162,6 +235,7 @@ export function styleQuery(style = {}) {
   if (s.bg !== 'cream' && STYLE_BGS.includes(s.bg)) q.set('bg', s.bg);
   const hide = (s.hide || []).filter((h) => STYLE_HIDE.includes(h));
   if (hide.length) q.set('hide', hide.join(','));
+  if (translate && locale && locale !== 'ar' && locale in POST_LOCALES) q.set('lang', locale);
   const str = q.toString().replace(/%2C/g, ',');
   return str ? '?' + str : '';
 }

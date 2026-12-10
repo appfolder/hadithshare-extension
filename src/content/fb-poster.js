@@ -2,20 +2,62 @@
 // d'une publication. Il fait ce que ferait l'utilisateur : ouvrir la zone
 // « Écrivez quelque chose… », coller le texte, joindre l'image, cliquer « Publier ».
 // Facebook change souvent son interface : on cherche les éléments par rôle et par
-// libellé (fr, en, ar…) plutôt que par classes CSS.
+// libellé (14 langues : ar, fr, en, ur, id, tr, es, bn, ru, zh, fa, hi, pt, de + it)
+// plutôt que par classes CSS.
 
 (() => {
   const t = (k, ...s) => globalThis.chrome?.i18n?.getMessage?.(k, s.map(String)) || k; // textes traduits (_locales)
   if (globalThis.__hadithpostPost) return;
 
   const COMPOSER_LABELS = [
-    'écrivez quelque chose', 'exprimez-vous', 'write something', 'create a public post', 'create post',
-    'créer une publication', 'اكتب شيئًا', 'اكتب شيئا', 'إنشاء منشور', 'escribe algo', 'schreib etwas',
-    // fil d'accueil (« Quoi de neuf, Prénom ? »)
-    'quoi de neuf', "what's on your mind", 'بم تفكر', 'ما الذي يدور في ذهنك', '¿qué estás pensando', 'was machst du gerade',
-    'o que você está pensando', 'ne düşünüyorsun', 'apa yang anda pikirkan',
+    // Groupes (14 langues + it)
+    'écrivez quelque chose', 'exprimez-vous', 'créer une publication',
+    'write something', 'create a public post', 'create post',
+    'اكتب شيئًا', 'اكتب شيئا', 'إنشاء منشور',
+    'escribe algo', 'crear publicación', 'crea una publicación pública',
+    'escreva algo', 'criar publicação', 'criar uma publicação pública',
+    'schreib etwas', 'schreibe etwas', 'beitrag erstellen', 'öffentlichen beitrag erstellen',
+    'scrivi qualcosa', 'crea un post',
+    'bir şeyler yaz', 'gönderi oluştur', 'herkese açık gönderi oluştur',
+    'tulis sesuatu', 'buat postingan', 'buat postingan publik',
+    'напишите что-нибудь', 'создать публикацию',
+    'چیزی بنویسید', 'ایجاد پست', 'ایجاد پست عمومی',
+    'کچھ لکھیں', 'پوسٹ بنائیں', 'عوامی پوسٹ بنائیں',
+    'কিছু লিখুন', 'পোস্ট তৈরি করুন', 'পাবলিক পোস্ট তৈরি করুন',
+    'कुछ लिखें', 'पोस्ट बनाएँ', 'पोस्ट बनाएं', 'सार्वजनिक पोस्ट बनाएँ',
+    '写点什么', '寫點什麼', '创建帖子', '建立貼文',
+    // Fil d'accueil (« Quoi de neuf, Prénom ? »)
+    'quoi de neuf', "what's on your mind", 'what’s on your mind',
+    'بم تفكر', 'ما الذي يدور في ذهنك',
+    '¿qué estás pensando', 'qué estás pensando',
+    'no que você está pensando', 'o que você está pensando',
+    'was machst du gerade', 'a cosa stai pensando',
+    'ne düşünüyorsun', 'apa yang anda pikirkan',
+    'что у вас нового',
+    'به چه چیزی فکر می‌کنید', 'در ذهن شما چیست',
+    'آپ کے ذہن میں کیا ہے',
+    'আপনার মনে কী আছে',
+    'आपके दिमाग में क्या है',
+    '你在想什么', '你在想什麼',
   ];
-  const POST_LABELS = ['publier', 'post', 'نشر', 'publicar', 'posten', 'pubblica'];
+
+  const POST_LABELS = [
+    'publier', // fr
+    'post', // en
+    'نشر', // ar
+    'publicar', // es, pt
+    'posten', // de
+    'pubblica', // it
+    'paylaş', 'gönder', // tr
+    'posting', 'kirim', // id
+    'опубликовать', // ru
+    'ارسال', 'انتشار', 'پست کردن', // fa
+    'پوسٹ کریں', // ur
+    'পোস্ট করুন', // bn
+    'पोस्ट करें', // hi
+    '发布', '發佈', '发帖', '發帖', // zh (simplifié & traditionnel)
+  ];
+
   // Limite anti-spam de Facebook (« Nous limitons le nombre de fois que vous pouvez publier… »)
   // ou blocage temporaire du compte : on arrête tout, sans accuser le groupe.
   const RATE_LIMIT_TEXTS = [
@@ -25,13 +67,23 @@
     'limitamos la frecuencia', 'limitamos la cantidad de veces', 'estás bloqueado temporalmente',
     'limitamos a frequência', 'limitamos o número de vezes', 'bloqueado temporariamente',
     'wir begrenzen, wie oft', 'vorübergehend blockiert',
+    'limitiamo la frequenza', 'bloccato temporaneamente', 'temporaneamente bloccato',
     'ne sıklıkla', 'geçici olarak engellendin',
     'kami membatasi seberapa sering', 'diblokir sementara',
     'мы ограничиваем частоту', 'временно заблокированы',
+    'تعداد دفعاتی که می‌توانید', 'موقتا مسدود', 'موقتاً مسدود',
+    'ہم اس بات کو محدود کرتے ہیں', 'عارضی طور پر بلاک',
+    'আমরা সীমিত করি', 'সাময়িকভাবে ব্লক', 'সাময়িকভাবে ব্লক',
+    'हम इस बात को सीमित करते हैं', 'अस्थायी रूप से ब्लॉक',
+    '我们限制了你', '我們限制了你', '暂时被屏蔽', '暫時遭到封鎖', '暂时无法使用', '暫時無法使用',
   ];
+
+  // Exposé pour vérification par les tests automatisés (aucun effet fonctionnel).
+  globalThis.__hadithpostLabels = { COMPOSER_LABELS, POST_LABELS, RATE_LIMIT_TEXTS };
+
   function rateLimited() {
     const texts = [...document.querySelectorAll('[role="dialog"], [role="alertdialog"], [role="alert"]')].filter(visible)
-      .map((d) => d.innerText.toLowerCase());
+      .map((d) => (d.innerText || '').toLowerCase());
     return texts.some((tx) => RATE_LIMIT_TEXTS.some((p) => tx.includes(p)));
   }
   const checkRateLimit = () => { if (rateLimited()) throw new StepError('ratelimit', t('errRateLimited')); };
@@ -96,6 +148,21 @@
     return true;
   }
 
+  // Détecte une alerte ou une fenêtre de confirmation/erreur bloquant la publication.
+  function findBlockingDialog(composerDialog) {
+    const alertDialog = [...document.querySelectorAll('[role="alertdialog"]')].find((el) => shown(el) && (el.innerText || '').trim().length > 0);
+    if (alertDialog) return alertDialog;
+    if (composerDialog && shown(composerDialog)) {
+      const innerAlert = [...composerDialog.querySelectorAll('[role="alert"]')].find((el) => shown(el) && (el.innerText || '').trim().length > 0);
+      if (innerAlert) return innerAlert;
+      const otherDialog = [...document.querySelectorAll('[role="dialog"]')].find(
+        (d) => d !== composerDialog && !composerDialog.contains(d) && !d.contains(composerDialog) && shown(d) && (d.innerText || '').trim().length > 0,
+      );
+      if (otherDialog) return otherDialog;
+    }
+    return null;
+  }
+
   function composerGone(dialog, text) {
     if (!shown(dialog)) return true;
     const box = dialog.querySelector('[contenteditable="true"][role="textbox"]');
@@ -108,13 +175,44 @@
       .some((a) => !a.closest('[role="dialog"]') && norm(a.innerText).includes(snip));
   }
 
+  // Firefox : les événements, DataTransfer et File créés dans le script de contenu ne sont pas
+  // lisibles par la page sous Xray ; on les crée donc côté page (wrappedJSObject + cloneInto).
+  const pageWin = globalThis.wrappedJSObject || window;
+  const pageOpts = (o) => (typeof cloneInto === 'function' ? cloneInto(o, window, { wrapReflectors: true }) : o);
+  const newDataTransfer = () => new pageWin.DataTransfer();
+  const pasteEvent = (dt) => new pageWin.ClipboardEvent('paste', pageOpts({ clipboardData: dt, bubbles: true, cancelable: true }));
+
+  function makePageFile(bytes, name, mime) {
+    if (pageWin !== window && typeof pageWin.File === 'function') {
+      try {
+        let pageBytes;
+        if (typeof pageWin.Uint8Array === 'function') {
+          pageBytes = new pageWin.Uint8Array(bytes.length);
+          pageBytes.set(bytes);
+        } else {
+          pageBytes = typeof cloneInto === 'function' ? cloneInto(bytes, window) : bytes;
+        }
+        const parts = typeof pageWin.Array === 'function' ? new pageWin.Array(pageBytes) : [pageBytes];
+        return new pageWin.File(parts, name, pageOpts({ type: mime }));
+      } catch {
+        // Repli vers le constructeur File standard.
+      }
+    }
+    return new File([bytes], name, { type: mime });
+  }
+
   function dataUrlToFile(dataUrl, name) {
-    const [head, b64] = dataUrl.split(',');
-    const mime = head.match(/data:([^;]+)/)[1];
+    const comma = String(dataUrl || '').indexOf(',');
+    if (comma === -1) throw new StepError('image', t('errShareInvalid'));
+    const head = dataUrl.slice(0, comma);
+    const b64 = dataUrl.slice(comma + 1);
+    const m = head.match(/^data:(image\/(?:png|jpeg|webp));base64$/i);
+    if (!m) throw new StepError('image', t('errShareInvalid'));
+    const mime = m[1].toLowerCase();
     const bin = atob(b64);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new File([bytes], name, { type: mime });
+    return makePageFile(bytes, name, mime);
   }
 
   // Morceaux du texte qu'on doit retrouver dans la zone de publication (premier et dernier
@@ -127,13 +225,6 @@
     const content = norm(box.innerText);
     return textMarkers(text).every((m) => content.includes(m));
   };
-
-  // Firefox : les événements et DataTransfer créés dans le script de contenu ne sont pas
-  // lisibles par la page ; on les crée donc côté page (wrappedJSObject + cloneInto).
-  const pageWin = globalThis.wrappedJSObject || window;
-  const pageOpts = (o) => (typeof cloneInto === 'function' ? cloneInto(o, window, { wrapReflectors: true }) : o);
-  const newDataTransfer = () => new pageWin.DataTransfer();
-  const pasteEvent = (dt) => new pageWin.ClipboardEvent('paste', pageOpts({ clipboardData: dt, bubbles: true, cancelable: true }));
 
   function clearBox(box) {
     box.focus();
@@ -310,22 +401,38 @@
       button.click(); // un simple clic : c'est ce qui publiait déjà correctement
 
       // Facebook ne retire pas toujours la fenêtre du DOM : elle peut rester, vidée, masquée
-      // (opacité, aria-hidden) ou sortie de l'écran. On considère la publication partie dès
-      // que la zone de texte avec notre texte n'est plus affichée, ou que le post est dans le fil.
+      // (opacité, aria-hidden) ou sortie de l'écran. On vérifie aussi qu'aucune alerte ou
+      // boîte de confirmation ne bloque la publication avant de la considérer partie.
       const snip = snippetOf(text);
-      const gone = await waitFor(() => rateLimited() || composerGone(dialog, text) || (snip && feedHas(snip)), 60000, 500);
+      const outcome = await waitFor(() => {
+        if (rateLimited()) return 'ratelimit';
+        if (snip && feedHas(snip)) return 'feed';
+        if (findBlockingDialog(dialog)) return 'blocked';
+        if (composerGone(dialog, text)) return 'gone';
+        return null;
+      }, 60000, 500);
       checkRateLimit();
-      if (!gone) {
-        const still = openDialog();
-        const box2 = still && still.querySelector('[contenteditable="true"][role="textbox"]');
-        if (box2 && hasText(box2, text) && shown(still)) {
-          throw new StepError('confirm', t('errNotSent'));
+      if (outcome === 'blocked') {
+        await sleep(500);
+        checkRateLimit();
+        if (!(snip && feedHas(snip)) && findBlockingDialog(dialog)) {
+          throw new StepError('confirm', t('errConfirmBlocked'));
+        }
+      }
+      if (!outcome) {
+        throw new StepError('confirm', t('errNotSent'));
+      }
+      if (outcome === 'gone') {
+        await sleep(500);
+        checkRateLimit();
+        if (!(snip && feedHas(snip)) && findBlockingDialog(dialog)) {
+          throw new StepError('confirm', t('errConfirmBlocked'));
         }
       }
       await returnFocus();
       await pause(1500, 2500);
       const postUrl = await findPostUrl(text).catch(() => null);
-      return { ok: true, postUrl, ...(gone ? {} : { unconfirmed: true }) };
+      return { ok: true, postUrl };
     } catch (e) {
       return { ok: false, step: e.step || 'script', error: e.message || String(e) };
     } finally {

@@ -1,14 +1,41 @@
 // Service worker : planification et publication.
 import { getSettings, saveSettings, getState, saveState } from './lib/settings.js';
 import { t } from './lib/i18n.js';
-import { getAccount, saveAccount, pendingPosts, toApiPost } from './lib/account.js';
+import {
+  getAccount, saveAccount, pendingPosts, toApiPost,
+  hasDataSharingConsent, prepareLinkedAccount, mergeAccountProfile,
+} from './lib/account.js';
 import { checkForUpdate, markReady, getUpdate, STORE_URL } from './lib/update.js';
-import { isActiveNow, postsToday, pickGroup, pickCard, computeNextAt, renderTemplate, styleQuery, isGroupError } from './lib/scheduler.js';
+import {
+  isActiveNow, postsToday, pickGroup, pickCard, computeNextAt,
+  nextGroupAvailableAt, renderTemplate, styleQuery, isGroupError,
+} from './lib/scheduler.js';
+import {
+  ALLOWED_SITE_HOSTS, FB_URL_HOSTS, isAllowedSiteOrigin, isTrustedSiteSender,
+  isValidImageDataUrl, safeHttpsUrl, sanitizeImageName,
+} from './lib/security.js';
 
 const TICK = 'hadithpost-tick';
 // Firefox ne laisse pas saisir de texte dans un onglet en arrière-plan : l'onglet du groupe y est toujours ouvert au premier plan.
 const IS_FIREFOX = chrome.runtime.getURL('').startsWith('moz-extension:');
 const LOCK_MS = 5 * 60000;
+const FETCH_TIMEOUT_MS = 20000;
+const IMAGE_TIMEOUT_MS = 25000;
+const MAX_DOWNLOAD_IMAGE_BYTES = 10 * 1024 * 1024;
+
+// Verrou synchrone en mémoire (en plus de state.running en stockage) pour éliminer
+// la race condition entre deux appels concurrents à runPost().
+let postInFlight = false;
+
+async function fetchWithTimeout(url, opts = {}, timeoutMs = FETCH_TIMEOUT_MS) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...opts, signal: ctrl.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 // Mise à jour téléchargée (Chrome) : elle attend que l'utilisateur clique « Mettre à jour » dans le popup.
 chrome.runtime.onUpdateAvailable.addListener(({ version }) => { markReady(version); });
@@ -87,8 +114,8 @@ async function sweepTabs() {
   const map = await ownedTabs();
   const now = Date.now();
   let changed = false;
-  for (const [id, t] of Object.entries(map)) {
-    if (t.closeAt <= now) {
+  for (const [id, tabInfo] of Object.entries(map)) {
+    if (tabInfo.closeAt <= now) {
       chrome.tabs.remove(Number(id)).catch(() => {});
       delete map[id];
       changed = true;
@@ -108,7 +135,7 @@ let feedCache = null; // { key, at, data }
 async function fetchFeed(settings, force = false) {
   const key = `${settings.siteUrl}|${settings.locale}`;
   if (!force && feedCache && feedCache.key === key && Date.now() - feedCache.at < 10 * 60000) return feedCache.data;
-  const res = await fetch(`${settings.siteUrl}/api/extension/cards?locale=${encodeURIComponent(settings.locale)}`, { cache: 'no-store' });
+  const res = await fetchWithTimeout(`${settings.siteUrl}/api/extension/cards?locale=${encodeURIComponent(settings.locale)}`, { cache: 'no-store' });
   if (!res.ok) throw new Error(t('errSiteUnreachable', res.status));
   const data = await res.json();
   feedCache = { key, at: Date.now(), data };
@@ -116,18 +143,27 @@ async function fetchFeed(settings, force = false) {
 }
 
 async function toDataUrl(url) {
-  const res = await fetch(url);
+  const safe = safeHttpsUrl(url, ALLOWED_SITE_HOSTS);
+  if (!safe) throw new Error(t('errImageNotFound', 'URL'));
+  const res = await fetchWithTimeout(safe, {}, IMAGE_TIMEOUT_MS);
   if (!res.ok) throw new Error(t('errImageNotFound', res.status));
   const buf = new Uint8Array(await res.arrayBuffer());
+  if (buf.byteLength > MAX_DOWNLOAD_IMAGE_BYTES) throw new Error(t('errImageNotFound', 'size'));
   let bin = '';
   for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
-  return `data:${res.headers.get('content-type') || 'image/png'};base64,${btoa(bin)}`;
+  const rawMime = (res.headers.get('content-type') || 'image/png').split(';')[0].trim().toLowerCase();
+  const mime = /^image\/(png|jpeg|webp)$/.test(rawMime) ? rawMime : 'image/png';
+  return `data:${mime};base64,${btoa(bin)}`;
 }
 
-// Image de la carte : le PNG du serveur si le style est celui par défaut, sinon
-// rendu de la carte personnalisée dans un onglet de la page de rendu du site.
+function cardQuery(settings) {
+  return styleQuery(settings.cardStyle, { translate: settings.translateImage, locale: settings.locale });
+}
+
+// Image de la carte : le PNG du serveur si le style est celui par défaut et sans traduction
+// sur l'image, sinon rendu de la carte personnalisée dans un onglet de la page de rendu du site.
 async function renderCardImage(settings, slug, { active = false } = {}) {
-  const url = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${styleQuery(settings.cardStyle)}`;
+  const url = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${cardQuery(settings)}`;
   const { tab, result } = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {}, { active });
   await closeTab(tab.id);
   if (!result?.ok) throw Object.assign(new Error(result?.error || t('errRender')), { step: 'render' });
@@ -135,16 +171,19 @@ async function renderCardImage(settings, slug, { active = false } = {}) {
 }
 
 async function cardImage(settings, card) {
-  if (!styleQuery(settings.cardStyle) && card.image_url) return toDataUrl(card.image_url);
+  if (!cardQuery(settings) && card.image_url) return toDataUrl(card.image_url);
   try {
     return await renderCardImage(settings, card.slug);
   } catch (e) {
-    if (card.image_url) return toDataUrl(card.image_url); // repli : design par défaut
+    if (!settings.translateImage && card.image_url) return toDataUrl(card.image_url); // repli : design par défaut
     throw e;
   }
 }
 
 // ---------- Onglets ----------
+
+// Cohérent avec host_permissions dans manifest.json : uniquement www.facebook.com et web.facebook.com.
+const FB_HOST = /^https:\/\/(www|web)\.facebook\.com\//;
 
 // Attend que la page soit utilisable. Facebook n'atteint pas toujours l'état « complete »
 // (onglet en arrière-plan ralenti par Chrome, connexions qui restent ouvertes) : dès que le
@@ -156,7 +195,7 @@ async function waitTabReady(tabId, timeout = 60000) {
     if (!tab) throw new Error(t('errTabClosed'));
     if (tab.status === 'complete') return;
     // Seulement pour Facebook : la page de rendu du site doit être complète (images, polices).
-    if (tab.url && /^https:\/\/(www|web|m)\.facebook\.com\//.test(tab.url)) {
+    if (tab.url && FB_HOST.test(tab.url)) {
       const state = await chrome.scripting.executeScript({ target: { tabId }, func: () => document.readyState })
         .then(([r]) => r?.result).catch(() => null);
       if (state === 'interactive' || state === 'complete') return;
@@ -185,11 +224,10 @@ async function waitUrlSettled(tabId, stableMs = 2500, timeout = 20000) {
   return last;
 }
 
-const FB_HOST = /^https:\/\/(www|web|m)\.facebook\.com\//;
-
 async function preferredFbUrl(url) {
   const { fbHost } = await chrome.storage.local.get('fbHost');
-  return fbHost && FB_HOST.test(url) ? url.replace(/^https:\/\/(www|web)\.facebook\.com\//, `https://${fbHost}/`) : url;
+  const validHost = fbHost === 'www.facebook.com' || fbHost === 'web.facebook.com' ? fbHost : null;
+  return validHost && FB_HOST.test(url) ? url.replace(FB_HOST, `https://${validHost}/`) : url;
 }
 
 async function rememberFbHost(url) {
@@ -269,16 +307,22 @@ async function runInTab(url, files, fnName, arg, { active = false, ownWindow = f
 // ---------- Explication du hadith ----------
 
 // Explication du hadith pour la variable {explication}, lue sur le site (données
-// publiques, comme sur la page de la carte). Vide en cas d'échec : la ligne disparaît.
+// publiques, comme sur la page de la carte). Propage aussi ai_unreviewed si présent.
 async function fetchExplanation(settings, card) {
   try {
-    const res = await fetch(`${settings.siteUrl}/api/extension/cards/${encodeURIComponent(card.slug)}/explanation?locale=${encodeURIComponent(settings.locale)}`, {
-      cache: 'no-store',
-    });
-    if (!res.ok) return '';
-    return (await res.json()).explanation || '';
+    const res = await fetchWithTimeout(
+      `${settings.siteUrl}/api/extension/cards/${encodeURIComponent(card.slug)}/explanation?locale=${encodeURIComponent(settings.locale)}`,
+      { cache: 'no-store' },
+      15000,
+    );
+    if (!res.ok) return { explanation: '', ai_unreviewed: false };
+    const data = await res.json();
+    return {
+      explanation: typeof data?.explanation === 'string' ? data.explanation : '',
+      ai_unreviewed: !!data?.ai_unreviewed,
+    };
   } catch {
-    return '';
+    return { explanation: '', ai_unreviewed: false };
   }
 }
 
@@ -287,8 +331,13 @@ async function fetchExplanation(settings, card) {
 // Garde le script d'arrière-plan éveillé pendant une publication (jusqu'à 1 à 2 min) :
 // Chrome et Firefox l'arrêtent après ~30 s sans appel d'API.
 function runPost(opts) {
+  if (postInFlight) return Promise.resolve({ ok: false, error: t('errBusy') });
+  postInFlight = true;
   const keepAlive = setInterval(() => chrome.runtime.getPlatformInfo().catch(() => {}), 20000);
-  return runPostInner(opts).finally(() => clearInterval(keepAlive));
+  return runPostInner(opts).finally(() => {
+    clearInterval(keepAlive);
+    postInFlight = false;
+  });
 }
 
 async function runPostInner({ manual = false, groupId = null } = {}) {
@@ -308,7 +357,7 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
   let entry = { ts: now, groupId: group.id, groupName: group.name, manual };
   try {
     const feed = await fetchFeed(settings);
-    let mode = settings.mode;
+    const mode = settings.mode;
     let card = pickCard(feed.cards, {
       categories: settings.categories, history: state.history, groupId: group.id, now,
       avoidRepeatDays: settings.avoidRepeatDays,
@@ -317,9 +366,18 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
 
     entry = { ...entry, cardId: card.id, cardSlug: card.slug, mode };
     if (settings.template.includes('{explication}')) {
-      card = { ...card, explanation: await fetchExplanation(settings, card) };
+      const exp = await fetchExplanation(settings, card);
+      card = {
+        ...card,
+        explanation: exp.explanation,
+        ai_unreviewed: !!(card.ai_unreviewed || exp.ai_unreviewed),
+      };
     }
-    const text = renderTemplate(settings.template, card, { hashtags: settings.hashtags, includeLink: mode !== 'text' });
+    const text = renderTemplate(settings.template, card, {
+      hashtags: settings.hashtags,
+      includeLink: mode !== 'text',
+      locale: settings.locale,
+    });
     const imageDataUrl = mode === 'image' ? await cardImage(settings, card) : null;
 
     const { tab, result } = await runInTab(group.url, 'src/content/fb-poster.js', '__hadithpostPost',
@@ -332,6 +390,7 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
     if (settings.safety.dryRun) await releaseTab(tab.id); // l'utilisateur vérifie, puis ferme lui-même
     else await closeTab(tab.id, result?.ok ? 0 : 60000); // en échec : visible 1 min pour comprendre
     entry = { ...entry, ...(result || { ok: false, error: t('errNoScriptReply') }) };
+    if (entry.postUrl) entry.postUrl = safeHttpsUrl(entry.postUrl, FB_URL_HOSTS) || null;
     // Post introuvable dans le fil (souvent : en attente de validation par un admin) :
     // on garde au moins le lien vers « Votre contenu » dans ce groupe.
     if (entry.ok && !entry.dryRun && !entry.postUrl) entry.contentUrl = `https://www.facebook.com/groups/${group.id}/my_posted_content`;
@@ -398,10 +457,19 @@ async function tick() {
   if (isActiveNow(now, settings.schedule) && postsToday(state.history, now) < settings.schedule.postsPerDay) {
     const r = await runPost();
     if (r && r.error === null) {
-      // Aucun groupe disponible : on réessaiera au prochain créneau.
+      // Aucun groupe disponible : si des groupes sont simplement en cooldown, on se réveille
+      // dès la fin du premier cooldown ; sinon au prochain créneau du lendemain.
       const s = await getState();
       s.running = null;
-      s.nextAt = computeNextAt(Date.now(), settings.schedule, settings.schedule.postsPerDay);
+      const wakeNow = Date.now();
+      const cooldownEnd = nextGroupAvailableAt(settings.groups, s.history, wakeNow, settings.schedule.perGroupPerDay);
+      const nextDayAt = computeNextAt(wakeNow, settings.schedule, settings.schedule.postsPerDay);
+      if (cooldownEnd && cooldownEnd > wakeNow) {
+        const wakeAt = cooldownEnd + 60000;
+        s.nextAt = nextDayAt ? Math.min(wakeAt, nextDayAt) : wakeAt;
+      } else {
+        s.nextAt = nextDayAt;
+      }
       await saveState(s);
     }
   } else {
@@ -423,23 +491,25 @@ function syncAccount() {
 async function syncAccountInner() {
   const account = await getAccount();
   if (!account?.token) return null;
+  if (!(await hasDataSharingConsent(IS_FIREFOX))) return account;
   const settings = await getSettings();
+  if (!isAllowedSiteOrigin(settings.siteUrl)) return account;
   const state = await getState();
   const pending = pendingPosts(state.history, account.syncedTs || 0);
   const headers = { Authorization: `Bearer ${account.token}`, Accept: 'application/json', 'Content-Type': 'application/json' };
   try {
     for (let i = 0; i < pending.length; i += 200) {
       const chunk = pending.slice(i, i + 200);
-      const res = await fetch(`${settings.siteUrl}/api/extension/posts`, {
+      const res = await fetchWithTimeout(`${settings.siteUrl}/api/extension/posts`, {
         method: 'POST', headers, body: JSON.stringify({ posts: chunk.map((h) => toApiPost(h, settings.locale)) }),
       });
       if (res.status === 401) return unlinked(account);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       account.syncedTs = Math.max(account.syncedTs || 0, ...chunk.map((h) => h.ts));
     }
-    const me = await fetch(`${settings.siteUrl}/api/extension/me`, { headers });
+    const me = await fetchWithTimeout(`${settings.siteUrl}/api/extension/me`, { headers, cache: 'no-store' });
     if (me.status === 401) return unlinked(account);
-    if (me.ok) Object.assign(account, await me.json());
+    if (me.ok) mergeAccountProfile(account, await me.json());
     account.lastSyncAt = Date.now();
     account.lastError = null;
   } catch (e) {
@@ -467,20 +537,52 @@ async function retrySyncIfDue() {
   }
 }
 
-/** Jeton remis par le site (page « Mon compte » ouverte depuis l'extension). */
+/** Jeton remis par le site (page « Mon compte ») : vérifie consentement Firefox et bloque l'usurpation de compte. */
 async function linkAccount({ token, name }) {
-  if (typeof token !== 'string' || !/^[A-Za-z0-9]{40,100}$/.test(token)) throw new Error(t('errUnknown'));
+  if (!(await hasDataSharingConsent(IS_FIREFOX))) {
+    throw new Error(t('errConsentRequired'));
+  }
   const previous = await getAccount();
-  // Nouveau compte : tout l'historique est renvoyé (le site ignore les doublons).
-  await saveAccount({ token, name: String(name || '').slice(0, 80), linkedAt: Date.now(), syncedTs: 0 });
-  if (previous?.token && previous.token !== token) await revoke(previous.token);
+  let next;
+  try {
+    next = prepareLinkedAccount({ token, name, previous, now: Date.now() });
+  } catch (e) {
+    if (e.code === 'ALREADY_LINKED') throw new Error(t('errAccountAlreadyLinked'));
+    throw new Error(t('errUnknown'));
+  }
+  await saveAccount(next);
   await syncAccount();
   return true;
 }
 
+/** Déliage demandé par le site : n'efface le compte local que si le jeton est bien révoqué (401) côté serveur. */
+async function unlinkFromSite() {
+  const account = await getAccount();
+  if (!account?.token) return true;
+  const settings = await getSettings();
+  if (!isAllowedSiteOrigin(settings.siteUrl)) return false;
+  try {
+    const res = await fetchWithTimeout(`${settings.siteUrl}/api/extension/me`, {
+      headers: { Authorization: `Bearer ${account.token}`, Accept: 'application/json' },
+      cache: 'no-store',
+    }, 15000);
+    if (res.status === 401) {
+      await saveAccount(null);
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 async function revoke(token) {
   const settings = await getSettings();
-  await fetch(`${settings.siteUrl}/api/extension/logout`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } }).catch(() => {});
+  if (!isAllowedSiteOrigin(settings.siteUrl)) return;
+  await fetchWithTimeout(`${settings.siteUrl}/api/extension/logout`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+  }, 15000).catch(() => {});
 }
 
 // ---------- Divers ----------
@@ -516,20 +618,18 @@ async function importGroups() {
 // au premier plan avec l'image et l'explication dans la fenêtre de publication.
 // L'extension ne clique pas sur « Publier » : l'utilisateur vérifie et publie lui-même.
 async function shareFromSite({ text, imageDataUrl, imageName }) {
+  if (!isValidImageDataUrl(imageDataUrl)) throw new Error(t('errShareInvalid'));
+  const cleanText = String(text || '').slice(0, 5000);
+  const cleanName = sanitizeImageName(imageName);
   const { tab, result } = await runInTab('https://www.facebook.com/', 'src/content/fb-poster.js', '__hadithpostPost',
-    { text, imageDataUrl, imageName, dryRun: true, fast: true }, { active: true });
+    { text: cleanText, imageDataUrl, imageName: cleanName, dryRun: true, fast: true }, { active: true });
   await releaseTab(tab.id); // fenêtre pré-remplie : c'est l'utilisateur qui publie
   if (!result?.ok) throw new Error(result?.error || t('errFbNoReply'));
   return true;
 }
 
 function fromSite(sender) {
-  try {
-    const host = new URL(sender?.url || sender?.tab?.url || '').hostname;
-    return sender?.id === chrome.runtime.id && (host === 'hadithshare.com' || host.endsWith('.hadithshare.com'));
-  } catch {
-    return false;
-  }
+  return isTrustedSiteSender(sender, chrome.runtime.id);
 }
 
 const handlers = {
@@ -541,7 +641,7 @@ const handlers = {
     const u = await getUpdate();
     if (!u) return { done: false };
     if (u.ready) {
-      if ((await getState()).running) throw new Error(t('updateWhilePosting'));
+      if (postInFlight || (await getState()).running) throw new Error(t('updateWhilePosting'));
       setTimeout(() => chrome.runtime.reload(), 300);
       return { done: true };
     }
@@ -553,6 +653,16 @@ const handlers = {
     const settings = await getSettings();
     const state = await getState();
     return { settings, state, today: postsToday(state.history, Date.now()) };
+  },
+  async reschedule() {
+    const settings = await getSettings();
+    const state = await getState();
+    if (!settings.enabled || state.pausedReason) return state.nextAt;
+    const now = Date.now();
+    state.nextAt = computeNextAt(now, settings.schedule, postsToday(state.history, now));
+    await saveState(state);
+    updateBadge();
+    return state.nextAt;
   },
   async start() {
     const settings = await getSettings();
@@ -591,7 +701,9 @@ const handlers = {
   // Ouvre « Mon compte » sur le site : connexion ou inscription, puis liaison automatique.
   async accountConnect() {
     const settings = await getSettings();
-    await chrome.tabs.create({ url: `${settings.siteUrl}/${settings.locale}/account?connect=extension`, active: true });
+    const url = safeHttpsUrl(`${settings.siteUrl}/${settings.locale}/account?connect=extension`, ALLOWED_SITE_HOSTS);
+    if (!url) throw new Error(t('errUnknown'));
+    await chrome.tabs.create({ url, active: true });
     return true;
   },
   async accountSync() { const a = await syncAccount(); return a ? { lastError: a.lastError || null, revoked: !!a.revoked } : null; },
@@ -611,14 +723,14 @@ const handlers = {
 };
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  // Le site ne peut demander qu'un partage ; les autres actions viennent des pages de l'extension.
+  // Le site ne peut demander qu'un partage ou une liaison ; les autres actions viennent des pages de l'extension.
   const viaSite = !!sender?.tab && !sender.url?.startsWith(chrome.runtime.getURL(''));
-  if (viaSite && msg?.type === 'publishClicked' && FB_HOST.test(sender.url || '')) {
+  if (viaSite && msg?.type === 'publishClicked' && sender.frameId === 0 && FB_HOST.test(sender.url || '')) {
     clickedTabs.add(sender.tab.id);
     sendResponse({ ok: true });
     return false;
   }
-  if (viaSite && msg?.type === 'postWindowFocus' && FB_HOST.test(sender.url || '')) {
+  if (viaSite && msg?.type === 'postWindowFocus' && sender.frameId === 0 && FB_HOST.test(sender.url || '')) {
     focusPostWindow(sender.tab, !!msg.on).then(() => sendResponse({ ok: true }));
     return true;
   }
@@ -627,7 +739,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
   if (viaSite && fromSite(sender) && msg?.type === 'unlinkAccount') {
-    saveAccount(null).then(() => sendResponse({ ok: true }));
+    unlinkFromSite().then((ok) => sendResponse({ ok })).catch((e) => sendResponse({ ok: false, error: e.message }));
     return true;
   }
   if (viaSite) {
