@@ -133,3 +133,26 @@ export async function saveState(state) {
   state.history = state.history.slice(-LIMITS.historyMax);
   await chrome.storage.local.set({ state });
 }
+
+// Compte Facebook attendu pour publier : celui qui était connecté lors de l'import des
+// groupes (ou, à défaut, lors de la première publication). Clé à part, pour que les
+// réglages enregistrés par la page d'options ne l'écrasent pas.
+export function sanitizeFbAccount(a) {
+  const id = String(a?.id || '');
+  if (!/^\d{4,20}$/.test(id)) return null;
+  return { id, name: String(a?.name || '').slice(0, 80), since: Number(a?.since) || Date.now() };
+}
+
+export async function getFbAccount() {
+  return sanitizeFbAccount((await chrome.storage.local.get('fbAccount')).fbAccount);
+}
+
+export async function saveFbAccount(account) {
+  const clean = sanitizeFbAccount(account);
+  if (clean) await chrome.storage.local.set({ fbAccount: clean });
+  else await chrome.storage.local.remove('fbAccount');
+  return clean;
+}
+
+/** Nom lisible d'un compte Facebook : « Nom (id) », ou l'id seul. */
+export const fbAccountLabel = (a) => (a ? (a.name ? `${a.name} (${a.id})` : a.id) : '');

@@ -752,5 +752,44 @@
   },
   "errConsentRequired": {
     "message": "Autorisez le partage de données depuis l'extension (Réglages → Se connecter) avant de lier votre compte."
+  },
+  "errFbAccountUnknown": {
+    "message": "Impossible de vérifier quel compte Facebook est connecté. Rien n'a été publié."
+  },
+  "errFbWrongAccount": {
+    "message": "Le compte Facebook connecté n'est pas celui de vos groupes. Rien n'a été publié."
+  },
+  "errFbWrongAccountNamed": {
+    "message": "Compte Facebook connecté : $p1$. Compte attendu : $p2$. Rien n'a été publié.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedFbAccount": {
+    "message": "Mauvais compte Facebook. $p1$ Reconnectez-vous avec le bon compte, ou réimportez vos groupes pour changer de compte, puis relancez.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountIs": {
+    "message": "Publication uniquement avec le compte Facebook : $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountNone": {
+    "message": "Compte Facebook : il sera enregistré au prochain import des groupes ou à la première publication."
+  },
+  "fbAccountChanged": {
+    "message": "Le compte Facebook a changé : les publications se feront désormais avec ce compte."
   }
 }

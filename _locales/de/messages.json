@@ -752,5 +752,44 @@
   },
   "errConsentRequired": {
     "message": "Erlauben Sie die Datenfreigabe in der Erweiterung (Einstellungen → Anmelden), bevor Sie Ihr Konto verknüpfen."
+  },
+  "errFbAccountUnknown": {
+    "message": "Es ließ sich nicht prüfen, welches Facebook-Konto angemeldet ist. Es wurde nichts veröffentlicht."
+  },
+  "errFbWrongAccount": {
+    "message": "Das angemeldete Facebook-Konto ist nicht das Ihrer Gruppen. Es wurde nichts veröffentlicht."
+  },
+  "errFbWrongAccountNamed": {
+    "message": "Angemeldetes Facebook-Konto: $p1$. Erwartetes Konto: $p2$. Es wurde nichts veröffentlicht.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedFbAccount": {
+    "message": "Falsches Facebook-Konto. $p1$ Melden Sie sich mit dem richtigen Konto an oder importieren Sie Ihre Gruppen neu, um das Konto zu wechseln, und starten Sie dann neu.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountIs": {
+    "message": "Veröffentlichung nur mit dem Facebook-Konto: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountNone": {
+    "message": "Facebook-Konto: wird beim nächsten Gruppenimport oder bei der ersten Veröffentlichung gespeichert."
+  },
+  "fbAccountChanged": {
+    "message": "Das Facebook-Konto hat sich geändert: Beiträge werden jetzt mit diesem Konto veröffentlicht."
   }
 }

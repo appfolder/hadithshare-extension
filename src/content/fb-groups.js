@@ -1,5 +1,5 @@
 // Injecté dans https://www.facebook.com/groups/joins/ quand l'utilisateur clique
-// « Importer mes groupes ». Lit la liste des groupes affichée (nom + lien), rien d'autre.
+// « Importer mes groupes ». Lit la liste des groupes affichée (nom + lien) et le compte connecté.
 
 (() => {
   globalThis.__hadithpostListGroups = async function listGroups({ scrolls = 8 } = {}) {
@@ -30,6 +30,8 @@
       await sleep(1200 + Math.random() * 800);
     }
     collect();
-    return [...found.values()];
+    // Compte connecté (fb-account.js) : il devient le compte attendu pour les publications.
+    const account = globalThis.__hadithpostFbUser ? await globalThis.__hadithpostFbUser({ timeout: 5000 }) : null;
+    return { groups: [...found.values()], account };
   };
 })();

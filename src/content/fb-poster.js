@@ -340,7 +340,7 @@
   }
 
   let needFocus = false;
-  globalThis.__hadithpostPost = async function post({ text, imageDataUrl, imageName = 'hadithpost.png', dryRun = false, fast = false, needFocus: nf = false }) {
+  globalThis.__hadithpostPost = async function post({ text, imageDataUrl, imageName = 'hadithpost.png', dryRun = false, fast = false, needFocus: nf = false, expectedUser = null, checkUser = false }) {
     needFocus = nf;
     // Partage lancé par l'utilisateur depuis le site : pas de pauses « humaines » longues.
     // Focus emprunté (Firefox) : pauses raccourcies pour le rendre au plus vite.
@@ -350,6 +350,15 @@
         throw new StepError('session', t('errSession'));
       }
       await waitFor(() => document.readyState === 'complete', 20000);
+      // Bon compte ? On ne publie qu'avec le compte Facebook attendu (celui des groupes importés).
+      let fbUser = null;
+      if (checkUser) {
+        fbUser = globalThis.__hadithpostFbUser ? await globalThis.__hadithpostFbUser() : null;
+        if (!fbUser) throw new StepError('account', t('errFbAccountUnknown'));
+        if (expectedUser && fbUser.id !== String(expectedUser)) {
+          throw Object.assign(new StepError('account', t('errFbWrongAccount')), { fbUser });
+        }
+      }
       if (needFocus && !dryRun) {
         await borrowFocus();
         await waitFor(() => document.hasFocus() && document.visibilityState === 'visible', 3000);
@@ -389,7 +398,7 @@
       const finalBox = dialog.querySelector('[contenteditable="true"][role="textbox"]') || box;
       if (!hasText(finalBox, text)) throw new StepError('text', t('errTextGone'));
 
-      if (dryRun) return { ok: true, dryRun: true };
+      if (dryRun) return { ok: true, dryRun: true, fbUser };
 
       const button = await waitFor(() => {
         const b = findPostButton(dialog);
@@ -432,9 +441,9 @@
       await returnFocus();
       await pause(1500, 2500);
       const postUrl = await findPostUrl(text).catch(() => null);
-      return { ok: true, postUrl };
+      return { ok: true, postUrl, fbUser };
     } catch (e) {
-      return { ok: false, step: e.step || 'script', error: e.message || String(e) };
+      return { ok: false, step: e.step || 'script', error: e.message || String(e), fbUser: e.fbUser || null };
     } finally {
       await returnFocus();
     }

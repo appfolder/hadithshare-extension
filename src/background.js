@@ -1,5 +1,5 @@
 // Service worker : planification et publication.
-import { getSettings, saveSettings, getState, saveState } from './lib/settings.js';
+import { getSettings, saveSettings, getState, saveState, getFbAccount, saveFbAccount, fbAccountLabel } from './lib/settings.js';
 import { t } from './lib/i18n.js';
 import {
   getAccount, saveAccount, pendingPosts, toApiPost,
@@ -363,6 +363,8 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
       avoidRepeatDays: settings.avoidRepeatDays,
     });
     if (!card) throw Object.assign(new Error(t('errNoCard')), { step: 'feed' });
+    // Compte Facebook attendu (celui des groupes importés) : vérifié dans l'onglet avant de publier.
+    const expectedFb = await getFbAccount();
 
     entry = { ...entry, cardId: card.id, cardSlug: card.slug, mode };
     if (settings.template.includes('{explication}')) {
@@ -380,16 +382,26 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
     });
     const imageDataUrl = mode === 'image' ? await cardImage(settings, card) : null;
 
-    const { tab, result } = await runInTab(group.url, 'src/content/fb-poster.js', '__hadithpostPost',
+    const { tab, result } = await runInTab(group.url, ['src/content/fb-account.js', 'src/content/fb-poster.js'], '__hadithpostPost',
       { text, imageDataUrl, imageName: `${card.slug}.png`, dryRun: settings.safety.dryRun,
-        needFocus: IS_FIREFOX && settings.safety.ownWindow && !settings.safety.dryRun },
+        needFocus: IS_FIREFOX && settings.safety.ownWindow && !settings.safety.dryRun,
+        checkUser: true, expectedUser: expectedFb?.id || null },
       settings.safety.ownWindow
         ? { ownWindow: true, active: settings.safety.dryRun }
         : { active: IS_FIREFOX || settings.safety.foreground || settings.safety.dryRun });
 
     if (settings.safety.dryRun) await releaseTab(tab.id); // l'utilisateur vérifie, puis ferme lui-même
     else await closeTab(tab.id, result?.ok ? 0 : 60000); // en échec : visible 1 min pour comprendre
-    entry = { ...entry, ...(result || { ok: false, error: t('errNoScriptReply') }) };
+    const { fbUser = null, ...outcome } = result || { ok: false, error: t('errNoScriptReply') };
+    entry = { ...entry, ...outcome };
+    // Pas encore de compte attendu (groupes importés avant cette vérification) : le compte
+    // de cette première publication devient la référence.
+    if (!expectedFb && fbUser && entry.ok) await saveFbAccount(fbUser);
+    if (entry.step === 'account') {
+      entry.error = expectedFb && fbUser
+        ? t('errFbWrongAccountNamed', fbAccountLabel(fbUser), fbAccountLabel(expectedFb))
+        : entry.error;
+    }
     if (entry.postUrl) entry.postUrl = safeHttpsUrl(entry.postUrl, FB_URL_HOSTS) || null;
     // Post introuvable dans le fil (souvent : en attente de validation par un admin) :
     // on garde au moins le lien vers « Votre contenu » dans ce groupe.
@@ -416,11 +428,14 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
     notify(t('notifPausedTitle'), fresh.pausedReason);
   } else {
     fresh.consecutiveErrors += 1;
-    const fatal = entry.step === 'session';
+    // Session à vérifier ou mauvais compte Facebook : pause immédiate, rien n'est publié.
+    const fatal = entry.step === 'session' || entry.step === 'account';
     if (fatal || fresh.consecutiveErrors >= settings.safety.maxConsecutiveErrors) {
-      fresh.pausedReason = fatal
-        ? t('pausedVerify')
-        : t('pausedErrors', fresh.consecutiveErrors, entry.error);
+      fresh.pausedReason = entry.step === 'account'
+        ? t('pausedFbAccount', entry.error)
+        : fatal
+          ? t('pausedVerify')
+          : t('pausedErrors', fresh.consecutiveErrors, entry.error);
       notify(t('notifPausedTitle'), fresh.pausedReason);
     }
   }
@@ -607,11 +622,15 @@ async function updateBadge() {
   }
 }
 
+// Les groupes importés appartiennent au compte Facebook connecté à ce moment-là :
+// ce compte devient celui avec lequel l'extension a le droit de publier.
 async function importGroups() {
-  const { tab, result } = await runInTab('https://www.facebook.com/groups/joins/', 'src/content/fb-groups.js', '__hadithpostListGroups', {}, { active: true });
+  const { tab, result } = await runInTab('https://www.facebook.com/groups/joins/', ['src/content/fb-account.js', 'src/content/fb-groups.js'], '__hadithpostListGroups', {}, { active: true });
   await closeTab(tab.id);
-  if (!Array.isArray(result)) throw new Error(result?.error || t('errImportGroups'));
-  return result;
+  if (!Array.isArray(result?.groups)) throw new Error(result?.error || t('errImportGroups'));
+  const previous = await getFbAccount();
+  const account = result.account ? await saveFbAccount({ ...result.account, since: Date.now() }) : previous;
+  return { groups: result.groups, account, changed: !!(previous && account && previous.id !== account.id) };
 }
 
 // Partage demandé depuis la page d'une carte sur le site (ordinateur) : Facebook s'ouvre
@@ -690,6 +709,7 @@ const handlers = {
   },
   async postNow({ groupId }) { return runPost({ manual: true, groupId }); },
   importGroups,
+  async fbAccount() { return getFbAccount(); },
   async renderTest({ slug }) { return renderCardImage(await getSettings(), slug); },
   async accountStatus() {
     const account = await getAccount();

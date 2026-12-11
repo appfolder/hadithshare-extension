@@ -31,9 +31,35 @@ async function open(url, file) {
   return page;
 }
 
-let page = await open('https://www.facebook.com/groups/joins/', 'src/content/fb-groups.js');
-const groups = await page.evaluate(() => globalThis.__hadithpostListGroups({ scrolls: 1 }));
+// Compte Facebook « connecté » (cookie c_user, lisible par la page comme sur le vrai site).
+await ctx.addCookies([{ name: 'c_user', value: '100012345', domain: '.facebook.com', path: '/', secure: true }]);
+async function openWithAccount(url, file) {
+  const page = await ctx.newPage();
+  await page.goto(url);
+  await page.addScriptTag({ path: path.join(root, 'src/content/fb-account.js') });
+  await page.addScriptTag({ path: path.join(root, file) });
+  return page;
+}
+
+let page = await openWithAccount('https://www.facebook.com/groups/joins/', 'src/content/fb-groups.js');
+const imported = await page.evaluate(() => globalThis.__hadithpostListGroups({ scrolls: 1 }));
+const groups = imported.groups;
 check('liste des groupes', groups.length === 2 && groups[1].id === 'deux.groupe', JSON.stringify(groups));
+check('compte connecté lu à l\'import', imported.account?.id === '100012345', JSON.stringify(imported.account));
+
+{
+  const n = posted.length;
+  page = await openWithAccount('https://www.facebook.com/groups/111/', 'src/content/fb-poster.js');
+  let a = await page.evaluate((x) => globalThis.__hadithpostPost(x), { text, checkUser: true, expectedUser: '999999999' });
+  check('mauvais compte : rien publié', !a.ok && a.step === 'account' && a.fbUser?.id === '100012345' && posted.length === n, JSON.stringify(a));
+  page = await openWithAccount('https://www.facebook.com/groups/111/?pending', 'src/content/fb-poster.js');
+  a = await page.evaluate((x) => globalThis.__hadithpostPost(x), { text, checkUser: true, expectedUser: '100012345', dryRun: true });
+  check('bon compte : publication autorisée', a.ok && a.fbUser?.id === '100012345', JSON.stringify(a));
+  await ctx.clearCookies({ name: 'c_user' });
+  page = await openWithAccount('https://www.facebook.com/groups/111/', 'src/content/fb-poster.js');
+  a = await page.evaluate((x) => globalThis.__hadithpostPost(x), { text, checkUser: true, expectedUser: '100012345' });
+  check('compte introuvable : rien publié', !a.ok && a.step === 'account' && posted.length === n, JSON.stringify(a));
+}
 
 page = await open('https://www.facebook.com/groups/111/', 'src/content/fb-poster.js');
 let r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text });

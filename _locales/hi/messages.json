@@ -752,5 +752,44 @@
   },
   "errConsentRequired": {
     "message": "अपना खाता लिंक करने से पहले एक्सटेंशन (सेटिंग्स → साइन इन) से डेटा साझा करने की अनुमति दें।"
+  },
+  "errFbAccountUnknown": {
+    "message": "यह जाँचना संभव नहीं हुआ कि कौन-सा Facebook खाता लॉग इन है। कुछ भी पोस्ट नहीं हुआ।"
+  },
+  "errFbWrongAccount": {
+    "message": "लॉग इन Facebook खाता आपके समूहों वाला खाता नहीं है। कुछ भी पोस्ट नहीं हुआ।"
+  },
+  "errFbWrongAccountNamed": {
+    "message": "लॉग इन Facebook खाता: $p1$। अपेक्षित खाता: $p2$। कुछ भी पोस्ट नहीं हुआ।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedFbAccount": {
+    "message": "गलत Facebook खाता। $p1$ सही खाते से लॉग इन करें, या खाता बदलने के लिए अपने समूह फिर से आयात करें, फिर दोबारा शुरू करें।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountIs": {
+    "message": "केवल इस Facebook खाते से पोस्ट: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountNone": {
+    "message": "Facebook खाता: अगली बार समूह आयात करने या पहली पोस्ट पर सहेजा जाएगा।"
+  },
+  "fbAccountChanged": {
+    "message": "Facebook खाता बदल गया है: अब पोस्ट इसी खाते से होंगी।"
   }
 }

@@ -752,5 +752,44 @@
   },
   "errConsentRequired": {
     "message": "在绑定账户前，请先在扩展程序（设置 → 登录）中允许数据共享。"
+  },
+  "errFbAccountUnknown": {
+    "message": "无法确认当前登录的是哪个 Facebook 账号。未发布任何内容。"
+  },
+  "errFbWrongAccount": {
+    "message": "当前登录的 Facebook 账号不是您群组所属的账号。未发布任何内容。"
+  },
+  "errFbWrongAccountNamed": {
+    "message": "当前登录的 Facebook 账号：$p1$。应使用的账号：$p2$。未发布任何内容。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedFbAccount": {
+    "message": "Facebook 账号不正确。$p1$ 请用正确的账号登录，或重新导入群组以更换账号，然后重新开始。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountIs": {
+    "message": "仅使用此 Facebook 账号发布：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountNone": {
+    "message": "Facebook 账号：将在下次导入群组或首次发布时记录。"
+  },
+  "fbAccountChanged": {
+    "message": "Facebook 账号已更改：今后将使用此账号发布。"
   }
 }

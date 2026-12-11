@@ -752,5 +752,44 @@
   },
   "errConsentRequired": {
     "message": "Izinkan berbagi data dari ekstensi (Pengaturan → Masuk) sebelum menautkan akun Anda."
+  },
+  "errFbAccountUnknown": {
+    "message": "Tidak dapat memeriksa akun Facebook yang sedang masuk. Tidak ada yang diposting."
+  },
+  "errFbWrongAccount": {
+    "message": "Akun Facebook yang masuk bukan akun pemilik grup Anda. Tidak ada yang diposting."
+  },
+  "errFbWrongAccountNamed": {
+    "message": "Akun Facebook yang masuk: $p1$. Akun yang diharapkan: $p2$. Tidak ada yang diposting.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedFbAccount": {
+    "message": "Akun Facebook salah. $p1$ Masuk dengan akun yang benar, atau impor ulang grup Anda untuk mengganti akun, lalu mulai lagi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountIs": {
+    "message": "Posting hanya dengan akun Facebook: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountNone": {
+    "message": "Akun Facebook: akan disimpan pada impor grup berikutnya atau posting pertama."
+  },
+  "fbAccountChanged": {
+    "message": "Akun Facebook telah berubah: posting sekarang akan dilakukan dengan akun ini."
   }
 }

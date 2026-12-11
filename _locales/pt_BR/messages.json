@@ -752,5 +752,44 @@
   },
   "errConsentRequired": {
     "message": "Autorize o compartilhamento de dados pela extensão (Configurações → Entrar) antes de vincular sua conta."
+  },
+  "errFbAccountUnknown": {
+    "message": "Não foi possível verificar qual conta do Facebook está conectada. Nada foi publicado."
+  },
+  "errFbWrongAccount": {
+    "message": "A conta do Facebook conectada não é a dos seus grupos. Nada foi publicado."
+  },
+  "errFbWrongAccountNamed": {
+    "message": "Conta do Facebook conectada: $p1$. Conta esperada: $p2$. Nada foi publicado.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedFbAccount": {
+    "message": "Conta do Facebook errada. $p1$ Entre com a conta certa, ou importe seus grupos novamente para trocar de conta, e reinicie.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountIs": {
+    "message": "Publicação apenas com a conta do Facebook: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountNone": {
+    "message": "Conta do Facebook: será salva na próxima importação de grupos ou na primeira publicação."
+  },
+  "fbAccountChanged": {
+    "message": "A conta do Facebook mudou: as publicações agora serão feitas com esta conta."
   }
 }

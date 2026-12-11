@@ -752,5 +752,44 @@
   },
   "errConsentRequired": {
     "message": "Hesabınızı bağlamadan önce uzantıdan (Ayarlar → Giriş yap) veri paylaşımına izin verin."
+  },
+  "errFbAccountUnknown": {
+    "message": "Hangi Facebook hesabının açık olduğu doğrulanamadı. Hiçbir şey paylaşılmadı."
+  },
+  "errFbWrongAccount": {
+    "message": "Açık olan Facebook hesabı, gruplarınızın ait olduğu hesap değil. Hiçbir şey paylaşılmadı."
+  },
+  "errFbWrongAccountNamed": {
+    "message": "Açık Facebook hesabı: $p1$. Beklenen hesap: $p2$. Hiçbir şey paylaşılmadı.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedFbAccount": {
+    "message": "Yanlış Facebook hesabı. $p1$ Doğru hesapla giriş yapın veya hesap değiştirmek için gruplarınızı yeniden içe aktarın, sonra yeniden başlatın.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountIs": {
+    "message": "Yalnızca şu Facebook hesabıyla paylaşım: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountNone": {
+    "message": "Facebook hesabı: bir sonraki grup içe aktarımında veya ilk paylaşımda kaydedilecek."
+  },
+  "fbAccountChanged": {
+    "message": "Facebook hesabı değişti: paylaşımlar artık bu hesapla yapılacak."
   }
 }

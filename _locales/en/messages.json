@@ -752,5 +752,44 @@
   },
   "errConsentRequired": {
     "message": "Allow data sharing from the extension (Settings → Sign in) before linking your account."
+  },
+  "errFbAccountUnknown": {
+    "message": "Could not check which Facebook account is signed in. Nothing was posted."
+  },
+  "errFbWrongAccount": {
+    "message": "The signed-in Facebook account is not the one your groups belong to. Nothing was posted."
+  },
+  "errFbWrongAccountNamed": {
+    "message": "Signed-in Facebook account: $p1$. Expected account: $p2$. Nothing was posted.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedFbAccount": {
+    "message": "Wrong Facebook account. $p1$ Sign in with the right account, or import your groups again to switch accounts, then restart.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountIs": {
+    "message": "Posting only with the Facebook account: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "fbAccountNone": {
+    "message": "Facebook account: it will be saved at the next group import or the first post."
+  },
+  "fbAccountChanged": {
+    "message": "The Facebook account has changed: posts will now be made with this account."
   }
 }

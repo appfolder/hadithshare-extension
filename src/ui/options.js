@@ -99,6 +99,15 @@ $('allGroups').addEventListener('change', async () => {
   renderGroups();
 });
 
+// Compte Facebook avec lequel l'extension publie (celui des groupes importés).
+async function renderFbAccount(account) {
+  if (account === undefined) account = await send('fbAccount').catch(() => null);
+  $('fbAccount').textContent = account
+    ? t('fbAccountIs', account.name ? `${account.name} (${account.id})` : account.id)
+    : t('fbAccountNone');
+}
+renderFbAccount();
+
 function groupMsg(text, isError = false) {
   $('groupMsg').textContent = text;
   $('groupMsg').className = 'small ' + (isError ? 'error' : 'muted');
@@ -146,7 +155,8 @@ $('importGroups').addEventListener('click', async () => {
   $('importGroups').disabled = true;
   groupMsg(t('readingGroups'));
   try {
-    const list = await send('importGroups');
+    const res = await send('importGroups');
+    const list = res.groups;
     let added = 0;
     for (const g of list) {
       const id = String(g?.id || '');
@@ -162,7 +172,8 @@ $('importGroups').addEventListener('click', async () => {
       }
     }
     await persist();
-    groupMsg(t('groupsImported', list.length, added));
+    groupMsg(t('groupsImported', list.length, added) + (res.changed ? ' ' + t('fbAccountChanged') : ''));
+    renderFbAccount(res.account);
   } catch (e) { groupMsg(e.message, true); }
   $('importGroups').disabled = false;
   renderGroups();
