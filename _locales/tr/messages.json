@@ -162,7 +162,7 @@
     "message": "Son paylaşım"
   },
   "groupsHelp": {
-    "message": "Paylaşım yapılacak grupları işaretleyin. “Dene” o gruba hemen bir kart paylaşır (deneme moduna uyar)."
+    "message": "Paylaşılacak hedefleri işaretleyin. «Test et» bu hedefe hemen bir kart paylaşır (deneme modunu dikkate alır)."
   },
   "secCats": {
     "message": "Kart kategorileri"
@@ -871,7 +871,7 @@
     "message": "Diğer ağlar"
   },
   "targetsIntro": {
-    "message": "Facebook profilinizde veya Sayfalarınızda, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp ve Telegram'da da, bu tarayıcıda zaten açık olan hesaplarla paylaşın. Bir siteye erişim yalnızca ilk hedefini eklediğinizde istenir. Her ağın günlük bir sınırı vardır; deneme moduyla başlayın."
+    "message": "Facebook gruplarınızda, profilinizde veya Sayfalarınızda, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp ve Telegram'da bu tarayıcıda açık hesaplarla paylaşın. Bir siteye erişim yalnızca ilk hedefi eklenirken istenir. Her ağın günlük sınırı vardır; deneme moduyla başlayın."
   },
   "colNetwork": {
     "message": "Ağ"
@@ -1450,5 +1450,14 @@
   },
   "logCustom": {
     "message": "özel"
+  },
+  "secSocial": {
+    "message": "Sosyal ağlar"
+  },
+  "allGroupsLabel": {
+    "message": "Tüm gruplar"
+  },
+  "targetHelp_fbgroup": {
+    "message": "Üyesi olduğunuz bir Facebook grubunun adresi ya da «Facebook gruplarımı içe aktar»."
   }
 }

@@ -162,7 +162,7 @@
     "message": "Última publicación"
   },
   "groupsHelp": {
-    "message": "Marca los grupos donde publicar. «Probar» publica una tarjeta ahora mismo en ese grupo (respeta el modo de prueba)."
+    "message": "Marca los destinos donde publicar. «Probar» publica una tarjeta al instante en ese destino (respeta el modo de prueba)."
   },
   "secCats": {
     "message": "Categorías de tarjetas"
@@ -871,7 +871,7 @@
     "message": "Otras redes"
   },
   "targetsIntro": {
-    "message": "Publica también en tu perfil o páginas de Facebook, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp y Telegram, con las cuentas ya abiertas en este navegador. El acceso a un sitio solo se pide al añadir su primer destino. Cada red tiene su límite diario; empieza con el modo de prueba."
+    "message": "Publica en tus grupos de Facebook, tu perfil o tus páginas, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp y Telegram, con las cuentas ya abiertas en este navegador. El acceso a un sitio solo se pide al añadir su primer destino. Cada red tiene su límite diario; empieza con el modo de prueba."
   },
   "colNetwork": {
     "message": "Red"
@@ -1450,5 +1450,14 @@
   },
   "logCustom": {
     "message": "personalizado"
+  },
+  "secSocial": {
+    "message": "Redes sociales"
+  },
+  "allGroupsLabel": {
+    "message": "Todos los grupos"
+  },
+  "targetHelp_fbgroup": {
+    "message": "Dirección de un grupo de Facebook del que eres miembro, o «Importar mis grupos de Facebook»."
   }
 }

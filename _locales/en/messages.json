@@ -162,7 +162,7 @@
     "message": "Last post"
   },
   "groupsHelp": {
-    "message": "Check the groups to post in. “Test” posts a card right away in that group (test mode applies)."
+    "message": "Tick the targets to post to. “Test” posts a card right away to that target (follows test mode)."
   },
   "secCats": {
     "message": "Card categories"
@@ -871,7 +871,7 @@
     "message": "Other networks"
   },
   "targetsIntro": {
-    "message": "Also post to your Facebook profile or Pages, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp and Telegram, with the accounts already signed in in this browser. Access to a site is only requested when you add its first target. Each network has its own daily cap; start with test mode."
+    "message": "Post to your Facebook groups, your profile or Pages, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp and Telegram, with the accounts already open in this browser. Access to a site is only requested when you add its first target. Each network has its own daily limit; start with test mode."
   },
   "colNetwork": {
     "message": "Network"
@@ -1450,5 +1450,14 @@
   },
   "logCustom": {
     "message": "customized"
+  },
+  "secSocial": {
+    "message": "Social networks"
+  },
+  "allGroupsLabel": {
+    "message": "All groups"
+  },
+  "targetHelp_fbgroup": {
+    "message": "Address of a Facebook group you belong to, or “Import my Facebook groups”."
   }
 }

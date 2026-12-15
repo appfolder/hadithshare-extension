@@ -162,7 +162,7 @@
     "message": "Postingan terakhir"
   },
   "groupsHelp": {
-    "message": "Centang grup tempat memposting. “Uji” memposting kartu sekarang juga di grup itu (mengikuti mode uji coba)."
+    "message": "Centang target tempat memposting. «Uji» langsung memposting kartu ke target itu (mengikuti mode uji)."
   },
   "secCats": {
     "message": "Kategori kartu"
@@ -871,7 +871,7 @@
     "message": "Jejaring lain"
   },
   "targetsIntro": {
-    "message": "Posting juga ke profil atau Halaman Facebook, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp, dan Telegram, dengan akun yang sudah masuk di browser ini. Akses ke sebuah situs hanya diminta saat Anda menambahkan target pertamanya. Tiap jejaring punya batas harian; mulailah dengan mode uji."
+    "message": "Posting ke grup Facebook, profil atau Halaman Anda, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp, dan Telegram dengan akun yang sudah terbuka di browser ini. Akses ke situs hanya diminta saat Anda menambahkan target pertamanya. Setiap jaringan punya batas harian; mulailah dengan mode uji."
   },
   "colNetwork": {
     "message": "Jejaring"
@@ -1450,5 +1450,14 @@
   },
   "logCustom": {
     "message": "khusus"
+  },
+  "secSocial": {
+    "message": "Media sosial"
+  },
+  "allGroupsLabel": {
+    "message": "Semua grup"
+  },
+  "targetHelp_fbgroup": {
+    "message": "Alamat grup Facebook yang Anda ikuti, atau «Impor grup Facebook saya»."
   }
 }

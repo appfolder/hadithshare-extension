@@ -162,7 +162,7 @@
     "message": "Letzter Beitrag"
   },
   "groupsHelp": {
-    "message": "Wähle die Gruppen aus, in denen gepostet werden soll. „Testen“ postet sofort eine Karte in dieser Gruppe (Testmodus wird beachtet)."
+    "message": "Hake die Ziele an, in denen gepostet werden soll. „Testen“ postet sofort eine Karte in diesem Ziel (beachtet den Testmodus)."
   },
   "secCats": {
     "message": "Kartenkategorien"
@@ -871,7 +871,7 @@
     "message": "Weitere Netzwerke"
   },
   "targetsIntro": {
-    "message": "Veröffentliche auch in deinem Facebook-Profil oder auf deinen Seiten, bei Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp und Telegram, mit den Konten, die in diesem Browser bereits angemeldet sind. Der Zugriff auf eine Website wird erst erfragt, wenn du ihr erstes Ziel hinzufügst. Jedes Netzwerk hat ein eigenes Tageslimit; beginne mit dem Testmodus."
+    "message": "Poste in deinen Facebook-Gruppen, auf deinem Profil oder deinen Seiten, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp und Telegram – mit den Konten, die in diesem Browser bereits geöffnet sind. Der Zugriff auf eine Website wird erst beim Hinzufügen ihres ersten Ziels angefragt. Jedes Netzwerk hat sein Tageslimit; beginne mit dem Testmodus."
   },
   "colNetwork": {
     "message": "Netzwerk"
@@ -1450,5 +1450,14 @@
   },
   "logCustom": {
     "message": "angepasst"
+  },
+  "secSocial": {
+    "message": "Soziale Netzwerke"
+  },
+  "allGroupsLabel": {
+    "message": "Alle Gruppen"
+  },
+  "targetHelp_fbgroup": {
+    "message": "Adresse einer Facebook-Gruppe, in der du Mitglied bist, oder „Meine Facebook-Gruppen importieren“."
   }
 }

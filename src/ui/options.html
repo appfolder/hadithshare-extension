@@ -9,6 +9,9 @@
     main > * + * { margin-top: 16px; }
     .field { display: grid; grid-template-columns: 220px 1fr; gap: 8px 14px; align-items: center; }
     .field + .field { margin-top: 10px; }
+    #targetsCard[data-p="fbgroup"] .oth, #targetsCard:not([data-p="fbgroup"]) .fbg { display: none !important; }
+    #targetsCard td.row { flex-wrap: nowrap; white-space: nowrap; }
+    #targetsCard .t-acct { padding: 2px 8px; font-size: 12px; margin-top: 4px; }
     fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }
     fieldset.plain + .field, fieldset.plain > .field + .field { margin-top: 10px; }
     fieldset.plain:disabled { opacity: .55; }
@@ -151,41 +154,37 @@
     </div>
   </section>
 
-  <section class="card">
-    <div class="row"><h2 class="grow" data-i18n="secGroups">Groupes</h2>
-      <button id="importGroups" data-i18n-title="importGroupsTitle" data-i18n="importGroups">Importer mes groupes Facebook</button>
-      <button id="removeAllGroups" class="danger" data-i18n-title="removeAllTitle" data-i18n="removeAll">Tout retirer</button>
-    </div>
-    <div class="row" style="margin-bottom:10px">
-      <input type="url" dir="ltr" id="groupUrl" class="grow" placeholder="https://www.facebook.com/groups/123456789/">
-      <input type="text" id="groupName" data-i18n-placeholder="groupNamePh" placeholder="Nom (facultatif)">
-      <button id="addGroup" data-i18n="add">Ajouter</button>
-    </div>
-    <div id="fbAccount" class="small muted" style="margin-bottom:6px"></div>
-    <div id="groupMsg" class="small"></div>
-    <table class="groups">
-      <thead><tr><th><input type="checkbox" id="allGroups" data-i18n-title="allGroupsTitle"></th><th><span data-i18n="colGroup">Groupe</span> <span id="groupCount" class="small muted"></span></th><th data-i18n="colLastPost">Dernière publication</th><th></th></tr></thead>
-      <tbody id="groups"></tbody>
-    </table>
-    <p class="small muted" data-i18n="groupsHelp">Cochez les groupes où publier. « Tester » publie une carte tout de suite dans ce groupe (respecte le mode essai).</p>
-  </section>
-
   <section class="card" id="targetsCard">
-    <h2 data-i18n="secTargets">Autres réseaux</h2>
+    <h2 data-i18n="secSocial">Réseaux sociaux</h2>
     <p class="small muted" style="margin-top:-6px" data-i18n="targetsIntro"></p>
     <div class="row" style="margin-bottom:6px">
       <select id="tPlatform"></select>
-      <input type="text" id="tValue" class="grow" dir="auto">
-      <button id="tAdd" data-i18n="add">Ajouter</button>
+      <!-- Groupe Facebook -->
+      <input type="url" dir="ltr" id="groupUrl" class="grow fbg" placeholder="https://www.facebook.com/groups/123456789/">
+      <input type="text" id="groupName" class="fbg" data-i18n-placeholder="groupNamePh" placeholder="Nom (facultatif)">
+      <button id="addGroup" class="fbg" data-i18n="add">Ajouter</button>
+      <!-- Autres réseaux -->
+      <input type="text" id="tValue" class="grow oth" dir="auto">
+      <button id="tAdd" class="oth" data-i18n="add">Ajouter</button>
       <button id="tImportPages" data-i18n="importPages" hidden>Importer mes Pages</button>
     </div>
+    <div class="row fbg" style="margin-bottom:6px">
+      <button id="importGroups" data-i18n-title="importGroupsTitle" data-i18n="importGroups">Importer mes groupes Facebook</button>
+      <label class="small" data-i18n-title="allGroupsTitle"><input type="checkbox" id="allGroups"> <span data-i18n="allGroupsLabel">Tous les groupes</span> <span id="groupCount" class="muted"></span></label>
+      <span class="grow"></span>
+      <button id="removeAllGroups" class="danger" data-i18n-title="removeAllTitle" data-i18n="removeAll">Tout retirer</button>
+    </div>
     <div id="tHelp" class="small muted" style="margin-bottom:6px"></div>
+    <div id="fbAccount" class="small muted fbg" style="margin-bottom:6px"></div>
+    <div id="groupMsg" class="small"></div>
     <div id="tMsg" class="small"></div>
     <div id="tPaused"></div>
     <table class="groups">
       <thead><tr><th></th><th data-i18n="colNetwork">Réseau</th><th data-i18n="colTarget">Cible</th><th data-i18n="colAccount">Compte</th><th data-i18n="colLastPost">Dernière publication</th><th></th></tr></thead>
+      <tbody id="groups"></tbody>
       <tbody id="targets"></tbody>
     </table>
+    <p class="small muted" data-i18n="groupsHelp">Cochez les groupes où publier. « Tester » publie une carte tout de suite dans ce groupe (respecte le mode essai).</p>
   </section>
 
   <section class="card">

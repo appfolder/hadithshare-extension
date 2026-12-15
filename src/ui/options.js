@@ -22,6 +22,9 @@ function toast(text = t('saved')) {
   toast.t = setTimeout(() => $('toast').classList.remove('show'), 1200);
 }
 
+const pName = (p) => t(`platform_${p}`);
+let accounts = {};
+const acctLabel = (a) => (a ? (a.name && a.name !== a.id ? `${a.name} (${a.id})` : a.id) : '');
 let scope = ''; // '' = par défaut ; 'g:<id>' = groupe ; sinon clé d'une cible (« x:me »…)
 
 async function persist({ reschedule = false } = {}) {
@@ -39,12 +42,12 @@ async function renderGroups() {
   const last = (id) => Math.max(0, ...state.history.filter((h) => h.groupId === id && h.ok && !h.dryRun).map((h) => h.ts));
   const tbody = $('groups');
   if (!settings.groups.length) {
-    tbody.replaceChildren(
-      el('tr', {}, el('td'), el('td', { className: 'muted', colspan: '3', textContent: t('noGroups') })),
-    );
+    tbody.replaceChildren();
     syncAllGroups();
+    renderTargets(); // message « aucune cible » si tout est vide
     return;
   }
+  const fb = accounts.facebook;
   const rows = settings.groups.map((g, i) => {
     const href = safeHttpsUrl(g.url, FB_URL_HOSTS) || `https://www.facebook.com/groups/${encodeURIComponent(g.id)}/`;
     const lastTs = last(g.id);
@@ -52,7 +55,10 @@ async function renderGroups() {
       'tr',
       {},
       el('td', {}, el('input', { type: 'checkbox', className: 'g-enable', checked: g.enabled, dataset: { i: String(i) } })),
+      el('td', { textContent: pName('fbgroup') }),
       el('td', {}, el('a', { href, target: '_blank', rel: 'noopener noreferrer', textContent: g.name })),
+      el('td', { dir: 'auto' },
+        el('span', { className: fb ? '' : 'muted', textContent: fb ? acctLabel(fb) : t('accountNotDetected') })),
       el('td', { className: 'muted', textContent: lastTs ? fmtTime(lastTs) : '–' }),
       el(
         'td',
@@ -189,7 +195,6 @@ $('importGroups').addEventListener('click', async () => {
 // Chaque réseau demande sa permission d'accès au site au moment où l'on ajoute sa première
 // cible (permissions optionnelles) : l'extension n'a accès qu'aux réseaux choisis.
 
-const pName = (p) => t(`platform_${p}`);
 
 function targetMsg(text, isError = false) {
   $('tMsg').textContent = text;
@@ -198,6 +203,12 @@ function targetMsg(text, isError = false) {
 
 function syncTargetForm() {
   const p = $('tPlatform').value;
+  $('targetsCard').dataset.p = p;
+  if (p === 'fbgroup') {
+    $('tHelp').textContent = t('targetHelp_fbgroup');
+    $('tImportPages').hidden = true;
+    return;
+  }
   const P = PLATFORMS[p];
   $('tValue').hidden = !P.multi;
   $('tValue').value = '';
@@ -207,9 +218,7 @@ function syncTargetForm() {
 }
 
 // Compte attendu sur chaque réseau (Facebook pour le profil et les Pages).
-let accounts = {};
 const acctKey = (p) => (PLATFORMS[p]?.family === 'facebook' ? 'facebook' : p);
-const acctLabel = (a) => (a ? (a.name && a.name !== a.id ? `${a.name} (${a.id})` : a.id) : '');
 async function loadAccounts() { accounts = (await send('platformAccounts').catch(() => null)) || {}; }
 
 /** Lit le compte connecté sur le réseau et dit à l'utilisateur lequel sera utilisé. */
@@ -238,7 +247,7 @@ async function renderTargets() {
   )));
   const tbody = $('targets');
   if (!settings.targets.length) {
-    tbody.replaceChildren(el('tr', {}, el('td'), el('td', { className: 'muted', colspan: '5', textContent: t('noTargets') })));
+    tbody.replaceChildren(settings.groups.length ? '' : el('tr', {}, el('td'), el('td', { className: 'muted', colspan: '5', textContent: t('noTargets') })));
     return;
   }
   fillScopes();
@@ -262,7 +271,7 @@ async function renderTargets() {
   }));
 }
 
-$('tPlatform').replaceChildren(...PLATFORM_IDS.map((p) => new Option(pName(p), p)));
+$('tPlatform').replaceChildren(...['fbgroup', ...PLATFORM_IDS].map((p) => new Option(pName(p), p)));
 $('tPlatform').addEventListener('change', syncTargetForm);
 syncTargetForm();
 
@@ -724,12 +733,12 @@ settings = await getSettings();
 bindFields();
 bindStyle();
 renderGroups();
-loadAccounts().then(renderTargets);
+loadAccounts().then(() => { renderGroups(); renderTargets(); });
 renderHistory();
 loadFeed();
 chrome.storage.onChanged.addListener((changes) => { if (changes.state) { renderHistory(); renderGroups(); renderTargets(); } });
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && (changes.platformAccounts || changes.fbAccount)) loadAccounts().then(renderTargets);
+  if (area === 'local' && (changes.platformAccounts || changes.fbAccount)) loadAccounts().then(() => { renderGroups(); renderTargets(); });
 });
 
 

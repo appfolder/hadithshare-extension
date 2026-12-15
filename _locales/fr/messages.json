@@ -162,7 +162,7 @@
     "message": "Dernière publication"
   },
   "groupsHelp": {
-    "message": "Cochez les groupes où publier. « Tester » publie une carte tout de suite dans ce groupe (respecte le mode essai)."
+    "message": "Cochez les cibles où publier. « Tester » publie une carte tout de suite sur cette cible (respecte le mode essai)."
   },
   "secCats": {
     "message": "Catégories de cartes"
@@ -871,7 +871,7 @@
     "message": "Autres réseaux"
   },
   "targetsIntro": {
-    "message": "Publiez aussi sur votre profil ou vos Pages Facebook, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp et Telegram, avec les comptes déjà ouverts dans ce navigateur. L'accès à un site n'est demandé que lorsque vous ajoutez sa première cible. Chaque réseau a son plafond par jour ; commencez par le mode essai."
+    "message": "Publiez dans vos groupes Facebook, sur votre profil ou vos Pages, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp et Telegram, avec les comptes déjà ouverts dans ce navigateur. L'accès à un site n'est demandé que lorsque vous ajoutez sa première cible. Chaque réseau a son plafond par jour ; commencez par le mode essai."
   },
   "colNetwork": {
     "message": "Réseau"
@@ -1450,5 +1450,14 @@
   },
   "logCustom": {
     "message": "personnalisé"
+  },
+  "secSocial": {
+    "message": "Réseaux sociaux"
+  },
+  "allGroupsLabel": {
+    "message": "Tous les groupes"
+  },
+  "targetHelp_fbgroup": {
+    "message": "Adresse d'un groupe Facebook dont vous êtes membre, ou « Importer mes groupes Facebook »."
   }
 }
