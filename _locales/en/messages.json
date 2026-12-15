@@ -460,7 +460,7 @@
     "message": "Reading your groups on Facebook… (a tab opens for a few seconds)"
   },
   "groupsImported": {
-    "message": "$p1$ groups found, $p2$ added (unchecked: check the ones to post in).",
+    "message": "$p1$ groups found, $p2$ added and checked (uncheck the ones not to post in).",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1398,7 +1398,7 @@
     "message": "Reading your Facebook Pages…"
   },
   "pagesImported": {
-    "message": "$p1$ Page(s) found, $p2$ added, turned off: tick the ones to use.",
+    "message": "$p1$ Page(s) found, $p2$ added and checked.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1472,7 +1472,7 @@
     }
   },
   "remoteTargetsHelp": {
-    "message": "Groups and Pages imported here go to your account, unticked: tick them on hadithshare.com."
+    "message": "Groups and Pages imported here are added to your account, checked: uncheck them on hadithshare.com if needed."
   },
   "permsNeeded": {
     "message": "These networks are ticked in your account, but the extension is not yet allowed to access them:"
@@ -1564,5 +1564,11 @@
   },
   "partText": {
     "message": "Content"
+  },
+  "allRows": {
+    "message": "All"
+  },
+  "allRowsTitle": {
+    "message": "Check or uncheck every row"
   }
 }

@@ -460,7 +460,7 @@
     "message": "Deine Gruppen auf Facebook werden gelesen… (ein Tab öffnet sich für einige Sekunden)"
   },
   "groupsImported": {
-    "message": "$p1$ Gruppen gefunden, $p2$ hinzugefügt (nicht ausgewählt: wähle die aus, in denen gepostet werden soll).",
+    "message": "$p1$ Gruppen gefunden, $p2$ hinzugefügt und angehakt (Haken entfernen, wo nicht gepostet werden soll).",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1398,7 +1398,7 @@
     "message": "Deine Facebook-Seiten werden gelesen…"
   },
   "pagesImported": {
-    "message": "$p1$ Seite(n) gefunden, $p2$ hinzugefügt (deaktiviert): hake die gewünschten an.",
+    "message": "$p1$ Seite(n) gefunden, $p2$ hinzugefügt und angehakt.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1472,7 +1472,7 @@
     }
   },
   "remoteTargetsHelp": {
-    "message": "Hier importierte Gruppen und Seiten landen ohne Haken in deinem Konto: Hake sie auf hadithshare.com an."
+    "message": "Hier importierte Gruppen und Seiten kommen angehakt in Ihr Konto: bei Bedarf auf hadithshare.com abhaken."
   },
   "permsNeeded": {
     "message": "Diese Netzwerke sind in deinem Konto angehakt, aber die Erweiterung darf noch nicht darauf zugreifen:"
@@ -1564,5 +1564,11 @@
   },
   "partText": {
     "message": "Inhalt"
+  },
+  "allRows": {
+    "message": "Alle"
+  },
+  "allRowsTitle": {
+    "message": "Alle Zeilen an- oder abhaken"
   }
 }

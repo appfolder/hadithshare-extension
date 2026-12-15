@@ -460,7 +460,7 @@
     "message": "A ler os seus grupos no Facebook… (abre-se um separador durante alguns segundos)"
   },
   "groupsImported": {
-    "message": "$p1$ grupos encontrados, $p2$ adicionados (desmarcados: marque aqueles onde publicar).",
+    "message": "$p1$ grupos encontrados, $p2$ adicionados e marcados (desmarque os que não quiser usar).",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1398,7 +1398,7 @@
     "message": "A ler as suas Páginas do Facebook…"
   },
   "pagesImported": {
-    "message": "$p1$ Página(s) encontrada(s), $p2$ adicionada(s), desativadas: marque as que quer usar.",
+    "message": "$p1$ página(s) encontrada(s), $p2$ adicionada(s) e marcada(s).",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1472,7 +1472,7 @@
     }
   },
   "remoteTargetsHelp": {
-    "message": "Os grupos e Páginas importados aqui chegam à sua conta desmarcados: marque-os em hadithshare.com."
+    "message": "Os grupos e páginas importados aqui chegam à sua conta marcados: desmarque-os no hadithshare.com se precisar."
   },
   "permsNeeded": {
     "message": "Estas redes estão marcadas na sua conta, mas a extensão ainda não tem permissão para lhes aceder:"
@@ -1564,5 +1564,11 @@
   },
   "partText": {
     "message": "Conteúdo"
+  },
+  "allRows": {
+    "message": "Todos"
+  },
+  "allRowsTitle": {
+    "message": "Marcar ou desmarcar todas as linhas"
   }
 }

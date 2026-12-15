@@ -29,6 +29,7 @@
     .cats .child { padding-inline-start: 22px; }
     .days label { margin-inline-end: 10px; }
     .groups td:first-child { width: 28px; }
+    .groups th:first-child { width: 28px; text-align: start; }
     .style-grid { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
     .style-grid .field { grid-template-columns: 130px 1fr; }
     @media (max-width: 720px) { .style-grid { grid-template-columns: 1fr; } }
@@ -133,7 +134,7 @@
     </div>
     <div class="row fbg" style="margin-bottom:6px">
       <button id="importGroups" data-i18n-title="importGroupsTitle" data-i18n="importGroups">Importer mes groupes Facebook</button>
-      <label class="small" data-i18n-title="allGroupsTitle"><input type="checkbox" id="allGroups"> <span data-i18n="allGroupsLabel">Tous les groupes</span> <span id="groupCount" class="muted"></span></label>
+      <span id="groupCount" class="small muted"></span>
       <span class="grow"></span>
       <button id="removeAllGroups" class="danger" data-i18n-title="removeAllTitle" data-i18n="removeAll">Tout retirer</button>
     </div>
@@ -148,7 +149,7 @@
     <div id="tMsg" class="small"></div>
     <div id="tPaused"></div>
     <table class="groups">
-      <thead><tr><th></th><th data-i18n="colNetwork">Réseau</th><th data-i18n="colTarget">Cible</th><th data-i18n="colAccount">Compte</th><th data-i18n="colLastPost">Dernière publication</th><th></th></tr></thead>
+      <thead><tr><th><label class="small" style="white-space:nowrap" data-i18n-title="allRowsTitle"><input type="checkbox" id="allGroups"> <span data-i18n="allRows">Tous</span></label></th><th data-i18n="colNetwork">Réseau</th><th data-i18n="colTarget">Cible</th><th data-i18n="colAccount">Compte</th><th data-i18n="colLastPost">Dernière publication</th><th></th></tr></thead>
       <tbody id="groups"></tbody>
       <tbody id="targets"></tbody>
     </table>

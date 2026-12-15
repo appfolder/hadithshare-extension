@@ -78,15 +78,15 @@ async function renderGroups() {
   fillScopes();
 }
 
-/** Case « tout sélectionner » : cochée, décochée ou intermédiaire selon les groupes. */
+/** Case « Tous » de l'en-tête : cochée, décochée ou intermédiaire selon toutes les lignes. */
 function syncAllGroups() {
-  const total = settings.groups.length;
-  const on = settings.groups.filter((g) => g.enabled).length;
-  $('allGroups').checked = total > 0 && on === total;
-  $('allGroups').indeterminate = on > 0 && on < total;
-  $('allGroups').disabled = total === 0;
-  $('groupCount').textContent = total ? t('groupsChecked', on, total) : '';
-  $('removeAllGroups').disabled = total === 0;
+  const rows = [...settings.groups, ...settings.targets];
+  const on = rows.filter((g) => g.enabled).length;
+  $('allGroups').checked = rows.length > 0 && on === rows.length;
+  $('allGroups').indeterminate = on > 0 && on < rows.length;
+  $('allGroups').disabled = rows.length === 0 || isRemote();
+  $('groupCount').textContent = rows.length ? t('groupsChecked', on, rows.length) : '';
+  $('removeAllGroups').disabled = settings.groups.length === 0;
 }
 
 // « Tout retirer » : un premier clic demande confirmation, le second vide la liste.
@@ -111,8 +111,10 @@ $('removeAllGroups').addEventListener('click', async () => {
 $('allGroups').addEventListener('change', async () => {
   const on = $('allGroups').checked;
   settings.groups.forEach((g) => { g.enabled = on; });
+  settings.targets.forEach((x) => { x.enabled = on; });
   await persist({ reschedule: true });
   renderGroups();
+  renderTargets();
 });
 
 // Compte Facebook avec lequel l'extension publie (celui des groupes importés).
@@ -182,17 +184,14 @@ $('importGroups').addEventListener('click', async () => {
     for (const g of res.remote ? [] : list) {
       const id = String(g?.id || '');
       if (!isValidGroupId(id)) continue;
-      if (!settings.groups.some((x) => x.id === id)) {
-        settings.groups.push({
-          id,
-          name: String(g.name || id).slice(0, 120),
-          url: `https://www.facebook.com/groups/${id}/`,
-          enabled: false,
-        });
-        added++;
-      }
+      const name = String(g.name || id).slice(0, 120);
+      const known = settings.groups.find((x) => x.id === id);
+      if (known) { known.name = name; continue; } // nom corrigé si Facebook l'affiche autrement
+      // Groupes importés cochés d'office : la case « Tous » de la liste les décoche d'un coup.
+      settings.groups.push({ id, name, url: `https://www.facebook.com/groups/${id}/`, enabled: true });
+      added++;
     }
-    await persist();
+    await persist({ reschedule: true });
     groupMsg(t('groupsImported', list.length, added) + (res.changed ? ' ' + t('fbAccountChanged') : ''));
     renderFbAccount(res.account);
   } catch (e) { groupMsg(e.message, true); }
@@ -255,6 +254,7 @@ async function renderTargets() {
     el('button', { className: 't-resume', dataset: { p }, textContent: t('resumePlatform') }),
   )));
   const tbody = $('targets');
+  syncAllGroups();
   if (!settings.targets.length) {
     tbody.replaceChildren(settings.groups.length ? '' : el('tr', {}, el('td'), el('td', { className: 'muted', colspan: '5', textContent: t('noTargets') })));
     return;
@@ -340,8 +340,9 @@ $('tImportPages').addEventListener('click', async () => {
     }
     for (const pg of res.remote ? [] : res.pages) {
       const key = targetKey('fbpage', pg.id);
-      if (settings.targets.some((x) => x.key === key)) continue;
-      const target = { platform: 'fbpage', id: pg.id, key, name: pg.name || pg.id, enabled: false };
+      const known = settings.targets.find((x) => x.key === key);
+      if (known) { if (pg.name) known.name = pg.name; continue; }
+      const target = { platform: 'fbpage', id: pg.id, key, name: pg.name || pg.id, enabled: true };
       if (!pg.vanity) target.pageId = pg.id; // nom de Page : l'identifiant numérique est lu à la première publication
       settings.targets.push(target);
       added++;
@@ -357,6 +358,7 @@ $('tImportPages').addEventListener('click', async () => {
 $('targets').addEventListener('change', async (e) => {
   if (!e.target.classList.contains('t-enable')) return;
   settings.targets[+e.target.dataset.i].enabled = e.target.checked;
+  syncAllGroups();
   await persist({ reschedule: true });
 });
 $('targets').addEventListener('click', async (e) => {

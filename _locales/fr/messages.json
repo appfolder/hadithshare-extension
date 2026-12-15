@@ -460,7 +460,7 @@
     "message": "Lecture de vos groupes sur Facebook… (un onglet s'ouvre quelques secondes)"
   },
   "groupsImported": {
-    "message": "$p1$ groupes trouvés, $p2$ ajoutés (décochés : cochez ceux où publier).",
+    "message": "$p1$ groupes trouvés, $p2$ ajoutés et cochés (décochez ceux où ne pas publier).",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1398,7 +1398,7 @@
     "message": "Lecture de vos Pages Facebook…"
   },
   "pagesImported": {
-    "message": "$p1$ Page(s) trouvée(s), $p2$ ajoutée(s), désactivées : cochez celles à utiliser.",
+    "message": "$p1$ Page(s) trouvée(s), $p2$ ajoutée(s) et cochée(s).",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1472,7 +1472,7 @@
     }
   },
   "remoteTargetsHelp": {
-    "message": "Les groupes et Pages importés ici arrivent dans votre compte, décochés : cochez-les sur hadithshare.com."
+    "message": "Les groupes et Pages importés ici arrivent dans votre compte, cochés : décochez-les sur hadithshare.com si besoin."
   },
   "permsNeeded": {
     "message": "Ces réseaux sont cochés dans votre compte, mais l'extension n'a pas encore le droit d'y accéder :"
@@ -1564,5 +1564,11 @@
   },
   "partText": {
     "message": "Contenu"
+  },
+  "allRows": {
+    "message": "Tous"
+  },
+  "allRowsTitle": {
+    "message": "Cocher ou décocher toutes les lignes"
   }
 }

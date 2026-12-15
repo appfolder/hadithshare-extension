@@ -460,7 +460,7 @@
     "message": "正在读取您在 Facebook 的群组…（将打开一个标签页几秒钟）"
   },
   "groupsImported": {
-    "message": "找到 $p1$ 个群组，添加了 $p2$ 个（未勾选：请勾选要发布的群组）。",
+    "message": "找到 $p1$ 个群组，已添加并勾选 $p2$ 个（不想发布的请取消勾选）。",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1398,7 +1398,7 @@
     "message": "正在读取你的 Facebook 主页…"
   },
   "pagesImported": {
-    "message": "找到 $p1$ 个主页，已添加 $p2$ 个（未启用）：勾选要使用的主页。",
+    "message": "找到 $p1$ 个公共主页，已添加并勾选 $p2$ 个。",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1472,7 +1472,7 @@
     }
   },
   "remoteTargetsHelp": {
-    "message": "在这里导入的群组和主页会以未勾选状态进入你的账户：请在 hadithshare.com 上勾选。"
+    "message": "在此导入的群组和公共主页会以已勾选状态加入您的账号：如有需要，请在 hadithshare.com 上取消勾选。"
   },
   "permsNeeded": {
     "message": "这些网络已在你的账户中勾选，但扩展尚未获准访问："
@@ -1564,5 +1564,11 @@
   },
   "partText": {
     "message": "内容"
+  },
+  "allRows": {
+    "message": "全部"
+  },
+  "allRowsTitle": {
+    "message": "勾选或取消勾选所有行"
   }
 }

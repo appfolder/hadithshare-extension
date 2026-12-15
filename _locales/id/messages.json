@@ -460,7 +460,7 @@
     "message": "Membaca grup Anda di Facebook… (tab terbuka beberapa detik)"
   },
   "groupsImported": {
-    "message": "$p1$ grup ditemukan, $p2$ ditambahkan (tidak dicentang: centang yang ingin diposting).",
+    "message": "$p1$ grup ditemukan, $p2$ ditambahkan dan dicentang (hapus centang yang tidak ingin dipakai).",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1398,7 +1398,7 @@
     "message": "Membaca Halaman Facebook Anda…"
   },
   "pagesImported": {
-    "message": "$p1$ Halaman ditemukan, $p2$ ditambahkan (nonaktif): centang yang ingin dipakai.",
+    "message": "$p1$ Halaman ditemukan, $p2$ ditambahkan dan dicentang.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1472,7 +1472,7 @@
     }
   },
   "remoteTargetsHelp": {
-    "message": "Grup dan Halaman yang diimpor di sini masuk ke akun Anda tanpa centang: centang di hadithshare.com."
+    "message": "Grup dan Halaman yang diimpor di sini masuk ke akun Anda dalam keadaan dicentang: hapus centangnya di hadithshare.com bila perlu."
   },
   "permsNeeded": {
     "message": "Jaringan ini dicentang di akun Anda, tetapi ekstensi belum diizinkan mengaksesnya:"
@@ -1564,5 +1564,11 @@
   },
   "partText": {
     "message": "Konten"
+  },
+  "allRows": {
+    "message": "Semua"
+  },
+  "allRowsTitle": {
+    "message": "Centang atau hapus centang semua baris"
   }
 }
