@@ -380,13 +380,14 @@ $('tPaused').addEventListener('click', async (e) => {
 function renderCats() {
   if (!feed) return;
   const roots = feed.categories.filter((c) => !c.parent_id);
+  // Aucune catégorie choisie = toutes : toutes les cases sont alors cochées.
+  const all = !settings.categories.length;
   const chosen = new Set(settings.categories);
-  $('allCats').checked = !chosen.size;
   const nodes = [];
   const makeBox = (c, cls = '') => el(
     'label',
     { className: cls || undefined },
-    el('input', { type: 'checkbox', value: String(c.id), checked: chosen.has(c.id) }),
+    el('input', { type: 'checkbox', value: String(c.id), checked: all || chosen.has(c.id) }),
     ` ${String(c.title ?? '')} `,
     el('span', { className: 'muted small', textContent: `(${Number(c.count) || 0})` }),
   );
@@ -397,19 +398,33 @@ function renderCats() {
     }
   }
   $('cats').replaceChildren(...nodes);
+  syncAllCats();
 }
 
-$('cats').addEventListener('change', async () => {
-  settings.categories = [...$('cats').querySelectorAll('input:checked')].map((i) => +i.value);
-  $('allCats').checked = !settings.categories.length;
+/** Case « Toutes » : cochée si toutes les catégories le sont, intermédiaire si une partie. */
+function syncAllCats() {
+  const boxes = [...$('cats').querySelectorAll('input')];
+  const on = boxes.filter((b) => b.checked).length;
+  $('allCats').checked = boxes.length > 0 && on === boxes.length;
+  $('allCats').indeterminate = on > 0 && on < boxes.length;
+}
+
+// Enregistre les cases cochées. Toutes cochées = [] (toutes, y compris les catégories ajoutées
+// plus tard sur le site). Aucune cochée : rien n'est enregistré tant qu'on n'en coche pas une.
+async function saveCats() {
+  const boxes = [...$('cats').querySelectorAll('input')];
+  const checked = boxes.filter((b) => b.checked).map((b) => +b.value);
+  syncAllCats();
+  if (!checked.length) return;
+  settings.categories = checked.length === boxes.length ? [] : checked;
   await persist();
   pickPreview();
-});
-$('allCats').addEventListener('change', async () => {
-  if ($('allCats').checked) settings.categories = [];
-  renderCats();
-  await persist();
-  pickPreview();
+}
+$('cats').addEventListener('change', saveCats);
+$('allCats').addEventListener('change', () => {
+  const on = $('allCats').checked;
+  $('cats').querySelectorAll('input').forEach((b) => { b.checked = on; });
+  saveCats();
 });
 
 async function loadFeed(force = false) {
