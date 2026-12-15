@@ -3,7 +3,7 @@ import { renderTemplate, styleQuery, parseStyleUrl, DEFAULT_STYLE } from '../lib
 import { ALLOWED_SITE_HOSTS, FB_URL_HOSTS, groupIdFromUrl, isValidGroupId, safeHttpsUrl } from '../lib/security.js';
 import { PLATFORMS, PLATFORM_IDS, parseTarget, targetKey } from '../lib/platforms.js';
 import { filterLogs, formatLogs, LOGS_KEY } from '../lib/logs.js';
-import { send, fmtTime, el, historyLabelEl, postLinkEl, connectAccount, accountTotals } from './common.js';
+import { send, fmtTime, el, historyLabelEl, postLinkEl, connectAccount, accountTotals, renderPermissionButtons } from './common.js';
 import { t, uiLang, applyI18n } from '../lib/i18n.js';
 
 applyI18n();
@@ -27,7 +27,10 @@ let accounts = {};
 const acctLabel = (a) => (a ? (a.name && a.name !== a.id ? `${a.name} (${a.id})` : a.id) : '');
 let scope = ''; // '' = par défaut ; 'g:<id>' = groupe ; sinon clé d'une cible (« x:me »…)
 
+const isRemote = () => !!document.body.dataset.remote;
+
 async function persist({ reschedule = false } = {}) {
+  if (isRemote()) { settings = await getSettings(); return; } // réglages gérés depuis le compte
   settings.enabled = (await getSettings()).enabled; // Démarrer/Pause se gère depuis la fenêtre de l'extension
   await saveSettings(settings);
   settings = await getSettings(); // valeurs bornées
@@ -54,7 +57,7 @@ async function renderGroups() {
     return el(
       'tr',
       {},
-      el('td', {}, el('input', { type: 'checkbox', className: 'g-enable', checked: g.enabled, dataset: { i: String(i) } })),
+      el('td', {}, el('input', { type: 'checkbox', className: 'g-enable', checked: g.enabled, disabled: isRemote(), dataset: { i: String(i) } })),
       el('td', { textContent: pName('fbgroup') }),
       el('td', {}, el('a', { href, target: '_blank', rel: 'noopener noreferrer', textContent: g.name })),
       el('td', { dir: 'auto' },
@@ -170,7 +173,12 @@ $('importGroups').addEventListener('click', async () => {
     const res = await send('importGroups');
     const list = res.groups;
     let added = 0;
-    for (const g of list) {
+    if (res.remote) {
+      const before = settings.groups.length;
+      settings = await getSettings();
+      added = settings.groups.length - before;
+    }
+    for (const g of res.remote ? [] : list) {
       const id = String(g?.id || '');
       if (!isValidGroupId(id)) continue;
       if (!settings.groups.some((x) => x.id === id)) {
@@ -256,7 +264,7 @@ async function renderTargets() {
     const acct = accounts[acctKey(tg.platform)];
     return el(
       'tr', {},
-      el('td', {}, el('input', { type: 'checkbox', className: 't-enable', checked: tg.enabled, dataset: { i: String(i) } })),
+      el('td', {}, el('input', { type: 'checkbox', className: 't-enable', checked: tg.enabled, disabled: isRemote(), dataset: { i: String(i) } })),
       el('td', { textContent: pName(tg.platform) }),
       el('td', { textContent: tg.name, dir: 'auto' }),
       el('td', { dir: 'auto' },
@@ -324,7 +332,12 @@ $('tImportPages').addEventListener('click', async () => {
     if (!granted) throw new Error(t('permissionDenied', pName('fbpage')));
     const res = await send('importFbPages');
     let added = 0;
-    for (const pg of res.pages) {
+    if (res.remote) {
+      const before = settings.targets.length;
+      settings = await getSettings();
+      added = settings.targets.length - before;
+    }
+    for (const pg of res.remote ? [] : res.pages) {
       const key = targetKey('fbpage', pg.id);
       if (settings.targets.some((x) => x.key === key)) continue;
       const target = { platform: 'fbpage', id: pg.id, key, name: pg.name || pg.id, enabled: false };
@@ -840,7 +853,18 @@ async function renderAccount() {
   $('accountIn').hidden = !a;
   $('accountPill').textContent = a ? t('accountConnectedPill') : t('accountNotConnected');
   $('accountPill').className = 'pill' + (a ? '' : ' off');
+  const managed = !!a; // compte obligatoire : lié = réglages gérés depuis le compte
+  if (managed !== isRemote()) {
+    if (managed) document.body.dataset.remote = '1'; else delete document.body.dataset.remote;
+    settings = await getSettings();
+    renderGroups(); renderTargets();
+  }
   if (!a) return;
+  if (managed) {
+    $('remoteInfo').textContent = t('remoteManaged', String(a.remote.rev));
+    $('remoteEdit').href = safeHttpsUrl(a.configUrl, ALLOWED_SITE_HOSTS) || `${settings.siteUrl}/${settings.locale}/account/extension/settings`;
+    renderPermissionButtons($('optPerms'), settings, renderAccount);
+  }
   $('accountName').textContent = t('accountConnected', a.name || '');
   $('accountTotals').textContent = accountTotals(a);
   const safeAccountUrl = safeHttpsUrl(a.accountUrl, ALLOWED_SITE_HOSTS) || `${settings.siteUrl}/${settings.locale}/account`;
@@ -865,5 +889,13 @@ $('accountSync').addEventListener('click', async () => {
 });
 $('accountLogout').addEventListener('click', async () => { await send('accountLogout'); renderAccount(); });
 // Liaison faite dans un onglet du site : mise à jour sans recharger la page.
-chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes.account) renderAccount(); });
+chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && (changes.account || changes.remote)) renderAccount(); });
+// Réglages reçus du compte pendant que la page est ouverte : listes à jour.
+chrome.storage.onChanged.addListener(async (changes, area) => {
+  if (area !== 'local' || !changes.settings || !isRemote()) return;
+  settings = await getSettings();
+  renderGroups(); renderTargets(); renderAccount();
+});
+$('rImportGroups').addEventListener('click', () => $('importGroups').click());
+$('rImportPages').addEventListener('click', () => $('tImportPages').click());
 getSettings().then((s) => { settings ||= s; renderAccount(); });

@@ -40,6 +40,11 @@
     #logs td:first-child { white-space: nowrap; }
     #logs details summary { cursor: pointer; }
     #logs pre { white-space: pre-wrap; margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+    /* Réglages faits dans le compte hadithshare.com : ici, seulement la liaison, les imports et les autorisations. */
+    .local, body:not([data-remote]) #targetsCard, body:not([data-remote]) #historyCard { display: none !important; }
+    body[data-remote] #targetsCard .row:has(#tPlatform), body[data-remote] #targetsCard .fbg.row,
+    .g-custom, .g-del, body[data-remote] .t-custom, body[data-remote] .t-del { display: none !important; }
+    body:not([data-remote]) .remote-only { display: none !important; }
     .pill.warn { background: #fff3d6; color: #8a5a00; }
     .pill.debug { background: var(--line); color: var(--muted); }
   </style>
@@ -50,7 +55,7 @@
     <img src="../../icons/icon-48.png" width="40" height="40" alt="">
     <div class="grow">
       <h1 data-i18n="optionsTitle">HadithShare – Réglages</h1>
-      <div class="muted" data-i18n="optionsIntro">Publication planifiée des cartes dans vos groupes Facebook. Les réglages sont enregistrés automatiquement.</div>
+      <div class="muted" data-i18n="optionsIntroAccount">Publication planifiée des cartes sur vos réseaux. Les réglages se font dans votre compte hadithshare.com.</div>
     </div>
   </div>
 
@@ -87,12 +92,17 @@
   <section class="card" id="accountCard">
     <div class="row"><h2 class="grow" data-i18n="secAccount">Compte HadithShare</h2><span id="accountPill" class="pill off" data-i18n="accountNotConnected">Pas connecté</span></div>
     <div id="accountOut">
-      <p class="muted" data-i18n="accountIntro">Facultatif : connectez-vous pour garder les statistiques de vos publications sur hadithshare.com.</p>
+      <p class="muted" data-i18n="accountRequired">Connectez l'extension à votre compte hadithshare.com : vos réglages, vos publications et vos statistiques y sont enregistrés. Rien n'est publié sans compte.</p>
       <div class="row"><button id="accountConnect" class="primary" data-i18n="accountConnect">Se connecter / créer un compte</button><span class="small muted" data-i18n="accountConnectHelp"></span></div>
     </div>
     <div id="accountIn" hidden>
       <p><b id="accountName"></b> · <span id="accountTotals" class="muted"></span></p>
       <p class="small muted" id="accountSyncInfo"></p>
+      <div class="notice remote-only" style="margin-bottom:8px">
+        <span id="remoteInfo"></span>
+        <div class="row" style="margin-top:6px"><a id="remoteEdit" class="btn primary" style="background:var(--brand);color:var(--on-brand);text-decoration:none" target="_blank" rel="noopener noreferrer" href="#" data-i18n="remoteEdit">Modifier sur hadithshare.com</a></div>
+      </div>
+      <div id="optPerms" class="notice remote-only" hidden></div>
       <div class="row">
         <a id="accountStats" class="small" target="_blank" rel="noopener" href="#" data-i18n="accountViewStats">Voir toutes mes statistiques</a>
         <span class="grow"></span>
@@ -102,7 +112,7 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card local">
     <h2 data-i18n="secStyle">Personnalisation des cartes</h2>
     <p class="small muted" style="margin-top:-6px" data-i18n="styleHelp">Les mêmes réglages que le bouton « Personnaliser » du site. L'image publiée est rendue avec ce style (format « Image de la carte »).</p>
     <div class="field" style="grid-template-columns:130px 1fr;margin-bottom:12px">
@@ -174,6 +184,11 @@
       <span class="grow"></span>
       <button id="removeAllGroups" class="danger" data-i18n-title="removeAllTitle" data-i18n="removeAll">Tout retirer</button>
     </div>
+    <div class="row remote-only" style="margin-bottom:6px">
+      <button id="rImportGroups" data-i18n="importGroups">Importer mes groupes Facebook</button>
+      <button id="rImportPages" data-i18n="importPages">Importer mes Pages</button>
+    </div>
+    <p class="small muted remote-only" data-i18n="remoteTargetsHelp"></p>
     <div id="tHelp" class="small muted" style="margin-bottom:6px"></div>
     <div id="fbAccount" class="small muted fbg" style="margin-bottom:6px"></div>
     <div id="groupMsg" class="small"></div>
@@ -187,14 +202,14 @@
     <p class="small muted" data-i18n="groupsHelp">Cochez les groupes où publier. « Tester » publie une carte tout de suite dans ce groupe (respecte le mode essai).</p>
   </section>
 
-  <section class="card">
+  <section class="card local">
     <div class="row"><h2 class="grow" data-i18n="secCats">Catégories de cartes</h2>
       <label><input type="checkbox" id="allCats"> <span data-i18n="allCats">Toutes</span></label>
     </div>
     <div id="cats" class="cats"><span class="muted" data-i18n="loading">Chargement…</span></div>
   </section>
 
-  <section class="card">
+  <section class="card local">
     <h2 data-i18n="secSchedule">Planning</h2>
     <div class="field"><span data-i18n="days">Jours</span><div class="days" id="days"></div></div>
     <div class="field"><span data-i18n="timeRange">Plage horaire</span><div class="row"><span data-i18n="timeFrom">de</span> <input type="time" id="start"> <span data-i18n="timeTo">à</span> <input type="time" id="end"></div></div>
@@ -205,7 +220,7 @@
     <p class="small muted" data-i18n="scheduleHelp">Les publications sont réparties sur la plage horaire, avec un décalage aléatoire pour ne pas tomber à heures fixes.</p>
   </section>
 
-  <section class="card">
+  <section class="card local">
     <h2 data-i18n="secContent">Contenu de la publication</h2>
     <div class="row scope"><label for="scopeText" data-i18n="scopeFor">Réglages pour</label><select id="scopeText" class="scope-select"></select>
       <label id="customTextWrap" hidden><input type="checkbox" id="customText"> <span data-i18n="customText">Texte personnalisé pour cette cible</span></label></div>
@@ -229,7 +244,7 @@
     <div class="field" style="align-items:start"><span><span data-i18n="preview">Aperçu</span> <a href="#" id="shuffle" class="small" data-i18n="otherCard">(autre carte)</a></span><pre id="preview" class="preview muted" dir="auto">…</pre></div>
   </section>
 
-  <section class="card">
+  <section class="card local">
     <h2 data-i18n="secSafety">Sécurité</h2>
     <div class="field"><label for="dryRun" data-i18n="dryRun">Mode essai</label><label><input type="checkbox" id="dryRun"> <span data-i18n="dryRunHelp"></span></label></div>
     <div class="field"><label for="ownWindow" data-i18n="ownWindow">Fenêtre séparée</label><label><input type="checkbox" id="ownWindow"> <span data-i18n="ownWindowHelp"></span></label></div>
@@ -237,7 +252,7 @@
     <div class="field"><label for="maxConsecutiveErrors" data-i18n="autoPause">Pause automatique après</label><div class="row"><input type="number" id="maxConsecutiveErrors" min="1"> <span data-i18n="errorsInRow">erreurs de suite</span></div></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="historyCard">
     <div class="row"><h2 class="grow" data-i18n="secHistory">Historique</h2><button id="clearHistory" class="danger" data-i18n="clearHistory">Vider</button></div>
     <table><thead><tr><th data-i18n="colDate">Date</th><th data-i18n="colGroup">Groupe</th><th data-i18n="colCard">Carte</th><th data-i18n="colResult">Résultat</th></tr></thead><tbody id="history"></tbody></table>
   </section>

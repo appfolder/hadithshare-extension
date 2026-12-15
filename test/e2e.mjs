@@ -74,8 +74,11 @@ let [sw] = ctx.serviceWorkers();
 sw ??= await ctx.waitForEvent('serviceworker');
 const extId = sw.url().split('/')[2];
 const page = await ctx.newPage();
+// Compte HadithShare lié (obligatoire pour publier), sans synchronisation des réglages pendant le test.
 await page.goto(`chrome-extension://${extId}/src/ui/options.html`);
-await page.waitForSelector('#cats input');
+await page.evaluate(() => chrome.storage.local.set({ account: { token: 'T'.repeat(48), name: 'Test', linkedAt: Date.now(), syncedTs: Date.now() + 864e5 }, remote: { rev: 1, checkedAt: 9e15, deviceAt: 9e15 } }));
+await page.reload();
+await page.waitForSelector('#cats input', { state: 'attached' });
 const send = (type, extra = {}) => page.evaluate(([t, e]) => chrome.runtime.sendMessage({ type: t, ...e }), [type, extra]);
 const setSettings = (patch) => page.evaluate(async (p) => {
   const { settings = {} } = await chrome.storage.local.get('settings');

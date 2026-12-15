@@ -1459,5 +1459,69 @@
   },
   "targetHelp_fbgroup": {
     "message": "किसी Facebook ग्रुप का पता जिसके आप सदस्य हैं, या «मेरे Facebook ग्रुप आयात करें»।"
+  },
+  "remoteEdit": {
+    "message": "hadithshare.com पर बदलें"
+  },
+  "remoteManaged": {
+    "message": "आपकी सेटिंग्स आपके hadithshare.com खाते से चलती हैं (संस्करण $p1$)। एक्सटेंशन उन्हें हर 5 मिनट में लेता है और उन्हीं के अनुसार पोस्ट करता है।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "यहाँ आयात किए गए ग्रुप और पेज आपके खाते में बिना चुने आते हैं: उन्हें hadithshare.com पर चुनें।"
+  },
+  "permsNeeded": {
+    "message": "ये नेटवर्क आपके खाते में चुने हुए हैं, लेकिन एक्सटेंशन को अभी इन तक पहुँच की अनुमति नहीं है:"
+  },
+  "allowPlatform": {
+    "message": "$p1$ की अनुमति दें",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "खाते की सेटिंग्स लागू हुईं (संस्करण $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "एक्सटेंशन की सेटिंग्स खाते को भेजी गईं"
+  },
+  "logConfigError": {
+    "message": "खाते की सेटिंग्स नहीं मिल सकीं: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsIntroAccount": {
+    "message": "आपके नेटवर्क पर कार्डों की निर्धारित पोस्टिंग। सेटिंग्स आपके hadithshare.com खाते में की जाती हैं।"
+  },
+  "accountRequired": {
+    "message": "एक्सटेंशन को अपने hadithshare.com खाते से जोड़ें: आपकी सेटिंग्स, पोस्ट और आँकड़े वहीं सहेजे जाते हैं। खाते के बिना कुछ भी पोस्ट नहीं होता।"
+  },
+  "statusNoAccount": {
+    "message": "खाता ज़रूरी है"
+  },
+  "errAccountRequired": {
+    "message": "पहले एक्सटेंशन को अपने hadithshare.com खाते से जोड़ें।"
+  },
+  "logPlanDue": {
+    "message": "अपना शेड्यूल: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

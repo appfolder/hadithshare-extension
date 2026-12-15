@@ -1459,5 +1459,69 @@
   },
   "targetHelp_fbgroup": {
     "message": "Address of a Facebook group you belong to, or “Import my Facebook groups”."
+  },
+  "remoteEdit": {
+    "message": "Edit on hadithshare.com"
+  },
+  "remoteManaged": {
+    "message": "Your settings are managed from your hadithshare.com account (version $p1$). The extension fetches them every 5 minutes and posts accordingly.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "Groups and Pages imported here go to your account, unticked: tick them on hadithshare.com."
+  },
+  "permsNeeded": {
+    "message": "These networks are ticked in your account, but the extension is not yet allowed to access them:"
+  },
+  "allowPlatform": {
+    "message": "Allow $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "Account settings applied (version $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "Extension settings sent to the account"
+  },
+  "logConfigError": {
+    "message": "Could not fetch account settings: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsIntroAccount": {
+    "message": "Scheduled posting of cards to your networks. Settings are made in your hadithshare.com account."
+  },
+  "accountRequired": {
+    "message": "Connect the extension to your hadithshare.com account: your settings, posts and statistics are saved there. Nothing is posted without an account."
+  },
+  "statusNoAccount": {
+    "message": "Account required"
+  },
+  "errAccountRequired": {
+    "message": "First connect the extension to your hadithshare.com account."
+  },
+  "logPlanDue": {
+    "message": "Own schedule: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

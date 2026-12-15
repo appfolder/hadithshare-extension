@@ -55,11 +55,26 @@ L'extension lit `GET {site}/api/extension/cards?locale=fr` (Laravel : `routes/ap
 
 Image publiée : si le style est celui par défaut et que le PNG du serveur existe (`php artisan cards:render`), il est utilisé ; sinon l'extension ouvre un instant `{site}/render/card/{slug}?font=…&size=…&color=…&bg=…&hide=…` dans un onglet, y injecte `vendor/html-to-image.js` (MIT) et `src/content/card-render.js`, et récupère le PNG 1080 × 1080. La page de rendu applique les paramètres GET sans rien enregistrer dans le navigateur.
 
+## Réglages gérés depuis le compte
+
+Depuis la 1.3.0, le compte HadithShare est obligatoire pour publier (Démarrer, publication planifiée, « Publier maintenant ») : la page d'options ne sert plus qu'à lier le compte, importer groupes et Pages, détecter les comptes et autoriser les réseaux. À la première liaison, les réglages locaux d'une ancienne version sont envoyés au compte s'il n'en a pas encore. Ses réglages se modifient sur le site (Mon compte → « Réglages de l'extension », `/account/extension/settings`). `src/lib/remote.js` et `background.js` :
+
+- toutes les 5 minutes (et à la liaison, à « Synchroniser »), `GET {site}/api/extension/config` ; si la version (`revision`) dépasse celle déjà appliquée, les réglages locaux sont remplacés (l'adresse du site reste locale) et Démarrer / Pause suit le site ;
+- compte sans réglages : premier envoi des réglages actuels de l'extension (`PUT`, refusé en 409 si le compte en a déjà) ;
+- `POST {site}/api/extension/config/report` : groupes et Pages importés (ajoutés décochés), identifiant numérique d'une Page, Démarrer / Pause cliqué dans l'extension, et état de l'appareil (comptes détectés par réseau, réseaux autorisés, version, pauses), envoyé s'il a changé ou au moins une fois par heure ;
+- page d'options en lecture seule (lien « Modifier sur hadithshare.com »), avec les boutons d'import et « Autoriser X » pour les réseaux cochés sur le site : une permission ne peut être demandée que d'un clic dans une page de l'extension.
+
+Chaque lien peut avoir son planning propre (`plan: { days, start, end, perDay }` sur un groupe ou une cible) : il a son propre créneau (`state.planNext`, `planTick` dans `scheduler.js`) et ne compte pas dans le total par jour du planning général. L'écart minimum et la variation aléatoire restent communs.
+
+Déconnectée, l'extension ne publie plus. Les publications partent toujours du navigateur.
+
 ## Tests
 
 - `npm test` : logique de planification (Node, sans navigateur).
 - `npm run test:content` : teste les scripts injectés (publication texte, image, mode essai, erreur, liste des groupes) sur `test/fake-facebook.html` avec Chrome (Playwright). Vérifié le 06/12/2026.
 - `npm run e2e` : charge l'extension dans Chromium (Playwright), remplace facebook.com par `test/fake-facebook.html` et vérifie import des groupes, publication texte + lien, publication avec image, catégorie respectée, mode essai et groupe en échec sauté sans pause. Facebook est servi par un faux serveur HTTPS local (`--host-resolver-rules`), car les onglets ouverts par l'extension échappent à `ctx.route`. Le site doit répondre sur `http://hadithpost.local`. Ne touche jamais au vrai Facebook. Nécessite un Chromium qui accepte `--load-extension` (pas Google Chrome stable) : `CHROME_PATH=... npm run e2e`.
+
+- `npm run e2e:remote` : réglages gérés depuis le compte, contre le site Laravel local (`SITE_DIR`, `SITE_URL`, `php artisan serve` lancé) : premier envoi, réglages du site appliqués, options en lecture seule, Pause renvoyée, déconnexion.
 
 - `npm run test:site` : partage depuis le site, de bout en bout (extension chargée dans Chromium, faux site, faux Facebook en HTTPS local) : détection de l'extension, fenêtre pré-remplie, rien de publié, demande invalide refusée. `CHROME_PATH=... npm run test:site`.
 

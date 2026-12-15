@@ -97,6 +97,8 @@ sw ??= await ctx.waitForEvent('serviceworker');
 const extId = sw.url().split('/')[2];
 const page = await ctx.newPage();
 await page.goto(`chrome-extension://${extId}/src/ui/options.html`);
+// Compte HadithShare lié (obligatoire pour publier), sans synchronisation des réglages pendant le test.
+await page.evaluate(() => chrome.storage.local.set({ account: { token: 'T'.repeat(48), name: 'Test', linkedAt: Date.now(), syncedTs: Date.now() + 864e5 }, remote: { rev: 1, checkedAt: 9e15, deviceAt: 9e15 } }));
 const send = (type, extra = {}) => page.evaluate(([t, e]) => chrome.runtime.sendMessage({ type: t, ...e }), [type, extra]);
 const setSettings = (patch) => page.evaluate(async (p) => {
   const { settings = {} } = await chrome.storage.local.get('settings');
@@ -249,21 +251,12 @@ await page.reload(); // la page d'options a été ouverte avant que le test n'é
 await page.waitForFunction(() => document.querySelector('#targets .t-acct'));
 const acctCell = await page.evaluate(() => document.querySelector('#targets .t-acct').parentElement.innerText);
 check('options : colonne « Compte » avec le nom du compte X', /autre_compte \(222\)/.test(acctCell), acctCell);
-await page.click('#targets .t-custom.on');
-const sc = await page.evaluate(() => ({ scope: document.getElementById('scopeText').value, styleScope: document.getElementById('scopeStyle').value,
-  custom: document.getElementById('customText').checked, tpl: document.getElementById('template').value, styleLocked: document.getElementById('styleFields').disabled }));
-check('options : « Personnaliser » ouvre les réglages de la cible', sc.scope === 'x:me' && sc.styleScope === 'x:me' && sc.custom && sc.tpl === 'PERSO {source}' && sc.styleLocked, JSON.stringify(sc));
-await page.selectOption('#scopeText', 'telegram:@hadith_fr');
-await page.check('#customStyle');
-await page.selectOption('#st-bg', 'night');
-await page.waitForTimeout(800);
-const tg = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.targets.find((x) => x.key === 'telegram:@hadith_fr'));
-const def = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.cardStyle);
-check('options : carte personnalisée enregistrée pour la cible seule', tg?.custom?.style?.bg === 'night' && def.bg !== 'night' && !tg.custom.text, JSON.stringify({ tg, def }));
-await page.selectOption('#scopeText', '');
-check('options : retour aux réglages par défaut', await page.evaluate(() => !document.getElementById('textFields').disabled && document.getElementById('template').value.includes('{texte}')));
-await page.selectOption('#tPlatform', 'fbpage');
-check('options : bouton « Importer mes Pages » pour les Pages', await page.isVisible('#tImportPages'));
+const ro = await page.evaluate(() => ({
+  linked: document.body.dataset.remote, customBtn: getComputedStyle(document.querySelector('#targets .t-custom')).display,
+  box: document.querySelector('#targets .t-enable').disabled, local: getComputedStyle(document.querySelector('section.local')).display,
+  imports: getComputedStyle(document.getElementById('rImportPages')).display,
+}));
+check('options : réglages gérés sur le site (lecture seule, imports gardés)', ro.linked === '1' && ro.customBtn === 'none' && ro.box && ro.local === 'none' && ro.imports !== 'none', JSON.stringify(ro));
 
 await ctx.close();
 server.close();

@@ -275,3 +275,47 @@ export function parseStyleUrl(url) {
     hide: (q.get('hide') || '').split(',').filter((h) => STYLE_HIDE.includes(h)),
   };
 }
+
+// ---------- Planning propre à une cible ----------
+// Une cible peut avoir son planning (jours, plage horaire, publications par jour), réglé sur le
+// site. Elle ne passe alors plus par le planning général, et ses publications ne comptent pas
+// dans le total par jour de celui-ci. L'écart minimum et la variation aléatoire restent communs.
+
+/** Historique du planning général : sans les publications des cibles à planning propre. */
+export function generalHistory(history, entries) {
+  const own = new Set(entries.filter((g) => g.plan).map((g) => g.id));
+  return own.size ? history.filter((h) => !own.has(h.groupId)) : history;
+}
+
+export function planSchedule(plan, schedule) {
+  return { days: plan.days, start: plan.start, end: plan.end, postsPerDay: plan.perDay, minGapMinutes: schedule.minGapMinutes, jitterPct: schedule.jitterPct };
+}
+
+/**
+ * Créneaux des cibles à planning propre ({ [id]: horodatage }) mis à jour, et la cible dont le
+ * créneau est arrivé (une seule à la fois). Un créneau arrivé alors que la cible ne peut pas
+ * publier (hors plage, quota atteint, échec récent, réseau en pause) est replanifié.
+ */
+export function planTick(entries, history, now, planNext = {}, schedule, opts = {}, random = Math.random) {
+  const next = {};
+  let due = null;
+  for (const g of entries) {
+    if (!g.enabled || !g.plan) continue;
+    const sch = planSchedule(g.plan, schedule);
+    const done = postsToday(history, now, g.id);
+    let at = planNext[g.id] || null;
+    const ready = !!at && now >= at;
+    const canPost = isActiveNow(now, sch) && done < g.plan.perDay && !groupCoolingDown(history, g.id, now)
+      && platformAvailable(g.platform || 'fbgroup', history, now, opts);
+    if (!at || (ready && !canPost)) at = computeNextAt(now, sch, done, random);
+    else if (ready && !due) due = g;
+    next[g.id] = at;
+  }
+  return { due, planNext: next };
+}
+
+/** Prochaine publication prévue, planning général et plannings propres confondus. */
+export function nextPostAt(state) {
+  const all = [state.nextAt, ...Object.values(state.planNext || {})].filter((v) => Number.isFinite(v) && v > 0);
+  return all.length ? Math.min(...all) : null;
+}

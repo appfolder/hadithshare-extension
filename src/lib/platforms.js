@@ -1,4 +1,4 @@
-import { sanitizeCustom } from './custom.js';
+import { sanitizeCustom, sanitizePlan } from './custom.js';
 
 // Réseaux pris en charge en plus des groupes Facebook. Module pur (sans API Chrome),
 // testable avec Node (npm test).
@@ -171,6 +171,8 @@ export function sanitizeTarget(t) {
   if (t.platform === 'fbpage' && /^\d{5,20}$/.test(String(t.pageId || ''))) out.pageId = String(t.pageId);
   const custom = sanitizeCustom(t.custom); // texte et carte propres à cette cible
   if (custom) out.custom = custom;
+  const plan = sanitizePlan(t.plan); // planning propre à cette cible
+  if (plan) out.plan = plan;
   return out;
 }
 

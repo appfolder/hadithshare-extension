@@ -1459,5 +1459,69 @@
   },
   "targetHelp_fbgroup": {
     "message": "Alamat grup Facebook yang Anda ikuti, atau «Impor grup Facebook saya»."
+  },
+  "remoteEdit": {
+    "message": "Ubah di hadithshare.com"
+  },
+  "remoteManaged": {
+    "message": "Pengaturan Anda dikelola dari akun hadithshare.com Anda (versi $p1$). Ekstensi mengambilnya setiap 5 menit dan memposting sesuai pengaturan itu.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "Grup dan Halaman yang diimpor di sini masuk ke akun Anda tanpa centang: centang di hadithshare.com."
+  },
+  "permsNeeded": {
+    "message": "Jaringan ini dicentang di akun Anda, tetapi ekstensi belum diizinkan mengaksesnya:"
+  },
+  "allowPlatform": {
+    "message": "Izinkan $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "Pengaturan akun diterapkan (versi $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "Pengaturan ekstensi dikirim ke akun"
+  },
+  "logConfigError": {
+    "message": "Pengaturan akun tidak dapat diambil: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsIntroAccount": {
+    "message": "Posting kartu terjadwal ke jaringan Anda. Pengaturan dilakukan di akun hadithshare.com Anda."
+  },
+  "accountRequired": {
+    "message": "Hubungkan ekstensi ke akun hadithshare.com Anda: pengaturan, postingan, dan statistik Anda disimpan di sana. Tanpa akun tidak ada yang diposting."
+  },
+  "statusNoAccount": {
+    "message": "Akun diperlukan"
+  },
+  "errAccountRequired": {
+    "message": "Hubungkan dulu ekstensi ke akun hadithshare.com Anda."
+  },
+  "logPlanDue": {
+    "message": "Jadwal sendiri: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

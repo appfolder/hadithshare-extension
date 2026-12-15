@@ -1459,5 +1459,69 @@
   },
   "targetHelp_fbgroup": {
     "message": "Adresse d'un groupe Facebook dont vous êtes membre, ou « Importer mes groupes Facebook »."
+  },
+  "remoteEdit": {
+    "message": "Modifier sur hadithshare.com"
+  },
+  "remoteManaged": {
+    "message": "Vos réglages sont gérés depuis votre compte hadithshare.com (version $p1$). L'extension les récupère toutes les 5 minutes et publie selon eux.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "Les groupes et Pages importés ici arrivent dans votre compte, décochés : cochez-les sur hadithshare.com."
+  },
+  "permsNeeded": {
+    "message": "Ces réseaux sont cochés dans votre compte, mais l'extension n'a pas encore le droit d'y accéder :"
+  },
+  "allowPlatform": {
+    "message": "Autoriser $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "Réglages du compte appliqués (version $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "Réglages de l'extension envoyés au compte"
+  },
+  "logConfigError": {
+    "message": "Réglages du compte non récupérés : $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsIntroAccount": {
+    "message": "Publication planifiée des cartes sur vos réseaux. Les réglages se font dans votre compte hadithshare.com."
+  },
+  "accountRequired": {
+    "message": "Connectez l'extension à votre compte hadithshare.com : vos réglages, vos publications et vos statistiques y sont enregistrés. Rien n'est publié sans compte."
+  },
+  "statusNoAccount": {
+    "message": "Compte requis"
+  },
+  "errAccountRequired": {
+    "message": "Connectez d'abord l'extension à votre compte hadithshare.com."
+  },
+  "logPlanDue": {
+    "message": "Planning propre : $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

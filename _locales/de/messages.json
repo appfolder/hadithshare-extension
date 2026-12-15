@@ -1459,5 +1459,69 @@
   },
   "targetHelp_fbgroup": {
     "message": "Adresse einer Facebook-Gruppe, in der du Mitglied bist, oder „Meine Facebook-Gruppen importieren“."
+  },
+  "remoteEdit": {
+    "message": "Auf hadithshare.com bearbeiten"
+  },
+  "remoteManaged": {
+    "message": "Deine Einstellungen werden über dein hadithshare.com-Konto verwaltet (Version $p1$). Die Erweiterung ruft sie alle 5 Minuten ab und postet danach.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "Hier importierte Gruppen und Seiten landen ohne Haken in deinem Konto: Hake sie auf hadithshare.com an."
+  },
+  "permsNeeded": {
+    "message": "Diese Netzwerke sind in deinem Konto angehakt, aber die Erweiterung darf noch nicht darauf zugreifen:"
+  },
+  "allowPlatform": {
+    "message": "$p1$ erlauben",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "Kontoeinstellungen übernommen (Version $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "Einstellungen der Erweiterung an das Konto gesendet"
+  },
+  "logConfigError": {
+    "message": "Kontoeinstellungen konnten nicht abgerufen werden: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsIntroAccount": {
+    "message": "Geplantes Posten von Karten in deinen Netzwerken. Die Einstellungen werden in deinem hadithshare.com-Konto vorgenommen."
+  },
+  "accountRequired": {
+    "message": "Verbinde die Erweiterung mit deinem hadithshare.com-Konto: Dort werden deine Einstellungen, Beiträge und Statistiken gespeichert. Ohne Konto wird nichts gepostet."
+  },
+  "statusNoAccount": {
+    "message": "Konto erforderlich"
+  },
+  "errAccountRequired": {
+    "message": "Verbinde die Erweiterung zuerst mit deinem hadithshare.com-Konto."
+  },
+  "logPlanDue": {
+    "message": "Eigener Zeitplan: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

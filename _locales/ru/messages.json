@@ -1459,5 +1459,69 @@
   },
   "targetHelp_fbgroup": {
     "message": "Адрес группы Facebook, в которой вы состоите, или «Импортировать мои группы Facebook»."
+  },
+  "remoteEdit": {
+    "message": "Изменить на hadithshare.com"
+  },
+  "remoteManaged": {
+    "message": "Ваши настройки управляются из аккаунта hadithshare.com (версия $p1$). Расширение получает их каждые 5 минут и публикует по ним.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "Импортированные здесь группы и Страницы попадают в ваш аккаунт неотмеченными: отметьте их на hadithshare.com."
+  },
+  "permsNeeded": {
+    "message": "Эти сети отмечены в вашем аккаунте, но у расширения ещё нет доступа к ним:"
+  },
+  "allowPlatform": {
+    "message": "Разрешить $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "Настройки аккаунта применены (версия $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "Настройки расширения отправлены в аккаунт"
+  },
+  "logConfigError": {
+    "message": "Не удалось получить настройки аккаунта: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsIntroAccount": {
+    "message": "Публикация карточек по расписанию в ваших сетях. Настройки задаются в вашем аккаунте hadithshare.com."
+  },
+  "accountRequired": {
+    "message": "Подключите расширение к аккаунту hadithshare.com: там хранятся ваши настройки, публикации и статистика. Без аккаунта ничего не публикуется."
+  },
+  "statusNoAccount": {
+    "message": "Нужен аккаунт"
+  },
+  "errAccountRequired": {
+    "message": "Сначала подключите расширение к аккаунту hadithshare.com."
+  },
+  "logPlanDue": {
+    "message": "Своё расписание: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

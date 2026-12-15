@@ -1459,5 +1459,69 @@
   },
   "targetHelp_fbgroup": {
     "message": "Endereço de um grupo do Facebook do qual você participa, ou “Importar meus grupos do Facebook”."
+  },
+  "remoteEdit": {
+    "message": "Editar em hadithshare.com"
+  },
+  "remoteManaged": {
+    "message": "Suas configurações são gerenciadas pela sua conta hadithshare.com (versão $p1$). A extensão as busca a cada 5 minutos e publica de acordo com elas.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "Os grupos e Páginas importados aqui chegam à sua conta desmarcados: marque-os em hadithshare.com."
+  },
+  "permsNeeded": {
+    "message": "Estas redes estão marcadas na sua conta, mas a extensão ainda não tem permissão para acessá-las:"
+  },
+  "allowPlatform": {
+    "message": "Permitir $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "Configurações da conta aplicadas (versão $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "Configurações da extensão enviadas para a conta"
+  },
+  "logConfigError": {
+    "message": "Não foi possível obter as configurações da conta: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsIntroAccount": {
+    "message": "Publicação programada de cartões nas suas redes. As configurações são feitas na sua conta hadithshare.com."
+  },
+  "accountRequired": {
+    "message": "Conecte a extensão à sua conta hadithshare.com: suas configurações, publicações e estatísticas ficam salvas lá. Nada é publicado sem conta."
+  },
+  "statusNoAccount": {
+    "message": "Conta necessária"
+  },
+  "errAccountRequired": {
+    "message": "Primeiro conecte a extensão à sua conta hadithshare.com."
+  },
+  "logPlanDue": {
+    "message": "Planejamento próprio: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

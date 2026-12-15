@@ -1459,5 +1459,69 @@
   },
   "targetHelp_fbgroup": {
     "message": "رابط مجموعة فيسبوك أنت عضو فيها، أو «استيراد مجموعاتي على فيسبوك»."
+  },
+  "remoteEdit": {
+    "message": "التعديل على hadithshare.com"
+  },
+  "remoteManaged": {
+    "message": "تُدار إعداداتك من حسابك على hadithshare.com (الإصدار $p1$). تجلبها الإضافة كل 5 دقائق وتنشر وفقًا لها.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "المجموعات والصفحات المستوردة هنا تُضاف إلى حسابك غير محددة: حدّدها على hadithshare.com."
+  },
+  "permsNeeded": {
+    "message": "هذه الشبكات محددة في حسابك، لكن الإضافة لم يُسمح لها بعد بالوصول إليها:"
+  },
+  "allowPlatform": {
+    "message": "السماح لـ $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "طُبّقت إعدادات الحساب (الإصدار $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "أُرسلت إعدادات الإضافة إلى الحساب"
+  },
+  "logConfigError": {
+    "message": "تعذّر جلب إعدادات الحساب: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsIntroAccount": {
+    "message": "نشر مجدول للبطاقات على شبكاتك. تُضبط الإعدادات في حسابك على hadithshare.com."
+  },
+  "accountRequired": {
+    "message": "اربط الإضافة بحسابك على hadithshare.com: تُحفظ فيه إعداداتك ومنشوراتك وإحصاءاتك. لا يُنشر شيء بدون حساب."
+  },
+  "statusNoAccount": {
+    "message": "الحساب مطلوب"
+  },
+  "errAccountRequired": {
+    "message": "اربط الإضافة أولًا بحسابك على hadithshare.com."
+  },
+  "logPlanDue": {
+    "message": "جدول خاص: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

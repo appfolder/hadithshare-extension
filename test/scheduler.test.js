@@ -164,3 +164,44 @@ test('groupe refusé : cooldown 24 h et réveil à la fin du cooldown', () => {
   // Une réussite après l'échec efface la mise de côté.
   assert.equal(groupCoolingDown([...refused, { ts: at(11), groupId: 'a', ok: true }], 'a', at(12)), false);
 });
+
+// ---------- Planning propre à une cible ----------
+import { planTick, generalHistory, nextPostAt } from '../src/lib/scheduler.js';
+import { sanitizePlan } from '../src/lib/custom.js';
+
+test('planning propre : nettoyé et borné', () => {
+  assert.equal(sanitizePlan(null), undefined);
+  assert.deepEqual(sanitizePlan({ days: [1, 9, '3', 1], start: '6:00', end: '07:30', perDay: 50 }), { days: [1, 3], start: '09:00', end: '07:30', perDay: 10 });
+});
+
+test('planning propre : créneau donné, puis la cible part à son heure, une seule à la fois', () => {
+  const sched = { minGapMinutes: 10, jitterPct: 0 };
+  const plan = { days: [0, 1, 2, 3, 4, 5, 6], start: '06:00', end: '08:00', perDay: 2 };
+  const entries = [
+    { id: 'x:me', platform: 'x', enabled: true, plan },
+    { id: 'bluesky:me', platform: 'bluesky', enabled: true, plan },
+    { id: '111', platform: 'fbgroup', enabled: true },
+  ];
+  const six = new Date(2026, 11, 15, 6, 0).getTime();
+  const first = planTick(entries, [], six, {}, sched, {}, () => 0.5);
+  assert.equal(first.due, null, 'premier passage : on planifie seulement');
+  assert.deepEqual(Object.keys(first.planNext).sort(), ['bluesky:me', 'x:me']);
+  assert.ok(first.planNext['x:me'] >= six && first.planNext['x:me'] < new Date(2026, 11, 15, 8, 0).getTime());
+  const later = Math.max(...Object.values(first.planNext)) + 1000;
+  const second = planTick(entries, [], later, first.planNext, sched, {}, () => 0.5);
+  assert.equal(second.due.id, 'x:me');
+  assert.equal(second.planNext['bluesky:me'], first.planNext['bluesky:me'], 'l\'autre attend le passage suivant');
+  // Quota atteint : replanifié au lendemain.
+  const history = [1, 2].map((i) => ({ ts: six + i * 60000, groupId: 'x:me', ok: true }));
+  const third = planTick(entries, history, later, first.planNext, sched, {}, () => 0.5);
+  assert.notEqual(third.due?.id, 'x:me');
+  assert.ok(third.planNext['x:me'] > new Date(2026, 11, 16, 0, 0).getTime());
+});
+
+test('planning propre : hors du total du planning général', () => {
+  const entries = [{ id: 'x:me', plan: { days: [1], start: '06:00', end: '08:00', perDay: 1 } }, { id: '111' }];
+  const h = [{ groupId: 'x:me' }, { groupId: '111' }];
+  assert.deepEqual(generalHistory(h, entries), [{ groupId: '111' }]);
+  assert.equal(nextPostAt({ nextAt: 50, planNext: { a: 20, b: null } }), 20);
+  assert.equal(nextPostAt({ nextAt: null, planNext: {} }), null);
+});

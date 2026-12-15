@@ -1,0 +1,116 @@
+// Réglages gérés depuis le compte, contre le site Laravel local (cartes-islamic) :
+// premier envoi des réglages de l'extension, réglages modifiés sur le site puis appliqués,
+// fenêtre des réglages en lecture seule, Pause renvoyée au compte, état de l'appareil.
+// Usage : SITE_DIR=../cartes-islamic SITE_URL=http://127.0.0.1:8791 node test/remote-e2e.mjs
+// (php artisan serve doit tourner ; un compte de test local est créé ou réinitialisé.)
+import { createRequire } from 'node:module';
+import http from 'node:http';
+import https from 'node:https';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
+
+const require = createRequire(import.meta.url);
+const { chromium } = (() => { try { return require('playwright'); } catch { return require(path.join(process.env.PLAYWRIGHT_DIR || '/home/hemiad/.npm/_npx/9833c18b2d85bc59/node_modules', 'playwright')); } })();
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const SITE_DIR = path.resolve(process.env.SITE_DIR || path.join(root, '../cartes-islamic'));
+const SITE = new URL(process.env.SITE_URL || 'http://127.0.0.1:8791');
+const EMAIL = 'ext-remote@example.test';
+
+const tinker = (php) => execFileSync('php', ['artisan', 'tinker', '--execute', php], { cwd: SITE_DIR, env: { ...process.env, INERTIA_DEVTOOLS_ENABLED: 'false' } }).toString().trim().split('\n').pop();
+const token = tinker(`$u = App\\Models\\User::firstOrCreate(['email' => '${EMAIL}'], ['name' => 'Test Remote', 'password' => bcrypt(Str::random(20))]);
+$u->forceFill(['extension_config' => null, 'extension_config_rev' => 0, 'extension_device' => null])->save(); echo $u->issueExtensionToken();`);
+const server = () => JSON.parse(tinker(`$u = App\\Models\\User::where('email', '${EMAIL}')->first(); echo json_encode(['rev' => $u->extension_config_rev, 'config' => $u->extension_config, 'device' => $u->extension_device]);`));
+
+// hadithshare.com → faux HTTPS local qui relaie vers le site Laravel.
+const certDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hp-cert-'));
+execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=hadithshare.com',
+  '-keyout', path.join(certDir, 'key.pem'), '-out', path.join(certDir, 'cert.pem')], { stdio: 'ignore' });
+const proxy = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key.pem')), cert: fs.readFileSync(path.join(certDir, 'cert.pem')) }, (req, res) => {
+  const up = http.request({ host: SITE.hostname, port: SITE.port, path: req.url, method: req.method, headers: { ...req.headers, host: SITE.host } }, (r) => {
+    res.writeHead(r.statusCode, r.headers); r.pipe(res);
+  });
+  up.on('error', () => { res.statusCode = 502; res.end(); });
+  req.pipe(up);
+}).listen(8444);
+
+const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hp-remote-'));
+const ctx = await chromium.launchPersistentContext(userDir, {
+  headless: true, channel: 'chromium', ignoreDefaultArgs: ['--disable-extensions'],
+  args: ['--lang=fr', `--disable-extensions-except=${root}`, `--load-extension=${root}`, '--disable-features=DisableLoadExtensionCommandLineSwitch',
+    '--host-resolver-rules=MAP hadithshare.com:443 127.0.0.1:8444', '--ignore-certificate-errors'],
+});
+let failures = 0;
+const check = (name, cond, info = '') => { console.log(`${cond ? 'OK  ' : 'FAIL'} ${name} ${info}`); if (!cond) failures++; };
+try {
+  let [sw] = ctx.serviceWorkers();
+  sw ??= await ctx.waitForEvent('serviceworker');
+  const extId = sw.url().split('/')[2];
+  const page = await ctx.newPage();
+  await page.goto(`chrome-extension://${extId}/src/ui/options.html`);
+  const send = (type, extra = {}) => page.evaluate(([t, e]) => chrome.runtime.sendMessage({ type: t, ...e }), [type, extra]);
+
+  // Réglages locaux, puis liaison au compte.
+  await page.evaluate(async (tok) => {
+    await chrome.storage.local.set({
+      settings: { siteUrl: 'https://hadithshare.com', locale: 'fr', groups: [{ id: '111222', name: 'Groupe local', url: 'https://www.facebook.com/groups/111222/', enabled: true }], hashtags: '#local' },
+      account: { token: tok, name: 'Test Remote', linkedAt: Date.now(), syncedTs: Date.now() },
+    });
+  }, token);
+  let r = await send('accountSync');
+  check('synchronisation', r.ok, JSON.stringify(r));
+  let s = server();
+  check('premier envoi : réglages de l\'extension dans le compte', s.rev === 1 && s.config?.groups?.[0]?.id === '111222' && s.config.hashtags === '#local', JSON.stringify({ rev: s.rev, groups: s.config?.groups }));
+  check('état de l\'appareil reçu', s.device?.browser === 'chrome' && /^\d+\.\d+/.test(s.device?.version || ''), JSON.stringify(s.device));
+
+  // Modification « sur le site » : X ajouté, 7 publications par jour, démarré.
+  tinker(`$u = App\\Models\\User::where('email', '${EMAIL}')->first(); $c = $u->extension_config;
+$c['enabled'] = true; $c['schedule']['postsPerDay'] = 7; $c['hashtags'] = '#site';
+$c['targets'] = [['platform' => 'x', 'id' => 'me', 'key' => 'x:me', 'name' => 'Mon X', 'enabled' => true, 'plan' => ['days' => [1, 3], 'start' => '06:00', 'end' => '07:30', 'perDay' => 2]]];
+$u->forceFill(['extension_config' => App\\Support\\ExtensionConfig::sanitize($c), 'extension_config_rev' => 2])->save(); echo 'ok';`);
+  r = await send('accountSync');
+  const local = await page.evaluate(async () => (await chrome.storage.local.get(['settings', 'remote'])));
+  check('réglages du site appliqués', local.settings.schedule.postsPerDay === 7 && local.settings.hashtags === '#site' && local.settings.targets[0]?.key === 'x:me' && local.remote.rev === 2,
+    JSON.stringify({ ppd: local.settings.schedule.postsPerDay, rev: local.remote.rev }));
+  check('démarrée depuis le site', local.settings.enabled === true);
+  check('planning propre du lien reçu', (({ days, start, end, perDay } = {}) => JSON.stringify([days, start, end, perDay]))(local.settings.targets[0]?.plan) === JSON.stringify([[1, 3], '06:00', '07:30', 2]), JSON.stringify(local.settings.targets[0]?.plan));
+  check('adresse du site et url des groupes gardées', local.settings.siteUrl === 'https://hadithshare.com' && local.settings.groups[0].url === 'https://www.facebook.com/groups/111222/');
+
+  // Fenêtre des réglages : lecture seule, lien vers le site, X à autoriser.
+  await page.reload();
+  await page.waitForFunction(() => document.body.dataset.remote === '1' && document.querySelector('#optPerms button'), null, { timeout: 10000 }).catch(() => {});
+  const ui = await page.evaluate(() => ({
+    remote: document.body.dataset.remote,
+    info: document.getElementById('remoteInfo').textContent,
+    href: document.getElementById('remoteEdit').href,
+    perms: [...document.querySelectorAll('#optPerms button')].map((b) => b.textContent),
+    styleHidden: getComputedStyle(document.querySelector('section.local')).display === 'none',
+    boxDisabled: document.querySelector('#groups .g-enable')?.disabled,
+  }));
+  check('options : réglages gérés par le compte', ui.remote === '1' && /2/.test(ui.info), JSON.stringify(ui));
+  check('options : lien « Modifier sur hadithshare.com »', /\/account\/extension\/settings$/.test(ui.href), ui.href);
+  check('options : bouton « Autoriser X »', ui.perms.length === 1 && /X/.test(ui.perms[0]), JSON.stringify(ui.perms));
+  check('options : sections locales masquées, cases figées', ui.styleHidden && ui.boxDisabled === true);
+  await page.screenshot({ path: path.join(process.env.SHOTS_DIR || os.tmpdir(), 'remote-options.png'), fullPage: false });
+
+  // Pause dans la fenêtre de l'extension : le compte suit.
+  r = await send('pause');
+  await new Promise((ok) => setTimeout(ok, 1500));
+  s = server();
+  const rem = await page.evaluate(async () => (await chrome.storage.local.get('remote')).remote);
+  check('pause renvoyée au compte', s.config.enabled === false && s.rev === 3 && rem.rev === 3, JSON.stringify({ enabled: s.config.enabled, rev: s.rev, local: rem.rev }));
+
+  // Déconnexion : plus rien ne part, la page ne propose que la connexion.
+  await send('accountLogout');
+  await page.waitForFunction(() => !document.body.dataset.remote, null, { timeout: 5000 }).catch(() => {});
+  const after = await page.evaluate(() => ({ remote: document.body.dataset.remote || '', targets: getComputedStyle(document.getElementById('targetsCard')).display }));
+  check('déconnexion : seulement la connexion au compte', after.remote === '' && after.targets === 'none', JSON.stringify(after));
+  r = await send('start');
+  check('déconnexion : Démarrer refusé sans compte', r.ok === false && /compte/i.test(r.error), JSON.stringify(r));
+} finally {
+  await ctx.close();
+  proxy.close();
+}
+console.log(failures ? `\n${failures} échec(s)` : '\nTout est bon');
+process.exit(failures ? 1 : 0);

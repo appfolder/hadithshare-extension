@@ -1459,5 +1459,69 @@
   },
   "targetHelp_fbgroup": {
     "message": "کسی فیس بک گروپ کا پتہ جس کے آپ رکن ہیں، یا «میرے فیس بک گروپ درآمد کریں»۔"
+  },
+  "remoteEdit": {
+    "message": "hadithshare.com پر تبدیل کریں"
+  },
+  "remoteManaged": {
+    "message": "آپ کی ترتیبات آپ کے hadithshare.com اکاؤنٹ سے چلتی ہیں (ورژن $p1$)۔ ایکسٹینشن انہیں ہر 5 منٹ میں حاصل کرتی ہے اور انہی کے مطابق شائع کرتی ہے۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "یہاں درآمد کیے گئے گروپ اور پیجز آپ کے اکاؤنٹ میں غیر منتخب آتے ہیں: انہیں hadithshare.com پر منتخب کریں۔"
+  },
+  "permsNeeded": {
+    "message": "یہ نیٹ ورک آپ کے اکاؤنٹ میں منتخب ہیں، لیکن ایکسٹینشن کو ابھی ان تک رسائی کی اجازت نہیں:"
+  },
+  "allowPlatform": {
+    "message": "$p1$ کی اجازت دیں",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "اکاؤنٹ کی ترتیبات لاگو ہو گئیں (ورژن $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "ایکسٹینشن کی ترتیبات اکاؤنٹ کو بھیج دی گئیں"
+  },
+  "logConfigError": {
+    "message": "اکاؤنٹ کی ترتیبات حاصل نہ ہو سکیں: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsIntroAccount": {
+    "message": "آپ کے نیٹ ورکس پر کارڈز کی شیڈول شدہ اشاعت۔ ترتیبات آپ کے hadithshare.com اکاؤنٹ میں کی جاتی ہیں۔"
+  },
+  "accountRequired": {
+    "message": "ایکسٹینشن کو اپنے hadithshare.com اکاؤنٹ سے جوڑیں: آپ کی ترتیبات، پوسٹس اور اعداد و شمار وہیں محفوظ ہوتے ہیں۔ اکاؤنٹ کے بغیر کچھ شائع نہیں ہوتا۔"
+  },
+  "statusNoAccount": {
+    "message": "اکاؤنٹ ضروری ہے"
+  },
+  "errAccountRequired": {
+    "message": "پہلے ایکسٹینشن کو اپنے hadithshare.com اکاؤنٹ سے جوڑیں۔"
+  },
+  "logPlanDue": {
+    "message": "اپنا شیڈول: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

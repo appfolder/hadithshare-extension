@@ -40,6 +40,17 @@ export function sanitizeCustom(c) {
 }
 
 /**
+ * Planning propre à une cible : { days, start, end, perDay }, ou undefined (planning général).
+ * Réglé sur le site (colonne « Planning » des réseaux sociaux).
+ */
+export function sanitizePlan(p) {
+  if (!p || typeof p !== 'object') return undefined;
+  const hm = (v, d) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(v)) ? String(v) : d);
+  const days = Array.isArray(p.days) ? [...new Set(p.days.map(Number).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))].sort() : [];
+  return { days, start: hm(p.start, '09:00'), end: hm(p.end, '22:00'), perDay: Math.min(10, Math.max(1, Math.round(+p.perDay || 1))) };
+}
+
+/**
  * Réglages effectifs pour une cible : ceux par défaut, remplacés par sa personnalisation.
  * Le modèle vide d'une personnalisation reprend le modèle par défaut.
  */

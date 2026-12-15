@@ -1459,5 +1459,69 @@
   },
   "targetHelp_fbgroup": {
     "message": "Üyesi olduğunuz bir Facebook grubunun adresi ya da «Facebook gruplarımı içe aktar»."
+  },
+  "remoteEdit": {
+    "message": "hadithshare.com'da düzenle"
+  },
+  "remoteManaged": {
+    "message": "Ayarlarınız hadithshare.com hesabınızdan yönetiliyor (sürüm $p1$). Uzantı bunları 5 dakikada bir alır ve bunlara göre paylaşır.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "Burada içe aktarılan gruplar ve Sayfalar hesabınıza işaretsiz gelir: hadithshare.com'da işaretleyin."
+  },
+  "permsNeeded": {
+    "message": "Bu ağlar hesabınızda işaretli, ancak uzantının henüz bunlara erişim izni yok:"
+  },
+  "allowPlatform": {
+    "message": "$p1$ için izin ver",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "Hesap ayarları uygulandı (sürüm $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "Uzantı ayarları hesaba gönderildi"
+  },
+  "logConfigError": {
+    "message": "Hesap ayarları alınamadı: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsIntroAccount": {
+    "message": "Kartların ağlarınızda planlı paylaşımı. Ayarlar hadithshare.com hesabınızda yapılır."
+  },
+  "accountRequired": {
+    "message": "Uzantıyı hadithshare.com hesabınıza bağlayın: ayarlarınız, paylaşımlarınız ve istatistikleriniz orada kaydedilir. Hesap olmadan hiçbir şey paylaşılmaz."
+  },
+  "statusNoAccount": {
+    "message": "Hesap gerekli"
+  },
+  "errAccountRequired": {
+    "message": "Önce uzantıyı hadithshare.com hesabınıza bağlayın."
+  },
+  "logPlanDue": {
+    "message": "Özel plan: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

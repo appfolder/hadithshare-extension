@@ -1,6 +1,7 @@
-import { send, fmtTime, el, historyLabelEl, postLinkEl, connectAccount, accountTotals } from './common.js';
+import { send, fmtTime, el, historyLabelEl, postLinkEl, connectAccount, accountTotals, renderPermissionButtons } from './common.js';
 import { t, applyI18n } from '../lib/i18n.js';
 import { ALLOWED_SITE_HOSTS, safeHttpsUrl } from '../lib/security.js';
+import { nextPostAt } from '../lib/scheduler.js';
 
 applyI18n();
 
@@ -15,12 +16,22 @@ async function render() {
   $('paused').textContent = paused ? (state.pausedUntil ? state.pausedReason : t('pausedNotice', state.pausedReason)) : '';
   $('today').textContent = today;
   $('perDay').textContent = settings.schedule.postsPerDay;
-  $('next').textContent = state.running ? t('runningNow') : settings.enabled && !paused ? fmtTime(state.nextAt) : '–';
+  $('next').textContent = state.running ? t('runningNow') : settings.enabled && !paused ? fmtTime(nextPostAt(state)) : '–';
   $('toggle').textContent = t(settings.enabled && !paused ? 'pause' : 'start');
   $('toggle').dataset.action = settings.enabled && !paused ? 'pause' : 'start';
 
   // Compte HadithShare : résumé et lien vers toutes les statistiques, ou invitation à se connecter.
   const account = await send('accountStatus');
+  if (!account) {
+    // Compte obligatoire : rien ne part sans compte.
+    $('status').textContent = t('statusNoAccount');
+    $('status').className = 'pill off';
+    $('toggle').textContent = t('accountConnectShort');
+    $('toggle').dataset.action = 'connect';
+    $('postNow').hidden = true;
+  } else {
+    $('postNow').hidden = false;
+  }
   if (account) {
     $('accountLine').replaceChildren(
       el('b', { textContent: String(account.name || '') }),
@@ -30,6 +41,9 @@ async function render() {
   } else {
     $('accountLine').replaceChildren(el('span', { className: 'muted', textContent: t('popupAccountCta') }));
   }
+  // Réglages du compte : réseaux cochés sur le site mais pas encore autorisés ici.
+  if (account) renderPermissionButtons($('perms'), settings, render);
+  else $('perms').hidden = true;
   $('accountAction').textContent = account ? t('accountViewStatsShort') : t('accountConnectShort');
   const safeAccountUrl = account
     ? (safeHttpsUrl(account.accountUrl, ALLOWED_SITE_HOSTS) || `${settings.siteUrl}/${settings.locale}/account`)
@@ -63,6 +77,7 @@ function say(text, isError = false) {
 }
 
 $('toggle').addEventListener('click', async () => {
+  if ($('toggle').dataset.action === 'connect') return connectAccount().catch((e) => say(e.message, true));
   try {
     await send($('toggle').dataset.action);
     say('');

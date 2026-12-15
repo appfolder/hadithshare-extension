@@ -1459,5 +1459,69 @@
   },
   "targetHelp_fbgroup": {
     "message": "你所在的 Facebook 群组的地址，或点击“导入我的 Facebook 群组”。"
+  },
+  "remoteEdit": {
+    "message": "在 hadithshare.com 上修改"
+  },
+  "remoteManaged": {
+    "message": "你的设置由 hadithshare.com 账户管理（版本 $p1$）。扩展每 5 分钟获取一次，并按设置发布。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "在这里导入的群组和主页会以未勾选状态进入你的账户：请在 hadithshare.com 上勾选。"
+  },
+  "permsNeeded": {
+    "message": "这些网络已在你的账户中勾选，但扩展尚未获准访问："
+  },
+  "allowPlatform": {
+    "message": "允许 $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "已应用账户设置（版本 $p1$）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "扩展设置已发送到账户"
+  },
+  "logConfigError": {
+    "message": "无法获取账户设置：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsIntroAccount": {
+    "message": "按计划将卡片发布到你的网络。设置在你的 hadithshare.com 账户中完成。"
+  },
+  "accountRequired": {
+    "message": "将扩展连接到你的 hadithshare.com 账户：你的设置、发布和统计都保存在那里。没有账户不会发布任何内容。"
+  },
+  "statusNoAccount": {
+    "message": "需要账户"
+  },
+  "errAccountRequired": {
+    "message": "请先将扩展连接到你的 hadithshare.com 账户。"
+  },
+  "logPlanDue": {
+    "message": "专属计划：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

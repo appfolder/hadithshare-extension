@@ -69,6 +69,8 @@ let fails = 0; const check = (n, c, i = '') => { console.log(`${c ? 'OK  ' : 'FA
 const set = (p) => ev(`(async () => { const { settings = {} } = await chrome.storage.local.get('settings'); await chrome.storage.local.set({ settings: { ...settings, ...${JSON.stringify(p)} } }); return 'ok'; })()`);
 const post = (gid) => ev(`chrome.runtime.sendMessage({ type: 'postNow', groupId: '${gid}' }).then(r => JSON.stringify(r))`);
 
+// Compte HadithShare lié (obligatoire pour publier), sans synchronisation des réglages pendant le test.
+await ev(`chrome.storage.local.set({ account: { token: 'T'.repeat(48), name: 'Test', linkedAt: Date.now(), syncedTs: Date.now() + 864e5 }, remote: { rev: 1, checkedAt: 9e15, deviceAt: 9e15 } }).then(() => 'ok')`);
 await set({ safety: { dryRun: false, foreground: process.env.FG === '1', maxConsecutiveErrors: 9 },  mode: 'link', template: '{texte}\n\n{lien}', groups: [{ id: '111', name: 'Groupe Un', url: 'https://www.facebook.com/groups/111/' + (process.env.FBQ || ''), enabled: true }] });
 const imp = JSON.parse(await ev("chrome.runtime.sendMessage({ type: 'importGroups' }).then(r => JSON.stringify(r))"));
 check('Firefox : import des groupes', imp.ok && imp.data.groups.length === 2, JSON.stringify(imp.data?.groups?.map(g => g.id) || imp));

@@ -12,6 +12,7 @@
     "build:firefox": "node scripts/build-firefox.mjs",
     "e2e:firefox": "node test/e2e-firefox.mjs",
     "test:platforms": "node test/platforms.mjs",
-    "e2e:platforms": "node test/e2e-platforms.mjs"
+    "e2e:platforms": "node test/e2e-platforms.mjs",
+    "e2e:remote": "node test/remote-e2e.mjs"
   }
 }

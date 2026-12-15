@@ -4,7 +4,7 @@
 
 import { DEFAULT_SITE_URL, isValidGroupId, sanitizeSiteUrl } from './security.js';
 import { sanitizeTarget } from './platforms.js';
-import { sanitizeCustom } from './custom.js';
+import { sanitizeCustom, sanitizePlan } from './custom.js';
 
 export const LIMITS = {
   postsPerDayMax: 20, // plafond dur, quel que soit le réglage
@@ -79,6 +79,7 @@ export const DEFAULT_STATE = {
   pausedUntil: null, // limite Facebook : reprise automatique à cette heure
   pausedPlatforms: {}, // { x: { reason, until|null } } : un réseau en pause, les autres continuent
   running: null, // { since, groupId } pendant une publication
+  planNext: {}, // { [cible]: horodatage } : prochain créneau des cibles à planning propre
 };
 
 function merge(defaults, value) {
@@ -117,6 +118,8 @@ export function clampSettings(s) {
         };
         const custom = sanitizeCustom(g.custom); // texte et carte propres à ce groupe
         if (custom) out.custom = custom;
+        const plan = sanitizePlan(g.plan); // planning propre à ce groupe
+        if (plan) out.plan = plan;
         return out;
       });
   }

@@ -1459,5 +1459,69 @@
   },
   "targetHelp_fbgroup": {
     "message": "আপনি সদস্য এমন একটি Facebook গ্রুপের ঠিকানা, অথবা «আমার Facebook গ্রুপ ইমপোর্ট করুন»।"
+  },
+  "remoteEdit": {
+    "message": "hadithshare.com-এ পরিবর্তন করুন"
+  },
+  "remoteManaged": {
+    "message": "আপনার সেটিংস আপনার hadithshare.com অ্যাকাউন্ট থেকে পরিচালিত হয় (সংস্করণ $p1$)। এক্সটেনশন প্রতি ৫ মিনিটে সেগুলো নেয় এবং সেই অনুযায়ী পোস্ট করে।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "এখানে ইমপোর্ট করা গ্রুপ ও পেজ টিক ছাড়া আপনার অ্যাকাউন্টে যায়: hadithshare.com-এ টিক দিন।"
+  },
+  "permsNeeded": {
+    "message": "এই নেটওয়ার্কগুলো আপনার অ্যাকাউন্টে টিক দেওয়া, কিন্তু এক্সটেনশনের এখনো সেগুলোতে প্রবেশের অনুমতি নেই:"
+  },
+  "allowPlatform": {
+    "message": "$p1$-এর অনুমতি দিন",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "অ্যাকাউন্টের সেটিংস প্রয়োগ হয়েছে (সংস্করণ $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "এক্সটেনশনের সেটিংস অ্যাকাউন্টে পাঠানো হয়েছে"
+  },
+  "logConfigError": {
+    "message": "অ্যাকাউন্টের সেটিংস আনা যায়নি: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsIntroAccount": {
+    "message": "আপনার নেটওয়ার্কে কার্ডের নির্ধারিত পোস্টিং। সেটিংস আপনার hadithshare.com অ্যাকাউন্টে করা হয়।"
+  },
+  "accountRequired": {
+    "message": "এক্সটেনশনটি আপনার hadithshare.com অ্যাকাউন্টে যুক্ত করুন: আপনার সেটিংস, পোস্ট ও পরিসংখ্যান সেখানে সংরক্ষিত হয়। অ্যাকাউন্ট ছাড়া কিছুই পোস্ট হয় না।"
+  },
+  "statusNoAccount": {
+    "message": "অ্যাকাউন্ট প্রয়োজন"
+  },
+  "errAccountRequired": {
+    "message": "আগে এক্সটেনশনটি আপনার hadithshare.com অ্যাকাউন্টে যুক্ত করুন।"
+  },
+  "logPlanDue": {
+    "message": "নিজস্ব সময়সূচি: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

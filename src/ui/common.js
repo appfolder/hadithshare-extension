@@ -1,6 +1,7 @@
 import { t, uiLang } from '../lib/i18n.js';
 import { FB_URL_HOSTS, safeHttpsUrl } from '../lib/security.js';
-import { POST_URL_HOSTS } from '../lib/platforms.js';
+import { POST_URL_HOSTS, PLATFORMS } from '../lib/platforms.js';
+import { missingPermissions } from '../lib/remote.js';
 
 export async function send(type, payload = {}) {
   const res = await chrome.runtime.sendMessage({ type, ...payload });
@@ -77,4 +78,29 @@ export async function connectAccount() {
 /** Ligne de résumé : « 12 publications, 1 échec ». */
 export function accountTotals(a) {
   return t('accountTotals', a?.stats?.posts ?? 0, a?.stats?.failed ?? 0);
+}
+
+/**
+ * Boutons « Autoriser X » pour les réseaux cochés sur le site dont l'accès n'est pas encore
+ * autorisé : la demande de permission exige un clic dans une page de l'extension.
+ */
+export async function renderPermissionButtons(container, settings, onDone = () => {}) {
+  const granted = [];
+  for (const [p, P] of Object.entries(PLATFORMS)) {
+    if (!P.hosts.length || (await chrome.permissions.contains({ origins: P.hosts }).catch(() => false))) granted.push(p);
+  }
+  const missing = missingPermissions(settings, granted);
+  container.hidden = !missing.length;
+  container.replaceChildren(...(missing.length ? [
+    el('div', { className: 'small', textContent: t('permsNeeded') }),
+    el('div', { className: 'row', style: 'margin-top:6px;flex-wrap:wrap' }, ...missing.map((p) => {
+      const b = el('button', { className: 'primary', textContent: t('allowPlatform', t(`platform_${p}`)) });
+      b.addEventListener('click', async () => {
+        const ok = await chrome.permissions.request({ origins: PLATFORMS[p].hosts }).catch(() => false);
+        if (ok) await send('permissionsChanged').catch(() => {});
+        onDone();
+      });
+      return b;
+    })),
+  ] : []));
 }

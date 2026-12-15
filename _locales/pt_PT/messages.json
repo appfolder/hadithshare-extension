@@ -1459,5 +1459,69 @@
   },
   "targetHelp_fbgroup": {
     "message": "Endereço de um grupo do Facebook de que é membro, ou «Importar os meus grupos do Facebook»."
+  },
+  "remoteEdit": {
+    "message": "Editar em hadithshare.com"
+  },
+  "remoteManaged": {
+    "message": "As suas definições são geridas pela sua conta hadithshare.com (versão $p1$). A extensão obtém-nas a cada 5 minutos e publica de acordo com elas.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "Os grupos e Páginas importados aqui chegam à sua conta desmarcados: marque-os em hadithshare.com."
+  },
+  "permsNeeded": {
+    "message": "Estas redes estão marcadas na sua conta, mas a extensão ainda não tem permissão para lhes aceder:"
+  },
+  "allowPlatform": {
+    "message": "Permitir $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "Definições da conta aplicadas (versão $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "Definições da extensão enviadas para a conta"
+  },
+  "logConfigError": {
+    "message": "Não foi possível obter as definições da conta: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsIntroAccount": {
+    "message": "Publicação programada de cartões nas suas redes. As definições fazem-se na sua conta hadithshare.com."
+  },
+  "accountRequired": {
+    "message": "Ligue a extensão à sua conta hadithshare.com: as suas definições, publicações e estatísticas ficam lá guardadas. Nada é publicado sem conta."
+  },
+  "statusNoAccount": {
+    "message": "Conta necessária"
+  },
+  "errAccountRequired": {
+    "message": "Primeiro ligue a extensão à sua conta hadithshare.com."
+  },
+  "logPlanDue": {
+    "message": "Planeamento próprio: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }
