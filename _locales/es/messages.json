@@ -1516,7 +1516,7 @@
     "message": "Guardar mis ajustes en la nube"
   },
   "saveToCloudHelp": {
-    "message": "Inicia sesión o crea una cuenta: los ajustes de esta extensión se guardan allí (sustituyen a los de la cuenta) y luego los modificas en hadithshare.com."
+    "message": "Envía al instante los ajustes de esta extensión a tu cuenta de hadithshare.com (sin cuenta: inicia sesión o regístrate y luego se envían). Reemplazan los de la cuenta."
   },
   "multiProfileTitle": {
     "message": "¿Varias cuentas en la misma red?"
@@ -1679,5 +1679,45 @@
   },
   "noTargetsNet": {
     "message": "Aún no hay destinos en esta red."
+  },
+  "remoteSynced": {
+    "message": "Ajustes sincronizados con tu cuenta de hadithshare.com (versión $p1$): lo que cambias aquí se envía al sitio, y lo que cambias en el sitio llega aquí en 5 minutos (o al instante con «Sincronizar»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "¿Qué ajustes conservar?"
+  },
+  "linkChoiceHelp": {
+    "message": "Tu cuenta ya tiene ajustes, y esta extensión también. Elige cuáles conservar: los otros se reemplazarán."
+  },
+  "linkChoiceServer": {
+    "message": "Cargar los ajustes de la cuenta"
+  },
+  "linkChoiceLocal": {
+    "message": "Enviar los ajustes de esta extensión"
+  },
+  "linkChoiceServerDone": {
+    "message": "Ajustes de la cuenta cargados."
+  },
+  "linkChoiceLocalDone": {
+    "message": "Ajustes de esta extensión enviados a la cuenta."
+  },
+  "logLinkChoice": {
+    "message": "Cuenta vinculada: se pidió elegir los ajustes"
+  },
+  "logConfigPushed": {
+    "message": "Ajustes enviados a la cuenta (versión $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "Ajustes enviados a la cuenta."
   }
 }

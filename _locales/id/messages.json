@@ -1516,7 +1516,7 @@
     "message": "Simpan pengaturan saya ke cloud"
   },
   "saveToCloudHelp": {
-    "message": "Masuk atau buat akun: pengaturan ekstensi ini disimpan di sana (menggantikan pengaturan akun), lalu Anda mengubahnya di hadithshare.com."
+    "message": "Mengirim pengaturan ekstensi ini ke akun hadithshare.com Anda sekarang (tanpa akun: masuk atau daftar, lalu kirim). Menggantikan pengaturan akun."
   },
   "multiProfileTitle": {
     "message": "Beberapa akun di jaringan yang sama?"
@@ -1679,5 +1679,45 @@
   },
   "noTargetsNet": {
     "message": "Belum ada target di jaringan ini."
+  },
+  "remoteSynced": {
+    "message": "Pengaturan disinkronkan dengan akun hadithshare.com Anda (versi $p1$): yang Anda ubah di sini dikirim ke situs, dan yang Anda ubah di situs tiba di sini dalam 5 menit (atau langsung dengan «Sinkronkan»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "Pengaturan mana yang dipertahankan?"
+  },
+  "linkChoiceHelp": {
+    "message": "Akun Anda sudah punya pengaturan, begitu juga ekstensi ini. Pilih yang dipertahankan: yang lain akan diganti."
+  },
+  "linkChoiceServer": {
+    "message": "Muat pengaturan akun"
+  },
+  "linkChoiceLocal": {
+    "message": "Kirim pengaturan ekstensi ini"
+  },
+  "linkChoiceServerDone": {
+    "message": "Pengaturan akun dimuat."
+  },
+  "linkChoiceLocalDone": {
+    "message": "Pengaturan ekstensi ini dikirim ke akun."
+  },
+  "logLinkChoice": {
+    "message": "Akun ditautkan: diminta memilih pengaturan"
+  },
+  "logConfigPushed": {
+    "message": "Pengaturan dikirim ke akun (versi $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "Pengaturan dikirim ke akun."
   }
 }

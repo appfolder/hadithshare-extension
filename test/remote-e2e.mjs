@@ -96,7 +96,7 @@ $u->forceFill(['extension_config' => App\\Support\\ExtensionConfig::sanitize($c)
   check('options : réglages gérés par le compte', ui.remote === '1' && /2/.test(ui.info), JSON.stringify(ui));
   check('options : lien « Modifier sur hadithshare.com »', /\/account\/extension\/settings$/.test(ui.href), ui.href);
   check('options : bouton « Autoriser X »', ui.perms.length === 1 && /X/.test(ui.perms[0]), JSON.stringify(ui.perms));
-  check('options : sections locales masquées, cases figées', ui.styleHidden && ui.boxDisabled === true);
+  check('options : sections visibles et modifiables (synchro dans les deux sens)', !ui.styleHidden && ui.boxDisabled === false, JSON.stringify(ui));
   await page.screenshot({ path: path.join(process.env.SHOTS_DIR || os.tmpdir(), 'remote-options.png'), fullPage: false });
 
   // Deuxième appareil : un autre profil est le principal ; ce profil-ci ne garde que les liens qui lui sont attribués.
@@ -115,6 +115,26 @@ $u->forceFill(['extension_device' => ['aaaaaaaa-main' => ['accounts' => []]] + $
   const rem = await page.evaluate(async () => (await chrome.storage.local.get('remote')).remote);
   check('pause renvoyée au compte', s.config.enabled === false && s.rev === 4 && rem.rev === 4, JSON.stringify({ enabled: s.config.enabled, rev: s.rev, local: rem.rev }));
 
+  // Modification dans l'extension : envoyée au compte, les liens des autres appareils restent.
+  await page.fill('#hashtags', '#ext');
+  s = await waitServer((v) => v.config?.hashtags === '#ext');
+  const remExt = await page.evaluate(async () => (await chrome.storage.local.get('remote')).remote);
+  check('modification dans l\'extension envoyée au compte', s.config.hashtags === '#ext' && s.rev === remExt.rev && s.config.targets.some((x) => x.key === 'x:me'), JSON.stringify({ h: s.config.hashtags, rev: s.rev, local: remExt.rev }));
+
+  // Après une connexion avec des réglages des deux côtés : rien n'est appliqué avant le choix.
+  tinker(`$u = App\\Models\\User::where('email', '${EMAIL}')->first(); $c = $u->extension_config; $c['hashtags'] = '#serveur';
+$u->forceFill(['extension_config' => App\\Support\\ExtensionConfig::sanitize($c), 'extension_config_rev' => $u->extension_config_rev + 1])->save(); echo 'ok';`);
+  await page.evaluate(async () => { const { remote } = await chrome.storage.local.get('remote'); await chrome.storage.local.set({ remote: { ...remote, pendingChoice: true } }); });
+  await send('accountSync');
+  let h = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.hashtags);
+  await page.waitForFunction(() => !document.getElementById('linkChoice').hidden, null, { timeout: 5000 }).catch(() => {});
+  const choiceShown = await page.isVisible('#linkChoice');
+  check('choix après connexion : proposé, rien appliqué avant', h === '#ext' && choiceShown, JSON.stringify({ h, choiceShown }));
+  await page.click('#linkChoiceServer');
+  await page.waitForTimeout(1500);
+  h = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.hashtags);
+  check('« Charger les réglages du compte » : ceux du site appliqués', h === '#serveur' && !(await page.isVisible('#linkChoice')), h);
+
   // Déconnexion : l'extension garde les derniers réglages et redevient modifiable ici.
   await send('accountLogout');
   await page.waitForFunction(() => !document.body.dataset.remote, null, { timeout: 5000 }).catch(() => {});
@@ -128,6 +148,7 @@ $u->forceFill(['extension_device' => ['aaaaaaaa-main' => ['accounts' => []]] + $
     await chrome.storage.local.set({ settings: { ...settings, hashtags: '#cloud' } });
   });
   check('bouton « Sauvegarder ma config dans le cloud »', await page.isVisible('#accountSaveCloud'));
+  tinker(`Illuminate\\Support\\Facades\\Cache::flush(); echo 'ok';`); // limite de requêtes du serveur de test (60 par minute)
   const token2 = tinker(`echo App\\Models\\User::where('email', '${EMAIL}')->first()->issueExtensionToken();`);
   await page.evaluate(async (tok) => chrome.storage.local.set({ uploadOnLink: true, account: { token: tok, name: 'Test Remote', linkedAt: Date.now(), syncedTs: Date.now() } }), token2);
   await send('accountSync');

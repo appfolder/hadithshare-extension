@@ -1516,7 +1516,7 @@
     "message": "Sauvegarder ma config dans le cloud"
   },
   "saveToCloudHelp": {
-    "message": "Connectez-vous ou créez un compte : les réglages de cette extension y sont enregistrés (ils remplacent ceux du compte), et vous les modifiez ensuite sur hadithshare.com."
+    "message": "Envoie tout de suite les réglages de cette extension à votre compte hadithshare.com (sans compte : connexion ou création, puis envoi). Ils remplacent ceux du compte."
   },
   "multiProfileTitle": {
     "message": "Plusieurs comptes sur un même réseau ?"
@@ -1679,5 +1679,45 @@
   },
   "noTargetsNet": {
     "message": "Aucune cible sur ce réseau pour l'instant."
+  },
+  "remoteSynced": {
+    "message": "Réglages synchronisés avec votre compte hadithshare.com (version $p1$) : ce que vous modifiez ici est envoyé au site, et ce que vous modifiez sur le site arrive ici dans les 5 minutes (ou tout de suite avec « Synchroniser »).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "Quels réglages garder ?"
+  },
+  "linkChoiceHelp": {
+    "message": "Votre compte a déjà des réglages, et cette extension aussi. Choisissez ceux à garder : les autres seront remplacés."
+  },
+  "linkChoiceServer": {
+    "message": "Charger les réglages du compte"
+  },
+  "linkChoiceLocal": {
+    "message": "Envoyer les réglages de cette extension"
+  },
+  "linkChoiceServerDone": {
+    "message": "Réglages du compte chargés."
+  },
+  "linkChoiceLocalDone": {
+    "message": "Réglages de cette extension envoyés au compte."
+  },
+  "logLinkChoice": {
+    "message": "Compte connecté : choix des réglages à garder demandé"
+  },
+  "logConfigPushed": {
+    "message": "Réglages envoyés au compte (version $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "Réglages envoyés au compte."
   }
 }

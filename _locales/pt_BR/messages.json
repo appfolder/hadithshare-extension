@@ -1516,7 +1516,7 @@
     "message": "Salvar minhas configurações na nuvem"
   },
   "saveToCloudHelp": {
-    "message": "Entre ou crie uma conta: as configurações desta extensão são salvas nela (substituindo as da conta), e depois você as altera em hadithshare.com."
+    "message": "Envia na hora as configurações desta extensão para sua conta hadithshare.com (sem conta: entre ou crie uma, depois envia). Elas substituem as da conta."
   },
   "multiProfileTitle": {
     "message": "Várias contas na mesma rede?"
@@ -1679,5 +1679,45 @@
   },
   "noTargetsNet": {
     "message": "Ainda não há destinos nesta rede."
+  },
+  "remoteSynced": {
+    "message": "Configurações sincronizadas com sua conta hadithshare.com (versão $p1$): o que você muda aqui é enviado ao site, e o que muda no site chega aqui em 5 minutos (ou na hora com «Sincronizar»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "Quais configurações manter?"
+  },
+  "linkChoiceHelp": {
+    "message": "Sua conta já tem configurações, e esta extensão também. Escolha quais manter: as outras serão substituídas."
+  },
+  "linkChoiceServer": {
+    "message": "Carregar as configurações da conta"
+  },
+  "linkChoiceLocal": {
+    "message": "Enviar as configurações desta extensão"
+  },
+  "linkChoiceServerDone": {
+    "message": "Configurações da conta carregadas."
+  },
+  "linkChoiceLocalDone": {
+    "message": "Configurações desta extensão enviadas à conta."
+  },
+  "logLinkChoice": {
+    "message": "Conta vinculada: pedido para escolher as configurações"
+  },
+  "logConfigPushed": {
+    "message": "Configurações enviadas à conta (versão $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "Configurações enviadas à conta."
   }
 }

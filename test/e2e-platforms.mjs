@@ -274,9 +274,8 @@ check('options : colonne « Compte » avec le nom du compte X', /autre_compte \(
 const ro = await page.evaluate(() => ({
   linked: document.body.dataset.remote, customBtn: getComputedStyle(document.querySelector('#targets .t-custom')).display,
   box: document.querySelector('#targets .t-enable').disabled, local: getComputedStyle(document.querySelector('section.local')).display,
-  imports: getComputedStyle(document.getElementById('rImportPages')).display,
 }));
-check('options : réglages gérés sur le site (lecture seule, imports gardés)', ro.linked === '1' && ro.customBtn === 'none' && ro.box && ro.local === 'none' && ro.imports !== 'none', JSON.stringify(ro));
+check('options : compte lié, réglages toujours modifiables ici', ro.linked === '1' && ro.customBtn !== 'none' && !ro.box && ro.local !== 'none', JSON.stringify(ro));
 
 // Sans compte : réglages locaux, modifiables ici.
 await page.evaluate(() => chrome.storage.local.remove(['account', 'remote']));

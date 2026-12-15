@@ -1516,7 +1516,7 @@
     "message": "Save my settings to the cloud"
   },
   "saveToCloudHelp": {
-    "message": "Sign in or create an account: this extension's settings are saved there (replacing the account's), and you then edit them on hadithshare.com."
+    "message": "Sends this extension's settings to your hadithshare.com account right away (no account: sign in or sign up, then send). They replace the account's settings."
   },
   "multiProfileTitle": {
     "message": "Several accounts on the same network?"
@@ -1679,5 +1679,45 @@
   },
   "noTargetsNet": {
     "message": "No targets on this network yet."
+  },
+  "remoteSynced": {
+    "message": "Settings synced with your hadithshare.com account (version $p1$): what you change here is sent to the site, and what you change on the site arrives here within 5 minutes (or right away with “Sync”).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "Which settings to keep?"
+  },
+  "linkChoiceHelp": {
+    "message": "Your account already has settings, and so does this extension. Choose which to keep: the others will be replaced."
+  },
+  "linkChoiceServer": {
+    "message": "Load the account's settings"
+  },
+  "linkChoiceLocal": {
+    "message": "Send this extension's settings"
+  },
+  "linkChoiceServerDone": {
+    "message": "Account settings loaded."
+  },
+  "linkChoiceLocalDone": {
+    "message": "This extension's settings sent to the account."
+  },
+  "logLinkChoice": {
+    "message": "Account linked: asked which settings to keep"
+  },
+  "logConfigPushed": {
+    "message": "Settings sent to the account (version $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "Settings sent to the account."
   }
 }

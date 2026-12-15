@@ -36,10 +36,11 @@ let scope = ''; // '' = par défaut ; 'g:<id>' = groupe ; sinon clé d'une cible
 const isRemote = () => !!document.body.dataset.remote;
 
 async function persist({ reschedule = false } = {}) {
-  if (isRemote()) { settings = await getSettings(); return; } // réglages gérés depuis le compte
   settings.enabled = (await getSettings()).enabled; // Démarrer/Pause se gère depuis la fenêtre de l'extension
   await saveSettings(settings);
   settings = await getSettings(); // valeurs bornées
+  // Extension liée à un compte : la modification part aussi sur le site (après quelques secondes).
+  if (isRemote()) send('pushConfig').catch(() => {});
   if (reschedule) await send('reschedule').catch(() => {});
   toast();
 }
@@ -64,7 +65,7 @@ async function renderGroups() {
     return el(
       'tr',
       { hidden: !shownNet('fbgroup') },
-      el('td', {}, el('input', { type: 'checkbox', className: 'g-enable', checked: g.enabled, disabled: isRemote(), dataset: { i: String(i) } })),
+      el('td', {}, el('input', { type: 'checkbox', className: 'g-enable', checked: g.enabled, dataset: { i: String(i) } })),
       el('td', { textContent: pName('fbgroup') }),
       el('td', {}, el('a', { href, target: '_blank', rel: 'noopener noreferrer', textContent: g.name }), partsEl(g)),
       el('td', { dir: 'auto' },
@@ -90,7 +91,7 @@ function syncAllGroups() {
   const on = rows.filter((g) => g.enabled).length;
   $('allGroups').checked = rows.length > 0 && on === rows.length;
   $('allGroups').indeterminate = on > 0 && on < rows.length;
-  $('allGroups').disabled = rows.length === 0 || isRemote();
+  $('allGroups').disabled = rows.length === 0;
   $('groupCount').textContent = rows.length ? t('groupsChecked', on, rows.length) : '';
   $('removeAllGroups').disabled = settings.groups.length === 0;
 }
@@ -284,7 +285,7 @@ async function renderTargets() {
     const acct = accounts[acctKey(tg.platform)];
     return el(
       'tr', { hidden: !shownNet(tg.platform) },
-      el('td', {}, el('input', { type: 'checkbox', className: 't-enable', checked: tg.enabled, disabled: isRemote(), dataset: { i: String(i) } })),
+      el('td', {}, el('input', { type: 'checkbox', className: 't-enable', checked: tg.enabled, dataset: { i: String(i) } })),
       el('td', { textContent: pName(tg.platform) }),
       el('td', { dir: 'auto' }, tg.name, partsEl(tg)),
       el('td', { dir: 'auto' },
@@ -407,7 +408,6 @@ async function importListFor(p) {
   renderTargets();
 }
 $('tImportList').addEventListener('click', () => importListFor($('tPlatform').value));
-document.querySelectorAll('.r-import-list').forEach((b) => b.addEventListener('click', () => importListFor(b.dataset.p)));
 
 $('targets').addEventListener('change', async (e) => {
   if (!e.target.classList.contains('t-enable')) return;
@@ -1043,7 +1043,7 @@ async function renderAccount() {
   $('accountIn').hidden = !a;
   $('accountPill').textContent = a ? t('accountConnectedPill') : t('accountNotConnected');
   $('accountPill').className = 'pill' + (a ? '' : ' off');
-  const managed = !!a; // extension liée : les réglages se font sur le site
+  const managed = !!a; // extension liée : réglages synchronisés avec le compte, dans les deux sens
   if (managed !== isRemote()) {
     if (managed) document.body.dataset.remote = '1'; else delete document.body.dataset.remote;
     settings = await getSettings();
@@ -1051,7 +1051,8 @@ async function renderAccount() {
   }
   if (!a) return;
   if (managed) {
-    $('remoteInfo').textContent = t('remoteManaged', String(a.remote.rev));
+    $('remoteInfo').textContent = t('remoteSynced', String(a.remote.rev));
+    $('linkChoice').hidden = !a.remote.pendingChoice;
     $('remoteEdit').href = safeHttpsUrl(a.configUrl, ALLOWED_SITE_HOSTS) || `${settings.siteUrl}/${settings.locale}/account/extension/settings`;
     renderPermissionButtons($('optPerms'), settings, renderAccount);
   }
@@ -1070,6 +1071,13 @@ async function renderAccount() {
 $('accountConnect').addEventListener('click', () => connectAccount().catch((e) => toast(e.message)));
 // Connexion au compte, puis envoi des réglages de cette extension, qui remplacent ceux du compte.
 $('accountSaveCloud').addEventListener('click', async () => {
+  if (isRemote()) {
+    // Déjà connecté : envoi immédiat des réglages de cette extension.
+    const ok = await send('pushConfig', { now: true }).catch((e) => { toast(e.message); return null; });
+    if (ok) toast(t('configPushedToast'));
+    renderAccount();
+    return;
+  }
   await chrome.storage.local.set({ uploadOnLink: true });
   const ok = await connectAccount().catch((e) => { toast(e.message); return false; });
   if (!ok) await chrome.storage.local.remove('uploadOnLink');
@@ -1086,12 +1094,27 @@ $('accountSync').addEventListener('click', async () => {
 $('accountLogout').addEventListener('click', async () => { await send('accountLogout'); renderAccount(); });
 // Liaison faite dans un onglet du site : mise à jour sans recharger la page.
 chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && (changes.account || changes.remote)) renderAccount(); });
-// Réglages reçus du compte pendant que la page est ouverte : listes à jour.
+// Réglages reçus du compte pendant que la page est ouverte : toute la page est mise à jour
+// (sauf si c'est notre propre enregistrement qui revient).
 chrome.storage.onChanged.addListener(async (changes, area) => {
-  if (area !== 'local' || !changes.settings || !isRemote()) return;
+  if (area !== 'local' || !changes.settings) return;
+  const next = changes.settings.newValue;
+  if (!next || JSON.stringify({ ...next, enabled: 0 }) === JSON.stringify({ ...settings, enabled: 0 })) return;
   settings = await getSettings();
-  renderGroups(); renderTargets(); renderAccount();
+  bindFields(); bindStyle(); renderCats(); renderGroups(); renderTargets(); renderAccount(); refreshScoped();
 });
-$('rImportGroups').addEventListener('click', () => $('importGroups').click());
-$('rImportPages').addEventListener('click', () => $('tImportPages').click());
+// Après la connexion : réglages du compte ou ceux de cette extension.
+for (const [id, choice] of [['linkChoiceServer', 'server'], ['linkChoiceLocal', 'local']]) {
+  $(id).addEventListener('click', async () => {
+    $('linkChoiceServer').disabled = $('linkChoiceLocal').disabled = true;
+    try {
+      await send('resolveLinkChoice', { choice });
+      settings = await getSettings();
+      bindFields(); bindStyle(); renderCats(); renderGroups(); renderTargets();
+      toast(t(choice === 'server' ? 'linkChoiceServerDone' : 'linkChoiceLocalDone'));
+    } catch (e) { toast(e.message); }
+    $('linkChoiceServer').disabled = $('linkChoiceLocal').disabled = false;
+    renderAccount();
+  });
+}
 getSettings().then((s) => { settings ||= s; renderAccount(); });

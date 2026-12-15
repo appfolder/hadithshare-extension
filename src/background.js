@@ -751,6 +751,17 @@ async function linkAccount({ token, name }) {
   }
   await saveAccount(next);
   await syncAccount();
+  // Le compte a déjà des réglages et l'extension aussi : l'utilisateur choisit lesquels garder.
+  const { uploadOnLink } = await chrome.storage.local.get('uploadOnLink');
+  const local = await getSettings();
+  const server = uploadOnLink ? null : await configApi('').catch(() => null);
+  if (server?.data?.config && (local.groups.length || local.targets.length)) {
+    await saveRemote({ ...(await getRemote()), pendingChoice: true });
+    log('info', 'account', t('logLinkChoice'));
+    chrome.runtime.openOptionsPage?.().catch?.(() => {});
+    await reportDevice().catch(() => {});
+    return true;
+  }
   await syncConfigNow(); // réglages du compte (ou premier envoi de ceux de l'extension)
   return true;
 }
@@ -846,6 +857,7 @@ async function syncConfigNow() {
 
 async function syncConfigInner() {
   const remote = await getRemote();
+  if (remote.pendingChoice) return remote; // en attente du choix « compte » ou « extension »
   try {
     let r = await configApi('');
     if (!r) return null;
@@ -879,6 +891,27 @@ async function syncConfigInner() {
     log('warn', 'account', t('logConfigError', e.message));
     return null;
   }
+}
+
+// Réglages modifiés dans l'extension : envoyés au compte (quelques secondes après la dernière
+// modification). Le site garde les liens des autres appareils ; la dernière modification gagne.
+let pushTimer = null;
+function schedulePush(delay = 2000) {
+  clearTimeout(pushTimer);
+  return new Promise((resolve) => { pushTimer = setTimeout(() => pushConfigNow().then(resolve, () => resolve(false)), delay); });
+}
+async function pushConfigNow() {
+  if (configSyncing) await configSyncing.catch(() => {});
+  const remote = await getRemote();
+  if (remote.pendingChoice) return false;
+  const settings = await getSettings();
+  const body = (base) => ({ config: toRemoteConfig(settings), baseRevision: base, replace: true });
+  let r = await configApi('', { method: 'PUT', body: body(remote.rev || 0) });
+  if (r?.status === 409) r = await configApi('', { method: 'PUT', body: body(Number(r.data.revision) || 0) });
+  if (r?.status !== 200) return false;
+  await saveRemote({ ...(await getRemote()), rev: r.data.revision, mainDevice: r.data.mainDevice || null, appliedAt: Date.now(), error: null });
+  log('info', 'account', t('logConfigPushed', r.data.revision));
+  return true;
 }
 
 async function syncConfigIfDue() {
@@ -1186,6 +1219,20 @@ const handlers = {
     const entry = key ? allTargets(settings).find((g) => g.id === key) : null;
     return renderCardImage(withCustom(settings, entry?.group || entry?.target), slug);
   },
+  // Réglages modifiés dans la page des options : envoyés au compte.
+  async pushConfig({ now = false } = {}) { return now ? pushConfigNow() : schedulePush(); },
+  // Après la connexion : garder les réglages du compte, ou envoyer ceux de cette extension.
+  async resolveLinkChoice({ choice }) {
+    const remote = await getRemote();
+    if (choice === 'local') {
+      await saveRemote({ ...remote, pendingChoice: false });
+      await chrome.storage.local.set({ uploadOnLink: true });
+    } else {
+      await saveRemote({ ...remote, pendingChoice: false, rev: 0, mainDevice: null }); // rev 0 : celle du compte s'applique
+    }
+    await syncConfigNow();
+    return true;
+  },
   async accountStatus() {
     const account = await getAccount();
     if (!account) return null;
@@ -1194,7 +1241,7 @@ const handlers = {
     const remote = await getRemote();
     return {
       ...rest, pending: pendingPosts(state.history, account.syncedTs || 0).length,
-      remote: { managed: (remote.rev || 0) > 0, rev: remote.rev || 0, checkedAt: remote.checkedAt || null, error: remote.error || null },
+      remote: { managed: (remote.rev || 0) > 0, rev: remote.rev || 0, checkedAt: remote.checkedAt || null, error: remote.error || null, pendingChoice: !!remote.pendingChoice },
     };
   },
   // Ouvre « Mon compte » sur le site : connexion ou inscription, puis liaison automatique.

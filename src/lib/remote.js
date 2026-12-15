@@ -1,6 +1,7 @@
-// Réglages gérés depuis le compte hadithshare.com (page « Réglages de l'extension »).
-// Une fois l'extension liée à un compte, le site décide : l'extension lit les réglages
-// régulièrement et les applique dès que leur numéro de version augmente. Elle renvoie au
+// Réglages synchronisés avec le compte hadithshare.com (page « Réglages de l'extension »), dans
+// les deux sens : une modification faite dans l'extension est envoyée au compte, une modification
+// faite sur le site est lue régulièrement et appliquée dès que le numéro de version augmente.
+// À la liaison, si les deux côtés ont des réglages, l'utilisateur choisit lesquels garder. Elle renvoie au
 // site ce qu'elle seule peut voir : groupes et Pages importés, comptes connectés sur chaque
 // réseau, réseaux autorisés. Les publications partent toujours de ce navigateur.
 

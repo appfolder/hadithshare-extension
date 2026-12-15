@@ -1516,7 +1516,7 @@
     "message": "将我的设置保存到云端"
   },
   "saveToCloudHelp": {
-    "message": "登录或创建账户：此扩展的设置将保存到账户中（替换账户中的设置），之后可在 hadithshare.com 上修改。"
+    "message": "立即将此扩展的设置发送到您的 hadithshare.com 账号（没有账号：先登录或注册，再发送）。它们会替换账号的设置。"
   },
   "multiProfileTitle": {
     "message": "同一网络有多个账号？"
@@ -1679,5 +1679,45 @@
   },
   "noTargetsNet": {
     "message": "此网络上还没有目标。"
+  },
+  "remoteSynced": {
+    "message": "设置已与您的 hadithshare.com 账号同步（版本 $p1$）：在此处的更改会发送到网站，在网站上的更改会在 5 分钟内到达这里（或点“同步”立即到达）。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "保留哪些设置？"
+  },
+  "linkChoiceHelp": {
+    "message": "您的账号已有设置，此扩展也有。请选择保留哪一方：另一方将被替换。"
+  },
+  "linkChoiceServer": {
+    "message": "加载账号的设置"
+  },
+  "linkChoiceLocal": {
+    "message": "发送此扩展的设置"
+  },
+  "linkChoiceServerDone": {
+    "message": "已加载账号设置。"
+  },
+  "linkChoiceLocalDone": {
+    "message": "已将此扩展的设置发送到账号。"
+  },
+  "logLinkChoice": {
+    "message": "账号已关联：已请求选择要保留的设置"
+  },
+  "logConfigPushed": {
+    "message": "设置已发送到账号（版本 $p1$）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "设置已发送到账号。"
   }
 }

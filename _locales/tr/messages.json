@@ -1516,7 +1516,7 @@
     "message": "Ayarlarımı buluta kaydet"
   },
   "saveToCloudHelp": {
-    "message": "Giriş yapın veya hesap oluşturun: bu uzantının ayarları oraya kaydedilir (hesabınkilerin yerine geçer), sonra bunları hadithshare.com'da değiştirirsiniz."
+    "message": "Bu eklentinin ayarlarını hemen hadithshare.com hesabınıza gönderir (hesap yoksa: giriş ya da kayıt, ardından gönderim). Hesabın ayarlarının yerini alır."
   },
   "multiProfileTitle": {
     "message": "Aynı ağda birden fazla hesap mı?"
@@ -1679,5 +1679,45 @@
   },
   "noTargetsNet": {
     "message": "Bu ağda henüz hedef yok."
+  },
+  "remoteSynced": {
+    "message": "Ayarlar hadithshare.com hesabınızla eşitlendi (sürüm $p1$): burada değiştirdikleriniz siteye gönderilir, sitede değiştirdikleriniz 5 dakika içinde buraya gelir (ya da «Eşitle» ile hemen).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "Hangi ayarlar kalsın?"
+  },
+  "linkChoiceHelp": {
+    "message": "Hesabınızın ayarları var, bu eklentinin de. Hangilerinin kalacağını seçin: diğerleri değiştirilecek."
+  },
+  "linkChoiceServer": {
+    "message": "Hesabın ayarlarını yükle"
+  },
+  "linkChoiceLocal": {
+    "message": "Bu eklentinin ayarlarını gönder"
+  },
+  "linkChoiceServerDone": {
+    "message": "Hesap ayarları yüklendi."
+  },
+  "linkChoiceLocalDone": {
+    "message": "Bu eklentinin ayarları hesaba gönderildi."
+  },
+  "logLinkChoice": {
+    "message": "Hesap bağlandı: ayar seçimi istendi"
+  },
+  "logConfigPushed": {
+    "message": "Ayarlar hesaba gönderildi (sürüm $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "Ayarlar hesaba gönderildi."
   }
 }

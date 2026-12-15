@@ -1516,7 +1516,7 @@
     "message": "Meine Einstellungen in der Cloud sichern"
   },
   "saveToCloudHelp": {
-    "message": "Melde dich an oder erstelle ein Konto: Die Einstellungen dieser Erweiterung werden dort gespeichert (sie ersetzen die des Kontos), danach änderst du sie auf hadithshare.com."
+    "message": "Sendet die Einstellungen dieser Erweiterung sofort an Ihr hadithshare.com-Konto (ohne Konto: Anmelden oder Registrieren, dann Senden). Sie ersetzen die des Kontos."
   },
   "multiProfileTitle": {
     "message": "Mehrere Konten im selben Netzwerk?"
@@ -1679,5 +1679,45 @@
   },
   "noTargetsNet": {
     "message": "Noch keine Ziele in diesem Netzwerk."
+  },
+  "remoteSynced": {
+    "message": "Einstellungen mit Ihrem hadithshare.com-Konto synchronisiert (Version $p1$): Was Sie hier ändern, wird an die Website gesendet, und Änderungen auf der Website kommen innerhalb von 5 Minuten hier an (oder sofort mit „Synchronisieren“).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "Welche Einstellungen behalten?"
+  },
+  "linkChoiceHelp": {
+    "message": "Ihr Konto hat bereits Einstellungen, diese Erweiterung auch. Wählen Sie, welche Sie behalten: Die anderen werden ersetzt."
+  },
+  "linkChoiceServer": {
+    "message": "Einstellungen des Kontos laden"
+  },
+  "linkChoiceLocal": {
+    "message": "Einstellungen dieser Erweiterung senden"
+  },
+  "linkChoiceServerDone": {
+    "message": "Einstellungen des Kontos geladen."
+  },
+  "linkChoiceLocalDone": {
+    "message": "Einstellungen dieser Erweiterung an das Konto gesendet."
+  },
+  "logLinkChoice": {
+    "message": "Konto verbunden: Auswahl der Einstellungen angefragt"
+  },
+  "logConfigPushed": {
+    "message": "Einstellungen an das Konto gesendet (Version $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "Einstellungen an das Konto gesendet."
   }
 }
