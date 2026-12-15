@@ -1584,5 +1584,47 @@
   },
   "customizeHelp": {
     "message": "Bu hedefe kendi ayarlarını vermek için bir bölümü işaretleyin. İşaretlenmeyen bölümler sayfanın varsayılan ayarlarını izler."
+  },
+  "perNetwork": {
+    "message": "Ağa göre"
+  },
+  "colNetPerDay": {
+    "message": "Günlük gönderi"
+  },
+  "colNetPerTarget": {
+    "message": "Hedef başına günlük"
+  },
+  "netEmpty": {
+    "message": "Planlamasını ayarlamak için «Sosyal ağlar» bölümüne grup veya hesap ekleyin."
+  },
+  "perNetworkHelp": {
+    "message": "Her ağın kendi zamanları var: bir ağdaki gönderiler diğerlerini geciktirmez. Günler, saat aralığı ve değişkenlik ortaktır."
+  },
+  "netTotal": {
+    "message": "Toplam: günde $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "en fazla $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "Aynı ağda iki gönderi arasındaki en kısa süre"
+  },
+  "logNetDue": {
+    "message": "Ağ zamanı: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

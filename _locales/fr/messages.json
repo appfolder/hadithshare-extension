@@ -1584,5 +1584,47 @@
   },
   "customizeHelp": {
     "message": "Cochez une section pour donner à cette cible ses propres réglages. Les sections non cochées suivent les réglages par défaut de la page."
+  },
+  "perNetwork": {
+    "message": "Par réseau"
+  },
+  "colNetPerDay": {
+    "message": "Publications par jour"
+  },
+  "colNetPerTarget": {
+    "message": "Par cible et par jour"
+  },
+  "netEmpty": {
+    "message": "Ajoutez des groupes ou des comptes dans « Réseaux sociaux » pour régler leur planning."
+  },
+  "perNetworkHelp": {
+    "message": "Chaque réseau a ses propres créneaux : les publications d'un réseau ne retardent pas celles des autres. Les jours, la plage horaire et la variation sont communs."
+  },
+  "netTotal": {
+    "message": "Total : $p1$ par jour.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "max $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "Écart minimum entre deux publications d'un même réseau"
+  },
+  "logNetDue": {
+    "message": "Créneau du réseau : $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

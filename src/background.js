@@ -10,9 +10,10 @@ import {
 } from './lib/account.js';
 import { checkForUpdate, markReady, getUpdate, STORE_URL } from './lib/update.js';
 import {
-  isActiveNow, postsToday, pickGroup, pickCard, computeNextAt,
-  nextGroupAvailableAt, renderTemplate, styleQuery, isGroupError,
-  generalHistory, planSchedule, planTick,
+  postsToday, pickGroup, pickCard, computeNextAt,
+  renderTemplate, styleQuery, isGroupError,
+  planSchedule, planTick, netTick, netSchedule, netPlan, netPostsToday, pickNetTarget,
+  plannedPerDay, nextPostAt,
 } from './lib/scheduler.js';
 import {
   PLATFORMS, isPlatformUrl, POST_URL_HOSTS, fitText, shortTitle, parseTarget,
@@ -351,8 +352,17 @@ function runPost(opts) {
   });
 }
 
-/** Publications du jour comptées par le planning général (sans les cibles à planning propre). */
-const generalToday = (settings, history, now) => postsToday(generalHistory(history, allTargets(settings)), now);
+/** Prochain créneau d'un réseau, d'après ses publications du jour. */
+const netNextAt = (settings, history, now, platform) =>
+  computeNextAt(now, netSchedule(settings.schedule, platform), netPostsToday(history, now, allTargets(settings), platform));
+
+/** Créneaux de tous les réseaux et des plannings propres recalculés depuis zéro. */
+function replanAll(settings, state, now = Date.now()) {
+  const entries = allTargets(settings);
+  state.nextAt = null;
+  state.netNext = netTick(entries, state.history, now, {}, settings.schedule, platformOpts(state)).netNext;
+  state.planNext = planTick(entries, state.history, now, {}, settings.schedule, platformOpts(state)).planNext;
+}
 
 /** Groupes Facebook et cibles des autres réseaux, dans une seule liste pour le planning. */
 function allTargets(settings) {
@@ -397,7 +407,7 @@ async function resolveFbPageId(id) {
   return { id: result.id, name: result.name };
 }
 
-async function runPostInner({ manual = false, groupId = null, planned = false } = {}) {
+async function runPostInner({ manual = false, groupId = null, planned = false, platform: net = null } = {}) {
   const base = await getSettings();
   let settings = base;
   const state = await getState();
@@ -408,7 +418,9 @@ async function runPostInner({ manual = false, groupId = null, planned = false } 
   const all = allTargets(base);
   const group = groupId
     ? all.find((g) => g.id === groupId) || null
-    : pickGroup(all.filter((g) => !g.plan), state.history, now, settings.schedule.perGroupPerDay, platformOpts(state));
+    : net
+      ? pickNetTarget(all, state.history, now, net, settings.schedule, platformOpts(state))
+      : pickGroup(all.filter((g) => !g.plan), state.history, now, (g) => netPlan(settings.schedule, g.platform).perTarget, platformOpts(state));
   if (!group) return { ok: false, error: manual ? t('errNoGroup') : null };
   const platform = group.platform;
   // Texte et carte propres à cette cible s'ils sont personnalisés, sinon les réglages par défaut.
@@ -590,13 +602,16 @@ async function runPostInner({ manual = false, groupId = null, planned = false } 
     syncAccount().catch(() => {});
     return entry;
   }
-  fresh.nextAt = computeNextAt(Date.now(), base.schedule, generalToday(base, fresh.history, Date.now()));
-  // Groupe sauté : essai du groupe suivant dans 3 à 6 minutes, sans attendre le créneau suivant.
-  if (entry.skipped && !manual && fresh.nextAt) {
-    fresh.nextAt = Math.min(fresh.nextAt, Date.now() + (3 + Math.random() * 3) * 60000);
+  let at = null;
+  if (!group.plan) {
+    // Planning du réseau : seul son prochain créneau change.
+    at = netNextAt(base, fresh.history, Date.now(), platform);
+    // Cible sautée : essai de la cible suivante dans 3 à 6 minutes, sans attendre le créneau suivant.
+    if (entry.skipped && !manual && at) at = Math.min(at, Date.now() + (3 + Math.random() * 3) * 60000);
+    fresh.netNext = { ...(fresh.netNext || {}), [platform]: at };
   }
   await saveState(fresh);
-  if (fresh.nextAt && !manual) log('debug', 'schedule', t('logNextAt', fmtDateTime(fresh.nextAt)));
+  if (at && !manual) log('debug', 'schedule', t('logNextAt', fmtDateTime(at)));
   updateBadge();
   syncAccount().catch(() => {}); // statistiques du compte (si lié), sans bloquer
   return entry;
@@ -609,7 +624,7 @@ async function tick() {
   const state = await getState();
   // Pause pour limite Facebook terminée : reprise automatique.
   if (state.pausedUntil && Date.now() >= state.pausedUntil) {
-    Object.assign(state, { pausedUntil: null, pausedReason: null, consecutiveErrors: 0, nextAt: null });
+    Object.assign(state, { pausedUntil: null, pausedReason: null, consecutiveErrors: 0, nextAt: null, netNext: {} });
     await saveState(state);
     log('info', 'schedule', t('logAutoResume'));
   }
@@ -628,40 +643,26 @@ async function tick() {
     await runPost({ groupId: plans.due.id, planned: true });
     return;
   }
-  // Planning général, pour les autres cibles.
-  if (!entries.some((g) => g.enabled && !g.plan)) {
-    if (state.nextAt) { state.nextAt = null; await saveState(state); }
-    return updateBadge();
-  }
-  if (!state.nextAt) {
-    state.nextAt = computeNextAt(now, settings.schedule, generalToday(settings, state.history, now));
+  // Planning par réseau, pour les autres cibles : chaque réseau a son créneau.
+  const nets = netTick(entries, state.history, now, state.netNext || {}, settings.schedule, platformOpts(state));
+  if (JSON.stringify(nets.netNext) !== JSON.stringify(state.netNext || {}) || state.nextAt) {
+    state.netNext = nets.netNext;
+    state.nextAt = null;
     await saveState(state);
-    return updateBadge();
   }
-  if (now < state.nextAt) return;
-
-  if (isActiveNow(now, settings.schedule) && generalToday(settings, state.history, now) < settings.schedule.postsPerDay) {
-    const r = await runPost();
+  if (nets.due) {
+    log('debug', 'schedule', t('logNetDue', t(`platform_${nets.due}`)));
+    const r = await runPost({ platform: nets.due });
     if (r && r.error === null) {
-      // Aucun groupe disponible : si des groupes sont simplement en cooldown, on se réveille
-      // dès la fin du premier cooldown ; sinon au prochain créneau du lendemain.
+      // Aucune cible disponible finalement : créneau suivant du réseau.
       const s = await getState();
       s.running = null;
-      const wakeNow = Date.now();
-      const cooldownEnd = nextGroupAvailableAt(entries.filter((g) => !g.plan), s.history, wakeNow, settings.schedule.perGroupPerDay, undefined, platformOpts(s));
-      const nextDayAt = computeNextAt(wakeNow, settings.schedule, settings.schedule.postsPerDay);
-      if (cooldownEnd && cooldownEnd > wakeNow) {
-        const wakeAt = cooldownEnd + 60000;
-        s.nextAt = nextDayAt ? Math.min(wakeAt, nextDayAt) : wakeAt;
-      } else {
-        s.nextAt = nextDayAt;
-      }
+      s.netNext = { ...(s.netNext || {}), [nets.due]: netNextAt(settings, s.history, Date.now(), nets.due) };
       await saveState(s);
     }
-  } else {
-    state.nextAt = computeNextAt(now, settings.schedule, generalToday(settings, state.history, now));
-    await saveState(state);
+    return;
   }
+  return updateBadge();
 }
 
 // ---------- Compte HadithShare ----------
@@ -926,11 +927,11 @@ async function startPosting() {
   state.pausedUntil = null;
   state.pausedPlatforms = {}; // « Démarrer » relance aussi les réseaux mis en pause
   state.consecutiveErrors = 0;
-  state.planNext = {};
-  state.nextAt = computeNextAt(Date.now(), settings.schedule, generalToday(settings, state.history, Date.now()));
+  replanAll(settings, state);
   await saveState(state);
   updateBadge();
-  log('info', 'schedule', t('logStarted', state.nextAt ? fmtDateTime(state.nextAt) : '–'));
+  const first = nextPostAt(state);
+  log('info', 'schedule', t('logStarted', first ? fmtDateTime(first) : '–'));
 }
 
 async function pausePosting() {
@@ -939,6 +940,7 @@ async function pausePosting() {
   await saveSettings(settings);
   const state = await getState();
   state.nextAt = null;
+  state.netNext = {};
   await saveState(state);
   updateBadge();
   log('info', 'schedule', t('logStopped'));
@@ -1084,18 +1086,16 @@ const handlers = {
   async status() {
     const settings = await getSettings();
     const state = await getState();
-    return { settings, state, today: postsToday(state.history, Date.now()) };
+    return { settings, state, today: postsToday(state.history, Date.now()), perDay: plannedPerDay(allTargets(settings), settings.schedule) };
   },
   async reschedule() {
     const settings = await getSettings();
     const state = await getState();
-    if (!settings.enabled || state.pausedReason) return state.nextAt;
-    const now = Date.now();
-    state.nextAt = computeNextAt(now, settings.schedule, generalToday(settings, state.history, now));
-    state.planNext = {}; // replanifiés au prochain passage
+    if (!settings.enabled || state.pausedReason) return nextPostAt(state);
+    replanAll(settings, state);
     await saveState(state);
     updateBadge();
-    return state.nextAt;
+    return nextPostAt(state);
   },
   async start() {
     await startPosting();

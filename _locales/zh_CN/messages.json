@@ -874,7 +874,7 @@
     "message": "使用此浏览器中已登录的账号，发布到你的 Facebook 群组、个人主页或主页、Pinterest、Instagram、X、Threads、Bluesky、LinkedIn、WhatsApp 和 Telegram。只有在添加某个网站的第一个目标时才会请求访问权限。每个网络都有每日上限；请先使用测试模式。"
   },
   "colNetwork": {
-    "message": "平台"
+    "message": "网络"
   },
   "colTarget": {
     "message": "目标"
@@ -1584,5 +1584,47 @@
   },
   "customizeHelp": {
     "message": "勾选某个部分即可为此目标单独设置。未勾选的部分沿用页面上的默认设置。"
+  },
+  "perNetwork": {
+    "message": "按网络"
+  },
+  "colNetPerDay": {
+    "message": "每天发布数"
+  },
+  "colNetPerTarget": {
+    "message": "每个目标每天"
+  },
+  "netEmpty": {
+    "message": "在“社交网络”中添加群组或账号以设置其计划。"
+  },
+  "perNetworkHelp": {
+    "message": "每个网络有自己的时段：一个网络的发布不会推迟其他网络。日期、时间范围和随机浮动是共用的。"
+  },
+  "netTotal": {
+    "message": "合计：每天 $p1$ 条。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "最多 $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "同一网络两次发布之间的最短间隔"
+  },
+  "logNetDue": {
+    "message": "网络时段：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

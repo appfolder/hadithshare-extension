@@ -205,3 +205,42 @@ test('planning propre : hors du total du planning général', () => {
   assert.equal(nextPostAt({ nextAt: 50, planNext: { a: 20, b: null } }), 20);
   assert.equal(nextPostAt({ nextAt: null, planNext: {} }), null);
 });
+
+// ---------- Planning par réseau ----------
+import { netPlan, netTick, sanitizeNetworks, plannedPerDay, pickNetTarget } from '../src/lib/scheduler.js';
+
+test('planning par réseau : valeurs par défaut, bornes et anciens réglages', () => {
+  const sc = { postsPerDay: 4, perGroupPerDay: 2 };
+  assert.deepEqual(netPlan(sc, 'fbgroup'), { perDay: 4, perTarget: 2, max: 20 }, 'groupes : anciens réglages');
+  assert.deepEqual(netPlan(sc, 'x'), { perDay: 3, perTarget: 3, max: 3 });
+  assert.deepEqual(netPlan(sc, 'linkedin'), { perDay: 2, perTarget: 2, max: 2 }, 'plafond du réseau');
+  assert.deepEqual(netPlan({ ...sc, networks: { telegram: { perDay: 50, perTarget: 0 } } }, 'telegram'), { perDay: 10, perTarget: 10, max: 10 });
+  assert.deepEqual(netPlan({ ...sc, networks: { telegram: { perDay: 6, perTarget: 9 } } }, 'telegram').perTarget, 6, 'par cible ≤ par jour');
+  assert.deepEqual(sanitizeNetworks({ x: { perDay: 2 }, nope: { perDay: 2 }, threads: 'a' }, sc), { x: { perDay: 2, perTarget: 2 } });
+});
+
+test('planning par réseau : un créneau par réseau, les réseaux ne se retardent pas', () => {
+  const sched = { days: [0, 1, 2, 3, 4, 5, 6], start: '09:00', end: '21:00', postsPerDay: 2, perGroupPerDay: 1, minGapMinutes: 60, jitterPct: 0 };
+  const entries = [
+    { id: '111', platform: 'fbgroup', enabled: true },
+    { id: '222', platform: 'fbgroup', enabled: true },
+    { id: 'x:me', platform: 'x', enabled: true },
+    { id: 'tg:a', platform: 'telegram', enabled: false },
+    { id: 'bluesky:me', platform: 'bluesky', enabled: true, plan: { days: [1], start: '06:00', end: '08:00', perDay: 1 } },
+  ];
+  const first = netTick(entries, [], at(9), {}, sched, {}, () => 0.5);
+  assert.equal(first.due, null);
+  assert.deepEqual(Object.keys(first.netNext).sort(), ['fbgroup', 'x'], 'réseaux utilisés, sans planning propre ni cible désactivée');
+  const later = Math.max(...Object.values(first.netNext)) + 1000;
+  const second = netTick(entries, [], later, first.netNext, sched, {}, () => 0.5);
+  assert.equal(second.due, 'fbgroup');
+  // Les groupes ont fait leur quota du jour (2) : seul X peut encore partir.
+  const history = [{ ts: at(9, 30), groupId: '111', ok: true }, { ts: at(10), groupId: '222', ok: true }];
+  const third = netTick(entries, history, later, first.netNext, sched, {}, () => 0.5);
+  assert.equal(third.due, 'x');
+  assert.ok(third.netNext.fbgroup > at(23), 'groupes replanifiés au lendemain');
+  // Total prévu : 2 (groupes) + 3 (X) + 1 (Bluesky, planning propre).
+  assert.equal(plannedPerDay(entries, sched), 6);
+  // Par cible : un groupe déjà servi aujourd'hui n'est pas repris.
+  assert.equal(pickNetTarget(entries, history.slice(0, 1), at(12), 'fbgroup', sched).id, '222');
+});

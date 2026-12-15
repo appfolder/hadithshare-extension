@@ -5,6 +5,7 @@
 import { DEFAULT_SITE_URL, isValidGroupId, sanitizeSiteUrl } from './security.js';
 import { sanitizeTarget } from './platforms.js';
 import { sanitizeCustom, sanitizePlan } from './custom.js';
+import { sanitizeNetworks } from './scheduler.js';
 
 export const LIMITS = {
   postsPerDayMax: 20, // plafond dur, quel que soit le réglage
@@ -52,8 +53,9 @@ export const DEFAULT_SETTINGS = {
     days: [0, 1, 2, 3, 4, 5, 6], // 0 = dimanche
     start: '09:00',
     end: '22:00',
-    postsPerDay: 3,
+    postsPerDay: 3, // groupes Facebook, par défaut (voir networks)
     perGroupPerDay: 1,
+    networks: {}, // par réseau : { fbgroup: { perDay, perTarget }, x: {…} } ; absent = valeurs par défaut
     minGapMinutes: 60,
     jitterPct: 30,
   },
@@ -73,7 +75,8 @@ export const DEFAULT_SETTINGS = {
 
 export const DEFAULT_STATE = {
   history: [], // [{ ts, groupId, groupName, cardId, cardSlug, ok, dryRun, error }]
-  nextAt: null,
+  nextAt: null, // ancien planning général (plus utilisé)
+  netNext: {}, // prochain créneau de chaque réseau
   consecutiveErrors: 0,
   pausedReason: null,
   pausedUntil: null, // limite Facebook : reprise automatique à cette heure
@@ -100,6 +103,9 @@ export function clampSettings(s) {
   sc.perGroupPerDay = Math.max(1, Math.round(+sc.perGroupPerDay || 1));
   sc.minGapMinutes = Math.max(LIMITS.minGapMinutesMin, Math.round(+sc.minGapMinutes || LIMITS.minGapMinutesMin));
   sc.jitterPct = Math.min(80, Math.max(0, Math.round(+sc.jitterPct || 0)));
+  sc.networks = sanitizeNetworks(sc.networks, sc);
+  // postsPerDay / perGroupPerDay restent ceux des groupes Facebook (anciens réglages, site).
+  if (sc.networks.fbgroup) Object.assign(sc, { postsPerDay: sc.networks.fbgroup.perDay, perGroupPerDay: sc.networks.fbgroup.perTarget });
   s.safety.maxConsecutiveErrors = Math.max(1, Math.round(+s.safety.maxConsecutiveErrors || 3));
   // Restreint strictement siteUrl à https://hadithshare.com ou https://www.hadithshare.com
   // afin d'empêcher tout envoi du jeton Bearer vers un domaine arbitraire.

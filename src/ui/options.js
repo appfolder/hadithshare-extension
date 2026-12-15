@@ -1,5 +1,5 @@
 import { getSettings, saveSettings, getState, DEFAULT_TEMPLATE, POST_LOCALES } from '../lib/settings.js';
-import { renderTemplate, styleQuery, parseStyleUrl, DEFAULT_STYLE } from '../lib/scheduler.js';
+import { renderTemplate, styleQuery, parseStyleUrl, DEFAULT_STYLE, netPlan, plannedPerDay } from '../lib/scheduler.js';
 import { customParts } from '../lib/custom.js';
 import { ALLOWED_SITE_HOSTS, FB_URL_HOSTS, groupIdFromUrl, isValidGroupId, safeHttpsUrl } from '../lib/security.js';
 import { PLATFORMS, PLATFORM_IDS, parseTarget, targetKey } from '../lib/platforms.js';
@@ -43,6 +43,7 @@ async function persist({ reschedule = false } = {}) {
 
 async function renderGroups() {
   const state = await getState();
+  renderNets();
   const last = (id) => Math.max(0, ...state.history.filter((h) => h.groupId === id && h.ok && !h.dryRun).map((h) => h.ts));
   const tbody = $('groups');
   if (!settings.groups.length) {
@@ -246,6 +247,7 @@ async function detectAccount(p, replace = false) {
 
 async function renderTargets() {
   const state = await getState();
+  renderNets();
   const last = (key) => Math.max(0, ...state.history.filter((h) => h.groupId === key && h.ok && !h.dryRun).map((h) => h.ts));
   const paused = Object.entries(state.pausedPlatforms || {});
   $('tPaused').replaceChildren(...paused.map(([p, info]) => el(
@@ -689,9 +691,48 @@ function bindPlan() {
     ` ${DAYS[d]}`,
   )));
   for (const k of ['start', 'end']) $(k).value = p[k];
-  for (const k of ['postsPerDay', 'perGroupPerDay', 'minGapMinutes', 'jitterPct']) $(k).value = sc[k];
+  for (const k of ['minGapMinutes', 'jitterPct']) $(k).value = sc[k];
   $('planPerDay').value = scopeEntry()?.plan?.perDay || 1;
+  renderNets();
 }
+
+// Planning par réseau : publications par jour et par cible, pour les réseaux qui ont des cibles
+// (sans planning propre). Les réseaux à une seule cible (mon compte) n'ont que le total par jour.
+function planEntries() {
+  return [
+    ...settings.groups.map((g) => ({ platform: 'fbgroup', enabled: g.enabled, plan: g.plan })),
+    ...settings.targets.map((tg) => ({ platform: tg.platform, enabled: tg.enabled, plan: tg.plan })),
+  ];
+}
+function renderNets() {
+  const used = new Set(planEntries().filter((e) => !e.plan).map((e) => e.platform));
+  const nets = ['fbgroup', ...PLATFORM_IDS.filter((p) => p !== 'fbgroup')].filter((p) => used.has(p));
+  const sc = settings.schedule;
+  const num = (p, k, v, max) => el('input', { type: 'number', min: '1', max: String(max), value: String(v), className: 'net-in', dataset: { p, k } });
+  $('nets').replaceChildren(...nets.map((p) => {
+    const n = netPlan(sc, p);
+    const multi = p === 'fbgroup' || PLATFORMS[p]?.multi;
+    return el('tr', {},
+      el('td', {}, pName(p)),
+      el('td', {}, num(p, 'perDay', n.perDay, n.max), ' ', el('span', { className: 'small muted', textContent: t('maxN', String(n.max)) })),
+      el('td', {}, multi ? num(p, 'perTarget', n.perTarget, n.perDay) : el('span', { className: 'muted', textContent: '–' })),
+    );
+  }));
+  $('netTable').hidden = !nets.length;
+  $('netEmpty').hidden = !!nets.length;
+  $('netTotal').textContent = nets.length ? t('netTotal', String(plannedPerDay(planEntries(), sc))) : '';
+}
+$('nets').addEventListener('change', async (e) => {
+  const i = e.target.closest('.net-in');
+  if (!i) return;
+  const { p, k } = i.dataset;
+  const sc = settings.schedule;
+  const cur = netPlan(sc, p);
+  sc.networks = { ...(sc.networks || {}), [p]: { perDay: cur.perDay, perTarget: cur.perTarget, [k]: +i.value || 1 } };
+  if (p === 'fbgroup') Object.assign(sc, { postsPerDay: sc.networks.fbgroup.perDay, perGroupPerDay: sc.networks.fbgroup.perTarget });
+  await persist({ reschedule: true });
+  renderNets();
+});
 $('days').addEventListener('change', async () => {
   if (!planEditable()) return;
   planObj().days = [...$('days').querySelectorAll('input:checked')].map((i) => +i.value);
@@ -712,7 +753,7 @@ $('planPerDay').addEventListener('change', async () => {
   await persist({ reschedule: true });
   bindPlan();
 });
-for (const k of ['postsPerDay', 'perGroupPerDay', 'minGapMinutes', 'jitterPct']) {
+for (const k of ['minGapMinutes', 'jitterPct']) {
   $(k).addEventListener('change', async () => {
     settings.schedule[k] = +$(k).value;
     await persist({ reschedule: true });

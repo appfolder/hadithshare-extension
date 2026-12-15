@@ -1584,5 +1584,47 @@
   },
   "customizeHelp": {
     "message": "Haken Sie einen Abschnitt an, um diesem Ziel eigene Einstellungen zu geben. Nicht angehakte Abschnitte folgen den Standardeinstellungen der Seite."
+  },
+  "perNetwork": {
+    "message": "Pro Netzwerk"
+  },
+  "colNetPerDay": {
+    "message": "Beiträge pro Tag"
+  },
+  "colNetPerTarget": {
+    "message": "Pro Ziel und Tag"
+  },
+  "netEmpty": {
+    "message": "Fügen Sie unter „Soziale Netzwerke“ Gruppen oder Konten hinzu, um ihren Zeitplan einzustellen."
+  },
+  "perNetworkHelp": {
+    "message": "Jedes Netzwerk hat eigene Zeitfenster: Beiträge in einem Netzwerk verzögern die anderen nicht. Tage, Zeitraum und Variation gelten für alle."
+  },
+  "netTotal": {
+    "message": "Gesamt: $p1$ pro Tag.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "max. $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "Mindestabstand zwischen zwei Beiträgen im selben Netzwerk"
+  },
+  "logNetDue": {
+    "message": "Zeitfenster des Netzwerks: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

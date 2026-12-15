@@ -1584,5 +1584,47 @@
   },
   "customizeHelp": {
     "message": "Marque uma seção para dar a este destino configurações próprias. As seções não marcadas seguem as configurações padrão da página."
+  },
+  "perNetwork": {
+    "message": "Por rede"
+  },
+  "colNetPerDay": {
+    "message": "Publicações por dia"
+  },
+  "colNetPerTarget": {
+    "message": "Por destino e dia"
+  },
+  "netEmpty": {
+    "message": "Adicione grupos ou contas em «Redes sociais» para ajustar a programação."
+  },
+  "perNetworkHelp": {
+    "message": "Cada rede tem seus próprios horários: as publicações de uma rede não atrasam as outras. Dias, faixa de horário e variação são comuns."
+  },
+  "netTotal": {
+    "message": "Total: $p1$ por dia.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "máx. $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "Intervalo mínimo entre duas publicações na mesma rede"
+  },
+  "logNetDue": {
+    "message": "Horário da rede: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

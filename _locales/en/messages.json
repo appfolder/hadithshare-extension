@@ -1584,5 +1584,47 @@
   },
   "customizeHelp": {
     "message": "Check a section to give this target its own settings. Unchecked sections follow the default settings of the page."
+  },
+  "perNetwork": {
+    "message": "Per network"
+  },
+  "colNetPerDay": {
+    "message": "Posts per day"
+  },
+  "colNetPerTarget": {
+    "message": "Per target per day"
+  },
+  "netEmpty": {
+    "message": "Add groups or accounts under “Social networks” to set their schedule."
+  },
+  "perNetworkHelp": {
+    "message": "Each network has its own slots: posts on one network don't delay the others. Days, time range and variation are shared."
+  },
+  "netTotal": {
+    "message": "Total: $p1$ per day.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "max $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "Minimum gap between two posts on the same network"
+  },
+  "logNetDue": {
+    "message": "Network slot: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

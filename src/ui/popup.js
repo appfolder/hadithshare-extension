@@ -8,14 +8,14 @@ applyI18n();
 const $ = (id) => document.getElementById(id);
 
 async function render() {
-  const { settings, state, today } = await send('status');
+  const { settings, state, today, perDay } = await send('status');
   const paused = !!state.pausedReason;
   $('status').textContent = t(paused ? 'statusPaused' : settings.enabled ? 'statusActive' : 'statusStopped');
   $('status').className = 'pill' + (paused ? ' err' : settings.enabled ? '' : ' off');
   $('paused').hidden = !paused;
   $('paused').textContent = paused ? (state.pausedUntil ? state.pausedReason : t('pausedNotice', state.pausedReason)) : '';
   $('today').textContent = today;
-  $('perDay').textContent = settings.schedule.postsPerDay;
+  $('perDay').textContent = perDay;
   $('next').textContent = state.running ? t('runningNow') : settings.enabled && !paused ? fmtTime(nextPostAt(state)) : '–';
   $('toggle').textContent = t(settings.enabled && !paused ? 'pause' : 'start');
   $('toggle').dataset.action = settings.enabled && !paused ? 'pause' : 'start';

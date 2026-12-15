@@ -874,7 +874,7 @@
     "message": "Posting ke grup Facebook, profil atau Halaman Anda, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp, dan Telegram dengan akun yang sudah terbuka di browser ini. Akses ke situs hanya diminta saat Anda menambahkan target pertamanya. Setiap jaringan punya batas harian; mulailah dengan mode uji."
   },
   "colNetwork": {
-    "message": "Jejaring"
+    "message": "Jaringan"
   },
   "colTarget": {
     "message": "Target"
@@ -1584,5 +1584,47 @@
   },
   "customizeHelp": {
     "message": "Centang bagian untuk memberi target ini pengaturannya sendiri. Bagian yang tidak dicentang mengikuti pengaturan bawaan halaman."
+  },
+  "perNetwork": {
+    "message": "Per jaringan"
+  },
+  "colNetPerDay": {
+    "message": "Postingan per hari"
+  },
+  "colNetPerTarget": {
+    "message": "Per target per hari"
+  },
+  "netEmpty": {
+    "message": "Tambahkan grup atau akun di «Jejaring sosial» untuk mengatur jadwalnya."
+  },
+  "perNetworkHelp": {
+    "message": "Setiap jaringan punya slot sendiri: postingan di satu jaringan tidak menunda yang lain. Hari, rentang waktu, dan variasi berlaku bersama."
+  },
+  "netTotal": {
+    "message": "Total: $p1$ per hari.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "maks. $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "Jeda minimum antara dua postingan di jaringan yang sama"
+  },
+  "logNetDue": {
+    "message": "Slot jaringan: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

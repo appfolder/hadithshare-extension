@@ -45,6 +45,8 @@
     body[data-tab="logs"] main > :not(.head):not(.tabs):not(#logsView) { display: none; }
     body:not([data-tab="logs"]) #logsView { display: none; }
     #logs td { font-size: 13px; }
+    #netTable input { width: 70px; }
+    #netTable td, #netTable th { padding: 4px 8px 4px 0; vertical-align: middle; }
     #logs td:first-child { white-space: nowrap; }
     #logs details summary { cursor: pointer; }
     #logs pre { white-space: pre-wrap; margin: 4px 0 0; font-size: 12px; color: var(--muted); }
@@ -239,9 +241,14 @@
     <div class="field"><span data-i18n="timeRange">Plage horaire</span><div class="row"><span data-i18n="timeFrom">de</span> <input type="time" id="start"> <span data-i18n="timeTo">à</span> <input type="time" id="end"></div></div>
     <div class="field scoped-only"><label for="planPerDay" data-i18n="planPerDay">Publications par jour sur cette cible</label><div class="row"><input type="number" id="planPerDay" min="1" max="10"> <span class="small muted" data-i18n="max10">maximum 10</span></div></div>
     </fieldset>
-    <div class="field general-only"><label for="postsPerDay" data-i18n="postsPerDay">Publications par jour (total)</label><div class="row"><input type="number" id="postsPerDay" min="1" max="20"> <span class="small muted" data-i18n="max20">maximum 20</span></div></div>
-    <div class="field general-only"><label for="perGroupPerDay" data-i18n="perGroupPerDay">Par groupe et par jour</label><input type="number" id="perGroupPerDay" min="1" max="10"></div>
-    <div class="field general-only"><label for="minGapMinutes" data-i18n="minGap">Écart minimum entre deux publications</label><div class="row"><input type="number" id="minGapMinutes" min="10"> <span data-i18n="minutes">minutes</span> <span class="small muted" data-i18n="min10">(10 minimum)</span></div></div>
+    <div class="field general-only" style="align-items:start"><span data-i18n="perNetwork">Par réseau</span>
+      <div>
+        <table id="netTable"><thead><tr><th data-i18n="colNetwork">Réseau</th><th data-i18n="colNetPerDay">Publications par jour</th><th data-i18n="colNetPerTarget">Par cible et par jour</th></tr></thead><tbody id="nets"></tbody></table>
+        <p class="small muted" id="netEmpty" data-i18n="netEmpty" hidden>Ajoutez des groupes ou des comptes dans « Réseaux sociaux » pour régler leur planning.</p>
+        <p class="small muted"><span data-i18n="perNetworkHelp">Chaque réseau a ses propres créneaux : les publications d'un réseau ne retardent pas celles des autres.</span> <b id="netTotal"></b></p>
+      </div>
+    </div>
+    <div class="field general-only"><label for="minGapMinutes" data-i18n="minGapNet">Écart minimum entre deux publications d'un même réseau</label><div class="row"><input type="number" id="minGapMinutes" min="10"> <span data-i18n="minutes">minutes</span> <span class="small muted" data-i18n="min10">(10 minimum)</span></div></div>
     <div class="field general-only"><label for="jitterPct" data-i18n="jitter">Variation aléatoire de l'horaire</label><div class="row">± <input type="number" id="jitterPct" min="0" max="80"> %</div></div>
     <p class="small muted scoped-only" data-i18n="planHelp"></p>
     <p class="small muted general-only" data-i18n="scheduleHelp">Les publications sont réparties sur la plage horaire, avec un décalage aléatoire pour ne pas tomber à heures fixes.</p>

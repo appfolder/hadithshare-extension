@@ -264,10 +264,17 @@ check('options : réglages gérés sur le site (lecture seule, imports gardés)'
 await page.evaluate(() => chrome.storage.local.remove(['account', 'remote']));
 await page.reload();
 await page.waitForFunction(() => !document.body.dataset.remote && document.querySelector('#targets .t-custom.on'));
+// Planning par réseau : une ligne par réseau utilisé (sans planning propre), réglage enregistré.
+const netsBefore = await page.evaluate(() => [...document.querySelectorAll('#nets tr')].map((tr) => tr.cells[0].textContent));
+const tgIn = await page.$('#nets input[data-p="telegram"][data-k="perDay"]');
+if (tgIn) { await tgIn.fill('7'); await tgIn.dispatchEvent('change'); await page.waitForTimeout(400); }
+const netSaved = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.schedule.networks);
+const total = await page.evaluate(() => document.getElementById('netTotal').textContent);
+check('options : planning par réseau (une ligne par réseau, réglage enregistré)', netsBefore.length >= 2 && netSaved?.telegram?.perDay === 7 && /\d/.test(total), JSON.stringify({ netsBefore, netSaved, total }));
 await page.click('#targets .t-custom.on');
 const sc = await page.evaluate(() => ({ scope: document.getElementById('scope').value, bodyScope: document.body.dataset.scope,
   custom: document.getElementById('customText').checked, tpl: document.getElementById('template').value, styleLocked: document.getElementById('styleFields').disabled,
-  planLocked: document.getElementById('planFields').disabled, generalHidden: getComputedStyle(document.getElementById('postsPerDay').closest('.field')).display === 'none',
+  planLocked: document.getElementById('planFields').disabled, generalHidden: getComputedStyle(document.getElementById('nets').closest('.field')).display === 'none',
   summary: document.getElementById('scopeSummary').textContent, dialog: document.getElementById('customDlg').open && !!document.querySelector('#customDlg #contentCard') }));
 check('options : « Personnaliser » ouvre les réglages de la cible', sc.dialog && sc.scope === 'x:me' && sc.bodyScope === 'x:me' && sc.custom && sc.tpl === 'PERSO {source}' && sc.styleLocked && sc.planLocked && sc.generalHidden && /Contenu/.test(sc.summary), JSON.stringify(sc));
 await page.selectOption('#scope', 'telegram:@hadith_fr');

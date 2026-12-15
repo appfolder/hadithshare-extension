@@ -1,6 +1,7 @@
 // Logique de planification, sans API Chrome (testable avec Node : npm test).
 
 import { POST_LOCALES } from './settings.js';
+import { PLATFORMS } from './platforms.js';
 
 const DAY = 24 * 3600 * 1000;
 
@@ -128,8 +129,10 @@ export function nextGroupAvailableAt(groups, history, now, perGroupPerDay, coold
  */
 export function pickGroup(groups, history, now, perGroupPerDay, { pausedPlatforms = {}, platformMax = {} } = {}) {
   const lastTs = (id) => Math.max(0, ...history.filter((h) => h.groupId === id && !h.dryRun).map((h) => h.ts));
+  // perGroupPerDay : un nombre, ou une fonction (cible) => nombre quand il dépend du réseau.
+  const cap = typeof perGroupPerDay === 'function' ? perGroupPerDay : () => perGroupPerDay;
   const candidates = groups
-    .filter((g) => g.enabled && postsToday(history, now, g.id) < perGroupPerDay && !groupCoolingDown(history, g.id, now))
+    .filter((g) => g.enabled && postsToday(history, now, g.id) < cap(g) && !groupCoolingDown(history, g.id, now))
     .filter((g) => platformAvailable(g.platform || 'fbgroup', history, now, { pausedPlatforms, platformMax }))
     .sort((a, b) => lastTs(a.id) - lastTs(b.id));
   return candidates[0] || null;
@@ -314,8 +317,90 @@ export function planTick(entries, history, now, planNext = {}, schedule, opts = 
   return { due, planNext: next };
 }
 
-/** Prochaine publication prévue, planning général et plannings propres confondus. */
+// ---------- Planning par réseau ----------
+// Les jours, la plage horaire, l'écart minimum et la variation aléatoire sont communs. Chaque
+// réseau a ses publications par jour et par cible : il a son propre créneau, et l'écart minimum
+// s'applique entre deux publications d'un même réseau. Les cibles à planning propre n'en font
+// pas partie.
+
+export const NET_PER_DAY_MAX = 20;
+const netMax = (platform) => Math.min(NET_PER_DAY_MAX, PLATFORMS[platform]?.dailyMax || NET_PER_DAY_MAX);
+
+/** Réglage d'un réseau : { perDay, perTarget }, ou les valeurs par défaut. */
+export function netPlan(schedule, platform) {
+  const max = netMax(platform);
+  const fb = platform === 'fbgroup';
+  const def = fb
+    ? { perDay: schedule.postsPerDay || 3, perTarget: schedule.perGroupPerDay || 1 }
+    : { perDay: Math.min(3, max), perTarget: max };
+  const v = schedule.networks?.[platform] || {};
+  const perDay = Math.min(max, Math.max(1, Math.round(+v.perDay || def.perDay)));
+  const perTarget = Math.min(perDay, Math.max(1, Math.round(+v.perTarget || def.perTarget)));
+  return { perDay, perTarget, max };
+}
+
+/** Réglages par réseau nettoyés (réseaux connus seulement). */
+export function sanitizeNetworks(networks, schedule) {
+  const out = {};
+  for (const p of ['fbgroup', ...Object.keys(PLATFORMS)]) {
+    if (!networks || typeof networks[p] !== 'object' || !networks[p]) continue;
+    const { perDay, perTarget } = netPlan({ ...schedule, networks }, p);
+    out[p] = { perDay, perTarget };
+  }
+  return out;
+}
+
+export function netSchedule(schedule, platform) {
+  return { ...schedule, postsPerDay: netPlan(schedule, platform).perDay };
+}
+
+/** Publications du jour d'un réseau, hors cibles à planning propre. */
+export function netPostsToday(history, now, entries, platform) {
+  return postsToday(generalHistory(history, entries).filter((h) => platformOf(h) === platform), now);
+}
+
+/** Cibles d'un réseau qui suivent le planning par défaut. */
+export const netEntries = (entries, platform) => entries.filter((g) => !g.plan && (g.platform || 'fbgroup') === platform);
+
+/** Cible du réseau à publier maintenant (la moins récemment servie), ou null. */
+export function pickNetTarget(entries, history, now, platform, schedule, opts = {}) {
+  return pickGroup(netEntries(entries, platform), history, now, netPlan(schedule, platform).perTarget, opts);
+}
+
+/**
+ * Créneaux des réseaux ({ [réseau]: horodatage }) mis à jour, et le réseau dont le créneau est
+ * arrivé (un seul à la fois). Un créneau arrivé alors que le réseau ne peut pas publier (hors
+ * plage, quota du jour atteint, aucune cible disponible, réseau en pause) est replanifié.
+ */
+export function netTick(entries, history, now, netNext = {}, schedule, opts = {}, random = Math.random) {
+  const next = {};
+  let due = null;
+  const nets = [...new Set(entries.filter((g) => g.enabled && !g.plan).map((g) => g.platform || 'fbgroup'))];
+  for (const p of nets) {
+    const sch = netSchedule(schedule, p);
+    const done = netPostsToday(history, now, entries, p);
+    let at = netNext[p] || null;
+    const ready = !!at && now >= at;
+    const canPost = isActiveNow(now, sch) && done < sch.postsPerDay
+      && !!pickNetTarget(entries, history, now, p, schedule, opts);
+    if (!at || (ready && !canPost)) at = computeNextAt(now, sch, done, random);
+    else if (ready && !due) due = p;
+    next[p] = at;
+  }
+  return { due, netNext: next };
+}
+
+/** Total prévu par jour : les réseaux utilisés et les cibles à planning propre. */
+export function plannedPerDay(entries, schedule) {
+  const nets = new Set(entries.filter((g) => g.enabled && !g.plan).map((g) => g.platform || 'fbgroup'));
+  let total = 0;
+  for (const p of nets) total += netPlan(schedule, p).perDay;
+  for (const g of entries) if (g.enabled && g.plan) total += g.plan.perDay;
+  return total;
+}
+
+/** Prochaine publication prévue, réseaux et plannings propres confondus. */
 export function nextPostAt(state) {
-  const all = [state.nextAt, ...Object.values(state.planNext || {})].filter((v) => Number.isFinite(v) && v > 0);
+  const all = [state.nextAt, ...Object.values(state.netNext || {}), ...Object.values(state.planNext || {})].filter((v) => Number.isFinite(v) && v > 0);
   return all.length ? Math.min(...all) : null;
 }
