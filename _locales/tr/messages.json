@@ -1722,5 +1722,22 @@
   },
   "deviceName": {
     "message": "Bu cihazın adı"
+  },
+  "errImportNotLinked": {
+    "message": "Önce eklentiyi HadithShare hesabınıza bağlayın."
+  },
+  "errImportBusy": {
+    "message": "Zaten bir içe aktarma sürüyor."
+  },
+  "errImportNotSent": {
+    "message": "Liste okundu ancak hesabınıza gönderilemedi. Tekrar deneyin."
+  },
+  "errImportGrant": {
+    "message": "Önce eklenti ayarlarından $p1$ erişimine izin verin, ardından içe aktarmayı yeniden başlatın.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

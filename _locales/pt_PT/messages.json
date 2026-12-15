@@ -1722,5 +1722,22 @@
   },
   "deviceName": {
     "message": "Nome deste dispositivo"
+  },
+  "errImportNotLinked": {
+    "message": "Primeiro ligue a extensão à sua conta HadithShare."
+  },
+  "errImportBusy": {
+    "message": "Já está a decorrer uma importação."
+  },
+  "errImportNotSent": {
+    "message": "A lista foi lida, mas não foi possível enviá-la para a sua conta. Tente novamente."
+  },
+  "errImportGrant": {
+    "message": "Primeiro permita o acesso a $p1$ nas definições da extensão e volte a iniciar a importação.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

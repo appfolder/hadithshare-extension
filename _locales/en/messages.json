@@ -1722,5 +1722,22 @@
   },
   "deviceName": {
     "message": "Name of this device"
+  },
+  "errImportNotLinked": {
+    "message": "First connect the extension to your HadithShare account."
+  },
+  "errImportBusy": {
+    "message": "An import is already running."
+  },
+  "errImportNotSent": {
+    "message": "The list was read but could not be sent to your account. Try again."
+  },
+  "errImportGrant": {
+    "message": "First allow access to $p1$ in the extension settings, then start the import again.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

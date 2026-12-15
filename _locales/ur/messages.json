@@ -1722,5 +1722,22 @@
   },
   "deviceName": {
     "message": "اس ڈیوائس کا نام"
+  },
+  "errImportNotLinked": {
+    "message": "پہلے ایکسٹینشن کو اپنے HadithShare اکاؤنٹ سے جوڑیں۔"
+  },
+  "errImportBusy": {
+    "message": "ایک امپورٹ پہلے سے جاری ہے۔"
+  },
+  "errImportNotSent": {
+    "message": "فہرست پڑھ لی گئی لیکن آپ کے اکاؤنٹ میں نہیں بھیجی جا سکی۔ دوبارہ کوشش کریں۔"
+  },
+  "errImportGrant": {
+    "message": "پہلے ایکسٹینشن کی ترتیبات میں $p1$ تک رسائی کی اجازت دیں، پھر دوبارہ امپورٹ کریں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

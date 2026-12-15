@@ -28,8 +28,21 @@ const certDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hp-cert-'));
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=hadithshare.com',
   '-keyout', path.join(certDir, 'key.pem'), '-out', path.join(certDir, 'cert.pem')], { stdio: 'ignore' });
 const proxy = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key.pem')), cert: fs.readFileSync(path.join(certDir, 'cert.pem')) }, (req, res) => {
-  const up = http.request({ host: SITE.hostname, port: SITE.port, path: req.url, method: req.method, headers: { ...req.headers, host: SITE.host } }, (r) => {
-    res.writeHead(r.statusCode, r.headers); r.pipe(res);
+  const up = http.request({ host: SITE.hostname, port: SITE.port, path: req.url, method: req.method, headers: { ...req.headers, host: SITE.host, 'accept-encoding': 'identity' } }, (r) => {
+    // Pages HTML : adresses du site local remplacées par https://hadithshare.com (scripts chargés en HTTPS).
+    const local = [SITE.origin, SITE.origin.replace('127.0.0.1', 'localhost')];
+    const rewrite = (str) => local.reduce((x, o) => x.replaceAll(o, 'https://hadithshare.com').replaceAll(o.replaceAll('/', '\\/'), 'https:\\/\\/hadithshare.com'), str);
+    if (r.headers.location) r.headers.location = rewrite(r.headers.location);
+    if (!/text\/html|application\/json/.test(r.headers['content-type'] || '')) { res.writeHead(r.statusCode, r.headers); r.pipe(res); return; }
+    const chunks = [];
+    r.on('data', (c) => chunks.push(c));
+    r.on('end', () => {
+      const body = rewrite(Buffer.concat(chunks).toString());
+      const headers = { ...r.headers };
+      delete headers['content-length'];
+      res.writeHead(r.statusCode, headers);
+      res.end(body);
+    });
   });
   up.on('error', () => { res.statusCode = 502; res.end(); });
   req.pipe(up);
@@ -155,6 +168,27 @@ $u->forceFill(['extension_config' => App\\Support\\ExtensionConfig::sanitize($c)
   s = await waitServer((v) => v.config?.hashtags === '#cloud');
   const flag = await page.evaluate(async () => (await chrome.storage.local.get('uploadOnLink')).uploadOnLink);
   check('config de l\'extension sauvegardée dans le compte', s.config.hashtags === '#cloud' && !flag, JSON.stringify({ h: s.config.hashtags, rev: s.rev, flag }));
+
+  // « Réglages de l'extension » du site : extension détectée, import lancé depuis la page (relais site-bridge).
+  tinker(`Illuminate\\Support\\Facades\\Cache::flush(); App\\Models\\User::where('email', '${EMAIL}')->first()->forceFill(['password' => bcrypt('motdepasse-e2e-123'), 'email_verified_at' => now()])->save(); echo 'ok';`);
+  const site = await ctx.newPage();
+  await site.goto('https://hadithshare.com/fr/login');
+  site.on('console', (m) => process.env.DEBUG_REMOTE && console.log('CONSOLE', m.text().slice(0, 200)));
+  site.on('pageerror', (e) => console.log('PAGEERROR', e.message));
+  await site.waitForTimeout(1500);
+  if (process.env.DEBUG_REMOTE) console.log(site.url(), (await site.content()).match(/<script[^>]*src="[^"]*"/g), (await site.content()).length);
+  await site.fill('input[type=email]', EMAIL);
+  await site.fill('input[type=password]', 'motdepasse-e2e-123');
+  await Promise.all([site.waitForNavigation().catch(() => {}), site.click('form button[type=submit], form button')]);
+  await site.goto('https://hadithshare.com/fr/account/extension/settings');
+  await site.waitForTimeout(2000);
+  const feat = await site.evaluate(() => document.documentElement.getAttribute('data-hadithshare-ext-features'));
+  const banner = await site.getByText("n'est pas détectée").count();
+  check('site : extension détectée (import possible)', feat === 'import' && banner === 0, JSON.stringify({ feat, banner }));
+  await site.locator('select').filter({ has: site.locator('option[value=all]') }).selectOption('telegram');
+  await site.getByRole('button', { name: "Importer avec l'extension" }).click();
+  const msg = await site.getByText(/Telegram/).filter({ hasText: /autoris|accès|permission/i }).first().textContent({ timeout: 15000 }).catch(() => '');
+  check('site : import Telegram relayé à l\'extension (accès à autoriser)', !!msg, msg);
 } finally {
   await ctx.close();
   proxy.close();

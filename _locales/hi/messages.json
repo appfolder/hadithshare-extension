@@ -1722,5 +1722,22 @@
   },
   "deviceName": {
     "message": "इस डिवाइस का नाम"
+  },
+  "errImportNotLinked": {
+    "message": "पहले एक्सटेंशन को अपने HadithShare खाते से जोड़ें।"
+  },
+  "errImportBusy": {
+    "message": "एक इम्पोर्ट पहले से चल रहा है।"
+  },
+  "errImportNotSent": {
+    "message": "सूची पढ़ ली गई, पर आपके खाते में नहीं भेजी जा सकी। फिर से कोशिश करें।"
+  },
+  "errImportGrant": {
+    "message": "पहले एक्सटेंशन की सेटिंग्स में $p1$ की अनुमति दें, फिर इम्पोर्ट दोबारा शुरू करें।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

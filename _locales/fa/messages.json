@@ -1722,5 +1722,22 @@
   },
   "deviceName": {
     "message": "نام این دستگاه"
+  },
+  "errImportNotLinked": {
+    "message": "ابتدا افزونه را به حساب HadithShare خود وصل کنید."
+  },
+  "errImportBusy": {
+    "message": "یک وارد کردن در حال انجام است."
+  },
+  "errImportNotSent": {
+    "message": "فهرست خوانده شد اما به حساب شما ارسال نشد. دوباره تلاش کنید."
+  },
+  "errImportGrant": {
+    "message": "ابتدا در تنظیمات افزونه دسترسی به $p1$ را مجاز کنید، سپس دوباره وارد کنید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

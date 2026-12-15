@@ -1152,6 +1152,32 @@ async function shareFromSite({ text, imageDataUrl, imageName }) {
   return true;
 }
 
+// Import demandé depuis « Réglages de l'extension » du site : mêmes imports que les boutons des options,
+// résultat envoyé au compte (l'extension doit y être liée). Un seul import à la fois.
+const SITE_IMPORTS = ['fbgroup', 'fbpage', 'pinterest', 'whatsapp', 'telegram'];
+let siteImportRunning = false;
+async function importFromSite({ platform }) {
+  if (!SITE_IMPORTS.includes(platform)) throw new Error(t('errNoScriptReply'));
+  if (!(await isRemoteManaged())) throw new Error(t('errImportNotLinked'));
+  if (siteImportRunning) throw new Error(t('errImportBusy'));
+  siteImportRunning = true;
+  try {
+    let count = 0;
+    let reported = false;
+    if (platform === 'fbgroup') { const r = await importGroups(); count = r.groups.length; reported = r.remote; }
+    else if (platform === 'fbpage') { const r = await importFbPages(); count = r.pages.length; reported = r.remote; }
+    else {
+      // L'accès au site du réseau ne peut être demandé que depuis l'extension (clic de l'utilisateur).
+      if (!(await hasHostPermission(platform))) throw new Error(t('errImportGrant', platformName(platform)));
+      const r = await importList({ platform }); count = r.items.length; reported = r.remote;
+    }
+    if (!reported) throw new Error(t('errImportNotSent'));
+    return { count };
+  } finally {
+    siteImportRunning = false;
+  }
+}
+
 function fromSite(sender) {
   return isTrustedSiteSender(sender, chrome.runtime.id);
 }
@@ -1300,7 +1326,7 @@ const handlers = {
 };
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  // Le site ne peut demander qu'un partage ou une liaison ; les autres actions viennent des pages de l'extension.
+  // Le site ne peut demander qu'un partage, une liaison ou un import ; les autres actions viennent des pages de l'extension.
   const viaSite = !!sender?.tab && !sender.url?.startsWith(chrome.runtime.getURL(''));
   if (viaSite && msg?.type === 'publishClicked' && sender.frameId === 0 && isPlatformUrl(sender.url || '')) {
     clickedTabs.add(sender.tab.id);
@@ -1313,6 +1339,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (viaSite && fromSite(sender) && msg?.type === 'linkAccount') {
     linkAccount(msg).then(() => sendResponse({ ok: true })).catch((e) => sendResponse({ ok: false, error: e.message }));
+    return true;
+  }
+  if (viaSite && fromSite(sender) && msg?.type === 'importFromSite') {
+    importFromSite(msg).then((data) => sendResponse({ ok: true, ...data })).catch((e) => sendResponse({ ok: false, error: e.message }));
     return true;
   }
   if (viaSite && fromSite(sender) && msg?.type === 'unlinkAccount') {

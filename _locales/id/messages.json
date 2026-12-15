@@ -1722,5 +1722,22 @@
   },
   "deviceName": {
     "message": "Nama perangkat ini"
+  },
+  "errImportNotLinked": {
+    "message": "Hubungkan dulu ekstensi ke akun HadithShare Anda."
+  },
+  "errImportBusy": {
+    "message": "Impor sedang berjalan."
+  },
+  "errImportNotSent": {
+    "message": "Daftar terbaca tetapi gagal dikirim ke akun Anda. Coba lagi."
+  },
+  "errImportGrant": {
+    "message": "Izinkan dulu akses ke $p1$ di pengaturan ekstensi, lalu mulai impor lagi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

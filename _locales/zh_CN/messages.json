@@ -1722,5 +1722,22 @@
   },
   "deviceName": {
     "message": "此设备的名称"
+  },
+  "errImportNotLinked": {
+    "message": "请先将扩展连接到您的 HadithShare 账户。"
+  },
+  "errImportBusy": {
+    "message": "已有导入正在进行。"
+  },
+  "errImportNotSent": {
+    "message": "已读取列表，但无法发送到您的账户。请重试。"
+  },
+  "errImportGrant": {
+    "message": "请先在扩展设置中允许访问 $p1$，然后重新开始导入。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

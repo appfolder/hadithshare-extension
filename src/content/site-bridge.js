@@ -1,6 +1,6 @@
 // Script de l'extension sur hadithshare.com : signale au site que l'extension est
 // installée (attribut data-hadithshare-ext sur <html>) et relaie ses demandes de
-// partage vers l'extension. Seuls les messages du cadre principal de la page sont acceptés.
+// partage, de liaison au compte et d'import vers l'extension. Seuls les messages du cadre principal de la page sont acceptés.
 
 (() => {
   if (window !== window.top) return;
@@ -22,6 +22,7 @@
   const t = (k, ...s) => globalThis.chrome?.i18n?.getMessage?.(k, s.map(String)) || k; // textes traduits (_locales)
   const version = chrome.runtime.getManifest().version;
   document.documentElement.setAttribute('data-hadithshare-ext', version);
+  document.documentElement.setAttribute('data-hadithshare-ext-features', 'import'); // ce que le site peut demander en plus du partage
 
   window.addEventListener('message', (event) => {
     const msg = event.data;
@@ -35,6 +36,16 @@
         ? { type: 'linkAccount', token: String(msg.token || ''), name: String(msg.name || '').slice(0, 80) }
         : { type: 'unlinkAccount' })
         .then((res) => answer(res?.ok ? { ok: true } : { ok: false, error: res?.error || t('errUnknown') }))
+        .catch((e) => answer({ ok: false, error: e.message }));
+      return;
+    }
+    // « Réglages de l'extension » du site : import des groupes, Pages, tableaux ou discussions d'un réseau.
+    if (msg.type === 'import') {
+      const answer = (result) => window.postMessage({ source: 'hadithshare-ext', type: 'import-result', id: msg.id, ...result }, location.origin);
+      const platform = String(msg.platform || '');
+      if (!['fbgroup', 'fbpage', 'pinterest', 'whatsapp', 'telegram'].includes(platform)) { answer({ ok: false, error: t('errUnknown') }); return; }
+      chrome.runtime.sendMessage({ type: 'importFromSite', platform })
+        .then((res) => answer(res?.ok ? { ok: true, count: Number(res.count) || 0 } : { ok: false, error: res?.error || t('errUnknown') }))
         .catch((e) => answer({ ok: false, error: e.message }));
       return;
     }
