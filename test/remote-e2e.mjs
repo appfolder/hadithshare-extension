@@ -46,6 +46,8 @@ const check = (name, cond, info = '') => { console.log(`${cond ? 'OK  ' : 'FAIL'
 try {
   let [sw] = ctx.serviceWorkers();
   sw ??= await ctx.waitForEvent('serviceworker');
+  // Pas de notifications sur le bureau pendant les tests.
+  await sw.evaluate(() => { chrome.notifications.create = () => {}; });
   const extId = sw.url().split('/')[2];
   const page = await ctx.newPage();
   await page.goto(`chrome-extension://${extId}/src/ui/options.html`);
