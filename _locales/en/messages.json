@@ -1719,5 +1719,8 @@
   },
   "cardOriginal": {
     "message": "Original text"
+  },
+  "deviceName": {
+    "message": "Name of this device"
   }
 }

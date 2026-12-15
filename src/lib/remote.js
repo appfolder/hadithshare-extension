@@ -84,7 +84,7 @@ export function missingPermissions(settings, granted) {
 }
 
 /** État de l'appareil affiché dans le compte : comptes, réseaux autorisés, pauses. */
-export function deviceReport({ accounts, granted, version, browser, settings, state }) {
+export function deviceReport({ accounts, granted, version, browser, name, settings, state }) {
   const paused = {};
   if (state.pausedReason) paused.all = String(state.pausedReason).slice(0, 300);
   for (const [p, info] of Object.entries(state.pausedPlatforms || {})) paused[p] = String(info?.reason || '').slice(0, 300);
@@ -96,6 +96,7 @@ export function deviceReport({ accounts, granted, version, browser, settings, st
     paused,
     version,
     browser,
+    name: String(name || '').trim().slice(0, 40), // nom de l'appareil, affiché sur le site
     nextAt: settings.enabled && !state.pausedReason ? nextPostAt(state) : null,
   };
 }

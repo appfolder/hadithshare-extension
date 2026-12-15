@@ -1719,5 +1719,8 @@
   },
   "cardOriginal": {
     "message": "原文"
+  },
+  "deviceName": {
+    "message": "此设备的名称"
   }
 }

@@ -55,10 +55,10 @@ test('compte : réseaux cochés à autoriser', () => {
 test('compte : état de l\'appareil', () => {
   const d = deviceReport({
     accounts: { facebook: { id: '100', name: 'Ali', since: 1 }, x: null },
-    granted: new Set(['x', 'bluesky']), version: '1.3.0', browser: 'chrome',
+    granted: new Set(['x', 'bluesky']), version: '1.3.0', browser: 'chrome', name: '  Chrome · Bureau ',
     settings: { enabled: true }, state: { pausedReason: null, pausedPlatforms: { x: { reason: 'compte' } }, nextAt: 42 },
   });
-  assert.deepEqual(d, { accounts: { facebook: { id: '100', name: 'Ali' } }, granted: ['bluesky', 'x'], paused: { x: 'compte' }, version: '1.3.0', browser: 'chrome', nextAt: 42 });
+  assert.deepEqual(d, { accounts: { facebook: { id: '100', name: 'Ali' } }, granted: ['bluesky', 'x'], paused: { x: 'compte' }, version: '1.3.0', browser: 'chrome', name: 'Chrome · Bureau', nextAt: 42 });
 });
 
 test('compte : plusieurs appareils, chacun ses liens', () => {

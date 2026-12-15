@@ -1719,5 +1719,8 @@
   },
   "cardOriginal": {
     "message": "Orijinal metin"
+  },
+  "deviceName": {
+    "message": "Bu cihazın adı"
   }
 }

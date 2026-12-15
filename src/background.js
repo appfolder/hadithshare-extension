@@ -928,6 +928,18 @@ async function grantedPlatforms() {
   return out;
 }
 
+// Nom de cet appareil sur le site : Chrome ne donne pas le nom du profil aux extensions,
+// d'où un nom réglable dans les options, « Chrome · Linux » par défaut.
+const OS_NAMES = { linux: 'Linux', win: 'Windows', mac: 'macOS', cros: 'ChromeOS', android: 'Android', openbsd: 'OpenBSD' };
+async function defaultDeviceName() {
+  const os = await chrome.runtime.getPlatformInfo().then((p) => OS_NAMES[p.os] || p.os).catch(() => '');
+  return [IS_FIREFOX ? 'Firefox' : 'Chrome', os].filter(Boolean).join(' · ');
+}
+async function getDeviceName() {
+  const { deviceName } = await chrome.storage.local.get('deviceName');
+  return { name: String(deviceName || '').trim().slice(0, 40), fallback: await defaultDeviceName() };
+}
+
 /** État de l'appareil, envoyé s'il a changé (ou au moins une fois par heure). */
 async function reportDevice({ force = false } = {}) {
   const device = deviceReport({
@@ -935,6 +947,7 @@ async function reportDevice({ force = false } = {}) {
     granted: await grantedPlatforms(),
     version: chrome.runtime.getManifest().version,
     browser: IS_FIREFOX ? 'firefox' : 'chrome',
+    name: await getDeviceName().then((d) => d.name || d.fallback),
     settings: await getSettings(),
     state: await getState(),
   });
@@ -1260,6 +1273,12 @@ const handlers = {
   },
   // Réseaux autorisés : renvoyé au compte juste après un clic « Autoriser » dans la fenêtre.
   async permissionsChanged() { await reportDevice(); return true; },
+  deviceName: () => getDeviceName(),
+  async setDeviceName({ name = '' } = {}) {
+    await chrome.storage.local.set({ deviceName: String(name).trim().slice(0, 40) });
+    if (await getAccount()) await reportDevice({ force: true }).catch(() => {});
+    return getDeviceName();
+  },
   async accountLogout() {
     const account = await getAccount();
     if (account?.token) await revoke(account.token);

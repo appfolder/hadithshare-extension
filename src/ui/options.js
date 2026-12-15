@@ -1063,6 +1063,19 @@ async function renderAccount() {
   ].filter(Boolean).join(' · ');
 }
 
+// Nom de cet appareil, affiché dans « Réglages de l'extension » du site (le nom du profil Chrome n'est pas lisible).
+async function renderDeviceName() {
+  const d = await send('deviceName').catch(() => null);
+  if (!d) return;
+  $('deviceName').placeholder = d.fallback;
+  if (document.activeElement !== $('deviceName')) $('deviceName').value = d.name;
+}
+$('deviceName').addEventListener('change', async () => {
+  await send('setDeviceName', { name: $('deviceName').value });
+  toast(t('saved'));
+});
+renderDeviceName();
+
 $('accountConnect').addEventListener('click', () => connectAccount().catch((e) => toast(e.message)));
 // Connexion au compte, puis envoi des réglages de cette extension, qui remplacent ceux du compte.
 $('accountSaveCloud').addEventListener('click', async () => {

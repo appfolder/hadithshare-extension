@@ -1719,5 +1719,8 @@
   },
   "cardOriginal": {
     "message": "मूल पाठ"
+  },
+  "deviceName": {
+    "message": "इस डिवाइस का नाम"
   }
 }

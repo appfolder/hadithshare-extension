@@ -1719,5 +1719,8 @@
   },
   "cardOriginal": {
     "message": "اصل متن"
+  },
+  "deviceName": {
+    "message": "اس ڈیوائس کا نام"
   }
 }
