@@ -1517,5 +1517,11 @@
   },
   "saveToCloudHelp": {
     "message": "Inicia sesión o crea una cuenta: los ajustes de esta extensión se guardan allí (sustituyen a los de la cuenta) y luego los modificas en hadithshare.com."
+  },
+  "multiProfileTitle": {
+    "message": "¿Varias cuentas en la misma red?"
+  },
+  "multiProfileHelp": {
+    "message": "La extensión publica con la cuenta abierta en este navegador y nunca cambia de cuenta por sí sola. Usa un perfil del navegador por cuenta (menú del perfil › Añadir): instala la extensión en cada perfil, inicia sesión en la cuenta correcta (Facebook, X…) y vincula cada perfil a la misma cuenta de hadithshare.com. Deja una ventana abierta por perfil (puede estar minimizada): cada perfil publica en sus destinos según su planificación. En hadithshare.com eliges qué perfil publica cada enlace."
   }
 }

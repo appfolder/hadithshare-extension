@@ -1517,5 +1517,11 @@
   },
   "saveToCloudHelp": {
     "message": "Melde dich an oder erstelle ein Konto: Die Einstellungen dieser Erweiterung werden dort gespeichert (sie ersetzen die des Kontos), danach änderst du sie auf hadithshare.com."
+  },
+  "multiProfileTitle": {
+    "message": "Mehrere Konten im selben Netzwerk?"
+  },
+  "multiProfileHelp": {
+    "message": "Die Erweiterung postet mit dem Konto, das in diesem Browser angemeldet ist, und wechselt das Konto nie von selbst. Nutzen Sie ein Browserprofil pro Konto (Profilmenü › Hinzufügen): Installieren Sie die Erweiterung in jedem Profil, melden Sie sich beim richtigen Konto an (Facebook, X…) und verknüpfen Sie jedes Profil mit demselben hadithshare.com-Konto. Lassen Sie pro Profil ein Fenster offen (es darf minimiert sein): Jedes Profil postet nach seinem eigenen Zeitplan an seine Ziele. Auf hadithshare.com wählen Sie, welches Profil welchen Link bedient."
   }
 }

@@ -1517,5 +1517,11 @@
   },
   "saveToCloudHelp": {
     "message": "登录或创建账户：此扩展的设置将保存到账户中（替换账户中的设置），之后可在 hadithshare.com 上修改。"
+  },
+  "multiProfileTitle": {
+    "message": "同一网络有多个账号？"
+  },
+  "multiProfileHelp": {
+    "message": "扩展使用此浏览器中已登录的账号发布，不会自行切换账号。请为每个账号使用一个浏览器个人资料（个人资料菜单 › 添加）：在每个个人资料中安装扩展，登录对应的账号（Facebook、X…），然后把每个个人资料关联到同一个 hadithshare.com 账号。每个个人资料保持一个窗口打开（可以最小化）：每个个人资料按自己的计划发布到自己的目标。在 hadithshare.com 上您可以选择由哪个个人资料发布每个链接。"
   }
 }

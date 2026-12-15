@@ -1517,5 +1517,11 @@
   },
   "saveToCloudHelp": {
     "message": "Connectez-vous ou créez un compte : les réglages de cette extension y sont enregistrés (ils remplacent ceux du compte), et vous les modifiez ensuite sur hadithshare.com."
+  },
+  "multiProfileTitle": {
+    "message": "Plusieurs comptes sur un même réseau ?"
+  },
+  "multiProfileHelp": {
+    "message": "L'extension publie avec le compte ouvert dans ce navigateur et ne change pas de compte toute seule. Utilisez un profil du navigateur par compte (menu du profil › Ajouter) : installez l'extension dans chaque profil, connectez-vous au bon compte (Facebook, X…), puis liez chaque profil au même compte hadithshare.com. Gardez une fenêtre ouverte par profil (elle peut être réduite) : chaque profil publie ses propres cibles selon son planning. Sur hadithshare.com, vous choisissez quel profil publie chaque lien."
   }
 }

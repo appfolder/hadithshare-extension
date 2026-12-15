@@ -1517,5 +1517,11 @@
   },
   "saveToCloudHelp": {
     "message": "Masuk atau buat akun: pengaturan ekstensi ini disimpan di sana (menggantikan pengaturan akun), lalu Anda mengubahnya di hadithshare.com."
+  },
+  "multiProfileTitle": {
+    "message": "Beberapa akun di jaringan yang sama?"
+  },
+  "multiProfileHelp": {
+    "message": "Ekstensi memposting dengan akun yang terbuka di browser ini dan tidak pernah berganti akun sendiri. Gunakan satu profil browser per akun (menu profil › Tambah): pasang ekstensi di setiap profil, masuk ke akun yang benar (Facebook, X…), lalu tautkan setiap profil ke akun hadithshare.com yang sama. Biarkan satu jendela terbuka per profil (boleh diperkecil): setiap profil memposting ke targetnya sesuai jadwalnya sendiri. Di hadithshare.com Anda memilih profil mana yang memposting setiap tautan."
   }
 }

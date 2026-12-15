@@ -1517,5 +1517,11 @@
   },
   "saveToCloudHelp": {
     "message": "Sign in or create an account: this extension's settings are saved there (replacing the account's), and you then edit them on hadithshare.com."
+  },
+  "multiProfileTitle": {
+    "message": "Several accounts on the same network?"
+  },
+  "multiProfileHelp": {
+    "message": "The extension posts with the account signed in to this browser and never switches accounts by itself. Use one browser profile per account (profile menu › Add): install the extension in each profile, sign in to the right account (Facebook, X…), then link every profile to the same hadithshare.com account. Keep one window open per profile (it can be minimized): each profile posts to its own targets on its own schedule. On hadithshare.com you choose which profile posts each link."
   }
 }
