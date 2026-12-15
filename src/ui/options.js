@@ -362,7 +362,7 @@ $('tImportPages').addEventListener('click', async () => {
       const key = targetKey('fbpage', pg.id);
       const known = settings.targets.find((x) => x.key === key);
       if (known) { if (pg.name) known.name = pg.name; continue; }
-      const target = { platform: 'fbpage', id: pg.id, key, name: pg.name || pg.id, enabled: true };
+      const target = { platform: 'fbpage', id: pg.id, key, name: pg.name || pg.id, enabled: false }; // importées décochées : à cocher soi-même
       if (!pg.vanity) target.pageId = pg.id; // nom de Page : l'identifiant numérique est lu à la première publication
       settings.targets.push(target);
       added++;
@@ -393,11 +393,11 @@ async function importListFor(p) {
       const key = targetKey(p, it.id);
       const known = settings.targets.find((x) => x.key === key);
       if (known) { if (it.name) known.name = it.name; continue; }
-      settings.targets.push({ platform: p, id: it.id, key, name: it.name || it.id, enabled: res.enabled });
+      settings.targets.push({ platform: p, id: it.id, key, name: it.name || it.id, enabled: false }); // importées décochées
       added++;
     }
     await persist({ reschedule: true });
-    const done = t(res.enabled ? 'listImported' : 'listImportedUnchecked', String(res.items.length), String(added));
+    const done = t(p === 'whatsapp' && !res.enabled ? 'listImportedUnchecked' : 'listImported', String(res.items.length), String(added));
     // Compte connecté sur ce réseau : lu tout de suite (colonne « Compte »), comme à l'ajout d'une cible.
     if (!accounts[p]) await detectAccount(p);
     const acct = accounts[p];

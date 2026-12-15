@@ -1392,7 +1392,7 @@
     "message": "A ler as suas Páginas do Facebook…"
   },
   "pagesImported": {
-    "message": "$p1$ página(s) encontrada(s), $p2$ adicionada(s) e marcada(s).",
+    "message": "$p1$ página(s) encontrada(s), $p2$ adicionada(s) sem marcar: marque aquelas onde publicar.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1625,7 +1625,7 @@
     }
   },
   "listImported": {
-    "message": "$p1$ encontrados, $p2$ adicionados e marcados. Desmarque aqueles onde não quer publicar.",
+    "message": "$p1$ encontrados, $p2$ adicionados sem marcar: marque aqueles onde publicar.",
     "placeholders": {
       "p1": {
         "content": "$1"

@@ -1392,7 +1392,7 @@
     "message": "Lecture de vos Pages Facebook…"
   },
   "pagesImported": {
-    "message": "$p1$ Page(s) trouvée(s), $p2$ ajoutée(s) et cochée(s).",
+    "message": "$p1$ Page(s) trouvée(s), $p2$ ajoutée(s) sans être cochée(s) : cochez celles où publier.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1625,7 +1625,7 @@
     }
   },
   "listImported": {
-    "message": "$p1$ trouvés, $p2$ ajoutés, cochés. Décochez ceux où vous ne voulez pas publier.",
+    "message": "$p1$ trouvés, $p2$ ajoutés sans être cochés : cochez ceux où publier.",
     "placeholders": {
       "p1": {
         "content": "$1"

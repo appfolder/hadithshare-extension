@@ -1392,7 +1392,7 @@
     "message": "Reading your Facebook Pages…"
   },
   "pagesImported": {
-    "message": "$p1$ Page(s) found, $p2$ added and checked.",
+    "message": "$p1$ Page(s) found, $p2$ added unchecked: check the ones to post to.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1625,7 +1625,7 @@
     }
   },
   "listImported": {
-    "message": "$p1$ found, $p2$ added, checked. Uncheck the ones you don't want to post to.",
+    "message": "$p1$ found, $p2$ added unchecked: check the ones to post to.",
     "placeholders": {
       "p1": {
         "content": "$1"

@@ -1392,7 +1392,7 @@
     "message": "Deine Facebook-Seiten werden gelesen…"
   },
   "pagesImported": {
-    "message": "$p1$ Seite(n) gefunden, $p2$ hinzugefügt und angehakt.",
+    "message": "$p1$ Seite(n) gefunden, $p2$ ohne Häkchen hinzugefügt: Haken Sie die an, auf denen gepostet werden soll.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1625,7 +1625,7 @@
     }
   },
   "listImported": {
-    "message": "$p1$ gefunden, $p2$ hinzugefügt und angehakt. Entfernen Sie den Haken bei denen, in denen Sie nicht posten möchten.",
+    "message": "$p1$ gefunden, $p2$ ohne Häkchen hinzugefügt: Haken Sie die an, in denen gepostet werden soll.",
     "placeholders": {
       "p1": {
         "content": "$1"

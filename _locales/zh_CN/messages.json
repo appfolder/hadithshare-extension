@@ -1392,7 +1392,7 @@
     "message": "正在读取你的 Facebook 主页…"
   },
   "pagesImported": {
-    "message": "找到 $p1$ 个公共主页，已添加并勾选 $p2$ 个。",
+    "message": "找到 $p1$ 个主页，已添加 $p2$ 个（未勾选）：请勾选要发布的主页。",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1625,7 +1625,7 @@
     }
   },
   "listImported": {
-    "message": "找到 $p1$ 个，已添加并勾选 $p2$ 个。取消勾选不想发布的项。",
+    "message": "找到 $p1$ 个，已添加 $p2$ 个（未勾选）：请勾选要发布的目标。",
     "placeholders": {
       "p1": {
         "content": "$1"

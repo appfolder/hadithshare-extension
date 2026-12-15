@@ -1392,7 +1392,7 @@
     "message": "Membaca Halaman Facebook Anda…"
   },
   "pagesImported": {
-    "message": "$p1$ Halaman ditemukan, $p2$ ditambahkan dan dicentang.",
+    "message": "$p1$ Halaman ditemukan, $p2$ ditambahkan tanpa dicentang: centang yang ingin diposting.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1625,7 +1625,7 @@
     }
   },
   "listImported": {
-    "message": "$p1$ ditemukan, $p2$ ditambahkan dan dicentang. Hapus centang yang tidak ingin Anda posting.",
+    "message": "$p1$ ditemukan, $p2$ ditambahkan tanpa dicentang: centang yang ingin diposting.",
     "placeholders": {
       "p1": {
         "content": "$1"

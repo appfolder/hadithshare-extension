@@ -1392,7 +1392,7 @@
     "message": "Facebook Sayfalarınız okunuyor…"
   },
   "pagesImported": {
-    "message": "$p1$ sayfa bulundu, $p2$ sayfa eklendi ve işaretlendi.",
+    "message": "$p1$ sayfa bulundu, $p2$ işaretlenmeden eklendi: paylaşım yapılacakları işaretleyin.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1625,7 +1625,7 @@
     }
   },
   "listImported": {
-    "message": "$p1$ bulundu, $p2$ eklendi ve işaretlendi. Paylaşım yapmak istemediklerinizin işaretini kaldırın.",
+    "message": "$p1$ bulundu, $p2$ işaretlenmeden eklendi: paylaşım yapılacakları işaretleyin.",
     "placeholders": {
       "p1": {
         "content": "$1"
