@@ -24,6 +24,7 @@ function toast(text = t('saved')) {
 }
 
 const pName = (p) => t(`platform_${p}`);
+const LIST_IMPORT = ['pinterest', 'whatsapp', 'telegram']; // réseaux dont la liste s'importe
 let accounts = {};
 const acctLabel = (a) => (a ? (a.name && a.name !== a.id ? `${a.name} (${a.id})` : a.id) : '');
 let scope = ''; // '' = par défaut ; 'g:<id>' = groupe ; sinon clé d'une cible (« x:me »…)
@@ -216,6 +217,7 @@ function syncTargetForm() {
   if (p === 'fbgroup') {
     $('tHelp').textContent = t('targetHelp_fbgroup');
     $('tImportPages').hidden = true;
+    $('tImportList').hidden = true;
     return;
   }
   const P = PLATFORMS[p];
@@ -224,6 +226,8 @@ function syncTargetForm() {
   $('tValue').placeholder = P.multi ? t(`targetPh_${p}`) : '';
   $('tHelp').textContent = t(`targetHelp_${p}`);
   $('tImportPages').hidden = p !== 'fbpage';
+  $('tImportList').hidden = !LIST_IMPORT.includes(p);
+  if (LIST_IMPORT.includes(p)) $('tImportList').textContent = t(`importList_${p}`);
 }
 
 // Compte attendu sur chaque réseau (Facebook pour le profil et les Pages).
@@ -356,6 +360,36 @@ $('tImportPages').addEventListener('click', async () => {
   $('tImportPages').disabled = false;
   renderTargets();
 });
+
+// Tableaux Pinterest, groupes WhatsApp, groupes et chaînes Telegram : lus dans la page du réseau.
+async function importListFor(p) {
+  $('tImportList').disabled = true;
+  targetMsg(t('readingList', pName(p)));
+  try {
+    const granted = await chrome.permissions.request({ origins: PLATFORMS[p].hosts }).catch(() => false);
+    if (!granted) throw new Error(t('permissionDenied', pName(p)));
+    const res = await send('importList', { platform: p });
+    let added = 0;
+    if (res.remote) {
+      const before = settings.targets.length;
+      settings = await getSettings();
+      added = settings.targets.length - before;
+    }
+    for (const it of res.remote ? [] : res.items) {
+      const key = targetKey(p, it.id);
+      const known = settings.targets.find((x) => x.key === key);
+      if (known) { if (it.name) known.name = it.name; continue; }
+      settings.targets.push({ platform: p, id: it.id, key, name: it.name || it.id, enabled: res.enabled });
+      added++;
+    }
+    await persist({ reschedule: true });
+    targetMsg(t(res.enabled ? 'listImported' : 'listImportedUnchecked', String(res.items.length), String(added)));
+  } catch (e) { targetMsg(e.message, true); }
+  $('tImportList').disabled = false;
+  renderTargets();
+}
+$('tImportList').addEventListener('click', () => importListFor($('tPlatform').value));
+document.querySelectorAll('.r-import-list').forEach((b) => b.addEventListener('click', () => importListFor(b.dataset.p)));
 
 $('targets').addEventListener('change', async (e) => {
   if (!e.target.classList.contains('t-enable')) return;

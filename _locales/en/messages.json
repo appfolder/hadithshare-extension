@@ -1612,5 +1612,63 @@
         "content": "$1"
       }
     }
+  },
+  "importList_pinterest": {
+    "message": "Import my Pinterest boards"
+  },
+  "importList_whatsapp": {
+    "message": "Import my WhatsApp groups"
+  },
+  "importList_telegram": {
+    "message": "Import my Telegram groups and channels"
+  },
+  "readingList": {
+    "message": "Reading the list on $p1$… (a tab opens)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ found, $p2$ added, checked. Uncheck the ones you don't want to post to.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "listImportedUnchecked": {
+    "message": "$p1$ chats found, $p2$ added unchecked: check the ones to post to.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "List not found on $p1$. Open the network in this browser, sign in, then try again.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "$p1$ import: $p2$ found",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

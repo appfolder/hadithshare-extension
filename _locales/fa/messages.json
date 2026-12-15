@@ -1612,5 +1612,63 @@
         "content": "$1"
       }
     }
+  },
+  "importList_pinterest": {
+    "message": "وارد کردن بردهای Pinterest من"
+  },
+  "importList_whatsapp": {
+    "message": "وارد کردن گروه‌های WhatsApp من"
+  },
+  "importList_telegram": {
+    "message": "وارد کردن گروه‌ها و کانال‌های Telegram من"
+  },
+  "readingList": {
+    "message": "در حال خواندن فهرست در $p1$… (یک زبانه باز می‌شود)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ مورد پیدا شد، $p2$ مورد افزوده و تیک خورد. تیک مواردی را که نمی‌خواهید در آن‌ها پست شود بردارید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "listImportedUnchecked": {
+    "message": "$p1$ گفتگو پیدا شد، $p2$ مورد بدون تیک افزوده شد: مواردی را که می‌خواهید تیک بزنید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "فهرست در $p1$ پیدا نشد. شبکه را در این مرورگر باز کنید، وارد شوید و دوباره امتحان کنید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "وارد کردن $p1$: $p2$ مورد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

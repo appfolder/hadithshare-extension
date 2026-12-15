@@ -1612,5 +1612,63 @@
         "content": "$1"
       }
     }
+  },
+  "importList_pinterest": {
+    "message": "Impor papan Pinterest saya"
+  },
+  "importList_whatsapp": {
+    "message": "Impor grup WhatsApp saya"
+  },
+  "importList_telegram": {
+    "message": "Impor grup dan saluran Telegram saya"
+  },
+  "readingList": {
+    "message": "Membaca daftar di $p1$… (tab terbuka)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ ditemukan, $p2$ ditambahkan dan dicentang. Hapus centang yang tidak ingin Anda posting.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "listImportedUnchecked": {
+    "message": "$p1$ obrolan ditemukan, $p2$ ditambahkan tanpa centang: centang yang ingin diposting.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "Daftar tidak ditemukan di $p1$. Buka jaringan di browser ini, masuk, lalu coba lagi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "Impor $p1$: $p2$ ditemukan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

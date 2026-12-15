@@ -1612,5 +1612,63 @@
         "content": "$1"
       }
     }
+  },
+  "importList_pinterest": {
+    "message": "আমার Pinterest বোর্ড ইমপোর্ট করুন"
+  },
+  "importList_whatsapp": {
+    "message": "আমার WhatsApp গ্রুপ ইমপোর্ট করুন"
+  },
+  "importList_telegram": {
+    "message": "আমার Telegram গ্রুপ ও চ্যানেল ইমপোর্ট করুন"
+  },
+  "readingList": {
+    "message": "$p1$-এ তালিকা পড়া হচ্ছে… (একটি ট্যাব খোলে)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$টি পাওয়া গেছে, $p2$টি যোগ ও চিহ্নিত হয়েছে। যেগুলোতে পোস্ট চান না সেগুলোর চিহ্ন তুলে দিন।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "listImportedUnchecked": {
+    "message": "$p1$টি চ্যাট পাওয়া গেছে, $p2$টি চিহ্ন ছাড়া যোগ হয়েছে: যেগুলোতে পোস্ট করবেন সেগুলো চিহ্নিত করুন।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "$p1$-এ তালিকা পাওয়া যায়নি। এই ব্রাউজারে নেটওয়ার্কটি খুলে লগইন করে আবার চেষ্টা করুন।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "$p1$ ইমপোর্ট: $p2$টি",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

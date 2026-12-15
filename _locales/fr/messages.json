@@ -1612,5 +1612,63 @@
         "content": "$1"
       }
     }
+  },
+  "importList_pinterest": {
+    "message": "Importer mes tableaux Pinterest"
+  },
+  "importList_whatsapp": {
+    "message": "Importer mes groupes WhatsApp"
+  },
+  "importList_telegram": {
+    "message": "Importer mes groupes et chaînes Telegram"
+  },
+  "readingList": {
+    "message": "Lecture de la liste sur $p1$… (un onglet s'ouvre)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ trouvés, $p2$ ajoutés, cochés. Décochez ceux où vous ne voulez pas publier.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "listImportedUnchecked": {
+    "message": "$p1$ discussions trouvées, $p2$ ajoutées sans être cochées : cochez celles où publier.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "Liste introuvable sur $p1$. Ouvrez le réseau dans ce navigateur, connectez-vous, puis réessayez.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "Import $p1$ : $p2$ trouvés",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

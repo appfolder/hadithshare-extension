@@ -67,6 +67,14 @@ const server = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key
       <a href="https://www.facebook.com/groups/feed/">Groupes</a></div></body>`);
   }
   if (host === 'www.facebook.com') return res.end(fs.readFileSync(path.join(root, 'test/fake-facebook.html')));
+  // Pinterest : accueil (lien du profil) et tableaux du profil, pour l'import.
+  if (host === 'www.pinterest.com' && url.pathname === '/') return res.end('<!doctype html><meta charset="utf-8"><header><div data-test-id="header-profile"><a href="/hadithshare/">Profil</a></div></header>');
+  if (host === 'www.pinterest.com' && url.pathname === '/hadithshare/_saved/') {
+    return res.end(`<!doctype html><meta charset="utf-8"><body><a href="/hadithshare/_created/">Créées</a>
+      <div data-test-id="board-card"><a href="/hadithshare/hadiths-du-jour/"><h2>Hadiths du jour</h2></a></div>
+      <div data-test-id="board-card"><a href="/hadithshare/sunna/"><h2>Sunna</h2></a></div>
+      <a href="/autre/tableau/">Autre</a></body>`);
+  }
   // X : compte connecté (cookie « twid » + lien « Profil » du menu), changeable par le test.
   if (host === 'x.com' && state.xAccount) {
     res.setHeader('Set-Cookie', `twid=u%3D${state.xAccount}; Secure; Path=/`);
@@ -215,6 +223,16 @@ const imp = await send('importFbPages');
 const ids = (imp.data?.pages || []).map((x) => x.id).sort();
 check('import des Pages : les 2 Pages gérées, sans son profil ni les menus', JSON.stringify(ids) === JSON.stringify(['61550001111', 'HadithShareFr']), JSON.stringify(imp));
 
+// Import des listes : tableaux Pinterest, groupes WhatsApp, groupes et chaînes Telegram.
+const names = (r) => (r.data?.items || []).map((x) => x.name).sort().join(' | ');
+let li = await send('importList', { platform: 'pinterest' });
+check('import Pinterest : les tableaux du profil', names(li) === 'Hadiths du jour | Sunna' && li.data.enabled, JSON.stringify(li));
+state.loggedOut.delete('web.whatsapp.com');
+li = await send('importList', { platform: 'whatsapp' });
+check('import WhatsApp : groupes seulement (filtre « Groupes »), cochés', !names(li).includes('Amis') && names(li).includes('Famille Hadith') && li.data.enabled, JSON.stringify(li));
+li = await send('importList', { platform: 'telegram' });
+check('import Telegram : groupes et chaînes, sans les discussions privées', JSON.stringify((li.data?.items || []).map((x) => x.id).sort()) === JSON.stringify(['-1001234567', '-4455667']), JSON.stringify(li));
+
 // Texte personnalisé pour une cible : utilisé pour elle seule, le reste suit le modèle par défaut.
 await setSettings({ targets: [
   { platform: 'x', id: 'me', name: 'Mon compte', enabled: true, custom: { text: { mode: 'text', template: 'PERSO {source}', hashtags: '#perso' } } },
@@ -305,6 +323,8 @@ await page.selectOption('#scope', '');
 check('options : retour aux réglages par défaut', await page.evaluate(() => !document.getElementById('textFields').disabled && document.getElementById('template').value.includes('{texte}')));
 await page.selectOption('#tPlatform', 'fbpage');
 check('options : bouton « Importer mes Pages » pour les Pages', await page.isVisible('#tImportPages'));
+await page.selectOption('#tPlatform', 'telegram');
+check('options : bouton « Importer » pour Telegram', await page.isVisible('#tImportList') && /Telegram/.test(await page.textContent('#tImportList')));
 
 await ctx.close();
 server.close();

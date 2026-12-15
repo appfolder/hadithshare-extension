@@ -1612,5 +1612,63 @@
         "content": "$1"
       }
     }
+  },
+  "importList_pinterest": {
+    "message": "मेरे Pinterest बोर्ड आयात करें"
+  },
+  "importList_whatsapp": {
+    "message": "मेरे WhatsApp ग्रुप आयात करें"
+  },
+  "importList_telegram": {
+    "message": "मेरे Telegram ग्रुप और चैनल आयात करें"
+  },
+  "readingList": {
+    "message": "$p1$ पर सूची पढ़ी जा रही है… (एक टैब खुलेगा)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ मिले, $p2$ जोड़े गए और चुने गए। जिनमें पोस्ट नहीं करना है उनका चयन हटाएँ।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "listImportedUnchecked": {
+    "message": "$p1$ चैट मिलीं, $p2$ बिना चुने जोड़ी गईं: जिनमें पोस्ट करना है उन्हें चुनें।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "$p1$ पर सूची नहीं मिली। इस ब्राउज़र में नेटवर्क खोलें, लॉग इन करें, फिर से कोशिश करें।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "$p1$ आयात: $p2$ मिले",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

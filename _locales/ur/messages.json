@@ -1612,5 +1612,63 @@
         "content": "$1"
       }
     }
+  },
+  "importList_pinterest": {
+    "message": "میرے Pinterest بورڈ درآمد کریں"
+  },
+  "importList_whatsapp": {
+    "message": "میرے WhatsApp گروپس درآمد کریں"
+  },
+  "importList_telegram": {
+    "message": "میرے Telegram گروپس اور چینلز درآمد کریں"
+  },
+  "readingList": {
+    "message": "$p1$ پر فہرست پڑھی جا رہی ہے… (ایک ٹیب کھلے گا)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ ملے، $p2$ شامل اور منتخب کیے گئے۔ جن میں پوسٹ نہیں کرنا ان کا انتخاب ہٹا دیں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "listImportedUnchecked": {
+    "message": "$p1$ چیٹس ملیں، $p2$ بغیر انتخاب شامل کی گئیں: جن میں پوسٹ کرنا ہے انہیں منتخب کریں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "$p1$ پر فہرست نہیں ملی۔ اس براؤزر میں نیٹ ورک کھولیں، لاگ ان کریں اور دوبارہ کوشش کریں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "$p1$ درآمد: $p2$ ملے",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

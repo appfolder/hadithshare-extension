@@ -1612,5 +1612,63 @@
         "content": "$1"
       }
     }
+  },
+  "importList_pinterest": {
+    "message": "Meine Pinterest-Pinnwände importieren"
+  },
+  "importList_whatsapp": {
+    "message": "Meine WhatsApp-Gruppen importieren"
+  },
+  "importList_telegram": {
+    "message": "Meine Telegram-Gruppen und -Kanäle importieren"
+  },
+  "readingList": {
+    "message": "Liste auf $p1$ wird gelesen… (ein Tab öffnet sich)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ gefunden, $p2$ hinzugefügt und angehakt. Entfernen Sie den Haken bei denen, in denen Sie nicht posten möchten.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "listImportedUnchecked": {
+    "message": "$p1$ Chats gefunden, $p2$ ohne Haken hinzugefügt: haken Sie die an, in denen gepostet werden soll.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "Liste auf $p1$ nicht gefunden. Öffnen Sie das Netzwerk in diesem Browser, melden Sie sich an und versuchen Sie es erneut.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "Import $p1$: $p2$ gefunden",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

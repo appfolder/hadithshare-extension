@@ -1612,5 +1612,63 @@
         "content": "$1"
       }
     }
+  },
+  "importList_pinterest": {
+    "message": "استيراد لوحاتي في Pinterest"
+  },
+  "importList_whatsapp": {
+    "message": "استيراد مجموعاتي في WhatsApp"
+  },
+  "importList_telegram": {
+    "message": "استيراد مجموعاتي وقنواتي في Telegram"
+  },
+  "readingList": {
+    "message": "قراءة القائمة على $p1$… (يُفتح تبويب)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "تم العثور على $p1$، وأضيف $p2$ محددة. ألغِ تحديد ما لا تريد النشر فيه.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "listImportedUnchecked": {
+    "message": "تم العثور على $p1$ محادثة، وأضيفت $p2$ دون تحديد: حدّد ما تريد النشر فيه.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "لم يتم العثور على القائمة في $p1$. افتح الشبكة في هذا المتصفح وسجّل الدخول ثم أعد المحاولة.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "استيراد $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

@@ -1612,5 +1612,63 @@
         "content": "$1"
       }
     }
+  },
+  "importList_pinterest": {
+    "message": "导入我的 Pinterest 图板"
+  },
+  "importList_whatsapp": {
+    "message": "导入我的 WhatsApp 群组"
+  },
+  "importList_telegram": {
+    "message": "导入我的 Telegram 群组和频道"
+  },
+  "readingList": {
+    "message": "正在读取 $p1$ 上的列表……（将打开一个标签页）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "找到 $p1$ 个，已添加并勾选 $p2$ 个。取消勾选不想发布的项。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "listImportedUnchecked": {
+    "message": "找到 $p1$ 个聊天，已添加 $p2$ 个（未勾选）：勾选要发布的项。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "在 $p1$ 上找不到列表。请在此浏览器中打开该网络并登录，然后重试。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "$p1$ 导入：找到 $p2$ 个",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

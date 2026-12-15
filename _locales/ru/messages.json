@@ -1612,5 +1612,63 @@
         "content": "$1"
       }
     }
+  },
+  "importList_pinterest": {
+    "message": "Импортировать мои доски Pinterest"
+  },
+  "importList_whatsapp": {
+    "message": "Импортировать мои группы WhatsApp"
+  },
+  "importList_telegram": {
+    "message": "Импортировать мои группы и каналы Telegram"
+  },
+  "readingList": {
+    "message": "Чтение списка в $p1$… (откроется вкладка)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "Найдено: $p1$, добавлено и отмечено: $p2$. Снимите отметку там, где не хотите публиковать.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "listImportedUnchecked": {
+    "message": "Найдено чатов: $p1$, добавлено без отметки: $p2$ — отметьте, куда публиковать.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "Список в $p1$ не найден. Откройте сеть в этом браузере, войдите и повторите.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "Импорт $p1$: найдено $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

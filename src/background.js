@@ -1041,6 +1041,40 @@ async function importFbPages() {
   return { pages, account, remote };
 }
 
+// Tableaux Pinterest, groupes WhatsApp, groupes et chaînes Telegram : lus dans la page du réseau,
+// avec la session déjà ouverte. Seuls le nom et l'identifiant sont gardés.
+const LIST_FILE = 'src/content/import-lists.js';
+async function importList({ platform }) {
+  if (!['pinterest', 'whatsapp', 'telegram'].includes(platform)) throw new Error(t('errNoScriptReply'));
+  if (!(await hasHostPermission(platform))) throw new Error(t('permissionDenied', platformName(platform)));
+  let result;
+  if (platform === 'pinterest') {
+    const home = await runInTab('https://www.pinterest.com/', LIST_FILE, '__hsPinterestUser', {}, { active: true });
+    await closeTab(home.tab.id);
+    if (home.result?.error === 'session') throw new Error(t('errSessionPlatform', 'Pinterest'));
+    if (!home.result?.user) throw new Error(home.result?.error && home.result.error !== 'user' ? home.result.error : t('errImportList', 'Pinterest'));
+    const prof = await runInTab(`https://www.pinterest.com/${encodeURIComponent(home.result.user)}/_saved/`, LIST_FILE, '__hsPinterestBoards', { user: home.result.user }, { active: true });
+    await closeTab(prof.tab.id);
+    result = prof.result;
+  } else {
+    const url = platform === 'whatsapp' ? 'https://web.whatsapp.com/' : 'https://web.telegram.org/k/';
+    const run = await runInTab(url, LIST_FILE, platform === 'whatsapp' ? '__hsWhatsAppGroups' : '__hsTelegramChats', {}, { active: true });
+    await closeTab(run.tab.id);
+    result = run.result;
+  }
+  if (result?.error === 'session') throw new Error(t('errSessionPlatform', platformName(platform)));
+  if (!Array.isArray(result?.items)) throw new Error(result?.error || t('errImportList', platformName(platform)));
+  const items = result.items.map((x) => ({ parsed: parseTarget(platform, x.id), name: String(x.name || '').slice(0, 120) }))
+    .filter((x) => x.parsed).map((x) => ({ id: x.parsed.id, name: x.name || x.parsed.id }));
+  // WhatsApp sans filtre « Groupes » : toutes les discussions, à cocher soi-même.
+  const enabled = platform !== 'whatsapp' || result.groupsOnly !== false;
+  log('info', 'system', t('logImportList', platformName(platform), items.length), { platform });
+  const remote = await isRemoteManaged() && await reportToAccount({
+    targets: items.map((x) => ({ platform, id: x.id, name: x.name })),
+  }).catch(() => false);
+  return { items, enabled, remote };
+}
+
 async function importGroups() {
   const { tab, result } = await runInTab('https://www.facebook.com/groups/joins/', ['src/content/fb-account.js', 'src/content/fb-groups.js'], '__hadithpostListGroups', {}, { active: true });
   await closeTab(tab.id);
@@ -1127,6 +1161,7 @@ const handlers = {
   async platformAccounts() { return { facebook: await getFbAccount(), ...(await getPlatformAccounts()) }; },
   detectPlatformAccount,
   importFbPages,
+  importList,
   // Page Facebook ajoutée par son nom : identifiant numérique et nom, lus sur la page publique.
   async resolveFbPage({ input }) {
     const parsed = parseTarget('fbpage', input);

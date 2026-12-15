@@ -1612,5 +1612,63 @@
         "content": "$1"
       }
     }
+  },
+  "importList_pinterest": {
+    "message": "Importar as minhas pastas do Pinterest"
+  },
+  "importList_whatsapp": {
+    "message": "Importar os meus grupos do WhatsApp"
+  },
+  "importList_telegram": {
+    "message": "Importar os meus grupos e canais do Telegram"
+  },
+  "readingList": {
+    "message": "A ler a lista no $p1$… (abre-se um separador)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ encontrados, $p2$ adicionados e marcados. Desmarque aqueles onde não quer publicar.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "listImportedUnchecked": {
+    "message": "$p1$ conversas encontradas, $p2$ adicionadas sem marcar: marque aquelas onde publicar.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "Lista não encontrada no $p1$. Abra a rede neste navegador, inicie sessão e tente novamente.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "Importação $p1$: $p2$ encontrados",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

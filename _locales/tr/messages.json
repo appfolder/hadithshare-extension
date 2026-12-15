@@ -1612,5 +1612,63 @@
         "content": "$1"
       }
     }
+  },
+  "importList_pinterest": {
+    "message": "Pinterest panolarımı içe aktar"
+  },
+  "importList_whatsapp": {
+    "message": "WhatsApp gruplarımı içe aktar"
+  },
+  "importList_telegram": {
+    "message": "Telegram grup ve kanallarımı içe aktar"
+  },
+  "readingList": {
+    "message": "$p1$ üzerinde liste okunuyor… (bir sekme açılır)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ bulundu, $p2$ eklendi ve işaretlendi. Paylaşım yapmak istemediklerinizin işaretini kaldırın.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "listImportedUnchecked": {
+    "message": "$p1$ sohbet bulundu, $p2$ işaretsiz eklendi: paylaşım yapılacakları işaretleyin.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "$p1$ üzerinde liste bulunamadı. Ağı bu tarayıcıda açın, giriş yapın ve tekrar deneyin.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "$p1$ içe aktarma: $p2$ bulundu",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }
