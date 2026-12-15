@@ -542,11 +542,12 @@ async function runPostInner({ manual = false, groupId = null, planned = false } 
     // Autre réseau : session à rouvrir, permission retirée ou limite du réseau. Seul ce réseau
     // s'arrête (24 h pour une limite, jusqu'au prochain « Démarrer » sinon) ; les autres continuent.
     const name = platformName(entry.platform);
+    const already = !!fresh.pausedPlatforms?.[entry.platform];
     fresh.pausedPlatforms = { ...(fresh.pausedPlatforms || {}), [entry.platform]: {
       reason: entry.error, since: Date.now(), until: entry.step === 'ratelimit' ? Date.now() + 24 * 3600000 : null,
     } };
     entry.skipped = true;
-    notify(t('notifPlatformPausedTitle', name), entry.error);
+    if (!already) notify(t('notifPlatformPausedTitle', name), entry.error, `paused-${entry.platform}`);
     log('warn', 'schedule', t('logPausedPlatform', name, entry.error || ''), { platform: entry.platform });
   } else if (isGroupError(entry)) {
     // Refus propre à ce groupe : il est mis de côté 24 h et on passe au suivant
@@ -556,11 +557,16 @@ async function runPostInner({ manual = false, groupId = null, planned = false } 
   } else if (entry.step === 'ratelimit') {
     // Limite anti-spam de Facebook : tout s'arrête et reprend seul plus tard (24 h, 48 h si la
     // précédente date de moins de 3 jours, 72 h au plus). Le groupe n'y est pour rien.
-    const recent = fresh.history.filter((h) => h.step === 'ratelimit' && h !== entry && Date.now() - h.ts < 3 * 86400000).length;
-    fresh.pausedUntil = Date.now() + Math.min(24 * (recent + 1), 72) * 3600000;
-    fresh.pausedReason = t('pausedRateLimit', fmtDateTime(fresh.pausedUntil));
-    notify(t('notifPausedTitle'), fresh.pausedReason);
-    log('error', 'schedule', t('logPausedAll', fresh.pausedReason));
+    // Déjà en pause pour cette raison (« Tester » pendant la pause…) : ni nouvelle notification, ni pause allongée.
+    if (fresh.pausedUntil > Date.now()) {
+      entry.whilePaused = true;
+    } else {
+      const recent = fresh.history.filter((h) => h.step === 'ratelimit' && !h.whilePaused && h !== entry && Date.now() - h.ts < 3 * 86400000).length;
+      fresh.pausedUntil = Date.now() + Math.min(24 * (recent + 1), 72) * 3600000;
+      fresh.pausedReason = t('pausedRateLimit', fmtDateTime(fresh.pausedUntil));
+      notify(t('notifPausedTitle'), fresh.pausedReason, 'paused');
+      log('error', 'schedule', t('logPausedAll', fresh.pausedReason));
+    }
   } else {
     fresh.consecutiveErrors += 1;
     // Session à vérifier ou mauvais compte Facebook : pause immédiate, rien n'est publié.
@@ -571,7 +577,7 @@ async function runPostInner({ manual = false, groupId = null, planned = false } 
         : fatal
           ? t('pausedVerify')
           : t('pausedErrors', fresh.consecutiveErrors, entry.error);
-      notify(t('notifPausedTitle'), fresh.pausedReason);
+      notify(t('notifPausedTitle'), fresh.pausedReason, 'paused');
       log('error', 'schedule', t('logPausedAll', fresh.pausedReason));
     }
   }
@@ -942,8 +948,9 @@ async function pausePosting() {
 
 const fmtDateTime = (ts) => new Date(ts).toLocaleString(chrome.i18n.getUILanguage(), { weekday: 'long', hour: '2-digit', minute: '2-digit' });
 
-function notify(title, message) {
-  chrome.notifications.create({ type: 'basic', iconUrl: chrome.runtime.getURL('icons/icon-128.png'), title, message });
+// Même identifiant = la notification précédente est remplacée au lieu de s'empiler.
+function notify(title, message, id = '') {
+  chrome.notifications.create(id ? `hp-${id}` : '', { type: 'basic', iconUrl: chrome.runtime.getURL('icons/icon-128.png'), title, message });
 }
 
 async function updateBadge() {
@@ -1100,7 +1107,13 @@ const handlers = {
     if (await isRemoteManaged()) reportToAccount({ enabled: false }).catch(() => {});
     return true;
   },
-  async postNow({ groupId }) { return runPost({ manual: true, groupId }); },
+  async postNow({ groupId }) {
+    // Limite anti-spam de Facebook en cours : un « Tester » sur Facebook l'aggraverait.
+    const state = await getState();
+    const target = allTargets(await getSettings()).find((g) => g.id === groupId);
+    if (state.pausedUntil > Date.now() && (!target || isFacebookFamily(target.platform))) return { ok: false, error: state.pausedReason };
+    return runPost({ manual: true, groupId });
+  },
   importGroups,
   async fbAccount() { return getFbAccount(); },
   // Comptes attendus, réseau par réseau (Facebook pour le profil et les Pages).

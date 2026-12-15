@@ -149,6 +149,9 @@ const rl = (await send('status')).data.state;
 const hoursLeft = (rl.pausedUntil - Date.now()) / 3600000;
 check('limite Facebook reconnue', r.data.step === 'ratelimit' && !rl.history.at(-1).skipped, JSON.stringify(r.data));
 check('pause générale ~24 h', !!rl.pausedReason && hoursLeft > 23 && hoursLeft <= 24, rl.pausedReason);
+r = await send('postNow', { groupId: 'rl' });
+const rl2 = (await send('status')).data.state;
+check('« Tester » refusé pendant la pause, pause non allongée', r.data.ok === false && r.data.error === rl.pausedReason && rl2.pausedUntil === rl.pausedUntil && rl2.history.length === rl.history.length, JSON.stringify(r.data));
 await send('start');
 check('« Démarrer » lève la pause', !(await send('status')).data.state.pausedUntil);
 
