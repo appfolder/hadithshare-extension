@@ -298,10 +298,13 @@ check('options : « Personnaliser » ouvre les réglages de la cible', sc.scope 
 await page.selectOption('#scope', 'telegram:@hadith_fr');
 await page.check('#customStyle');
 await page.selectOption('#st-bg', 'night');
+await page.selectOption('#locale', 'de');
 await page.waitForTimeout(800);
 const tg = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.targets.find((x) => x.key === 'telegram:@hadith_fr'));
 const def = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.cardStyle);
 check('options : carte personnalisée enregistrée pour la cible seule', tg?.custom?.style?.bg === 'night' && def.bg !== 'night' && !tg.custom.text, JSON.stringify({ tg, def }));
+const defLocale = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.locale);
+check('options : langue des cartes propre à la cible', tg?.custom?.locale === 'de' && defLocale !== 'de', JSON.stringify({ loc: tg?.custom?.locale, defLocale }));
 // Catégories et planning propres à la même cible.
 await page.check('#customCats');
 await page.waitForFunction(() => !document.querySelector('#cats input')?.disabled);

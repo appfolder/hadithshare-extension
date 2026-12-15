@@ -580,6 +580,8 @@ function sty() {
 }
 const textEditable = () => !scope || !!scopeEntry()?.custom?.text;
 const styleEditable = () => !scope || !!scopeEntry()?.custom?.style;
+/** Langue des cartes de la ligne choisie (avec sa carte personnalisée), sinon celle par défaut. */
+const curLocale = () => (scopeEntry()?.custom?.style && scopeEntry().custom.locale) || settings.locale;
 /** Catégories de la ligne choisie si elle en a, sinon celles par défaut ([] = toutes). */
 const catsOf = () => (Array.isArray(scopeEntry()?.custom?.categories) ? scopeEntry().custom.categories : settings.categories);
 const catsEditable = () => !scope || Array.isArray(scopeEntry()?.custom?.categories);
@@ -654,8 +656,8 @@ $('customText').addEventListener('change', async () => {
 $('customStyle').addEventListener('change', async () => {
   const e = scopeEntry();
   if (!e) return;
-  if ($('customStyle').checked) e.custom = { ...e.custom, style: { ...DEFAULT_STYLE, ...settings.cardStyle }, translateImage: !!settings.translateImage };
-  else if (e.custom) { delete e.custom.style; delete e.custom.translateImage; tidyCustom(e); }
+  if ($('customStyle').checked) e.custom = { ...e.custom, style: { ...DEFAULT_STYLE, ...settings.cardStyle }, translateImage: !!settings.translateImage, locale: settings.locale };
+  else if (e.custom) { delete e.custom.style; delete e.custom.translateImage; delete e.custom.locale; tidyCustom(e); }
   await persist();
   refreshScoped(); bindStyle();
 });
@@ -687,10 +689,21 @@ document.addEventListener('click', (ev) => {
 
 function syncTranslateImageField() {
   $('st-translate').checked = sty().translate;
-  $('st-translate-field').hidden = settings.locale === 'ar';
+  $('st-translate-field').hidden = curLocale() === 'ar';
 }
 
 $('locale').addEventListener('change', async () => {
+  const e = scopeEntry();
+  if (e) {
+    // Langue propre à la cible (section « Carte » personnalisée).
+    if (!e.custom?.style) return;
+    e.custom.locale = $('locale').value;
+    syncTranslateImageField();
+    await persist();
+    updateStylePreview();
+    renderTargets(); renderGroups();
+    return;
+  }
   const old = settings.locale;
   settings.locale = $('locale').value;
   if (settings.template === DEFAULT_TEMPLATE[old]) settings.template = DEFAULT_TEMPLATE[settings.locale];
@@ -822,6 +835,8 @@ $('maxConsecutiveErrors').addEventListener('change', async () => { settings.safe
 function bindStyle() {
   $('customStyle').checked = !!scopeEntry()?.custom?.style;
   $('styleFields').disabled = !styleEditable();
+  $('locale').value = curLocale();
+  $('locale').disabled = !styleEditable();
   const st = { ...DEFAULT_STYLE, ...sty().style };
   $('st-font').value = st.font;
   $('st-size').value = st.size;
@@ -838,12 +853,12 @@ function bindStyle() {
 function updateStylePreview() {
   const slug = previewCard?.slug || feed?.cards?.[0]?.slug;
   const { style, translate } = sty();
-  const renderQ = styleQuery(style, { translate, locale: settings.locale });
+  const renderQ = styleQuery(style, { translate, locale: curLocale() });
   const siteQ = styleQuery(style);
   if (slug) {
     const src = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${renderQ}`;
     if ($('st-preview').src !== src) $('st-preview').src = src;
-    $('st-open').href = `${settings.siteUrl}/${settings.locale}/card/${encodeURIComponent(slug)}${siteQ || '?font=amiri'}`;
+    $('st-open').href = `${settings.siteUrl}/${curLocale()}/card/${encodeURIComponent(slug)}${siteQ || '?font=amiri'}`;
   }
 }
 

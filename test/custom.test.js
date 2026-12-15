@@ -56,3 +56,13 @@ test('personnalisation : sections personnalisées d\'une ligne', () => {
   assert.deepEqual(customParts({ custom: { text: {}, categories: [] }, plan: { days: [] } }), ['categories', 'plan', 'text']);
   assert.deepEqual(customParts({ custom: { style: {} } }), ['style']);
 });
+
+test('langue des cartes propre à une cible (avec sa carte personnalisée)', async () => {
+  const { sanitizeCustom, withCustom } = await import('../src/lib/custom.js');
+  const c = sanitizeCustom({ style: { font: 'kufi' }, locale: 'de' });
+  assert.equal(c.locale, 'de');
+  assert.equal(sanitizeCustom({ style: {}, locale: 'xx' }).locale, undefined);
+  assert.equal(sanitizeCustom({ locale: 'de', categories: [] }).locale, undefined, 'sans carte personnalisée, pas de langue propre');
+  assert.equal(withCustom({ locale: 'fr', template: 'T' }, { custom: c }).locale, 'de');
+  assert.equal(withCustom({ locale: 'fr', template: 'T' }, { custom: { categories: [1] } }).locale, 'fr');
+});

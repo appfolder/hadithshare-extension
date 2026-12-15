@@ -172,11 +172,11 @@
   <section class="card local">
     <h2 data-i18n="secStyle">Personnalisation des cartes</h2>
     <p class="small muted" style="margin-top:-6px" data-i18n="styleHelp">Les mêmes réglages que le bouton « Personnaliser » du site. L'image publiée est rendue avec ce style (format « Image de la carte »).</p>
-    <div class="field general-only" style="grid-template-columns:130px 1fr;margin-bottom:12px">
-      <label for="locale" data-i18n="postLang">Langue des publications</label>
-      <div class="row"><select id="locale"></select> <span id="feedInfo" class="small muted"></span></div>
-    </div>
     <div class="row scope scoped-only"><label><input type="checkbox" id="customStyle"> <span data-i18n="customStyle">Carte personnalisée pour cette cible</span></label></div>
+    <div class="field" style="grid-template-columns:130px 1fr;margin-bottom:12px">
+      <label for="locale" data-i18n="postLang">Langue des publications</label>
+      <div class="row"><select id="locale"></select> <span id="feedInfo" class="small muted general-only"></span></div>
+    </div>
     <div class="style-grid">
       <div>
         <fieldset id="styleFields" class="plain">

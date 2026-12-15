@@ -1,13 +1,15 @@
 // Personnalisation par cible (un groupe, une Page, un profil, un tableau…). Module pur, testable avec Node.
 //
 // Chaque ligne (groupe, profil, Page…) peut remplacer, section par section, les réglages par défaut :
-//   carte       custom.style (+ custom.translateImage)
+//   carte       custom.style (+ custom.translateImage, custom.locale : langue des cartes)
 //   catégories  custom.categories ([] = toutes)
 //   planning    plan (à part, voir sanitizePlan)
 //   contenu     custom.text { mode, template, hashtags }
 // Une section absente suit les réglages par défaut.
 
 const MODES = ['image', 'link', 'text'];
+// Langues des cartes (les mêmes que POST_LOCALES dans settings.js).
+const LOCALES = ['ar', 'fr', 'en', 'ur', 'id', 'tr', 'es', 'bn', 'ru', 'zh', 'fa', 'hi', 'pt', 'de'];
 const word = (v, d) => (/^[a-z][a-z-]{0,19}$/.test(String(v || '')) ? String(v) : d);
 
 export function sanitizeStyle(s) {
@@ -41,6 +43,7 @@ export function sanitizeCustom(c) {
   if (style) {
     out.style = style;
     out.translateImage = !!c.translateImage;
+    if (LOCALES.includes(c.locale)) out.locale = c.locale; // langue des cartes de cette cible
   }
   return Object.keys(out).length ? out : undefined;
 }
@@ -78,6 +81,7 @@ export function withCustom(settings, entry) {
   if (c.style) {
     out.cardStyle = c.style;
     out.translateImage = !!c.translateImage;
+    if (c.locale) out.locale = c.locale;
   }
   if (Array.isArray(c.categories)) out.categories = c.categories;
   return out;

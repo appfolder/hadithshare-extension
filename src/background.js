@@ -140,15 +140,17 @@ chrome.tabs.onRemoved.addListener(async (tabId) => {
 
 // ---------- Flux de cartes ----------
 
-let feedCache = null; // { key, at, data }
+const feedCache = new Map(); // « site|langue » → { at, data }
 
 async function fetchFeed(settings, force = false) {
+  // Une entrée par langue : des cibles peuvent publier dans des langues différentes.
   const key = `${settings.siteUrl}|${settings.locale}`;
-  if (!force && feedCache && feedCache.key === key && Date.now() - feedCache.at < 10 * 60000) return feedCache.data;
+  const hit = feedCache.get(key);
+  if (!force && hit && Date.now() - hit.at < 10 * 60000) return hit.data;
   const res = await fetchWithTimeout(`${settings.siteUrl}/api/extension/cards?locale=${encodeURIComponent(settings.locale)}`, { cache: 'no-store' });
   if (!res.ok) throw new Error(t('errSiteUnreachable', res.status));
   const data = await res.json();
-  feedCache = { key, at: Date.now(), data };
+  feedCache.set(key, { at: Date.now(), data });
   return data;
 }
 
