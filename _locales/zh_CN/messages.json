@@ -1719,5 +1719,8 @@
   },
   "configPushedToast": {
     "message": "设置已发送到账号。"
+  },
+  "showArabic": {
+    "message": "同时显示阿拉伯语原文"
   }
 }

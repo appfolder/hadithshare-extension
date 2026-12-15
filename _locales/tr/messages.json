@@ -1719,5 +1719,8 @@
   },
   "configPushedToast": {
     "message": "Ayarlar hesaba gönderildi."
+  },
+  "showArabic": {
+    "message": "Arapça metni de göster"
   }
 }

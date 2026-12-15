@@ -260,7 +260,7 @@ export function renderTemplate(template, card, { hashtags = '', includeLink = tr
 
 export const STYLE_FONTS = ['amiri', 'amiri-regular', 'kufi', 'modern'];
 export const STYLE_BGS = ['cream', 'white', 'sand', 'night', 'green'];
-export const STYLE_HIDE = ['title', 'intro', 'ref', 'grade', 'quotes', 'pattern', 'frame'];
+export const STYLE_HIDE = ['title', 'intro', 'ref', 'grade', 'quotes', 'pattern', 'frame', 'arabic']; // arabic : seulement avec la traduction sur l'image
 export const DEFAULT_STYLE = { font: 'amiri', size: 100, color: '', bg: 'cream', hide: [] };
 
 /** « ?font=kufi&size=120…&lang=fr », ou « » si tout est par défaut (et sans traduction sur image). */
@@ -276,6 +276,8 @@ export function styleQuery(style = {}, { translate = false, locale = null } = {}
   const hide = (s.hide || []).filter((h) => STYLE_HIDE.includes(h));
   if (hide.length) q.set('hide', hide.join(','));
   if (translate && locale && locale !== 'ar' && locale in POST_LOCALES) q.set('lang', locale);
+  // Titre et degré de la carte dans la langue des publications.
+  if (locale && locale !== 'ar' && locale in POST_LOCALES) q.set('labels', locale);
   const str = q.toString().replace(/%2C/g, ',');
   return str ? '?' + str : '';
 }

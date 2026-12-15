@@ -135,11 +135,12 @@ test('personnalisation : paramètres GET et traduction sur image (?lang=)', () =
   assert.equal(styleQuery(s), '?font=kufi&size=120&color=a34728&bg=night&hide=title,intro');
 
   // Option traduction sur l'image (?lang=) : active hors arabe uniquement
-  assert.equal(styleQuery({}, { translate: true, locale: 'fr' }), '?lang=fr');
-  assert.equal(styleQuery({}, { translate: true, locale: 'ur' }), '?lang=ur');
+  assert.equal(styleQuery({}, { translate: true, locale: 'fr' }), '?lang=fr&labels=fr');
+  assert.equal(styleQuery({}, { translate: true, locale: 'ur' }), '?lang=ur&labels=ur');
   assert.equal(styleQuery({}, { translate: true, locale: 'ar' }), '');
-  assert.equal(styleQuery({}, { translate: false, locale: 'fr' }), '');
-  assert.equal(styleQuery({ bg: 'night' }, { translate: true, locale: 'en' }), '?bg=night&lang=en');
+  assert.equal(styleQuery({}, { translate: false, locale: 'fr' }), '?labels=fr'); // titre et degré traduits, même sans traduction
+  assert.equal(styleQuery({ hide: ['arabic'] }, { translate: true, locale: 'fr' }), '?hide=arabic&lang=fr&labels=fr');
+  assert.equal(styleQuery({ bg: 'night' }, { translate: true, locale: 'en' }), '?bg=night&lang=en&labels=en');
 });
 
 test('groupe refusé : cooldown 24 h et réveil à la fin du cooldown', () => {

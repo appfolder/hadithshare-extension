@@ -689,6 +689,8 @@ document.addEventListener('click', (ev) => {
 
 function syncTranslateImageField() {
   $('st-translate').checked = sty().translate;
+  $('st-arabic').checked = !(sty().style?.hide || []).includes('arabic');
+  $('st-arabic').disabled = !sty().translate;
   $('st-translate-field').hidden = curLocale() === 'ar';
 }
 
@@ -878,12 +880,16 @@ $('st-size').addEventListener('input', () => saveStyle({ size: +$('st-size').val
 $('st-color-default').addEventListener('change', () => saveStyle({ color: $('st-color-default').checked ? '' : $('st-color').value.slice(1) }));
 $('st-color').addEventListener('input', () => saveStyle({ color: $('st-color').value.slice(1) }));
 $('st-bg').addEventListener('change', () => saveStyle({ bg: $('st-bg').value }));
-$('st-show').addEventListener('change', () => saveStyle({ hide: [...$('st-show').querySelectorAll('input:not(:checked)')].map((c) => c.value) }));
+// Éléments masqués : cases « Afficher » décochées, et le texte arabe (case sous la traduction).
+const hiddenParts = () => [...$('st-show').querySelectorAll('input:not(:checked)')].map((c) => c.value).concat($('st-arabic').checked ? [] : ['arabic']);
+$('st-show').addEventListener('change', () => saveStyle({ hide: hiddenParts() }));
+$('st-arabic').addEventListener('change', () => saveStyle({ hide: hiddenParts() }));
 $('st-translate').addEventListener('change', async () => {
   if (!styleEditable()) return;
   const e = scopeEntry();
   if (e) e.custom.translateImage = $('st-translate').checked;
   else settings.translateImage = $('st-translate').checked;
+  syncTranslateImageField();
   updateStylePreview();
   await persist();
 });

@@ -1719,5 +1719,8 @@
   },
   "configPushedToast": {
     "message": "सेटिंग्स खाते में भेजी गईं।"
+  },
+  "showArabic": {
+    "message": "अरबी पाठ भी दिखाएँ"
   }
 }

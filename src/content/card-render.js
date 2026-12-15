@@ -1,9 +1,9 @@
 // Injecté (après vendor/html-to-image.js) dans la page de rendu du site
-// {site}/render/card/{slug}?font=…&size=…&color=…&bg=…&hide=…&lang=…
+// {site}/render/card/{slug}?font=…&size=…&color=…&bg=…&hide=…&lang=…&labels=…
 // Rend la carte personnalisée en PNG 1080 × 1080 et renvoie son data URL.
 
 (() => {
-  const ALLOWED_HIDE = ['title', 'intro', 'ref', 'grade', 'quotes', 'pattern', 'frame'];
+  const ALLOWED_HIDE = ['title', 'intro', 'ref', 'grade', 'quotes', 'pattern', 'frame', 'arabic'];
   const t = (k, ...s) => globalThis.chrome?.i18n?.getMessage?.(k, s.map(String)) || k; // textes traduits (_locales)
   globalThis.__hadithpostRenderCard = async function renderCard() {
     try {
