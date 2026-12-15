@@ -383,7 +383,12 @@ async function importListFor(p) {
       added++;
     }
     await persist({ reschedule: true });
-    targetMsg(t(res.enabled ? 'listImported' : 'listImportedUnchecked', String(res.items.length), String(added)));
+    const done = t(res.enabled ? 'listImported' : 'listImportedUnchecked', String(res.items.length), String(added));
+    // Compte connecté sur ce réseau : lu tout de suite (colonne « Compte »), comme à l'ajout d'une cible.
+    if (!accounts[p]) await detectAccount(p);
+    const acct = accounts[p];
+    if (acct) targetMsg(`${done} ${t('accountDetected', pName(p), acctLabel(acct))}`);
+    else targetMsg(`${done} ${$('tMsg').textContent}`, true); // compte non lu : raison affichée
   } catch (e) { targetMsg(e.message, true); }
   $('tImportList').disabled = false;
   renderTargets();

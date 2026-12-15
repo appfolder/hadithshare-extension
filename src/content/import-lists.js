@@ -20,6 +20,12 @@
   // 1) Page d'accueil : nom d'utilisateur (lien du profil dans l'en-tête).
   globalThis.__hsPinterestUser = async () => {
     if (/^\/login/.test(location.pathname)) return { error: 'session' };
+    // Données de la page (comme pour la détection du compte), sinon le lien du profil.
+    for (const sel of ['#__PWS_INITIAL_PROPS__', '#__PWS_DATA__']) {
+      const txt = document.querySelector(`script${sel}`)?.textContent || '';
+      const u = txt.match(/"viewer":\{[^{}]*?"username":"([A-Za-z0-9_]{3,30})"/)?.[1];
+      if (u) return { user: u };
+    }
     const a = await waitFor(() => document.querySelector('[data-test-id="header-profile"] a[href], a[data-test-id="header-profile"], [data-test-id="profile-button"] a[href]')
       || [...document.querySelectorAll('header a[href], nav a[href]')].find((x) => /\/[A-Za-z0-9_]{3,30}\/(_saved\/|_created\/)?$/.test(new URL(x.href).pathname)
         && /profil|profile|الملف|perfil|profilin|профиль|个人资料|پروفایل|प्रोफ़ाइल|প্রোফাইল|پروفائل/i.test(x.getAttribute('aria-label') || '')), 15000);
