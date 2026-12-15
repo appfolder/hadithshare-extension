@@ -1670,5 +1670,14 @@
         "content": "$2"
       }
     }
+  },
+  "allNetworks": {
+    "message": "Alle Netzwerke"
+  },
+  "allNetworksHelp": {
+    "message": "Wählen Sie ein Netzwerk in der Liste, um nur dessen Zeilen anzuzeigen und Ziele hinzuzufügen oder zu importieren."
+  },
+  "noTargetsNet": {
+    "message": "Noch keine Ziele in diesem Netzwerk."
   }
 }

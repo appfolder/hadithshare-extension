@@ -1670,5 +1670,14 @@
         "content": "$2"
       }
     }
+  },
+  "allNetworks": {
+    "message": "Todas as redes"
+  },
+  "allNetworksHelp": {
+    "message": "Escolha uma rede na lista para ver só as linhas dela e para adicionar ou importar destinos."
+  },
+  "noTargetsNet": {
+    "message": "Ainda não há destinos nesta rede."
   }
 }

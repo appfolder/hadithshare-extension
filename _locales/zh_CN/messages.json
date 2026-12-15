@@ -1670,5 +1670,14 @@
         "content": "$2"
       }
     }
+  },
+  "allNetworks": {
+    "message": "所有网络"
+  },
+  "allNetworksHelp": {
+    "message": "在列表中选择一个网络，只显示它的行，并可添加或导入目标。"
+  },
+  "noTargetsNet": {
+    "message": "此网络上还没有目标。"
   }
 }

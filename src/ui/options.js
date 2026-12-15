@@ -25,6 +25,10 @@ function toast(text = t('saved')) {
 
 const pName = (p) => t(`platform_${p}`);
 const LIST_IMPORT = ['pinterest', 'whatsapp', 'telegram']; // réseaux dont la liste s'importe
+// Réseau choisi dans la liste : seules ses lignes sont affichées (« Tous les réseaux » : toutes).
+const netFilter = () => $('tPlatform')?.value || 'all';
+const shownNet = (p) => netFilter() === 'all' || netFilter() === p;
+const visibleRows = () => [...(shownNet('fbgroup') ? settings.groups : []), ...settings.targets.filter((x) => shownNet(x.platform))];
 let accounts = {};
 const acctLabel = (a) => (a ? (a.name && a.name !== a.id ? `${a.name} (${a.id})` : a.id) : '');
 let scope = ''; // '' = par défaut ; 'g:<id>' = groupe ; sinon clé d'une cible (« x:me »…)
@@ -59,7 +63,7 @@ async function renderGroups() {
     const lastTs = last(g.id);
     return el(
       'tr',
-      {},
+      { hidden: !shownNet('fbgroup') },
       el('td', {}, el('input', { type: 'checkbox', className: 'g-enable', checked: g.enabled, disabled: isRemote(), dataset: { i: String(i) } })),
       el('td', { textContent: pName('fbgroup') }),
       el('td', {}, el('a', { href, target: '_blank', rel: 'noopener noreferrer', textContent: g.name }), partsEl(g)),
@@ -82,7 +86,7 @@ async function renderGroups() {
 
 /** Case « Tous » de l'en-tête : cochée, décochée ou intermédiaire selon toutes les lignes. */
 function syncAllGroups() {
-  const rows = [...settings.groups, ...settings.targets];
+  const rows = visibleRows();
   const on = rows.filter((g) => g.enabled).length;
   $('allGroups').checked = rows.length > 0 && on === rows.length;
   $('allGroups').indeterminate = on > 0 && on < rows.length;
@@ -112,8 +116,7 @@ $('removeAllGroups').addEventListener('click', async () => {
 
 $('allGroups').addEventListener('change', async () => {
   const on = $('allGroups').checked;
-  settings.groups.forEach((g) => { g.enabled = on; });
-  settings.targets.forEach((x) => { x.enabled = on; });
+  visibleRows().forEach((x) => { x.enabled = on; }); // lignes du réseau affiché seulement
   await persist({ reschedule: true });
   renderGroups();
   renderTargets();
@@ -214,6 +217,13 @@ function targetMsg(text, isError = false) {
 function syncTargetForm() {
   const p = $('tPlatform').value;
   $('targetsCard').dataset.p = p;
+  if (settings) { renderGroups(); renderTargets(); } // lignes du réseau choisi
+  if (p === 'all') {
+    $('tHelp').textContent = t('allNetworksHelp');
+    $('tImportPages').hidden = true;
+    $('tImportList').hidden = true;
+    return;
+  }
   if (p === 'fbgroup') {
     $('tHelp').textContent = t('targetHelp_fbgroup');
     $('tImportPages').hidden = true;
@@ -262,15 +272,18 @@ async function renderTargets() {
   const tbody = $('targets');
   syncAllGroups();
   if (!settings.targets.length) {
-    tbody.replaceChildren(settings.groups.length ? '' : el('tr', {}, el('td'), el('td', { className: 'muted', colspan: '5', textContent: t('noTargets') })));
+    const msg = !settings.groups.length ? 'noTargets' : !visibleRows().length ? 'noTargetsNet' : null;
+    tbody.replaceChildren(msg ? el('tr', {}, el('td'), el('td', { className: 'muted', colspan: '5', textContent: t(msg) })) : '');
     return;
   }
   fillScopes();
-  tbody.replaceChildren(...settings.targets.map((tg, i) => {
+  const none = !visibleRows().length && netFilter() !== 'all'
+    ? [el('tr', {}, el('td'), el('td', { className: 'muted', colspan: '5', textContent: t('noTargetsNet') }))] : [];
+  tbody.replaceChildren(...none, ...settings.targets.map((tg, i) => {
     const lastTs = last(tg.key);
     const acct = accounts[acctKey(tg.platform)];
     return el(
-      'tr', {},
+      'tr', { hidden: !shownNet(tg.platform) },
       el('td', {}, el('input', { type: 'checkbox', className: 't-enable', checked: tg.enabled, disabled: isRemote(), dataset: { i: String(i) } })),
       el('td', { textContent: pName(tg.platform) }),
       el('td', { dir: 'auto' }, tg.name, partsEl(tg)),
@@ -286,7 +299,7 @@ async function renderTargets() {
   }));
 }
 
-$('tPlatform').replaceChildren(...['fbgroup', ...PLATFORM_IDS].map((p) => new Option(pName(p), p)));
+$('tPlatform').replaceChildren(new Option(t('allNetworks'), 'all'), ...['fbgroup', ...PLATFORM_IDS].map((p) => new Option(pName(p), p)));
 $('tPlatform').addEventListener('change', syncTargetForm);
 syncTargetForm();
 

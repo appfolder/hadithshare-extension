@@ -325,6 +325,13 @@ await page.selectOption('#tPlatform', 'fbpage');
 check('options : bouton « Importer mes Pages » pour les Pages', await page.isVisible('#tImportPages'));
 await page.selectOption('#tPlatform', 'telegram');
 check('options : bouton « Importer » pour Telegram', await page.isVisible('#tImportList') && /Telegram/.test(await page.textContent('#tImportList')));
+await page.waitForTimeout(300);
+const shownNets = () => page.evaluate(() => [...document.querySelectorAll('#groups tr, #targets tr')].filter((r) => !r.hidden && r.cells.length > 2).map((r) => r.cells[1].textContent));
+const onlyTg = await shownNets();
+await page.selectOption('#tPlatform', 'all');
+await page.waitForTimeout(300);
+const allNets = await shownNets();
+check('options : filtre par réseau (Telegram seul, puis tous)', onlyTg.length > 0 && onlyTg.every((n) => n === 'Telegram') && allNets.length > onlyTg.length, JSON.stringify({ onlyTg, allNets }));
 
 await ctx.close();
 server.close();

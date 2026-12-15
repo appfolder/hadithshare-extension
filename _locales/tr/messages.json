@@ -1670,5 +1670,14 @@
         "content": "$2"
       }
     }
+  },
+  "allNetworks": {
+    "message": "Tüm ağlar"
+  },
+  "allNetworksHelp": {
+    "message": "Yalnızca o ağın satırlarını görmek ve hedef eklemek ya da içe aktarmak için listeden bir ağ seçin."
+  },
+  "noTargetsNet": {
+    "message": "Bu ağda henüz hedef yok."
   }
 }

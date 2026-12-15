@@ -1670,5 +1670,14 @@
         "content": "$2"
       }
     }
+  },
+  "allNetworks": {
+    "message": "All networks"
+  },
+  "allNetworksHelp": {
+    "message": "Pick a network in the list to show only its rows, and to add or import targets."
+  },
+  "noTargetsNet": {
+    "message": "No targets on this network yet."
   }
 }

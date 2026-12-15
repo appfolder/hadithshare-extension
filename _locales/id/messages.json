@@ -1670,5 +1670,14 @@
         "content": "$2"
       }
     }
+  },
+  "allNetworks": {
+    "message": "Semua jaringan"
+  },
+  "allNetworksHelp": {
+    "message": "Pilih jaringan di daftar untuk hanya menampilkan barisnya, dan untuk menambah atau mengimpor target."
+  },
+  "noTargetsNet": {
+    "message": "Belum ada target di jaringan ini."
   }
 }
