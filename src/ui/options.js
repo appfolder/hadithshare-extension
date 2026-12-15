@@ -1056,7 +1056,7 @@ async function renderAccount() {
     $('remoteEdit').href = safeHttpsUrl(a.configUrl, ALLOWED_SITE_HOSTS) || `${settings.siteUrl}/${settings.locale}/account/extension/settings`;
     renderPermissionButtons($('optPerms'), settings, renderAccount);
   }
-  $('accountName').textContent = t('accountConnected', a.name || '');
+  $('accountName').textContent = t('accountConnected', a.email || a.name || ''); // l'e-mail du compte, sinon son nom
   $('accountTotals').textContent = accountTotals(a);
   const safeAccountUrl = safeHttpsUrl(a.accountUrl, ALLOWED_SITE_HOSTS) || `${settings.siteUrl}/${settings.locale}/account`;
   $('accountStats').href = safeAccountUrl;

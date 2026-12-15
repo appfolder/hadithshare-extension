@@ -24,7 +24,7 @@ async function render() {
   const account = await send('accountStatus');
   if (account) {
     $('accountLine').replaceChildren(
-      el('b', { textContent: String(account.name || '') }),
+      el('b', { textContent: String(account.email || account.name || '') }),
       ' · ',
       el('span', { className: 'muted', textContent: accountTotals(account) }),
     );
