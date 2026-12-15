@@ -419,7 +419,6 @@ async function loadFeed(force = false) {
     $('cats').replaceChildren(el('span', { className: 'error', textContent: t('catsLoadFailed') }));
   }
 }
-$('reloadFeed').addEventListener('click', () => loadFeed(true));
 
 // ---------- Aperçu ----------
 
@@ -448,7 +447,6 @@ $('shuffle').addEventListener('click', (e) => { e.preventDefault(); pickPreview(
 // ---------- Champs simples ----------
 
 function bindFields() {
-  $('sitePreset').value = settings.siteUrl;
   $('locale').replaceChildren(...Object.entries(POST_LOCALES).map(([code, name]) => new Option(name, code)));
   $('locale').value = settings.locale;
   const sc = settings.schedule;
@@ -551,7 +549,6 @@ function syncTranslateImageField() {
   $('st-translate-field').hidden = settings.locale === 'ar';
 }
 
-$('sitePreset').addEventListener('change', async () => { settings.siteUrl = $('sitePreset').value; await persist(); loadFeed(true); });
 $('locale').addEventListener('change', async () => {
   const old = settings.locale;
   settings.locale = $('locale').value;

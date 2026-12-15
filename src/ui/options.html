@@ -100,20 +100,54 @@
   </section>
 
   <section class="card">
-    <h2 data-i18n="secSite">Site et langue</h2>
-    <div class="field">
-      <label for="sitePreset" data-i18n="siteUrl">Adresse du site</label>
-      <div class="row">
-        <select id="sitePreset">
-          <option value="https://hadithshare.com">hadithshare.com</option>
-        </select>
-        <button id="reloadFeed" data-i18n="reloadCards">Recharger les cartes</button>
-        <span id="feedInfo" class="small muted"></span>
-      </div>
-    </div>
-    <div class="field">
+    <h2 data-i18n="secStyle">Personnalisation des cartes</h2>
+    <p class="small muted" style="margin-top:-6px" data-i18n="styleHelp">Les mêmes réglages que le bouton « Personnaliser » du site. L'image publiée est rendue avec ce style (format « Image de la carte »).</p>
+    <div class="field" style="grid-template-columns:130px 1fr;margin-bottom:12px">
       <label for="locale" data-i18n="postLang">Langue des publications</label>
-      <select id="locale"></select>
+      <div class="row"><select id="locale"></select> <span id="feedInfo" class="small muted"></span></div>
+    </div>
+    <div class="row scope"><label for="scopeStyle" data-i18n="scopeFor">Réglages pour</label><select id="scopeStyle" class="scope-select"></select>
+      <label id="customStyleWrap" hidden><input type="checkbox" id="customStyle"> <span data-i18n="customStyle">Carte personnalisée pour cette cible</span></label></div>
+    <div class="style-grid">
+      <div>
+        <fieldset id="styleFields" class="plain">
+        <div class="field"><span data-i18n="font">Police</span>
+          <select id="st-font">
+            <option value="amiri" data-i18n="fontAmiriBold">Amiri (gras)</option><option value="amiri-regular" data-i18n="fontAmiriRegular">Amiri (normal)</option>
+            <option value="kufi">Noto Kufi</option><option value="modern" data-i18n="fontModern">Moderne (Plex)</option>
+          </select>
+        </div>
+        <div class="field"><label for="st-size" data-i18n="textSize">Taille du texte</label><div class="row"><input type="range" id="st-size" min="75" max="130" step="5"> <span id="st-size-label" class="small"></span></div></div>
+        <div class="field"><span data-i18n="color">Couleur</span>
+          <div class="row"><label><input type="checkbox" id="st-color-default"> <span data-i18n="colorDefault">par défaut (#A34728)</span></label><input type="color" id="st-color" value="#a34728"></div>
+        </div>
+        <div class="field"><label for="st-bg" data-i18n="background">Fond</label>
+          <select id="st-bg"><option value="cream" data-i18n="bgCream">Crème</option><option value="white" data-i18n="bgWhite">Blanc</option><option value="sand" data-i18n="bgSand">Sable</option><option value="night" data-i18n="bgNight">Nuit</option><option value="green" data-i18n="bgGreen">Vert</option></select>
+        </div>
+        <div class="field" style="align-items:start"><span data-i18n="show">Afficher</span>
+          <div id="st-show" class="row small">
+            <label><input type="checkbox" value="title"> <span data-i18n="showTitle">titre</span></label><label><input type="checkbox" value="intro"> <span data-i18n="showIntro">introduction</span></label>
+            <label><input type="checkbox" value="ref"> <span data-i18n="showRef">référence</span></label><label><input type="checkbox" value="grade"> <span data-i18n="showGrade">degré</span></label>
+            <label><input type="checkbox" value="quotes"> <span data-i18n="showQuotes">guillemets</span></label><label><input type="checkbox" value="pattern"> <span data-i18n="showPattern">motif</span></label>
+            <label><input type="checkbox" value="frame"> <span data-i18n="showFrame">cadre</span></label>
+          </div>
+        </div>
+        <div class="field" id="st-translate-field">
+          <label for="st-translate" data-i18n="cardTranslate">Traduction sur l'image</label>
+          <label><input type="checkbox" id="st-translate"> <span data-i18n="cardTranslateHelp">Inclure la traduction sur l'image de la carte</span></label>
+        </div>
+        <div class="field"><label for="st-import" data-i18n="styleLink">Lien de réglages du site</label>
+          <div class="row"><input type="url" dir="ltr" id="st-import" class="grow" data-i18n-placeholder="styleLinkPh" placeholder="Coller le « Lien de mes réglages »"><button id="st-import-btn" data-i18n="apply">Appliquer</button></div>
+        </div>
+        </fieldset>
+        <div class="row small" style="margin-top:10px"><a href="#" id="st-reset" data-i18n="styleReset">Style par défaut</a> · <a href="#" id="st-open" target="_blank" rel="noopener noreferrer" data-i18n="viewOnSite">Voir sur le site</a> · <a href="#" id="st-test" data-i18n="testRender">Tester le rendu de l'image</a></div>
+        <div id="st-msg" class="small muted"></div>
+      </div>
+      <div>
+        <!-- sandbox minimal cross-origin : allow-same-origin (polices locales) + allow-scripts (script de style GET de /render/card) ; bloque top-navigation, popups, forms, modals -->
+        <div class="preview-box"><iframe id="st-preview" sandbox="allow-same-origin allow-scripts" referrerpolicy="no-referrer" data-i18n-title="cardPreview" title="Aperçu de la carte" scrolling="no"></iframe></div>
+        <img id="st-rendered" alt="" hidden>
+      </div>
     </div>
   </section>
 
@@ -194,54 +228,6 @@
     </fieldset>
     <div class="field"><label for="avoidRepeatDays" data-i18n="avoidRepeat">Ne pas reposter une carte dans le même groupe avant</label><div class="row"><input type="number" id="avoidRepeatDays" min="1"> <span data-i18n="daysUnit">jours</span></div></div>
     <div class="field" style="align-items:start"><span><span data-i18n="preview">Aperçu</span> <a href="#" id="shuffle" class="small" data-i18n="otherCard">(autre carte)</a></span><pre id="preview" class="preview muted" dir="auto">…</pre></div>
-  </section>
-
-  <section class="card">
-    <h2 data-i18n="secStyle">Personnalisation des cartes</h2>
-    <p class="small muted" style="margin-top:-6px" data-i18n="styleHelp">Les mêmes réglages que le bouton « Personnaliser » du site. L'image publiée est rendue avec ce style (format « Image de la carte »).</p>
-    <div class="row scope"><label for="scopeStyle" data-i18n="scopeFor">Réglages pour</label><select id="scopeStyle" class="scope-select"></select>
-      <label id="customStyleWrap" hidden><input type="checkbox" id="customStyle"> <span data-i18n="customStyle">Carte personnalisée pour cette cible</span></label></div>
-    <div class="style-grid">
-      <div>
-        <fieldset id="styleFields" class="plain">
-        <div class="field"><span data-i18n="font">Police</span>
-          <select id="st-font">
-            <option value="amiri" data-i18n="fontAmiriBold">Amiri (gras)</option><option value="amiri-regular" data-i18n="fontAmiriRegular">Amiri (normal)</option>
-            <option value="kufi">Noto Kufi</option><option value="modern" data-i18n="fontModern">Moderne (Plex)</option>
-          </select>
-        </div>
-        <div class="field"><label for="st-size" data-i18n="textSize">Taille du texte</label><div class="row"><input type="range" id="st-size" min="75" max="130" step="5"> <span id="st-size-label" class="small"></span></div></div>
-        <div class="field"><span data-i18n="color">Couleur</span>
-          <div class="row"><label><input type="checkbox" id="st-color-default"> <span data-i18n="colorDefault">par défaut (#A34728)</span></label><input type="color" id="st-color" value="#a34728"></div>
-        </div>
-        <div class="field"><label for="st-bg" data-i18n="background">Fond</label>
-          <select id="st-bg"><option value="cream" data-i18n="bgCream">Crème</option><option value="white" data-i18n="bgWhite">Blanc</option><option value="sand" data-i18n="bgSand">Sable</option><option value="night" data-i18n="bgNight">Nuit</option><option value="green" data-i18n="bgGreen">Vert</option></select>
-        </div>
-        <div class="field" style="align-items:start"><span data-i18n="show">Afficher</span>
-          <div id="st-show" class="row small">
-            <label><input type="checkbox" value="title"> <span data-i18n="showTitle">titre</span></label><label><input type="checkbox" value="intro"> <span data-i18n="showIntro">introduction</span></label>
-            <label><input type="checkbox" value="ref"> <span data-i18n="showRef">référence</span></label><label><input type="checkbox" value="grade"> <span data-i18n="showGrade">degré</span></label>
-            <label><input type="checkbox" value="quotes"> <span data-i18n="showQuotes">guillemets</span></label><label><input type="checkbox" value="pattern"> <span data-i18n="showPattern">motif</span></label>
-            <label><input type="checkbox" value="frame"> <span data-i18n="showFrame">cadre</span></label>
-          </div>
-        </div>
-        <div class="field" id="st-translate-field">
-          <label for="st-translate" data-i18n="cardTranslate">Traduction sur l'image</label>
-          <label><input type="checkbox" id="st-translate"> <span data-i18n="cardTranslateHelp">Inclure la traduction sur l'image de la carte</span></label>
-        </div>
-        <div class="field"><label for="st-import" data-i18n="styleLink">Lien de réglages du site</label>
-          <div class="row"><input type="url" dir="ltr" id="st-import" class="grow" data-i18n-placeholder="styleLinkPh" placeholder="Coller le « Lien de mes réglages »"><button id="st-import-btn" data-i18n="apply">Appliquer</button></div>
-        </div>
-        </fieldset>
-        <div class="row small" style="margin-top:10px"><a href="#" id="st-reset" data-i18n="styleReset">Style par défaut</a> · <a href="#" id="st-open" target="_blank" rel="noopener noreferrer" data-i18n="viewOnSite">Voir sur le site</a> · <a href="#" id="st-test" data-i18n="testRender">Tester le rendu de l'image</a></div>
-        <div id="st-msg" class="small muted"></div>
-      </div>
-      <div>
-        <!-- sandbox minimal cross-origin : allow-same-origin (polices locales) + allow-scripts (script de style GET de /render/card) ; bloque top-navigation, popups, forms, modals -->
-        <div class="preview-box"><iframe id="st-preview" sandbox="allow-same-origin allow-scripts" referrerpolicy="no-referrer" data-i18n-title="cardPreview" title="Aperçu de la carte" scrolling="no"></iframe></div>
-        <img id="st-rendered" alt="" hidden>
-      </div>
-    </div>
   </section>
 
   <section class="card">
