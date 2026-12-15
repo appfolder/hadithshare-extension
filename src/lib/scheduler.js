@@ -158,24 +158,39 @@ export function platformAvailable(platform, history, now, { pausedPlatforms = {}
   return !max || platformPostsToday(history, now, platform) < max;
 }
 
-/** Carte au hasard dans les catégories choisies, pas déjà postée récemment dans ce groupe (hors essais). */
-export function pickCard(cards, { categories = [], history = [], groupId, now, avoidRepeatDays = 30, needImage = false, random = Math.random }) {
+/**
+ * Carte au hasard dans les catégories choisies, en faisant le tour : une carte déjà publiée sur
+ * cette cible pendant le tour en cours (`used`) ne revient qu'une fois toutes les autres passées.
+ * Au début d'un nouveau tour, on évite encore les cartes postées ici depuis moins de
+ * avoidRepeatDays jours et la toute dernière, s'il en reste d'autres. Sans `used`, le tour est
+ * déduit de l'historique (publications réelles, hors essais).
+ */
+export function pickCard(cards, { categories = [], history = [], groupId, now, avoidRepeatDays = 30, needImage = false, used = null, random = Math.random }) {
   const wanted = new Set(categories.map(Number));
   let pool = cards.filter((c) => !wanted.size || c.category_ids.some((id) => wanted.has(id)));
   if (needImage) pool = pool.filter((c) => c.image_url);
   if (!pool.length) return null;
 
-  const since = now - avoidRepeatDays * DAY;
-  const recentHere = new Set(
-    history.filter((h) => h.ok && !h.dryRun && h.groupId === groupId && h.ts >= since).map((h) => h.cardId),
-  );
-  const fresh = pool.filter((c) => !recentHere.has(c.id));
-  // Si tout a déjà été posté, on reprend la carte la plus ancienne dans ce groupe.
+  const mine = history.filter((h) => h.ok && !h.dryRun && h.groupId === groupId);
+  const done = new Set(used || mine.map((h) => h.cardId));
+  let fresh = pool.filter((c) => !done.has(c.id));
   if (!fresh.length) {
-    const lastUse = (c) => Math.max(0, ...history.filter((h) => h.ok && !h.dryRun && h.groupId === groupId && h.cardId === c.id).map((h) => h.ts));
-    return [...pool].sort((a, b) => lastUse(a) - lastUse(b))[0];
+    // Tour terminé : nouveau tour.
+    const since = now - avoidRepeatDays * DAY;
+    const recent = new Set(mine.filter((h) => h.ts >= since).map((h) => h.cardId));
+    const last = [...mine].sort((a, b) => b.ts - a.ts)[0]?.cardId;
+    fresh = pool.filter((c) => !recent.has(c.id));
+    if (!fresh.length) fresh = pool.filter((c) => c.id !== last);
+    if (!fresh.length) fresh = pool;
   }
   return fresh[Math.floor(random() * fresh.length)];
+}
+
+/** Tour de cartes d'une cible après une publication : la carte ajoutée, ou un nouveau tour. */
+export function nextRound(used, cardId, max = 5000) {
+  const list = Array.isArray(used) ? used : [];
+  if (list.includes(cardId)) return [cardId];
+  return [...list, cardId].slice(-max);
 }
 
 function jitter(ms, pct, random) {

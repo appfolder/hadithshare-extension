@@ -244,3 +244,29 @@ test('planning par réseau : un créneau par réseau, les réseaux ne se retarde
   // Par cible : un groupe déjà servi aujourd'hui n'est pas repris.
   assert.equal(pickNetTarget(entries, history.slice(0, 1), at(12), 'fbgroup', sched).id, '222');
 });
+
+// ---------- Tour des cartes ----------
+import { nextRound } from '../src/lib/scheduler.js';
+
+test('cartes : au hasard, mais tout le tour avant de répéter dans un même groupe', () => {
+  const cards = [1, 2, 3, 4, 5].map((id) => ({ id, category_ids: [1] }));
+  let used = [];
+  let history = [];
+  const seen = [];
+  let i = 0;
+  const rnd = () => [0.7, 0.1, 0.9, 0.4, 0.2, 0.5][i++ % 6];
+  for (let n = 0; n < 5; n++) {
+    const c = pickCard(cards, { groupId: 'g', now: at(12, n), history, used, random: rnd, avoidRepeatDays: 0 });
+    seen.push(c.id);
+    history = [...history, { ts: at(12, n), groupId: 'g', cardId: c.id, ok: true }];
+    used = nextRound(used, c.id);
+  }
+  assert.deepEqual([...seen].sort(), [1, 2, 3, 4, 5], 'les 5 cartes passent une fois chacune');
+  assert.notDeepEqual(seen, [1, 2, 3, 4, 5], 'dans un ordre aléatoire');
+  // Nouveau tour : pas la dernière carte publiée, et le tour repart de zéro.
+  const c = pickCard(cards, { groupId: 'g', now: at(13), history, used, random: () => 0.99, avoidRepeatDays: 0 });
+  assert.notEqual(c.id, seen[4]);
+  assert.deepEqual(nextRound(used, c.id), [c.id]);
+  // Un autre groupe a son propre tour.
+  assert.ok(pickCard(cards, { groupId: 'h', now: at(13), history, used: null, random: () => 0 }));
+});

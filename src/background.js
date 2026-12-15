@@ -10,7 +10,7 @@ import {
 } from './lib/account.js';
 import { checkForUpdate, markReady, getUpdate, STORE_URL } from './lib/update.js';
 import {
-  postsToday, pickGroup, pickCard, computeNextAt,
+  postsToday, pickGroup, pickCard, nextRound, computeNextAt,
   renderTemplate, styleQuery, isGroupError,
   planSchedule, planTick, netTick, netSchedule, netPlan, netPostsToday, pickNetTarget,
   plannedPerDay, nextPostAt,
@@ -440,9 +440,10 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
     const feed = await fetchFeed(settings);
     const P = PLATFORMS[platform];
     const mode = P?.needsImage ? 'image' : settings.mode;
+    // Tour des cartes de cette cible (au hasard, sans répéter avant d'avoir tout publié).
     let card = pickCard(feed.cards, {
       categories: settings.categories, history: state.history, groupId: group.id, now,
-      avoidRepeatDays: settings.avoidRepeatDays,
+      avoidRepeatDays: settings.avoidRepeatDays, used: state.cardRounds?.[group.id] || null,
     });
     if (!card) throw Object.assign(new Error(t('errNoCard')), { step: 'feed' });
     // Compte Facebook attendu (celui des groupes importés) : vérifié dans l'onglet avant de publier.
@@ -547,6 +548,12 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
   const fresh = await getState();
   fresh.running = null;
   fresh.history.push(entry);
+  if (entry.ok && !entry.dryRun && entry.cardId != null) {
+    // Tour de cartes : à défaut d'un tour enregistré, il part de l'historique de la cible.
+    const rounds = fresh.cardRounds || {};
+    const prev = rounds[group.id] || fresh.history.filter((h) => h !== entry && h.ok && !h.dryRun && h.groupId === group.id).map((h) => h.cardId);
+    fresh.cardRounds = { ...rounds, [group.id]: nextRound(prev, entry.cardId) };
+  }
   const ownPause = !isFacebookFamily(entry.platform) && ['session', 'permission', 'ratelimit', 'account'].includes(entry.step);
   if (entry.ok) {
     fresh.consecutiveErrors = 0;
@@ -1181,6 +1188,7 @@ const handlers = {
   async clearHistory() {
     const state = await getState();
     state.history = [];
+    state.cardRounds = {};
     await saveState(state);
     updateBadge();
     return true;

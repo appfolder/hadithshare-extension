@@ -77,6 +77,7 @@ export const DEFAULT_STATE = {
   history: [], // [{ ts, groupId, groupName, cardId, cardSlug, ok, dryRun, error }]
   nextAt: null, // ancien planning général (plus utilisé)
   netNext: {}, // prochain créneau de chaque réseau
+  cardRounds: {}, // { [cible]: [ids des cartes] } : cartes déjà publiées dans le tour en cours
   consecutiveErrors: 0,
   pausedReason: null,
   pausedUntil: null, // limite Facebook : reprise automatique à cette heure
