@@ -220,16 +220,28 @@
       const pause = (min, max) => (fast ? sleep(150) : needFocus ? human(min / 3, max / 3) : human(min, max));
       trace = [];
       t0 = Date.now();
+      let account = null;
       step(t('tracePage', `${location.origin}${location.pathname}`));
       try {
         await waitFor(() => document.readyState !== 'loading', 20000);
+        // Compte connecté sur ce réseau (platform-account.js) : vérifié avant de toucher à quoi que ce soit.
+        if (opts.platform && globalThis.__hsAccount) {
+          account = await globalThis.__hsAccount(opts.platform, { timeout: opts.expectedAccount ? 15000 : 3000 });
+          step(t('traceAccount', account ? (account.name || account.id) : '?'));
+          const exp = opts.expectedAccount;
+          if (exp && !account) throw new StepError('account', t('errAccountUnknown', opts.platformName || opts.platform));
+          if (exp && account.id !== exp.id) {
+            throw new StepError('account', t('errWrongAccountPlatform', opts.platformName || opts.platform,
+              account.name || account.id, exp.name || exp.id));
+          }
+        }
         if (needFocus && !opts.dryRun) await borrowFocus();
         const r = await impl({ ...opts, pause });
         step(t(r?.dryRun ? 'traceDry' : 'traceDone'));
-        return { ok: true, ...(r || {}), trace };
+        return { ok: true, ...(r || {}), account, trace };
       } catch (e) {
         step(t('traceStop', e.step || 'script', e.message || String(e)));
-        return { ok: false, step: e.step || 'script', error: e.message || String(e), trace };
+        return { ok: false, step: e.step || 'script', error: e.message || String(e), account, trace };
       } finally {
         await returnFocus();
       }

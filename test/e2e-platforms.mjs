@@ -42,7 +42,7 @@ const cards = [1, 2, 3].map((i) => ({
   attribution: 'Bukhari 1', grade: 'Sahih', url: `https://hadithshare.com/fr/card/carte-${i}`, image_url: 'https://hadithshare.com/card.png', category_ids: [1],
 }));
 const posted = [];
-const state = { loggedOut: new Set() };
+const state = { loggedOut: new Set(), xAccount: '111' };
 const server = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key.pem')), cert: fs.readFileSync(path.join(certDir, 'cert.pem')) }, (req, res) => {
   const host = (req.headers.host || '').split(':')[0];
   const url = new URL(req.url, `https://${host}`);
@@ -57,7 +57,22 @@ const server = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key
     res.statusCode = 404; return res.end();
   }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  if (host === 'www.facebook.com' && url.pathname === '/pages/') {
+    // « Vos Pages » : deux Pages gérées, plus son propre profil et des liens de menu à ignorer.
+    return res.end(`<!doctype html><meta charset="utf-8"><body><div role="main">
+      <a href="https://www.facebook.com/profile.php?id=100012345">Moi</a>
+      <a href="https://www.facebook.com/HadithShareFr">HadithShare FR</a>
+      <a href="https://www.facebook.com/profile.php?id=61550001111">Hadith du jour</a>
+      <a href="https://www.facebook.com/pages/creation/">Créer une Page</a>
+      <a href="https://www.facebook.com/groups/feed/">Groupes</a></div></body>`);
+  }
   if (host === 'www.facebook.com') return res.end(fs.readFileSync(path.join(root, 'test/fake-facebook.html')));
+  // X : compte connecté (cookie « twid » + lien « Profil » du menu), changeable par le test.
+  if (host === 'x.com' && state.xAccount) {
+    res.setHeader('Set-Cookie', `twid=u%3D${state.xAccount}; Secure; Path=/`);
+    const handle = state.xAccount === '111' ? 'hadith_fr' : 'autre_compte';
+    return res.end(fs.readFileSync(path.join(fakeDir, 'x.html'), 'utf8').replace('<div id="app"></div>', `<a data-testid="AppTabBar_Profile_Link" href="/${handle}">Profil</a><div id="app"></div>`));
+  }
   const name = HOSTS[host];
   if (state.loggedOut.has(host)) {
     // Même page, en mode « déconnecté » (le script de la fausse page lit ?loggedout).
@@ -172,6 +187,30 @@ await page.evaluate(async () => {
 ({ r } = await post(undefined));
 check('plafond X atteint : rien choisi', !r.ok && /groupe|group/i.test(r.error || ''), JSON.stringify(r));
 
+// Compte de chaque réseau : celui de la première publication est retenu, puis vérifié.
+let accts = await send('platformAccounts');
+check('X : compte retenu à la première publication', accts.data?.x?.id === '111' && accts.data.x.name === '@hadith_fr', JSON.stringify(accts));
+check('Facebook : compte affiché pour le profil et les Pages', accts.data?.facebook?.id === '100012345', JSON.stringify(accts.data?.facebook));
+let det = await send('detectPlatformAccount', { platform: 'x' });
+check('détection du compte X (onglet en arrière-plan)', det.data?.account?.id === '111' && det.data.expected?.id === '111' && !det.data.changed, JSON.stringify(det));
+state.xAccount = '222';
+({ r, p } = await post('x:me'));
+st = (await send('status')).data.state;
+check('autre compte connecté sur X → rien publié', !r.ok && r.step === 'account' && !p && /autre_compte/.test(r.error) && /hadith_fr/.test(r.error), JSON.stringify(r));
+check('autre compte : seul X en pause', !!st.pausedPlatforms?.x && !st.pausedReason, JSON.stringify(st.pausedPlatforms));
+det = await send('detectPlatformAccount', { platform: 'x' });
+check('détection sans « changer » : l\'ancien compte reste la référence', det.data?.expected?.id === '111' && det.data.account?.id === '222', JSON.stringify(det));
+det = await send('detectPlatformAccount', { platform: 'x', replace: true });
+st = (await send('status')).data.state;
+check('« Changer de compte » : nouveau compte retenu, pause levée', det.data?.expected?.id === '222' && !st.pausedPlatforms?.x, JSON.stringify({ det, p: st.pausedPlatforms }));
+({ r, p } = await post('x:me'));
+check('X : publié avec le nouveau compte', r.ok && !!p, JSON.stringify(r));
+
+// Pages Facebook : import de toutes les Pages gérées.
+const imp = await send('importFbPages');
+const ids = (imp.data?.pages || []).map((x) => x.id).sort();
+check('import des Pages : les 2 Pages gérées, sans son profil ni les menus', JSON.stringify(ids) === JSON.stringify(['61550001111', 'HadithShareFr']), JSON.stringify(imp));
+
 // Envoi au compte : la plateforme accompagne chaque publication.
 const pending = await page.evaluate(async () => (await chrome.storage.local.get('state')).state.history.filter((h) => h.platform).length);
 check('historique : réseau noté pour chaque publication', pending >= 9, String(pending));
@@ -196,6 +235,12 @@ const onlyErrors = await page.$$eval('#logs .pill', (els) => els.every((e) => e.
 check('onglet Logs : filtre « erreurs »', onlyErrors);
 await page.click('#tabSettings');
 check('retour aux réglages', await page.evaluate(() => getComputedStyle(document.getElementById('targetsCard')).display !== 'none'));
+await page.reload(); // la page d'options a été ouverte avant que le test n'écrive les cibles
+await page.waitForFunction(() => document.querySelector('#targets .t-acct'));
+const acctCell = await page.evaluate(() => document.querySelector('#targets .t-acct').parentElement.innerText);
+check('options : colonne « Compte » avec le nom du compte X', /autre_compte \(222\)/.test(acctCell), acctCell);
+await page.selectOption('#tPlatform', 'fbpage');
+check('options : bouton « Importer mes Pages » pour les Pages', await page.isVisible('#tImportPages'));
 
 await ctx.close();
 server.close();

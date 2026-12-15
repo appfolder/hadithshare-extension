@@ -829,7 +829,7 @@
     "message": "发布到你的个人主页，使用 Facebook 上的默认受众。与小组使用同一个 Facebook 帐户。"
   },
   "targetHelp_fbpage": {
-    "message": "你管理的公共主页的地址或 ID。通过 Meta Business Suite 以主页身份发布（测试版）。"
+    "message": "你管理的主页的地址或 ID（可填多个，用逗号分隔），或点击“导入我的主页”。通过 Meta Business Suite 以主页身份发布（测试版）。"
   },
   "targetHelp_pinterest": {
     "message": "你的某个图板的准确名称。图钉包含图片、标题、文字和卡片链接。"
@@ -1302,6 +1302,125 @@
       },
       "p2": {
         "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "账号"
+  },
+  "accountNotDetected": {
+    "message": "未检测到"
+  },
+  "changeAccount": {
+    "message": "更换账号"
+  },
+  "changeAccountTitle": {
+    "message": "重新读取在此网络登录的账号，今后只用它发布"
+  },
+  "accountDetected": {
+    "message": "在 $p1$ 检测到的账号：$p2$。扩展只会用此账号发布。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "注意：$p1$ 上登录的账号是 $p2$，但设置的账号是 $p3$。在登录正确账号之前不会发布任何内容（或点击“更换账号”）。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "无法读取 $p1$ 上登录的账号。请在此浏览器中登录该网络，然后点击“更换账号”。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "未找到 $p1$ 上登录的账号（已退出？）。未发布任何内容。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "$p1$ 上登录的账号（$p2$）不是设置的账号（$p3$）。未发布任何内容。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "$p1$ 使用的账号：$p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "登录的账号：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "导入我的主页"
+  },
+  "readingPages": {
+    "message": "正在读取你的 Facebook 主页…"
+  },
+  "pagesImported": {
+    "message": "找到 $p1$ 个主页，已添加 $p2$ 个（未启用）：勾选要使用的主页。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "导入 Facebook 主页：找到 $p1$ 个",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "正在读取 $p1$ 上登录的账号…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
       }
     }
   }

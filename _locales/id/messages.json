@@ -829,7 +829,7 @@
     "message": "Memposting ke profil Anda, dengan pemirsa default Facebook. Akun Facebook yang sama dengan untuk grup."
   },
   "targetHelp_fbpage": {
-    "message": "Alamat atau ID Halaman yang Anda kelola. Memposting atas nama Halaman lewat Meta Business Suite (beta)."
+    "message": "Alamat atau ID Halaman yang Anda kelola (bisa beberapa, dipisah koma), atau «Impor Halaman saya». Diposting atas nama Halaman lewat Meta Business Suite (beta)."
   },
   "targetHelp_pinterest": {
     "message": "Nama persis salah satu papan Anda. Pin berisi gambar, judul, teks, dan tautan ke kartu."
@@ -1302,6 +1302,125 @@
       },
       "p2": {
         "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "Akun"
+  },
+  "accountNotDetected": {
+    "message": "tidak terdeteksi"
+  },
+  "changeAccount": {
+    "message": "Ganti akun"
+  },
+  "changeAccountTitle": {
+    "message": "Baca ulang akun yang masuk di jaringan ini dan mulai sekarang hanya posting dengannya"
+  },
+  "accountDetected": {
+    "message": "Akun terdeteksi di $p1$: $p2$. Ekstensi hanya akan posting dengan akun ini.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "Perhatian: di $p1$, akun yang masuk adalah $p2$ tetapi akun yang diatur adalah $p3$. Tidak ada yang diposting sampai akun yang benar masuk (atau klik «Ganti akun»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "Tidak dapat membaca akun yang masuk di $p1$. Masuk ke jaringan ini di browser ini, lalu klik «Ganti akun».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "Akun yang masuk di $p1$ tidak ditemukan (sudah keluar?). Tidak ada yang diposting.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "Di $p1$, akun yang masuk ($p2$) bukan akun yang diatur ($p3$). Tidak ada yang diposting.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "Akun dipilih untuk $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "Akun yang masuk: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "Impor Halaman saya"
+  },
+  "readingPages": {
+    "message": "Membaca Halaman Facebook Anda…"
+  },
+  "pagesImported": {
+    "message": "$p1$ Halaman ditemukan, $p2$ ditambahkan (nonaktif): centang yang ingin dipakai.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "Impor Halaman Facebook: $p1$ ditemukan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "Membaca akun yang masuk di $p1$…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
       }
     }
   }

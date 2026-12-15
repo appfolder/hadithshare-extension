@@ -829,7 +829,7 @@
     "message": "Publica no seu perfil, com o público predefinido do Facebook. A mesma conta do Facebook usada nos grupos."
   },
   "targetHelp_fbpage": {
-    "message": "Endereço ou ID de uma página que gere. Publica em nome da página através do Meta Business Suite (beta)."
+    "message": "Endereço ou ID de uma Página que gere (várias possíveis, separadas por vírgulas), ou «Importar as minhas Páginas». Publicação em nome da Página através do Meta Business Suite (beta)."
   },
   "targetHelp_pinterest": {
     "message": "Nome exato de uma das suas pastas. O pin recebe a imagem, um título, o texto e o link para o cartão."
@@ -1302,6 +1302,125 @@
       },
       "p2": {
         "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "Conta"
+  },
+  "accountNotDetected": {
+    "message": "não detetada"
+  },
+  "changeAccount": {
+    "message": "Mudar de conta"
+  },
+  "changeAccountTitle": {
+    "message": "Ler novamente a conta com sessão iniciada nesta rede e publicar só com ela a partir de agora"
+  },
+  "accountDetected": {
+    "message": "Conta detetada no $p1$: $p2$. A extensão só vai publicar com esta conta.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "Atenção: no $p1$, a conta com sessão iniciada é $p2$, mas a conta configurada é $p3$. Nada será publicado até a conta certa ter sessão iniciada (ou clique em «Mudar de conta»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "Não foi possível ler a conta com sessão iniciada no $p1$. Inicie sessão nesta rede neste navegador e clique em «Mudar de conta».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "Conta com sessão iniciada no $p1$ não encontrada (sessão terminada?). Nada foi publicado.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "No $p1$, a conta com sessão iniciada ($p2$) não é a configurada ($p3$). Nada foi publicado.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "Conta escolhida para $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "Conta com sessão iniciada: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "Importar as minhas Páginas"
+  },
+  "readingPages": {
+    "message": "A ler as suas Páginas do Facebook…"
+  },
+  "pagesImported": {
+    "message": "$p1$ Página(s) encontrada(s), $p2$ adicionada(s), desativadas: marque as que quer usar.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "Importação de Páginas do Facebook: $p1$ encontrada(s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "A ler a conta com sessão iniciada no $p1$…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
       }
     }
   }

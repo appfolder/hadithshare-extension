@@ -1,5 +1,5 @@
 // Service worker : planification et publication.
-import { getSettings, saveSettings, getState, saveState, getFbAccount, saveFbAccount, fbAccountLabel } from './lib/settings.js';
+import { getSettings, saveSettings, getState, saveState, getFbAccount, saveFbAccount, fbAccountLabel, getPlatformAccounts, savePlatformAccount, accountLabel } from './lib/settings.js';
 import { t } from './lib/i18n.js';
 import { log, getLogs, clearLogs, formatLogs } from './lib/logs.js';
 import {
@@ -425,6 +425,8 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
     if (!card) throw Object.assign(new Error(t('errNoCard')), { step: 'feed' });
     // Compte Facebook attendu (celui des groupes importés) : vérifié dans l'onglet avant de publier.
     const expectedFb = isFacebookFamily(platform) ? await getFbAccount() : null;
+    // Autres réseaux : compte détecté à l'ajout du réseau (ou à la première publication).
+    const expectedAcc = isFacebookFamily(platform) ? null : (await getPlatformAccounts())[platform] || null;
 
     entry = { ...entry, cardId: card.id, cardSlug: card.slug, mode };
     if (settings.template.includes('{explication}')) {
@@ -467,8 +469,9 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
         if (found) { found.pageId = page.id; await saveSettings(s2); }
       }
       url = P.url(tg, text);
-      files = ['src/content/poster-kit.js', P.script];
-      if (platform === 'fbpage') files.unshift('src/content/fb-account.js');
+      files = platform === 'fbpage'
+        ? ['src/content/fb-account.js', 'src/content/poster-kit.js', P.script]
+        : ['src/content/poster-kit.js', 'src/content/platform-account.js', P.script];
       arg = {
         ...common,
         board: platform === 'pinterest' ? tg.id : undefined,
@@ -476,6 +479,9 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
         title: platform === 'pinterest' ? shortTitle(card) : undefined,
         link: platform === 'pinterest' ? card.url || '' : undefined,
         expectedUser: platform === 'fbpage' ? expectedFb?.id || null : undefined,
+        platform: platform === 'fbpage' ? undefined : platform,
+        platformName: platformName(platform),
+        expectedAccount: expectedAcc ? { id: expectedAcc.id, name: expectedAcc.name } : null,
       };
     }
 
@@ -483,12 +489,16 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
 
     if (settings.safety.dryRun) await releaseTab(tab.id); // l'utilisateur vérifie, puis ferme lui-même
     else await closeTab(tab.id, result?.ok ? 0 : 60000); // en échec : visible 1 min pour comprendre
-    const { fbUser = null, trace = null, ...outcome } = result || { ok: false, error: t('errNoScriptReply') };
+    const { fbUser = null, account: seen = null, trace = null, ...outcome } = result || { ok: false, error: t('errNoScriptReply') };
     if (trace?.length) entry.trace = trace;
     entry = { ...entry, ...outcome };
     // Pas encore de compte attendu (groupes importés avant cette vérification) : le compte
     // de cette première publication devient la référence.
     if (isFacebookFamily(platform) && !expectedFb && fbUser && entry.ok) await saveFbAccount(fbUser);
+    if (!isFacebookFamily(platform) && !expectedAcc && seen && entry.ok) {
+      const saved = await savePlatformAccount(platform, { ...seen, since: Date.now() });
+      if (saved) log('info', 'account', t('logPlatformAccount', platformName(platform), accountLabel(saved)), { platform });
+    }
     if (entry.step === 'account') {
       entry.error = expectedFb && fbUser
         ? t('errFbWrongAccountNamed', fbAccountLabel(fbUser), fbAccountLabel(expectedFb))
@@ -514,7 +524,7 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
   const fresh = await getState();
   fresh.running = null;
   fresh.history.push(entry);
-  const ownPause = !isFacebookFamily(entry.platform) && ['session', 'permission', 'ratelimit'].includes(entry.step);
+  const ownPause = !isFacebookFamily(entry.platform) && ['session', 'permission', 'ratelimit', 'account'].includes(entry.step);
   if (entry.ok) {
     fresh.consecutiveErrors = 0;
   } else if (ownPause) {
@@ -743,6 +753,64 @@ async function updateBadge() {
 
 // Les groupes importés appartiennent au compte Facebook connecté à ce moment-là :
 // ce compte devient celui avec lequel l'extension a le droit de publier.
+// Page d'accueil où lire le compte connecté sur chaque réseau.
+const ACCOUNT_HOME = {
+  x: 'https://x.com/home', bluesky: 'https://bsky.app/', instagram: 'https://www.instagram.com/',
+  threads: 'https://www.threads.com/', linkedin: 'https://www.linkedin.com/feed/', pinterest: 'https://www.pinterest.com/',
+  whatsapp: 'https://web.whatsapp.com/', telegram: 'https://web.telegram.org/k/',
+};
+
+/**
+ * Lit le compte connecté sur un réseau (onglet en arrière-plan, refermé aussitôt).
+ * replace : l'utilisateur a demandé « Changer de compte » ; sinon le compte n'est retenu que
+ * s'il n'y en a pas encore. Renvoie { account, expected, changed }.
+ */
+async function detectPlatformAccount({ platform, replace = false }) {
+  if (isFacebookFamily(platform)) {
+    const previous = await getFbAccount();
+    if (previous && !replace) return { account: previous, expected: previous, changed: false };
+    const { tab, result } = await runInTab('https://www.facebook.com/', ['src/content/fb-account.js'], '__hadithpostFbUser', { timeout: 15000 }, { active: false });
+    await closeTab(tab.id);
+    const seen = result && result.id ? result : null;
+    if (!seen) throw new Error(t('errAccountNotDetected', platformName(platform)));
+    const saved = await saveFbAccount({ ...seen, since: Date.now() });
+    if (previous?.id !== saved.id) log('info', 'account', t('logPlatformAccount', 'Facebook', fbAccountLabel(saved)));
+    return { account: saved, expected: saved, changed: !!(previous && previous.id !== saved.id) };
+  }
+  if (!ACCOUNT_HOME[platform]) throw new Error(t('errBadTarget'));
+  if (!(await hasHostPermission(platform))) throw new Error(t('errPermission', platformName(platform)));
+  const { tab, result } = await runInTab(ACCOUNT_HOME[platform], ['src/content/platform-account.js'], '__hsDetectAccount', { platform, timeout: 30000 }, { active: false });
+  await closeTab(tab.id);
+  const previous = (await getPlatformAccounts())[platform] || null;
+  if (!result?.ok || !result.account) throw new Error(t('errAccountNotDetected', platformName(platform)));
+  let expected = previous;
+  if (!previous || replace) {
+    expected = await savePlatformAccount(platform, { ...result.account, since: Date.now() });
+    if (previous?.id !== expected.id) log('info', 'account', t('logPlatformAccount', platformName(platform), accountLabel(expected)), { platform });
+    // Nouveau compte choisi : la pause « mauvais compte » de ce réseau n'a plus lieu d'être.
+    const state = await getState();
+    if (state.pausedPlatforms?.[platform]) { delete state.pausedPlatforms[platform]; await saveState(state); }
+  }
+  return { account: result.account, expected, changed: !!(previous && previous.id !== expected.id) };
+}
+
+// « Importer mes Pages » : Pages gérées par le compte Facebook connecté.
+async function importFbPages() {
+  const { tab, result } = await runInTab('https://www.facebook.com/pages/?category=your_pages', ['src/content/fb-account.js', 'src/content/fb-pages.js'], '__hadithpostListPages', {}, { active: true });
+  await closeTab(tab.id);
+  if (!result || !Array.isArray(result.pages)) throw new Error(result?.error || t('errNoScriptReply'));
+  const expected = await getFbAccount();
+  // Pages d'un autre compte que celui des groupes : on refuse, pour ne pas mélanger les comptes.
+  if (expected && result.account && result.account.id !== expected.id) {
+    throw new Error(t('errFbWrongAccountNamed', fbAccountLabel(result.account), fbAccountLabel(expected)));
+  }
+  const account = expected || (result.account ? await saveFbAccount({ ...result.account, since: Date.now() }) : null);
+  const pages = result.pages.map((p) => ({ parsed: parseTarget('fbpage', p.id), name: String(p.name || '').slice(0, 120) }))
+    .filter((p) => p.parsed).map((p) => ({ id: p.parsed.id, name: p.name || p.parsed.id, vanity: !!p.parsed.vanity }));
+  log('info', 'system', t('logImportPages', pages.length), { platform: 'fbpage', details: account ? fbAccountLabel(account) : null });
+  return { pages, account };
+}
+
 async function importGroups() {
   const { tab, result } = await runInTab('https://www.facebook.com/groups/joins/', ['src/content/fb-account.js', 'src/content/fb-groups.js'], '__hadithpostListGroups', {}, { active: true });
   await closeTab(tab.id);
@@ -834,6 +902,10 @@ const handlers = {
   async postNow({ groupId }) { return runPost({ manual: true, groupId }); },
   importGroups,
   async fbAccount() { return getFbAccount(); },
+  // Comptes attendus, réseau par réseau (Facebook pour le profil et les Pages).
+  async platformAccounts() { return { facebook: await getFbAccount(), ...(await getPlatformAccounts()) }; },
+  detectPlatformAccount,
+  importFbPages,
   // Page Facebook ajoutée par son nom : identifiant numérique et nom, lus sur la page publique.
   async resolveFbPage({ input }) {
     const parsed = parseTarget('fbpage', input);

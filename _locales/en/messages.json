@@ -829,7 +829,7 @@
     "message": "Posts to your profile, with your default Facebook audience. Same Facebook account as for groups."
   },
   "targetHelp_fbpage": {
-    "message": "Address or ID of a Page you manage. Posts as the Page through Meta Business Suite (beta)."
+    "message": "Address or ID of a Page you manage (several allowed, separated by commas), or “Import my Pages”. Posted as the Page through Meta Business Suite (beta)."
   },
   "targetHelp_pinterest": {
     "message": "Exact name of one of your boards. The Pin gets the image, a title, the text and the link to the card."
@@ -1302,6 +1302,125 @@
       },
       "p2": {
         "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "Account"
+  },
+  "accountNotDetected": {
+    "message": "not detected"
+  },
+  "changeAccount": {
+    "message": "Change account"
+  },
+  "changeAccountTitle": {
+    "message": "Read the account signed in on this network again and only post with it from now on"
+  },
+  "accountDetected": {
+    "message": "Account detected on $p1$: $p2$. The extension will only post with this account.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "Warning: on $p1$, the signed-in account is $p2$ but the configured account is $p3$. Nothing will be posted until the right account is signed in (or click “Change account”).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "Could not read the account signed in on $p1$. Sign in to this network in this browser, then click “Change account”.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "Signed-in account on $p1$ not found (signed out?). Nothing was posted.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "On $p1$, the signed-in account ($p2$) is not the configured account ($p3$). Nothing was posted.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "Account kept for $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "Signed-in account: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "Import my Pages"
+  },
+  "readingPages": {
+    "message": "Reading your Facebook Pages…"
+  },
+  "pagesImported": {
+    "message": "$p1$ Page(s) found, $p2$ added, turned off: tick the ones to use.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "Facebook Pages import: $p1$ found",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "Reading the account signed in on $p1$…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
       }
     }
   }

@@ -829,7 +829,7 @@
     "message": "در نمایه شما با مخاطبان پیش‌فرض فیس‌بوک منتشر می‌کند. همان حساب فیس‌بوکِ گروه‌ها."
   },
   "targetHelp_fbpage": {
-    "message": "نشانی یا شناسه صفحه‌ای که مدیریت می‌کنید. انتشار به نام صفحه از طریق Meta Business Suite (آزمایشی)."
+    "message": "نشانی یا شناسهٔ صفحه‌ای که مدیریت می‌کنید (چند مورد با ویرگول)، یا «وارد کردن صفحه‌هایم». انتشار به نام صفحه از طریق Meta Business Suite (آزمایشی)."
   },
   "targetHelp_pinterest": {
     "message": "نام دقیق یکی از بردهای شما. پین شامل تصویر، عنوان، متن و پیوند کارت است."
@@ -1302,6 +1302,125 @@
       },
       "p2": {
         "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "حساب"
+  },
+  "accountNotDetected": {
+    "message": "شناسایی نشد"
+  },
+  "changeAccount": {
+    "message": "تغییر حساب"
+  },
+  "changeAccountTitle": {
+    "message": "حساب واردشده در این شبکه را دوباره بخوان و از این پس فقط با آن منتشر کن"
+  },
+  "accountDetected": {
+    "message": "حساب شناسایی‌شده در $p1$: $p2$. افزونه فقط با این حساب منتشر می‌کند.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "هشدار: در $p1$، حساب واردشده $p2$ است اما حساب تنظیم‌شده $p3$. تا وقتی حساب درست وارد نشود چیزی منتشر نمی‌شود (یا «تغییر حساب» را بزنید).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "خواندن حساب واردشده در $p1$ ممکن نشد. در این مرورگر وارد این شبکه شوید و سپس «تغییر حساب» را بزنید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "حساب واردشده در $p1$ پیدا نشد (خارج شده‌اید؟). چیزی منتشر نشد.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "در $p1$، حساب واردشده ($p2$) حساب تنظیم‌شده ($p3$) نیست. چیزی منتشر نشد.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "حساب انتخاب‌شده برای $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "حساب واردشده: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "وارد کردن صفحه‌هایم"
+  },
+  "readingPages": {
+    "message": "در حال خواندن صفحه‌های فیسبوک شما…"
+  },
+  "pagesImported": {
+    "message": "$p1$ صفحه پیدا شد، $p2$ افزوده شد (غیرفعال): موارد دلخواه را تیک بزنید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "وارد کردن صفحه‌های فیسبوک: $p1$ مورد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "در حال خواندن حساب واردشده در $p1$…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
       }
     }
   }

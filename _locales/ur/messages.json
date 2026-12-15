@@ -829,7 +829,7 @@
     "message": "آپ کی پروفائل پر، فیس بک کی ڈیفالٹ آڈینس کے ساتھ شائع کرتا ہے۔ وہی فیس بک اکاؤنٹ جو گروپس کے لیے ہے۔"
   },
   "targetHelp_fbpage": {
-    "message": "آپ کے زیرِ انتظام پیج کا پتہ یا آئی ڈی۔ Meta Business Suite کے ذریعے پیج کے نام سے اشاعت (بیٹا)۔"
+    "message": "آپ کے زیرِ انتظام پیج کا پتہ یا شناخت (کئی ممکن، کاموں سے الگ کریں)، یا «میرے پیجز درآمد کریں»۔ Meta Business Suite کے ذریعے پیج کے نام سے اشاعت (بیٹا)۔"
   },
   "targetHelp_pinterest": {
     "message": "آپ کے کسی بورڈ کا بالکل درست نام۔ پن میں تصویر، عنوان، متن اور کارڈ کا لنک شامل ہوتا ہے۔"
@@ -1302,6 +1302,125 @@
       },
       "p2": {
         "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "اکاؤنٹ"
+  },
+  "accountNotDetected": {
+    "message": "شناخت نہیں ہوا"
+  },
+  "changeAccount": {
+    "message": "اکاؤنٹ بدلیں"
+  },
+  "changeAccountTitle": {
+    "message": "اس نیٹ ورک پر لاگ اِن اکاؤنٹ دوبارہ پڑھیں اور اب سے صرف اسی سے شائع کریں"
+  },
+  "accountDetected": {
+    "message": "$p1$ پر شناخت شدہ اکاؤنٹ: $p2$۔ ایکسٹینشن صرف اسی اکاؤنٹ سے شائع کرے گی۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "توجہ: $p1$ پر لاگ اِن اکاؤنٹ $p2$ ہے جبکہ مقررہ اکاؤنٹ $p3$ ہے۔ درست اکاؤنٹ لاگ اِن ہونے تک کچھ شائع نہیں ہوگا (یا «اکاؤنٹ بدلیں» پر کلک کریں)۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "$p1$ پر لاگ اِن اکاؤنٹ نہیں پڑھا جا سکا۔ اس براؤزر میں اس نیٹ ورک پر لاگ اِن کریں، پھر «اکاؤنٹ بدلیں» پر کلک کریں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "$p1$ پر لاگ اِن اکاؤنٹ نہیں ملا (لاگ آؤٹ؟)۔ کچھ شائع نہیں ہوا۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "$p1$ پر لاگ اِن اکاؤنٹ ($p2$) مقررہ اکاؤنٹ ($p3$) نہیں ہے۔ کچھ شائع نہیں ہوا۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "$p1$ کے لیے منتخب اکاؤنٹ: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "لاگ اِن اکاؤنٹ: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "میرے پیجز درآمد کریں"
+  },
+  "readingPages": {
+    "message": "آپ کے فیس بک پیجز پڑھے جا رہے ہیں…"
+  },
+  "pagesImported": {
+    "message": "$p1$ پیج ملے، $p2$ شامل کیے گئے (غیر فعال): جو استعمال کرنے ہوں انہیں منتخب کریں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "فیس بک پیجز کی درآمد: $p1$ ملے",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "$p1$ پر لاگ اِن اکاؤنٹ پڑھا جا رہا ہے…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
       }
     }
   }

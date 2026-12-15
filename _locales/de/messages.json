@@ -829,7 +829,7 @@
     "message": "Veröffentlicht in deinem Profil, mit deinem Standardpublikum auf Facebook. Dasselbe Facebook-Konto wie für die Gruppen."
   },
   "targetHelp_fbpage": {
-    "message": "Adresse oder ID einer Seite, die du verwaltest. Veröffentlicht im Namen der Seite über die Meta Business Suite (Beta)."
+    "message": "Adresse oder ID einer Seite, die du verwaltest (mehrere möglich, durch Kommas getrennt), oder „Meine Seiten importieren“. Veröffentlichung im Namen der Seite über die Meta Business Suite (Beta)."
   },
   "targetHelp_pinterest": {
     "message": "Genauer Name einer deiner Pinnwände. Der Pin erhält das Bild, einen Titel, den Text und den Link zur Karte."
@@ -1302,6 +1302,125 @@
       },
       "p2": {
         "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "Konto"
+  },
+  "accountNotDetected": {
+    "message": "nicht erkannt"
+  },
+  "changeAccount": {
+    "message": "Konto wechseln"
+  },
+  "changeAccountTitle": {
+    "message": "Das in diesem Netzwerk angemeldete Konto neu lesen und ab jetzt nur damit posten"
+  },
+  "accountDetected": {
+    "message": "Erkanntes Konto auf $p1$: $p2$. Die Erweiterung postet nur mit diesem Konto.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "Achtung: Auf $p1$ ist $p2$ angemeldet, eingestellt ist aber $p3$. Es wird nichts gepostet, bis das richtige Konto angemeldet ist (oder klicke auf „Konto wechseln“).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "Das auf $p1$ angemeldete Konto konnte nicht gelesen werden. Melde dich in diesem Browser bei diesem Netzwerk an und klicke dann auf „Konto wechseln“.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "Angemeldetes Konto auf $p1$ nicht gefunden (abgemeldet?). Es wurde nichts gepostet.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "Auf $p1$ ist das angemeldete Konto ($p2$) nicht das eingestellte ($p3$). Es wurde nichts gepostet.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "Gewähltes Konto für $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "Angemeldetes Konto: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "Meine Seiten importieren"
+  },
+  "readingPages": {
+    "message": "Deine Facebook-Seiten werden gelesen…"
+  },
+  "pagesImported": {
+    "message": "$p1$ Seite(n) gefunden, $p2$ hinzugefügt (deaktiviert): hake die gewünschten an.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "Import der Facebook-Seiten: $p1$ gefunden",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "Das auf $p1$ angemeldete Konto wird gelesen…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
       }
     }
   }

@@ -199,6 +199,28 @@ function syncTargetForm() {
   $('tValue').value = '';
   $('tValue').placeholder = P.multi ? t(`targetPh_${p}`) : '';
   $('tHelp').textContent = t(`targetHelp_${p}`);
+  $('tImportPages').hidden = p !== 'fbpage';
+}
+
+// Compte attendu sur chaque réseau (Facebook pour le profil et les Pages).
+let accounts = {};
+const acctKey = (p) => (PLATFORMS[p]?.family === 'facebook' ? 'facebook' : p);
+const acctLabel = (a) => (a ? (a.name && a.name !== a.id ? `${a.name} (${a.id})` : a.id) : '');
+async function loadAccounts() { accounts = (await send('platformAccounts').catch(() => null)) || {}; }
+
+/** Lit le compte connecté sur le réseau et dit à l'utilisateur lequel sera utilisé. */
+async function detectAccount(p, replace = false) {
+  targetMsg(t('detectingAccount', pName(p)));
+  try {
+    const r = await send('detectPlatformAccount', { platform: p, replace });
+    await loadAccounts();
+    if (r.expected && r.account && r.expected.id !== r.account.id) {
+      targetMsg(t('accountMismatch', pName(p), acctLabel(r.account), acctLabel(r.expected)), true);
+    } else {
+      targetMsg(t('accountDetected', pName(p), acctLabel(r.expected || r.account)));
+    }
+  } catch (e) { targetMsg(e.message, true); }
+  renderTargets();
 }
 
 async function renderTargets() {
@@ -212,16 +234,20 @@ async function renderTargets() {
   )));
   const tbody = $('targets');
   if (!settings.targets.length) {
-    tbody.replaceChildren(el('tr', {}, el('td'), el('td', { className: 'muted', colspan: '4', textContent: t('noTargets') })));
+    tbody.replaceChildren(el('tr', {}, el('td'), el('td', { className: 'muted', colspan: '5', textContent: t('noTargets') })));
     return;
   }
   tbody.replaceChildren(...settings.targets.map((tg, i) => {
     const lastTs = last(tg.key);
+    const acct = accounts[acctKey(tg.platform)];
     return el(
       'tr', {},
       el('td', {}, el('input', { type: 'checkbox', className: 't-enable', checked: tg.enabled, dataset: { i: String(i) } })),
       el('td', { textContent: pName(tg.platform) }),
       el('td', { textContent: tg.name, dir: 'auto' }),
+      el('td', { dir: 'auto' },
+        el('span', { className: acct ? '' : 'muted', textContent: acct ? acctLabel(acct) : t('accountNotDetected') }), ' ',
+        el('button', { className: 't-acct small', dataset: { p: tg.platform }, title: t('changeAccountTitle'), textContent: t('changeAccount') })),
       el('td', { className: 'muted', textContent: lastTs ? fmtTime(lastTs) : '–' }),
       el('td', { className: 'row', style: 'justify-content:end' },
         el('button', { className: 't-test', dataset: { i: String(i) }, textContent: t('testGroup') }),
@@ -242,29 +268,60 @@ $('tAdd').addEventListener('click', async () => {
     const granted = await chrome.permissions.request({ origins: P.hosts }).catch(() => false);
     if (!granted) return targetMsg(t('permissionDenied', pName(p)), true);
   }
-  const raw = $('tValue').value.trim();
-  const parsed = parseTarget(p, raw);
-  if (!parsed) return targetMsg(t('errBadTarget'), true);
-  const key = targetKey(p, parsed.id);
-  if (settings.targets.some((x) => x.key === key)) return targetMsg(t('targetExists'), true);
-  const target = { platform: p, id: parsed.id, key, name: P.multi ? parsed.id : t('myAccount'), enabled: true };
-  if (p === 'fbpage') {
-    $('tAdd').disabled = true;
-    targetMsg(t('readingPage'));
-    try {
-      const page = await send('resolveFbPage', { input: raw });
-      target.pageId = page.pageId;
-      if (page.name) target.name = page.name;
-    } catch (e) {
-      $('tAdd').disabled = false;
-      return targetMsg(e.message, true);
+  const value = $('tValue').value.trim();
+  // Pages Facebook : plusieurs d'un coup, séparées par des virgules ou des retours à la ligne.
+  const raws = p === 'fbpage' ? value.split(/[\s,;]+/).filter(Boolean) : [value];
+  const added = [];
+  $('tAdd').disabled = true;
+  try {
+    for (const raw of raws.length ? raws : ['']) {
+      const parsed = parseTarget(p, raw);
+      if (!parsed) { targetMsg(t('errBadTarget'), true); continue; }
+      const key = targetKey(p, parsed.id);
+      if (settings.targets.some((x) => x.key === key)) { targetMsg(t('targetExists'), true); continue; }
+      const target = { platform: p, id: parsed.id, key, name: P.multi ? parsed.id : t('myAccount'), enabled: true };
+      if (p === 'fbpage') {
+        targetMsg(t('readingPage'));
+        try {
+          const page = await send('resolveFbPage', { input: raw });
+          target.pageId = page.pageId;
+          if (page.name) target.name = page.name;
+        } catch (e) { targetMsg(e.message, true); continue; }
+      }
+      settings.targets.push(target);
+      added.push(target);
     }
-    $('tAdd').disabled = false;
-  }
-  settings.targets.push(target);
+  } finally { $('tAdd').disabled = false; }
+  if (!added.length) return;
   await persist({ reschedule: true });
-  targetMsg(t('targetAdded', pName(p)));
   syncTargetForm();
+  renderTargets();
+  targetMsg(t('targetAdded', pName(p)));
+  // Compte connecté sur ce réseau : retenu (s'il n'y en a pas encore) et affiché.
+  await detectAccount(p);
+});
+
+$('tImportPages').addEventListener('click', async () => {
+  $('tImportPages').disabled = true;
+  targetMsg(t('readingPages'));
+  try {
+    const granted = await chrome.permissions.request({ origins: PLATFORMS.fbpage.hosts }).catch(() => false);
+    if (!granted) throw new Error(t('permissionDenied', pName('fbpage')));
+    const res = await send('importFbPages');
+    let added = 0;
+    for (const pg of res.pages) {
+      const key = targetKey('fbpage', pg.id);
+      if (settings.targets.some((x) => x.key === key)) continue;
+      const target = { platform: 'fbpage', id: pg.id, key, name: pg.name || pg.id, enabled: false };
+      if (!pg.vanity) target.pageId = pg.id; // nom de Page : l'identifiant numérique est lu à la première publication
+      settings.targets.push(target);
+      added++;
+    }
+    await persist({ reschedule: true });
+    await loadAccounts();
+    targetMsg(t('pagesImported', res.pages.length, added));
+  } catch (e) { targetMsg(e.message, true); }
+  $('tImportPages').disabled = false;
   renderTargets();
 });
 
@@ -274,6 +331,11 @@ $('targets').addEventListener('change', async (e) => {
   await persist({ reschedule: true });
 });
 $('targets').addEventListener('click', async (e) => {
+  if (e.target.classList.contains('t-acct')) {
+    e.target.disabled = true;
+    await detectAccount(e.target.dataset.p, true);
+    return;
+  }
   const i = +e.target.dataset.i;
   if (e.target.classList.contains('t-del')) {
     settings.targets.splice(i, 1);
@@ -569,10 +631,13 @@ settings = await getSettings();
 bindFields();
 bindStyle();
 renderGroups();
-renderTargets();
+loadAccounts().then(renderTargets);
 renderHistory();
 loadFeed();
 chrome.storage.onChanged.addListener((changes) => { if (changes.state) { renderHistory(); renderGroups(); renderTargets(); } });
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && (changes.platformAccounts || changes.fbAccount)) loadAccounts().then(renderTargets);
+});
 
 
 // ---------- Onglet « Logs » ----------

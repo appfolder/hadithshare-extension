@@ -163,6 +163,39 @@ const same = (a, b) => String(a || '').trim() === String(b || '').trim();
   check('Page Facebook : identifiant lu depuis le nom de la Page', r.ok && r.id === '1122334455' && r.name === 'HadithShare FR', JSON.stringify(r));
 }
 
+// ---------- Compte connecté (platform-account.js) ----------
+{
+  // Chaque cas : page minimale qui imite ce que le vrai site garde (cookie, stockage local, lien de profil).
+  const cases = [
+    ['x', 'https://x.com/home', `document.cookie = 'twid=u%3D12345; path=/'; document.body.innerHTML = '<a data-testid="AppTabBar_Profile_Link" href="/hadith_fr">Profil</a>';`, { id: '12345', name: '@hadith_fr' }],
+    ['bluesky', 'https://bsky.app/', `localStorage.setItem('BSKY_STORAGE', JSON.stringify({ session: { currentAccount: { did: 'did:plc:abc', handle: 'hadith.bsky.social' } } }));`, { id: 'did:plc:abc', name: '@hadith.bsky.social' }],
+    ['instagram', 'https://www.instagram.com/', `document.cookie = 'ds_user_id=777; path=/'; document.body.innerHTML = '<div role="navigation"><a href="/explore/"><img alt="x"></a><a href="/hadith.ig/"><img alt="Photo de profil"></a></div>';`, { id: '777', name: '@hadith.ig' }],
+    ['threads', 'https://www.threads.com/', `document.cookie = 'ds_user_id=888; path=/'; document.body.innerHTML = '<nav><a href="/@hadith.th">Profil</a></nav>';`, { id: '888', name: '@hadith.th' }],
+    ['linkedin', 'https://www.linkedin.com/feed/', `document.body.innerHTML = '<div class="feed-identity-module"><a href="/in/amine-h/">x</a></div><img class="global-nav__me-photo" alt="Amine H">';`, { id: 'amine-h', name: 'Amine H' }],
+    ['pinterest', 'https://www.pinterest.com/', `document.body.innerHTML = '<div data-test-id="header-profile"><a href="/hadithpins/">Profil</a></div>';`, { id: 'hadithpins', name: '@hadithpins' }],
+    ['whatsapp', 'https://web.whatsapp.com/', `localStorage.setItem('last-wid-md', '"33612345678:12@c.us"');`, { id: '33612345678', name: '+33612345678' }],
+    ['telegram', 'https://web.telegram.org/k/', `localStorage.setItem('user_auth', JSON.stringify({ dcID: 2, id: 424242 }));`, { id: '424242', name: '' }],
+  ];
+  for (const [platform, url, setup, want] of cases) {
+    const page = await ctx.newPage();
+    await page.goto(url);
+    await page.evaluate(setup);
+    await page.addScriptTag({ path: path.join(root, 'src/content/platform-account.js') });
+    const r = await page.evaluate((pf) => globalThis.__hsDetectAccount({ platform: pf, timeout: 2000 }), platform);
+    check(`compte ${platform} : ${want.name || want.id}`, r.ok && r.account.id === want.id && r.account.name === want.name, JSON.stringify(r));
+    await page.close();
+  }
+  // Mauvais compte : le kit refuse avant de toucher à l'éditeur.
+  const page = await ctx.newPage();
+  await page.goto(`https://x.com/intent/post?text=${encodeURIComponent(text)}`);
+  await page.evaluate(() => { document.cookie = 'twid=u%3D999; path=/'; });
+  for (const f of ['src/content/poster-kit.js', 'src/content/platform-account.js', 'src/content/platforms/x.js']) await page.addScriptTag({ path: path.join(root, f) });
+  const n = posted.length;
+  const r = await page.evaluate((a) => globalThis.__hsPost(a), { fast: true, text, platform: 'x', platformName: 'X', expectedAccount: { id: '12345', name: '@hadith_fr' } });
+  check('X : autre compte connecté → refus, rien publié', !r.ok && r.step === 'account' && posted.length === n && r.account?.id === '999', JSON.stringify(r));
+  await page.close();
+}
+
 await browser.close();
 console.log(failures ? `\n${failures} échec(s)` : '\nTout est bon.');
 process.exit(failures ? 1 : 0);

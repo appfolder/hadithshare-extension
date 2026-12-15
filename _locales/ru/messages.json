@@ -829,7 +829,7 @@
     "message": "Публикует в вашем профиле с аудиторией Facebook по умолчанию. Тот же аккаунт Facebook, что и для групп."
   },
   "targetHelp_fbpage": {
-    "message": "Адрес или ID страницы, которой вы управляете. Публикация от имени страницы через Meta Business Suite (бета)."
+    "message": "Адрес или ID Страницы, которой вы управляете (можно несколько через запятую), или «Импортировать мои Страницы». Публикация от имени Страницы через Meta Business Suite (бета)."
   },
   "targetHelp_pinterest": {
     "message": "Точное название одной из ваших досок. Пин получает изображение, заголовок, текст и ссылку на карточку."
@@ -1302,6 +1302,125 @@
       },
       "p2": {
         "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "Аккаунт"
+  },
+  "accountNotDetected": {
+    "message": "не определён"
+  },
+  "changeAccount": {
+    "message": "Сменить аккаунт"
+  },
+  "changeAccountTitle": {
+    "message": "Заново прочитать аккаунт, в который выполнен вход в этой сети, и публиковать только с ним"
+  },
+  "accountDetected": {
+    "message": "Аккаунт в $p1$: $p2$. Расширение будет публиковать только с этого аккаунта.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "Внимание: в $p1$ выполнен вход в аккаунт $p2$, а настроен аккаунт $p3$. Ничего не будет опубликовано, пока не войдёте в нужный аккаунт (или нажмите «Сменить аккаунт»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "Не удалось прочитать аккаунт в $p1$. Войдите в эту сеть в этом браузере и нажмите «Сменить аккаунт».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "Аккаунт в $p1$ не найден (выполнен выход?). Ничего не опубликовано.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "В $p1$ выполнен вход в аккаунт $p2$, а не в настроенный $p3$. Ничего не опубликовано.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "Выбранный аккаунт для $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "Аккаунт: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "Импортировать мои Страницы"
+  },
+  "readingPages": {
+    "message": "Чтение ваших Страниц Facebook…"
+  },
+  "pagesImported": {
+    "message": "Найдено Страниц: $p1$, добавлено: $p2$ (выключены): отметьте нужные.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "Импорт Страниц Facebook: найдено $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "Чтение аккаунта в $p1$…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
       }
     }
   }

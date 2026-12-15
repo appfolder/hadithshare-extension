@@ -829,7 +829,7 @@
     "message": "आपकी प्रोफ़ाइल पर, Facebook की डिफ़ॉल्ट ऑडियंस के साथ पोस्ट करता है। ग्रुप वाला ही Facebook खाता।"
   },
   "targetHelp_fbpage": {
-    "message": "आपके द्वारा प्रबंधित पेज का पता या ID। Meta Business Suite के ज़रिए पेज के नाम से पोस्ट (बीटा)।"
+    "message": "आपके प्रबंधित पेज का पता या ID (कई संभव, अल्पविराम से अलग), या «मेरे पेज आयात करें»। Meta Business Suite से पेज के नाम से पोस्ट (बीटा)।"
   },
   "targetHelp_pinterest": {
     "message": "आपके किसी बोर्ड का सटीक नाम। पिन में इमेज, शीर्षक, टेक्स्ट और कार्ड का लिंक होता है।"
@@ -1302,6 +1302,125 @@
       },
       "p2": {
         "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "खाता"
+  },
+  "accountNotDetected": {
+    "message": "पता नहीं चला"
+  },
+  "changeAccount": {
+    "message": "खाता बदलें"
+  },
+  "changeAccountTitle": {
+    "message": "इस नेटवर्क पर लॉग-इन खाता फिर से पढ़ें और अब से सिर्फ़ उसी से पोस्ट करें"
+  },
+  "accountDetected": {
+    "message": "$p1$ पर मिला खाता: $p2$। एक्सटेंशन सिर्फ़ इसी खाते से पोस्ट करेगा।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "ध्यान दें: $p1$ पर लॉग-इन खाता $p2$ है, पर सेट किया गया खाता $p3$ है। सही खाते से लॉग-इन होने तक कुछ पोस्ट नहीं होगा (या «खाता बदलें» पर क्लिक करें)।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "$p1$ पर लॉग-इन खाता पढ़ा नहीं जा सका। इस ब्राउज़र में इस नेटवर्क पर लॉग-इन करें, फिर «खाता बदलें» पर क्लिक करें।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "$p1$ पर लॉग-इन खाता नहीं मिला (लॉग-आउट?)। कुछ पोस्ट नहीं हुआ।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "$p1$ पर लॉग-इन खाता ($p2$) सेट किया गया खाता ($p3$) नहीं है। कुछ पोस्ट नहीं हुआ।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "$p1$ के लिए चुना गया खाता: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "लॉग-इन खाता: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "मेरे पेज आयात करें"
+  },
+  "readingPages": {
+    "message": "आपके Facebook पेज पढ़े जा रहे हैं…"
+  },
+  "pagesImported": {
+    "message": "$p1$ पेज मिले, $p2$ जोड़े गए (बंद): जिन्हें इस्तेमाल करना है उन्हें चुनें।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "Facebook पेज आयात: $p1$ मिले",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "$p1$ पर लॉग-इन खाता पढ़ा जा रहा है…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
       }
     }
   }

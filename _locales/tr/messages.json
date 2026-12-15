@@ -829,7 +829,7 @@
     "message": "Profilinizde, Facebook'taki varsayılan hedef kitlenizle paylaşır. Gruplarla aynı Facebook hesabı."
   },
   "targetHelp_fbpage": {
-    "message": "Yönettiğiniz bir Sayfanın adresi veya kimliği. Meta Business Suite üzerinden Sayfa adına paylaşım (beta)."
+    "message": "Yönettiğiniz bir Sayfanın adresi veya kimliği (virgülle ayrılmış birden fazla olabilir) ya da «Sayfalarımı içe aktar». Meta Business Suite ile Sayfa adına paylaşım (beta)."
   },
   "targetHelp_pinterest": {
     "message": "Panolarınızdan birinin tam adı. Pin; görseli, bir başlığı, metni ve kartın bağlantısını içerir."
@@ -1302,6 +1302,125 @@
       },
       "p2": {
         "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "Hesap"
+  },
+  "accountNotDetected": {
+    "message": "algılanmadı"
+  },
+  "changeAccount": {
+    "message": "Hesap değiştir"
+  },
+  "changeAccountTitle": {
+    "message": "Bu ağda oturum açmış hesabı yeniden oku ve bundan sonra yalnızca onunla paylaş"
+  },
+  "accountDetected": {
+    "message": "$p1$ üzerinde algılanan hesap: $p2$. Eklenti yalnızca bu hesapla paylaşacak.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "Dikkat: $p1$ üzerinde oturum açmış hesap $p2$, ancak ayarlanan hesap $p3$. Doğru hesapla oturum açılana kadar hiçbir şey paylaşılmayacak (ya da «Hesap değiştir»e tıklayın).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "$p1$ üzerinde oturum açmış hesap okunamadı. Bu tarayıcıda bu ağa giriş yapın, ardından «Hesap değiştir»e tıklayın.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "$p1$ üzerinde oturum açmış hesap bulunamadı (çıkış yapıldı mı?). Hiçbir şey paylaşılmadı.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "$p1$ üzerinde oturum açmış hesap ($p2$) ayarlanan hesap ($p3$) değil. Hiçbir şey paylaşılmadı.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "$p1$ için seçilen hesap: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "Oturum açmış hesap: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "Sayfalarımı içe aktar"
+  },
+  "readingPages": {
+    "message": "Facebook Sayfalarınız okunuyor…"
+  },
+  "pagesImported": {
+    "message": "$p1$ Sayfa bulundu, $p2$ eklendi (kapalı): kullanmak istediklerinizi işaretleyin.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "Facebook Sayfaları içe aktarımı: $p1$ bulundu",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "$p1$ üzerinde oturum açmış hesap okunuyor…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
       }
     }
   }

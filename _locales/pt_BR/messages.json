@@ -829,7 +829,7 @@
     "message": "Publica no seu perfil, com o público padrão do Facebook. A mesma conta do Facebook usada nos grupos."
   },
   "targetHelp_fbpage": {
-    "message": "Endereço ou ID de uma página que você administra. Publica em nome da página pelo Meta Business Suite (beta)."
+    "message": "Endereço ou ID de uma Página que você gerencia (várias possíveis, separadas por vírgulas), ou “Importar minhas Páginas”. Publicação em nome da Página pelo Meta Business Suite (beta)."
   },
   "targetHelp_pinterest": {
     "message": "Nome exato de uma das suas pastas. O pin recebe a imagem, um título, o texto e o link para o cartão."
@@ -1302,6 +1302,125 @@
       },
       "p2": {
         "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "Conta"
+  },
+  "accountNotDetected": {
+    "message": "não detectada"
+  },
+  "changeAccount": {
+    "message": "Trocar de conta"
+  },
+  "changeAccountTitle": {
+    "message": "Ler novamente a conta conectada nesta rede e publicar só com ela daqui em diante"
+  },
+  "accountDetected": {
+    "message": "Conta detectada no $p1$: $p2$. A extensão só vai publicar com esta conta.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "Atenção: no $p1$, a conta conectada é $p2$, mas a conta configurada é $p3$. Nada será publicado até a conta certa estar conectada (ou clique em “Trocar de conta”).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "Não foi possível ler a conta conectada no $p1$. Entre nesta rede neste navegador e clique em “Trocar de conta”.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "Conta conectada no $p1$ não encontrada (sessão encerrada?). Nada foi publicado.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "No $p1$, a conta conectada ($p2$) não é a configurada ($p3$). Nada foi publicado.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "Conta escolhida para $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "Conta conectada: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "Importar minhas Páginas"
+  },
+  "readingPages": {
+    "message": "Lendo suas Páginas do Facebook…"
+  },
+  "pagesImported": {
+    "message": "$p1$ Página(s) encontrada(s), $p2$ adicionada(s), desativadas: marque as que quer usar.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "Importação de Páginas do Facebook: $p1$ encontrada(s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "Lendo a conta conectada no $p1$…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
       }
     }
   }

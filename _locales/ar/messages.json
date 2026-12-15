@@ -829,7 +829,7 @@
     "message": "ينشر في ملفك الشخصي بالجمهور الافتراضي على فيسبوك. نفس حساب فيسبوك المستخدم للمجموعات."
   },
   "targetHelp_fbpage": {
-    "message": "عنوان أو معرّف صفحة تديرها. النشر باسم الصفحة عبر Meta Business Suite (تجريبي)."
+    "message": "رابط أو معرّف صفحة تديرها (يمكن عدة صفحات مفصولة بفواصل)، أو «استيراد صفحاتي». النشر باسم الصفحة عبر Meta Business Suite (تجريبي)."
   },
   "targetHelp_pinterest": {
     "message": "الاسم الدقيق لإحدى لوحاتك. يتضمن الدبوس الصورة وعنوانًا والنص ورابط البطاقة."
@@ -1302,6 +1302,125 @@
       },
       "p2": {
         "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "الحساب"
+  },
+  "accountNotDetected": {
+    "message": "لم يُكتشف"
+  },
+  "changeAccount": {
+    "message": "تغيير الحساب"
+  },
+  "changeAccountTitle": {
+    "message": "إعادة قراءة الحساب المسجَّل على هذه الشبكة والنشر به فقط من الآن"
+  },
+  "accountDetected": {
+    "message": "الحساب المكتشف على $p1$: $p2$. لن تنشر الإضافة إلا بهذا الحساب.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "تنبيه: على $p1$، الحساب المسجَّل هو $p2$ بينما الحساب المضبوط هو $p3$. لن يُنشر شيء حتى يُسجَّل الدخول بالحساب الصحيح (أو انقر «تغيير الحساب»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "تعذّرت قراءة الحساب المسجَّل على $p1$. سجّل الدخول إلى هذه الشبكة في هذا المتصفح ثم انقر «تغيير الحساب».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "لم يُعثر على الحساب المسجَّل على $p1$ (تم تسجيل الخروج؟). لم يُنشر شيء.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "على $p1$، الحساب المسجَّل ($p2$) ليس الحساب المضبوط ($p3$). لم يُنشر شيء.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "الحساب المعتمد لـ $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "الحساب المسجَّل: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "استيراد صفحاتي"
+  },
+  "readingPages": {
+    "message": "جارٍ قراءة صفحاتك على فيسبوك…"
+  },
+  "pagesImported": {
+    "message": "عُثر على $p1$ صفحة، أُضيفت $p2$ وهي معطّلة: فعّل ما تريد استخدامه.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "استيراد صفحات فيسبوك: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "جارٍ قراءة الحساب المسجَّل على $p1$…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
       }
     }
   }

@@ -165,3 +165,34 @@ export async function saveFbAccount(account) {
 
 /** Nom lisible d'un compte Facebook : « Nom (id) », ou l'id seul. */
 export const fbAccountLabel = (a) => (a ? (a.name ? `${a.name} (${a.id})` : a.id) : '');
+
+// Compte attendu sur chacun des autres réseaux (X, Bluesky, WhatsApp…) : celui détecté à l'ajout
+// du réseau (ou, à défaut, lors de la première publication). Même principe que pour Facebook :
+// si un autre compte est connecté au moment de publier, rien n'est publié sur ce réseau.
+export function sanitizePlatformAccount(a) {
+  const id = String(a?.id || '').trim().slice(0, 120);
+  if (!id || /[<>]/.test(id)) return null;
+  return { id, name: String(a?.name || '').replace(/[<>]/g, '').trim().slice(0, 80), since: Number(a?.since) || Date.now() };
+}
+
+export async function getPlatformAccounts() {
+  const raw = (await chrome.storage.local.get('platformAccounts')).platformAccounts || {};
+  const out = {};
+  for (const [p, a] of Object.entries(raw)) {
+    const clean = sanitizePlatformAccount(a);
+    if (clean && /^[a-z]{1,20}$/.test(p)) out[p] = clean;
+  }
+  return out;
+}
+
+export async function savePlatformAccount(platform, account) {
+  const all = await getPlatformAccounts();
+  const clean = sanitizePlatformAccount(account);
+  if (clean) all[platform] = clean;
+  else delete all[platform];
+  await chrome.storage.local.set({ platformAccounts: all });
+  return clean;
+}
+
+/** Nom lisible d'un compte : « Nom (identifiant) », ou l'identifiant seul. */
+export const accountLabel = (a) => (a ? (a.name && a.name !== a.id ? `${a.name} (${a.id})` : a.id) : '');

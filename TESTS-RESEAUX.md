@@ -37,6 +37,22 @@ Puis décocher le mode essai et refaire **Tester** une fois par réseau, de pré
 groupe, un tableau ou un compte de test. L'historique doit indiquer « Publié » et, quand le
 réseau le permet, un lien vers la publication.
 
+## Compte utilisé sur chaque réseau
+
+À l'ajout d'un réseau, l'extension lit le compte connecté et l'affiche dans la colonne
+**Compte**. Elle ne publie ensuite qu'avec ce compte. Pour le profil et les Pages Facebook,
+c'est le compte Facebook des groupes.
+
+1. Vérifier que la colonne **Compte** affiche le bon nom pour chaque réseau. Si elle affiche
+   « non détecté », se connecter au réseau puis cliquer **Changer de compte**.
+2. Se connecter à un autre compte sur un réseau, puis cliquer **Tester** : rien ne doit être
+   publié, et seul ce réseau passe en pause, avec le nom des deux comptes.
+3. Revenir au bon compte, puis cliquer **Reprendre**. Pour garder le nouveau compte à la
+   place, cliquer **Changer de compte**.
+
+Pour les Pages Facebook, **Importer mes Pages** ajoute toutes les Pages gérées, désactivées :
+cocher celles à utiliser. On peut aussi saisir plusieurs adresses séparées par des virgules.
+
 ## Si un réseau échoue
 
 L'historique donne l'étape (`composer`, `image`, `publish`, `confirm`, `session`…). En échec,

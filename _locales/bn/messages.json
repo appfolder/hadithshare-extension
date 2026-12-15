@@ -829,7 +829,7 @@
     "message": "আপনার প্রোফাইলে, Facebook-এর ডিফল্ট দর্শকসহ পোস্ট করে। গ্রুপের মতো একই Facebook অ্যাকাউন্ট।"
   },
   "targetHelp_fbpage": {
-    "message": "আপনার পরিচালিত একটি পেজের ঠিকানা বা ID। Meta Business Suite দিয়ে পেজের নামে পোস্ট (বেটা)।"
+    "message": "আপনার পরিচালিত পেজের ঠিকানা বা ID (একাধিক সম্ভব, কমা দিয়ে আলাদা), অথবা «আমার পেজ ইমপোর্ট করুন»। Meta Business Suite দিয়ে পেজের নামে পোস্ট (বেটা)।"
   },
   "targetHelp_pinterest": {
     "message": "আপনার একটি বোর্ডের হুবহু নাম। পিনে থাকে ছবি, শিরোনাম, লেখা ও কার্ডের লিংক।"
@@ -1302,6 +1302,125 @@
       },
       "p2": {
         "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "অ্যাকাউন্ট"
+  },
+  "accountNotDetected": {
+    "message": "শনাক্ত হয়নি"
+  },
+  "changeAccount": {
+    "message": "অ্যাকাউন্ট বদলান"
+  },
+  "changeAccountTitle": {
+    "message": "এই নেটওয়ার্কে লগ-ইন করা অ্যাকাউন্ট আবার পড়ুন এবং এখন থেকে শুধু সেটি দিয়েই পোস্ট করুন"
+  },
+  "accountDetected": {
+    "message": "$p1$-এ শনাক্ত অ্যাকাউন্ট: $p2$। এক্সটেনশন শুধু এই অ্যাকাউন্ট দিয়েই পোস্ট করবে।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "সতর্কতা: $p1$-এ লগ-ইন অ্যাকাউন্ট $p2$, কিন্তু সেট করা অ্যাকাউন্ট $p3$। সঠিক অ্যাকাউন্টে লগ-ইন না হওয়া পর্যন্ত কিছু পোস্ট হবে না (অথবা «অ্যাকাউন্ট বদলান» ক্লিক করুন)।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "$p1$-এ লগ-ইন অ্যাকাউন্ট পড়া যায়নি। এই ব্রাউজারে এই নেটওয়ার্কে লগ-ইন করে «অ্যাকাউন্ট বদলান» ক্লিক করুন।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "$p1$-এ লগ-ইন অ্যাকাউন্ট পাওয়া যায়নি (লগ-আউট?)। কিছু পোস্ট হয়নি।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "$p1$-এ লগ-ইন অ্যাকাউন্ট ($p2$) সেট করা অ্যাকাউন্ট ($p3$) নয়। কিছু পোস্ট হয়নি।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "$p1$-এর জন্য বাছাই করা অ্যাকাউন্ট: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "লগ-ইন অ্যাকাউন্ট: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "আমার পেজ ইমপোর্ট করুন"
+  },
+  "readingPages": {
+    "message": "আপনার Facebook পেজ পড়া হচ্ছে…"
+  },
+  "pagesImported": {
+    "message": "$p1$টি পেজ পাওয়া গেছে, $p2$টি যোগ হয়েছে (বন্ধ): যেগুলো ব্যবহার করবেন সেগুলো টিক দিন।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "Facebook পেজ ইমপোর্ট: $p1$টি পাওয়া গেছে",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "$p1$-এ লগ-ইন অ্যাকাউন্ট পড়া হচ্ছে…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
       }
     }
   }
