@@ -62,7 +62,7 @@ try {
   check('synchronisation', r.ok, JSON.stringify(r));
   let s = server();
   check('premier envoi : réglages de l\'extension dans le compte', s.rev === 1 && s.config?.groups?.[0]?.id === '111222' && s.config.hashtags === '#local', JSON.stringify({ rev: s.rev, groups: s.config?.groups }));
-  check('état de l\'appareil reçu', s.device?.browser === 'chrome' && /^\d+\.\d+/.test(s.device?.version || ''), JSON.stringify(s.device));
+  check('état de l\'appareil reçu', Object.values(s.device || {})[0]?.browser === 'chrome' && /^\d+\.\d+/.test(Object.values(s.device || {})[0]?.version || ''), JSON.stringify(s.device));
 
   // Modification « sur le site » : X ajouté, 7 publications par jour, démarré.
   tinker(`$u = App\\Models\\User::where('email', '${EMAIL}')->first(); $c = $u->extension_config;
@@ -94,20 +94,41 @@ $u->forceFill(['extension_config' => App\\Support\\ExtensionConfig::sanitize($c)
   check('options : sections locales masquées, cases figées', ui.styleHidden && ui.boxDisabled === true);
   await page.screenshot({ path: path.join(process.env.SHOTS_DIR || os.tmpdir(), 'remote-options.png'), fullPage: false });
 
+  // Deuxième appareil : un autre profil est le principal ; ce profil-ci ne garde que les liens qui lui sont attribués.
+  const myId = await page.evaluate(async () => (await chrome.storage.local.get('deviceId')).deviceId);
+  check('appareil identifié auprès du compte', !!myId && Object.keys(server().device || {}).includes(myId), JSON.stringify(Object.keys(server().device || {})));
+  tinker(`$u = App\\Models\\User::where('email', '${EMAIL}')->first(); $c = $u->extension_config; $c['targets'][0]['device'] = '${myId}';
+$u->forceFill(['extension_device' => ['aaaaaaaa-main' => ['accounts' => []]] + $u->extension_device, 'extension_config' => App\\Support\\ExtensionConfig::sanitize($c), 'extension_config_rev' => 3])->save(); echo 'ok';`);
+  r = await send('accountSync');
+  const dev = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings);
+  check('deuxième appareil : seulement ses liens', dev.groups.length === 0 && dev.targets.map((x) => x.key).join() === 'x:me', JSON.stringify({ g: dev.groups.map((g) => g.id), t: dev.targets.map((x) => x.key) }));
+
   // Pause dans la fenêtre de l'extension : le compte suit.
   r = await send('pause');
   await new Promise((ok) => setTimeout(ok, 1500));
   s = server();
   const rem = await page.evaluate(async () => (await chrome.storage.local.get('remote')).remote);
-  check('pause renvoyée au compte', s.config.enabled === false && s.rev === 3 && rem.rev === 3, JSON.stringify({ enabled: s.config.enabled, rev: s.rev, local: rem.rev }));
+  check('pause renvoyée au compte', s.config.enabled === false && s.rev === 4 && rem.rev === 4, JSON.stringify({ enabled: s.config.enabled, rev: s.rev, local: rem.rev }));
 
-  // Déconnexion : plus rien ne part, la page ne propose que la connexion.
+  // Déconnexion : l'extension garde les derniers réglages et redevient modifiable ici.
   await send('accountLogout');
   await page.waitForFunction(() => !document.body.dataset.remote, null, { timeout: 5000 }).catch(() => {});
-  const after = await page.evaluate(() => ({ remote: document.body.dataset.remote || '', targets: getComputedStyle(document.getElementById('targetsCard')).display }));
-  check('déconnexion : seulement la connexion au compte', after.remote === '' && after.targets === 'none', JSON.stringify(after));
-  r = await send('start');
-  check('déconnexion : Démarrer refusé sans compte', r.ok === false && /compte/i.test(r.error), JSON.stringify(r));
+  const after = await page.evaluate(async () => ({ remote: document.body.dataset.remote || '', local: getComputedStyle(document.querySelector('section.local')).display,
+    targets: (await chrome.storage.local.get('settings')).settings.targets.map((x) => x.key).join() }));
+  check('déconnexion : réglages gardés, page modifiable', after.remote === '' && after.local !== 'none' && after.targets === 'x:me', JSON.stringify(after));
+
+  // « Sauvegarder ma config dans le cloud » : à la liaison, les réglages locaux remplacent ceux du compte.
+  await page.evaluate(async () => {
+    const { settings } = await chrome.storage.local.get('settings');
+    await chrome.storage.local.set({ settings: { ...settings, hashtags: '#cloud' } });
+  });
+  check('bouton « Sauvegarder ma config dans le cloud »', await page.isVisible('#accountSaveCloud'));
+  const token2 = tinker(`echo App\\Models\\User::where('email', '${EMAIL}')->first()->issueExtensionToken();`);
+  await page.evaluate(async (tok) => chrome.storage.local.set({ uploadOnLink: true, account: { token: tok, name: 'Test Remote', linkedAt: Date.now(), syncedTs: Date.now() } }), token2);
+  await send('accountSync');
+  s = server();
+  const flag = await page.evaluate(async () => (await chrome.storage.local.get('uploadOnLink')).uploadOnLink);
+  check('config de l\'extension sauvegardée dans le compte', s.config.hashtags === '#cloud' && !flag, JSON.stringify({ h: s.config.hashtags, rev: s.rev, flag }));
 } finally {
   await ctx.close();
   proxy.close();

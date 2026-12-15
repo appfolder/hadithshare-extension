@@ -1504,18 +1504,6 @@
       }
     }
   },
-  "optionsIntroAccount": {
-    "message": "Publication planifiée des cartes sur vos réseaux. Les réglages se font dans votre compte hadithshare.com."
-  },
-  "accountRequired": {
-    "message": "Connectez l'extension à votre compte hadithshare.com : vos réglages, vos publications et vos statistiques y sont enregistrés. Rien n'est publié sans compte."
-  },
-  "statusNoAccount": {
-    "message": "Compte requis"
-  },
-  "errAccountRequired": {
-    "message": "Connectez d'abord l'extension à votre compte hadithshare.com."
-  },
   "logPlanDue": {
     "message": "Planning propre : $p1$",
     "placeholders": {
@@ -1523,5 +1511,11 @@
         "content": "$1"
       }
     }
+  },
+  "saveToCloud": {
+    "message": "Sauvegarder ma config dans le cloud"
+  },
+  "saveToCloudHelp": {
+    "message": "Connectez-vous ou créez un compte : les réglages de cette extension y sont enregistrés (ils remplacent ceux du compte), et vous les modifiez ensuite sur hadithshare.com."
   }
 }

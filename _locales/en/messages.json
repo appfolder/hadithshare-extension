@@ -1504,18 +1504,6 @@
       }
     }
   },
-  "optionsIntroAccount": {
-    "message": "Scheduled posting of cards to your networks. Settings are made in your hadithshare.com account."
-  },
-  "accountRequired": {
-    "message": "Connect the extension to your hadithshare.com account: your settings, posts and statistics are saved there. Nothing is posted without an account."
-  },
-  "statusNoAccount": {
-    "message": "Account required"
-  },
-  "errAccountRequired": {
-    "message": "First connect the extension to your hadithshare.com account."
-  },
   "logPlanDue": {
     "message": "Own schedule: $p1$",
     "placeholders": {
@@ -1523,5 +1511,11 @@
         "content": "$1"
       }
     }
+  },
+  "saveToCloud": {
+    "message": "Save my settings to the cloud"
+  },
+  "saveToCloudHelp": {
+    "message": "Sign in or create an account: this extension's settings are saved there (replacing the account's), and you then edit them on hadithshare.com."
   }
 }

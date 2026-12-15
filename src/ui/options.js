@@ -853,7 +853,7 @@ async function renderAccount() {
   $('accountIn').hidden = !a;
   $('accountPill').textContent = a ? t('accountConnectedPill') : t('accountNotConnected');
   $('accountPill').className = 'pill' + (a ? '' : ' off');
-  const managed = !!a; // compte obligatoire : lié = réglages gérés depuis le compte
+  const managed = !!a; // extension liée : les réglages se font sur le site
   if (managed !== isRemote()) {
     if (managed) document.body.dataset.remote = '1'; else delete document.body.dataset.remote;
     settings = await getSettings();
@@ -878,6 +878,12 @@ async function renderAccount() {
 }
 
 $('accountConnect').addEventListener('click', () => connectAccount().catch((e) => toast(e.message)));
+// Connexion au compte, puis envoi des réglages de cette extension, qui remplacent ceux du compte.
+$('accountSaveCloud').addEventListener('click', async () => {
+  await chrome.storage.local.set({ uploadOnLink: true });
+  const ok = await connectAccount().catch((e) => { toast(e.message); return false; });
+  if (!ok) await chrome.storage.local.remove('uploadOnLink');
+});
 $('accountSync').addEventListener('click', async () => {
   $('accountSync').disabled = true;
   try {

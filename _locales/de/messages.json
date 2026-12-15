@@ -1504,18 +1504,6 @@
       }
     }
   },
-  "optionsIntroAccount": {
-    "message": "Geplantes Posten von Karten in deinen Netzwerken. Die Einstellungen werden in deinem hadithshare.com-Konto vorgenommen."
-  },
-  "accountRequired": {
-    "message": "Verbinde die Erweiterung mit deinem hadithshare.com-Konto: Dort werden deine Einstellungen, Beiträge und Statistiken gespeichert. Ohne Konto wird nichts gepostet."
-  },
-  "statusNoAccount": {
-    "message": "Konto erforderlich"
-  },
-  "errAccountRequired": {
-    "message": "Verbinde die Erweiterung zuerst mit deinem hadithshare.com-Konto."
-  },
   "logPlanDue": {
     "message": "Eigener Zeitplan: $p1$",
     "placeholders": {
@@ -1523,5 +1511,11 @@
         "content": "$1"
       }
     }
+  },
+  "saveToCloud": {
+    "message": "Meine Einstellungen in der Cloud sichern"
+  },
+  "saveToCloudHelp": {
+    "message": "Melde dich an oder erstelle ein Konto: Die Einstellungen dieser Erweiterung werden dort gespeichert (sie ersetzen die des Kontos), danach änderst du sie auf hadithshare.com."
   }
 }

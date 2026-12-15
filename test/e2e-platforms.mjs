@@ -258,6 +258,26 @@ const ro = await page.evaluate(() => ({
 }));
 check('options : réglages gérés sur le site (lecture seule, imports gardés)', ro.linked === '1' && ro.customBtn === 'none' && ro.box && ro.local === 'none' && ro.imports !== 'none', JSON.stringify(ro));
 
+// Sans compte : réglages locaux, modifiables ici.
+await page.evaluate(() => chrome.storage.local.remove(['account', 'remote']));
+await page.reload();
+await page.waitForFunction(() => !document.body.dataset.remote && document.querySelector('#targets .t-custom.on'));
+await page.click('#targets .t-custom.on');
+const sc = await page.evaluate(() => ({ scope: document.getElementById('scopeText').value, styleScope: document.getElementById('scopeStyle').value,
+  custom: document.getElementById('customText').checked, tpl: document.getElementById('template').value, styleLocked: document.getElementById('styleFields').disabled }));
+check('options : « Personnaliser » ouvre les réglages de la cible', sc.scope === 'x:me' && sc.styleScope === 'x:me' && sc.custom && sc.tpl === 'PERSO {source}' && sc.styleLocked, JSON.stringify(sc));
+await page.selectOption('#scopeText', 'telegram:@hadith_fr');
+await page.check('#customStyle');
+await page.selectOption('#st-bg', 'night');
+await page.waitForTimeout(800);
+const tg = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.targets.find((x) => x.key === 'telegram:@hadith_fr'));
+const def = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.cardStyle);
+check('options : carte personnalisée enregistrée pour la cible seule', tg?.custom?.style?.bg === 'night' && def.bg !== 'night' && !tg.custom.text, JSON.stringify({ tg, def }));
+await page.selectOption('#scopeText', '');
+check('options : retour aux réglages par défaut', await page.evaluate(() => !document.getElementById('textFields').disabled && document.getElementById('template').value.includes('{texte}')));
+await page.selectOption('#tPlatform', 'fbpage');
+check('options : bouton « Importer mes Pages » pour les Pages', await page.isVisible('#tImportPages'));
+
 await ctx.close();
 server.close();
 console.log(failures ? `\n${failures} échec(s)` : '\nTout est bon.');

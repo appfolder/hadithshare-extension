@@ -1504,18 +1504,6 @@
       }
     }
   },
-  "optionsIntroAccount": {
-    "message": "आपके नेटवर्क पर कार्डों की निर्धारित पोस्टिंग। सेटिंग्स आपके hadithshare.com खाते में की जाती हैं।"
-  },
-  "accountRequired": {
-    "message": "एक्सटेंशन को अपने hadithshare.com खाते से जोड़ें: आपकी सेटिंग्स, पोस्ट और आँकड़े वहीं सहेजे जाते हैं। खाते के बिना कुछ भी पोस्ट नहीं होता।"
-  },
-  "statusNoAccount": {
-    "message": "खाता ज़रूरी है"
-  },
-  "errAccountRequired": {
-    "message": "पहले एक्सटेंशन को अपने hadithshare.com खाते से जोड़ें।"
-  },
   "logPlanDue": {
     "message": "अपना शेड्यूल: $p1$",
     "placeholders": {
@@ -1523,5 +1511,11 @@
         "content": "$1"
       }
     }
+  },
+  "saveToCloud": {
+    "message": "मेरी सेटिंग्स क्लाउड में सहेजें"
+  },
+  "saveToCloudHelp": {
+    "message": "लॉग-इन करें या खाता बनाएँ: इस एक्सटेंशन की सेटिंग्स वहाँ सहेजी जाती हैं (खाते की सेटिंग्स की जगह), फिर आप उन्हें hadithshare.com पर बदलते हैं।"
   }
 }

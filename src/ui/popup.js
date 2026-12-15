@@ -22,16 +22,6 @@ async function render() {
 
   // Compte HadithShare : résumé et lien vers toutes les statistiques, ou invitation à se connecter.
   const account = await send('accountStatus');
-  if (!account) {
-    // Compte obligatoire : rien ne part sans compte.
-    $('status').textContent = t('statusNoAccount');
-    $('status').className = 'pill off';
-    $('toggle').textContent = t('accountConnectShort');
-    $('toggle').dataset.action = 'connect';
-    $('postNow').hidden = true;
-  } else {
-    $('postNow').hidden = false;
-  }
   if (account) {
     $('accountLine').replaceChildren(
       el('b', { textContent: String(account.name || '') }),
@@ -77,7 +67,6 @@ function say(text, isError = false) {
 }
 
 $('toggle').addEventListener('click', async () => {
-  if ($('toggle').dataset.action === 'connect') return connectAccount().catch((e) => say(e.message, true));
   try {
     await send($('toggle').dataset.action);
     say('');

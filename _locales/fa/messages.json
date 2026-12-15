@@ -1504,18 +1504,6 @@
       }
     }
   },
-  "optionsIntroAccount": {
-    "message": "انتشار زمان‌بندی‌شدهٔ کارت‌ها در شبکه‌های شما. تنظیمات در حساب hadithshare.com شما انجام می‌شود."
-  },
-  "accountRequired": {
-    "message": "افزونه را به حساب hadithshare.com خود متصل کنید: تنظیمات، انتشارها و آمار شما آنجا ذخیره می‌شود. بدون حساب چیزی منتشر نمی‌شود."
-  },
-  "statusNoAccount": {
-    "message": "حساب لازم است"
-  },
-  "errAccountRequired": {
-    "message": "ابتدا افزونه را به حساب hadithshare.com خود متصل کنید."
-  },
   "logPlanDue": {
     "message": "برنامهٔ ویژه: $p1$",
     "placeholders": {
@@ -1523,5 +1511,11 @@
         "content": "$1"
       }
     }
+  },
+  "saveToCloud": {
+    "message": "ذخیرهٔ تنظیماتم در فضای ابری"
+  },
+  "saveToCloudHelp": {
+    "message": "وارد شوید یا حساب بسازید: تنظیمات این افزونه آنجا ذخیره می‌شود (به‌جای تنظیمات حساب) و سپس آن‌ها را در hadithshare.com تغییر می‌دهید."
   }
 }

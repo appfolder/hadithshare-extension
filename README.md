@@ -57,7 +57,7 @@ Image publiée : si le style est celui par défaut et que le PNG du serveur exis
 
 ## Réglages gérés depuis le compte
 
-Depuis la 1.3.0, le compte HadithShare est obligatoire pour publier (Démarrer, publication planifiée, « Publier maintenant ») : la page d'options ne sert plus qu'à lier le compte, importer groupes et Pages, détecter les comptes et autoriser les réseaux. À la première liaison, les réglages locaux d'une ancienne version sont envoyés au compte s'il n'en a pas encore. Ses réglages se modifient sur le site (Mon compte → « Réglages de l'extension », `/account/extension/settings`). `src/lib/remote.js` et `background.js` :
+Sans compte, l'extension garde ses réglages locaux (page d'options complète). Une fois liée à un compte, c'est le site qui décide : la page d'options ne sert plus qu'à la liaison, aux imports de groupes et de Pages, à la détection des comptes et aux autorisations. À la première liaison, les réglages locaux sont envoyés au compte s'il n'en a pas encore. Les réglages se modifient sur le site (Mon compte → « Réglages de l'extension », `/account/extension/settings`). `src/lib/remote.js` et `background.js` :
 
 - toutes les 5 minutes (et à la liaison, à « Synchroniser »), `GET {site}/api/extension/config` ; si la version (`revision`) dépasse celle déjà appliquée, les réglages locaux sont remplacés (l'adresse du site reste locale) et Démarrer / Pause suit le site ;
 - compte sans réglages : premier envoi des réglages actuels de l'extension (`PUT`, refusé en 409 si le compte en a déjà) ;
@@ -66,7 +66,9 @@ Depuis la 1.3.0, le compte HadithShare est obligatoire pour publier (Démarrer, 
 
 Chaque lien peut avoir son planning propre (`plan: { days, start, end, perDay }` sur un groupe ou une cible) : il a son propre créneau (`state.planNext`, `planTick` dans `scheduler.js`) et ne compte pas dans le total par jour du planning général. L'écart minimum et la variation aléatoire restent communs.
 
-Déconnectée, l'extension ne publie plus. Les publications partent toujours du navigateur.
+Plusieurs comptes sur un même réseau : un profil Chrome par compte, chacun avec l'extension liée au même compte HadithShare. Chaque installation a un identifiant (`deviceId`, en-tête `X-Extension-Device`) ; le site garde la liste des appareils (le premier est le principal) et chaque lien peut être attribué à un appareil (`device`). L'extension n'applique que ses liens (`isMine` dans `remote.js`) ; ce qu'elle importe lui est attribué d'office, sauf sur l'appareil principal.
+
+Déconnectée, l'extension garde les derniers réglages reçus et redevient modifiable ici. Les publications partent toujours du navigateur.
 
 ## Tests
 

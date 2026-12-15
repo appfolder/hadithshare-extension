@@ -1504,18 +1504,6 @@
       }
     }
   },
-  "optionsIntroAccount": {
-    "message": "Kartların ağlarınızda planlı paylaşımı. Ayarlar hadithshare.com hesabınızda yapılır."
-  },
-  "accountRequired": {
-    "message": "Uzantıyı hadithshare.com hesabınıza bağlayın: ayarlarınız, paylaşımlarınız ve istatistikleriniz orada kaydedilir. Hesap olmadan hiçbir şey paylaşılmaz."
-  },
-  "statusNoAccount": {
-    "message": "Hesap gerekli"
-  },
-  "errAccountRequired": {
-    "message": "Önce uzantıyı hadithshare.com hesabınıza bağlayın."
-  },
   "logPlanDue": {
     "message": "Özel plan: $p1$",
     "placeholders": {
@@ -1523,5 +1511,11 @@
         "content": "$1"
       }
     }
+  },
+  "saveToCloud": {
+    "message": "Ayarlarımı buluta kaydet"
+  },
+  "saveToCloudHelp": {
+    "message": "Giriş yapın veya hesap oluşturun: bu uzantının ayarları oraya kaydedilir (hesabınkilerin yerine geçer), sonra bunları hadithshare.com'da değiştirirsiniz."
   }
 }

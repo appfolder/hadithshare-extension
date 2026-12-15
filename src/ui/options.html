@@ -40,10 +40,9 @@
     #logs td:first-child { white-space: nowrap; }
     #logs details summary { cursor: pointer; }
     #logs pre { white-space: pre-wrap; margin: 4px 0 0; font-size: 12px; color: var(--muted); }
-    /* Réglages faits dans le compte hadithshare.com : ici, seulement la liaison, les imports et les autorisations. */
-    .local, body:not([data-remote]) #targetsCard, body:not([data-remote]) #historyCard { display: none !important; }
-    body[data-remote] #targetsCard .row:has(#tPlatform), body[data-remote] #targetsCard .fbg.row,
-    .g-custom, .g-del, body[data-remote] .t-custom, body[data-remote] .t-del { display: none !important; }
+    /* Extension liée à un compte : les réglages se font sur hadithshare.com ; ici, la liaison, les imports et les autorisations. */
+    body[data-remote] .local, body[data-remote] #targetsCard .row:has(#tPlatform), body[data-remote] #targetsCard .fbg.row,
+    body[data-remote] .g-custom, body[data-remote] .g-del, body[data-remote] .t-custom, body[data-remote] .t-del { display: none !important; }
     body:not([data-remote]) .remote-only { display: none !important; }
     .pill.warn { background: #fff3d6; color: #8a5a00; }
     .pill.debug { background: var(--line); color: var(--muted); }
@@ -55,7 +54,7 @@
     <img src="../../icons/icon-48.png" width="40" height="40" alt="">
     <div class="grow">
       <h1 data-i18n="optionsTitle">HadithShare – Réglages</h1>
-      <div class="muted" data-i18n="optionsIntroAccount">Publication planifiée des cartes sur vos réseaux. Les réglages se font dans votre compte hadithshare.com.</div>
+      <div class="muted" data-i18n="optionsIntro">Publication planifiée des cartes dans vos groupes Facebook. Les réglages sont enregistrés automatiquement.</div>
     </div>
   </div>
 
@@ -92,8 +91,9 @@
   <section class="card" id="accountCard">
     <div class="row"><h2 class="grow" data-i18n="secAccount">Compte HadithShare</h2><span id="accountPill" class="pill off" data-i18n="accountNotConnected">Pas connecté</span></div>
     <div id="accountOut">
-      <p class="muted" data-i18n="accountRequired">Connectez l'extension à votre compte hadithshare.com : vos réglages, vos publications et vos statistiques y sont enregistrés. Rien n'est publié sans compte.</p>
+      <p class="muted" data-i18n="accountIntro">Facultatif : connectez-vous pour garder les statistiques de vos publications sur hadithshare.com.</p>
       <div class="row"><button id="accountConnect" class="primary" data-i18n="accountConnect">Se connecter / créer un compte</button><span class="small muted" data-i18n="accountConnectHelp"></span></div>
+      <div class="row" style="margin-top:8px"><button id="accountSaveCloud" class="primary" data-i18n="saveToCloud">Sauvegarder ma config dans le cloud</button><span class="small muted" data-i18n="saveToCloudHelp"></span></div>
     </div>
     <div id="accountIn" hidden>
       <p><b id="accountName"></b> · <span id="accountTotals" class="muted"></span></p>

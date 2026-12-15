@@ -1504,18 +1504,6 @@
       }
     }
   },
-  "optionsIntroAccount": {
-    "message": "آپ کے نیٹ ورکس پر کارڈز کی شیڈول شدہ اشاعت۔ ترتیبات آپ کے hadithshare.com اکاؤنٹ میں کی جاتی ہیں۔"
-  },
-  "accountRequired": {
-    "message": "ایکسٹینشن کو اپنے hadithshare.com اکاؤنٹ سے جوڑیں: آپ کی ترتیبات، پوسٹس اور اعداد و شمار وہیں محفوظ ہوتے ہیں۔ اکاؤنٹ کے بغیر کچھ شائع نہیں ہوتا۔"
-  },
-  "statusNoAccount": {
-    "message": "اکاؤنٹ ضروری ہے"
-  },
-  "errAccountRequired": {
-    "message": "پہلے ایکسٹینشن کو اپنے hadithshare.com اکاؤنٹ سے جوڑیں۔"
-  },
   "logPlanDue": {
     "message": "اپنا شیڈول: $p1$",
     "placeholders": {
@@ -1523,5 +1511,11 @@
         "content": "$1"
       }
     }
+  },
+  "saveToCloud": {
+    "message": "میری ترتیبات کلاؤڈ میں محفوظ کریں"
+  },
+  "saveToCloudHelp": {
+    "message": "لاگ اِن کریں یا اکاؤنٹ بنائیں: اس ایکسٹینشن کی ترتیبات وہاں محفوظ ہو جاتی ہیں (اکاؤنٹ کی ترتیبات کی جگہ)، پھر آپ انہیں hadithshare.com پر تبدیل کرتے ہیں۔"
   }
 }

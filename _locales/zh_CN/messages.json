@@ -1504,18 +1504,6 @@
       }
     }
   },
-  "optionsIntroAccount": {
-    "message": "按计划将卡片发布到你的网络。设置在你的 hadithshare.com 账户中完成。"
-  },
-  "accountRequired": {
-    "message": "将扩展连接到你的 hadithshare.com 账户：你的设置、发布和统计都保存在那里。没有账户不会发布任何内容。"
-  },
-  "statusNoAccount": {
-    "message": "需要账户"
-  },
-  "errAccountRequired": {
-    "message": "请先将扩展连接到你的 hadithshare.com 账户。"
-  },
   "logPlanDue": {
     "message": "专属计划：$p1$",
     "placeholders": {
@@ -1523,5 +1511,11 @@
         "content": "$1"
       }
     }
+  },
+  "saveToCloud": {
+    "message": "将我的设置保存到云端"
+  },
+  "saveToCloudHelp": {
+    "message": "登录或创建账户：此扩展的设置将保存到账户中（替换账户中的设置），之后可在 hadithshare.com 上修改。"
   }
 }

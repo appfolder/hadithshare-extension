@@ -1504,18 +1504,6 @@
       }
     }
   },
-  "optionsIntroAccount": {
-    "message": "Publicação programada de cartões nas suas redes. As configurações são feitas na sua conta hadithshare.com."
-  },
-  "accountRequired": {
-    "message": "Conecte a extensão à sua conta hadithshare.com: suas configurações, publicações e estatísticas ficam salvas lá. Nada é publicado sem conta."
-  },
-  "statusNoAccount": {
-    "message": "Conta necessária"
-  },
-  "errAccountRequired": {
-    "message": "Primeiro conecte a extensão à sua conta hadithshare.com."
-  },
   "logPlanDue": {
     "message": "Planejamento próprio: $p1$",
     "placeholders": {
@@ -1523,5 +1511,11 @@
         "content": "$1"
       }
     }
+  },
+  "saveToCloud": {
+    "message": "Salvar minhas configurações na nuvem"
+  },
+  "saveToCloudHelp": {
+    "message": "Entre ou crie uma conta: as configurações desta extensão são salvas nela (substituindo as da conta), e depois você as altera em hadithshare.com."
   }
 }

@@ -1504,18 +1504,6 @@
       }
     }
   },
-  "optionsIntroAccount": {
-    "message": "Posting kartu terjadwal ke jaringan Anda. Pengaturan dilakukan di akun hadithshare.com Anda."
-  },
-  "accountRequired": {
-    "message": "Hubungkan ekstensi ke akun hadithshare.com Anda: pengaturan, postingan, dan statistik Anda disimpan di sana. Tanpa akun tidak ada yang diposting."
-  },
-  "statusNoAccount": {
-    "message": "Akun diperlukan"
-  },
-  "errAccountRequired": {
-    "message": "Hubungkan dulu ekstensi ke akun hadithshare.com Anda."
-  },
   "logPlanDue": {
     "message": "Jadwal sendiri: $p1$",
     "placeholders": {
@@ -1523,5 +1511,11 @@
         "content": "$1"
       }
     }
+  },
+  "saveToCloud": {
+    "message": "Simpan pengaturan saya ke cloud"
+  },
+  "saveToCloudHelp": {
+    "message": "Masuk atau buat akun: pengaturan ekstensi ini disimpan di sana (menggantikan pengaturan akun), lalu Anda mengubahnya di hadithshare.com."
   }
 }

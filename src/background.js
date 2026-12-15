@@ -3,7 +3,7 @@ import { getSettings, saveSettings, getState, saveState, getFbAccount, saveFbAcc
 import { t } from './lib/i18n.js';
 import { log, getLogs, clearLogs, formatLogs } from './lib/logs.js';
 import { withCustom } from './lib/custom.js';
-import { getRemote, saveRemote, applyRemoteConfig, toRemoteConfig, deviceReport } from './lib/remote.js';
+import { getRemote, saveRemote, applyRemoteConfig, toRemoteConfig, deviceReport, getDeviceId } from './lib/remote.js';
 import {
   getAccount, saveAccount, pendingPosts, toApiPost,
   hasDataSharingConsent, prepareLinkedAccount, mergeAccountProfile,
@@ -608,7 +608,6 @@ async function tick() {
     log('info', 'schedule', t('logAutoResume'));
   }
   if (!settings.enabled || state.pausedReason) return updateBadge();
-  if (!(await getAccount())?.token) return updateBadge(); // compte HadithShare obligatoire pour publier
 
   const now = Date.now();
   const entries = allTargets(settings);
@@ -787,7 +786,7 @@ async function configApi(path, { method = 'GET', body } = {}) {
   if (!isAllowedSiteOrigin(settings.siteUrl)) return null;
   const res = await fetchWithTimeout(`${settings.siteUrl}/api/extension/config${path}`, {
     method, cache: 'no-store', body: body ? JSON.stringify(body) : undefined,
-    headers: { Authorization: `Bearer ${account.token}`, Accept: 'application/json', 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${account.token}`, Accept: 'application/json', 'Content-Type': 'application/json', 'X-Extension-Device': await getDeviceId() },
   });
   if (res.status === 401) { await unlinked(account); await saveRemote(null); return null; }
   if (!res.ok && res.status !== 409) throw new Error(`HTTP ${res.status}`);
@@ -799,12 +798,14 @@ async function applyConfigResponse(data) {
   if (!data || !data.config) return false;
   const remote = await getRemote();
   const rev = Number(data.revision) || 0;
-  if (rev <= (remote.rev || 0)) return false;
+  const mainDevice = data.mainDevice || null;
+  // Nouvelle version, ou appareil principal connu / changé : les liens de cet appareil changent.
+  if (rev <= (remote.rev || 0) && mainDevice === (remote.mainDevice || null)) return false;
   const before = await getSettings();
-  const next = applyRemoteConfig(before, data.config);
+  const next = applyRemoteConfig(before, data.config, { deviceId: await getDeviceId(), mainDevice });
   next.enabled = before.enabled; // Démarrer / Pause passe par startPosting / pausePosting
   await saveSettings(next);
-  await saveRemote({ ...remote, rev, appliedAt: Date.now(), error: null });
+  await saveRemote({ ...remote, rev, mainDevice, appliedAt: Date.now(), error: null });
   log('info', 'account', t('logConfigApplied', rev));
   if (data.config.enabled && !before.enabled) {
     await startPosting().catch((e) => log('warn', 'schedule', e.message));
@@ -826,8 +827,19 @@ async function syncConfigInner() {
   try {
     let r = await configApi('');
     if (!r) return null;
+    // « Sauvegarder ma config dans le cloud » : les réglages de l'extension remplacent ceux du compte.
+    const { uploadOnLink } = await chrome.storage.local.get('uploadOnLink');
+    if (uploadOnLink) {
+      const up = await configApi('', { method: 'PUT', body: { config: toRemoteConfig(await getSettings()), baseRevision: Number(r.data.revision) || 0, replace: true } });
+      if (up?.status === 200) {
+        await chrome.storage.local.remove('uploadOnLink');
+        await saveRemote({ ...(await getRemote()), rev: up.data.revision, mainDevice: up.data.mainDevice || null, appliedAt: Date.now(), error: null });
+        log('info', 'account', t('logConfigUploaded'));
+        r = null;
+      }
+    }
     // Compte sans réglages : les réglages actuels de l'extension deviennent ceux du compte.
-    if (!r.data.config && !r.data.revision) {
+    if (r && !r.data.config && !r.data.revision) {
       r = await configApi('', { method: 'PUT', body: { config: toRemoteConfig(await getSettings()), baseRevision: 0 } });
       if (r?.status === 200) {
         await saveRemote({ ...remote, rev: r.data.revision, appliedAt: Date.now(), error: null });
@@ -893,7 +905,6 @@ async function isRemoteManaged() {
 }
 
 async function startPosting() {
-  if (!(await getAccount())?.token) throw new Error(t('errAccountRequired'));
   const settings = await getSettings();
   if (!allTargets(settings).some((g) => g.enabled)) throw new Error(t('errChooseGroup'));
   settings.enabled = true;
@@ -1083,10 +1094,7 @@ const handlers = {
     if (await isRemoteManaged()) reportToAccount({ enabled: false }).catch(() => {});
     return true;
   },
-  async postNow({ groupId }) {
-    if (!(await getAccount())?.token) throw new Error(t('errAccountRequired'));
-    return runPost({ manual: true, groupId });
-  },
+  async postNow({ groupId }) { return runPost({ manual: true, groupId }); },
   importGroups,
   async fbAccount() { return getFbAccount(); },
   // Comptes attendus, réseau par réseau (Facebook pour le profil et les Pages).

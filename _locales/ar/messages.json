@@ -1504,18 +1504,6 @@
       }
     }
   },
-  "optionsIntroAccount": {
-    "message": "نشر مجدول للبطاقات على شبكاتك. تُضبط الإعدادات في حسابك على hadithshare.com."
-  },
-  "accountRequired": {
-    "message": "اربط الإضافة بحسابك على hadithshare.com: تُحفظ فيه إعداداتك ومنشوراتك وإحصاءاتك. لا يُنشر شيء بدون حساب."
-  },
-  "statusNoAccount": {
-    "message": "الحساب مطلوب"
-  },
-  "errAccountRequired": {
-    "message": "اربط الإضافة أولًا بحسابك على hadithshare.com."
-  },
   "logPlanDue": {
     "message": "جدول خاص: $p1$",
     "placeholders": {
@@ -1523,5 +1511,11 @@
         "content": "$1"
       }
     }
+  },
+  "saveToCloud": {
+    "message": "حفظ إعداداتي في السحابة"
+  },
+  "saveToCloudHelp": {
+    "message": "سجّل الدخول أو أنشئ حسابًا: تُحفظ فيه إعدادات هذه الإضافة (وتحلّ محل إعدادات الحساب)، ثم تعدّلها على hadithshare.com."
   }
 }

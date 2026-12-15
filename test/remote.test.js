@@ -60,3 +60,16 @@ test('compte : état de l\'appareil', () => {
   });
   assert.deepEqual(d, { accounts: { facebook: { id: '100', name: 'Ali' } }, granted: ['bluesky', 'x'], paused: { x: 'compte' }, version: '1.3.0', browser: 'chrome', nextAt: 42 });
 });
+
+test('compte : plusieurs appareils, chacun ses liens', () => {
+  const cfg = { ...fromSite, groups: [{ id: '1', name: 'A', enabled: true }, { id: '2', name: 'B', enabled: true, device: 'dev-second-1' }],
+    targets: [{ platform: 'x', id: 'me', key: 'x:me', name: 'X', enabled: true, device: 'dev-second-1' }] };
+  const main = applyRemoteConfig(structuredClone(DEFAULT_SETTINGS), cfg, { deviceId: 'dev-main-0001', mainDevice: 'dev-main-0001' });
+  assert.deepEqual(main.groups.map((g) => g.id), ['1']);
+  assert.deepEqual(main.targets, []);
+  const second = applyRemoteConfig(structuredClone(DEFAULT_SETTINGS), cfg, { deviceId: 'dev-second-1', mainDevice: 'dev-main-0001' });
+  assert.deepEqual(second.groups.map((g) => g.id), ['2']);
+  assert.deepEqual(second.targets.map((t) => t.key), ['x:me']);
+  const first = applyRemoteConfig(structuredClone(DEFAULT_SETTINGS), cfg, { deviceId: 'dev-main-0001', mainDevice: null });
+  assert.deepEqual(first.groups.map((g) => g.id), ['1'], 'aucun appareil encore connu : celui-ci est le principal');
+});

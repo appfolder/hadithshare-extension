@@ -24,20 +24,42 @@ export async function saveRemote(remote) {
   else await chrome.storage.local.remove(KEY);
 }
 
+/**
+ * Identifiant de cette installation (un profil de navigateur = un appareil). Le site s'en sert
+ * pour savoir quel appareil publie chaque lien quand plusieurs profils sont liés au même compte.
+ */
+export async function getDeviceId() {
+  const { deviceId } = await chrome.storage.local.get('deviceId');
+  if (/^[A-Za-z0-9-]{8,64}$/.test(deviceId || '')) return deviceId;
+  const id = crypto.randomUUID();
+  await chrome.storage.local.set({ deviceId: id });
+  return id;
+}
+
+/**
+ * Lien publié par cet appareil : celui qui lui est attribué, ou, sans appareil choisi, si cet
+ * appareil est le principal (le premier lié au compte ; aucun encore = celui-ci).
+ */
+export function isMine(entry, { deviceId = null, mainDevice = null } = {}) {
+  if (entry.device) return entry.device === deviceId;
+  return !mainDevice || mainDevice === 'default' || mainDevice === deviceId;
+}
+
 const clone = (v) => (v === undefined ? v : JSON.parse(JSON.stringify(v)));
 
 /**
  * Réglages locaux remplacés par ceux du compte. L'identifiant numérique d'une Page déjà
  * trouvé par l'extension est gardé si le site ne l'a pas encore.
  */
-export function applyRemoteConfig(local, config) {
+export function applyRemoteConfig(local, config, device = {}) {
   const next = { ...local };
   for (const k of REMOTE_FIELDS) if (config[k] !== undefined) next[k] = clone(config[k]);
-  next.groups = (Array.isArray(config.groups) ? config.groups : []).map((g) => ({
+  // Seulement les liens publiés par cet appareil.
+  next.groups = (Array.isArray(config.groups) ? config.groups : []).filter((g) => isMine(g, device)).map((g) => ({
     ...clone(g), url: `https://www.facebook.com/groups/${g.id}/`,
   }));
   const oldTargets = new Map((local.targets || []).map((tg) => [tg.key, tg]));
-  next.targets = (Array.isArray(config.targets) ? config.targets : []).map((tg) => {
+  next.targets = (Array.isArray(config.targets) ? config.targets : []).filter((tg) => isMine(tg, device)).map((tg) => {
     const old = oldTargets.get(tg.key);
     return old?.pageId && !tg.pageId ? { ...clone(tg), pageId: old.pageId } : clone(tg);
   });
