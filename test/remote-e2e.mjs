@@ -60,7 +60,10 @@ try {
   }, token);
   let r = await send('accountSync');
   check('synchronisation', r.ok, JSON.stringify(r));
-  let s = server();
+  // Une synchro lancée par la liaison elle-même peut être en cours : on attend que le compte ait reçu l'envoi.
+  const waitServer = async (ok) => { let v; for (let i = 0; i < 20; i++) { v = server(); if (ok(v)) break; await new Promise((res) => setTimeout(res, 500)); } return v; };
+  let s = await waitServer((v) => v.rev >= 1 && v.device);
+  if (process.env.DEBUG_REMOTE && s.rev < 1) console.log(JSON.stringify(await page.evaluate(async () => chrome.storage.local.get(null)), null, 1).slice(0, 4000));
   check('premier envoi : réglages de l\'extension dans le compte', s.rev === 1 && s.config?.groups?.[0]?.id === '111222' && s.config.hashtags === '#local', JSON.stringify({ rev: s.rev, groups: s.config?.groups }));
   check('état de l\'appareil reçu', Object.values(s.device || {})[0]?.browser === 'chrome' && /^\d+\.\d+/.test(Object.values(s.device || {})[0]?.version || ''), JSON.stringify(s.device));
 
@@ -126,7 +129,7 @@ $u->forceFill(['extension_device' => ['aaaaaaaa-main' => ['accounts' => []]] + $
   const token2 = tinker(`echo App\\Models\\User::where('email', '${EMAIL}')->first()->issueExtensionToken();`);
   await page.evaluate(async (tok) => chrome.storage.local.set({ uploadOnLink: true, account: { token: tok, name: 'Test Remote', linkedAt: Date.now(), syncedTs: Date.now() } }), token2);
   await send('accountSync');
-  s = server();
+  s = await waitServer((v) => v.config?.hashtags === '#cloud');
   const flag = await page.evaluate(async () => (await chrome.storage.local.get('uploadOnLink')).uploadOnLink);
   check('config de l\'extension sauvegardée dans le compte', s.config.hashtags === '#cloud' && !flag, JSON.stringify({ h: s.config.hashtags, rev: s.rev, flag }));
 } finally {

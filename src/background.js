@@ -735,7 +735,7 @@ async function linkAccount({ token, name }) {
   }
   await saveAccount(next);
   await syncAccount();
-  await syncConfig(); // réglages du compte (ou premier envoi de ceux de l'extension)
+  await syncConfigNow(); // réglages du compte (ou premier envoi de ceux de l'extension)
   return true;
 }
 
@@ -817,9 +817,15 @@ async function applyConfigResponse(data) {
   return true;
 }
 
-function syncConfig(opts) {
-  configSyncing ||= syncConfigInner(opts).finally(() => { configSyncing = null; });
+function syncConfig() {
+  configSyncing ||= syncConfigInner().finally(() => { configSyncing = null; });
   return configSyncing;
+}
+
+/** Synchro qui voit l'état actuel : une synchro déjà en cours a pu partir avant la liaison du compte. */
+async function syncConfigNow() {
+  if (configSyncing) await configSyncing.catch(() => {});
+  return syncConfig();
 }
 
 async function syncConfigInner() {
@@ -1144,7 +1150,7 @@ const handlers = {
   },
   async accountSync() {
     const a = await syncAccount();
-    if (a && !a.revoked) await syncConfig();
+    if (a && !a.revoked) await syncConfigNow();
     return a ? { lastError: a.lastError || null, revoked: !!a.revoked } : null;
   },
   // Réseaux autorisés : renvoyé au compte juste après un clic « Autoriser » dans la fenêtre.

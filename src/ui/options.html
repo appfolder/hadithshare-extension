@@ -93,7 +93,6 @@
     <div id="accountOut">
       <p class="muted" data-i18n="accountIntro">Facultatif : connectez-vous pour garder les statistiques de vos publications sur hadithshare.com.</p>
       <div class="row"><button id="accountConnect" class="primary" data-i18n="accountConnect">Se connecter / créer un compte</button><span class="small muted" data-i18n="accountConnectHelp"></span></div>
-      <div class="row" style="margin-top:8px"><button id="accountSaveCloud" class="primary" data-i18n="saveToCloud">Sauvegarder ma config dans le cloud</button><span class="small muted" data-i18n="saveToCloudHelp"></span></div>
     </div>
     <div id="accountIn" hidden>
       <p><b id="accountName"></b> · <span id="accountTotals" class="muted"></span></p>
@@ -255,6 +254,9 @@
   <section class="card" id="historyCard">
     <div class="row"><h2 class="grow" data-i18n="secHistory">Historique</h2><button id="clearHistory" class="danger" data-i18n="clearHistory">Vider</button></div>
     <table><thead><tr><th data-i18n="colDate">Date</th><th data-i18n="colGroup">Groupe</th><th data-i18n="colCard">Carte</th><th data-i18n="colResult">Résultat</th></tr></thead><tbody id="history"></tbody></table>
+  </section>
+  <section class="card local" id="cloudCard">
+    <div class="row"><button id="accountSaveCloud" class="primary" data-i18n="saveToCloud">Sauvegarder ma config dans le cloud</button><span class="small muted" data-i18n="saveToCloudHelp"></span></div>
   </section>
 </main>
 <div id="toast" class="toast" data-i18n="saved">Enregistré</div>
