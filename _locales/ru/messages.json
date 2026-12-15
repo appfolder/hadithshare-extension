@@ -1423,5 +1423,32 @@
         "content": "$1"
       }
     }
+  },
+  "scopeFor": {
+    "message": "Настройки для"
+  },
+  "scopeDefault": {
+    "message": "По умолчанию (все цели)"
+  },
+  "scopeGroup": {
+    "message": "Группа"
+  },
+  "customText": {
+    "message": "Свой текст для этой цели"
+  },
+  "customStyle": {
+    "message": "Своя карточка для этой цели"
+  },
+  "customize": {
+    "message": "Настроить"
+  },
+  "customized": {
+    "message": "Настроено ★"
+  },
+  "customizeTitle": {
+    "message": "Текст и карточка только для этой цели (иначе настройки по умолчанию)"
+  },
+  "logCustom": {
+    "message": "свои настройки"
   }
 }

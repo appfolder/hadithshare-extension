@@ -1423,5 +1423,32 @@
         "content": "$1"
       }
     }
+  },
+  "scopeFor": {
+    "message": "सेटिंग इसके लिए"
+  },
+  "scopeDefault": {
+    "message": "डिफ़ॉल्ट (सभी लक्ष्य)"
+  },
+  "scopeGroup": {
+    "message": "ग्रुप"
+  },
+  "customText": {
+    "message": "इस लक्ष्य के लिए अपना टेक्स्ट"
+  },
+  "customStyle": {
+    "message": "इस लक्ष्य के लिए अपना कार्ड"
+  },
+  "customize": {
+    "message": "कस्टमाइज़ करें"
+  },
+  "customized": {
+    "message": "कस्टमाइज़्ड ★"
+  },
+  "customizeTitle": {
+    "message": "सिर्फ़ इस लक्ष्य का टेक्स्ट और कार्ड (वरना डिफ़ॉल्ट सेटिंग)"
+  },
+  "logCustom": {
+    "message": "कस्टम"
   }
 }

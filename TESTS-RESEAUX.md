@@ -63,3 +63,11 @@ une langue, ou un attribut renommé par le site. Noter l'étape et la langue de 
 Un réseau dont la session est fermée, l'accès retiré ou qui limite les publications est mis en
 pause seul (bandeau dans la section « Autres réseaux », bouton **Reprendre**) ; les groupes et les
 autres réseaux continuent.
+
+## Texte et carte par cible
+
+Sur une ligne (groupe, Page, réseau), cliquer **Personnaliser** : les sections « Contenu de la
+publication » et « Personnalisation des cartes » passent sur cette cible. Cocher **Texte
+personnalisé** et/ou **Carte personnalisée**, modifier, puis **Tester** cette cible en mode essai :
+le texte ou la carte doivent être ceux de la cible, et les autres cibles gardent les réglages
+par défaut. Choisir « Par défaut (toutes les cibles) » pour revenir aux réglages communs.

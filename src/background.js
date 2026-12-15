@@ -2,6 +2,7 @@
 import { getSettings, saveSettings, getState, saveState, getFbAccount, saveFbAccount, fbAccountLabel, getPlatformAccounts, savePlatformAccount, accountLabel } from './lib/settings.js';
 import { t } from './lib/i18n.js';
 import { log, getLogs, clearLogs, formatLogs } from './lib/logs.js';
+import { withCustom } from './lib/custom.js';
 import {
   getAccount, saveAccount, pendingPosts, toApiPost,
   hasDataSharingConsent, prepareLinkedAccount, mergeAccountProfile,
@@ -392,18 +393,22 @@ async function resolveFbPageId(id) {
 }
 
 async function runPostInner({ manual = false, groupId = null } = {}) {
-  const settings = await getSettings();
+  const base = await getSettings();
+  let settings = base;
   const state = await getState();
   const now = Date.now();
 
   if (state.running && now - state.running.since < LOCK_MS) return { ok: false, error: t('errBusy') };
 
-  const all = allTargets(settings);
+  const all = allTargets(base);
   const group = groupId
     ? all.find((g) => g.id === groupId) || null
     : pickGroup(all, state.history, now, settings.schedule.perGroupPerDay, platformOpts(state));
   if (!group) return { ok: false, error: manual ? t('errNoGroup') : null };
   const platform = group.platform;
+  // Texte et carte propres à cette cible s'ils sont personnalisés, sinon les réglages par défaut.
+  settings = withCustom(base, group.group || group.target);
+  const custom = !!(group.group || group.target)?.custom;
 
   state.running = { since: now, groupId: group.id };
   await saveState(state);
@@ -440,7 +445,7 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
     // Pinterest : le lien de la carte va dans le champ « lien » de l'épingle, pas dans le texte.
     const text = platformText(settings, card, platform, { includeLink: mode !== 'text' && platform !== 'pinterest' });
     log('info', 'post', t('logPostStart', label, card.slug), { platform, details: [
-      `${t('logMode')} : ${mode}${settings.safety.dryRun ? ' · ' + t('dryRun') : ''}${manual ? ' · ' + t('logManual') : ''}`,
+      `${t('logMode')} : ${mode}${settings.safety.dryRun ? ' · ' + t('dryRun') : ''}${manual ? ' · ' + t('logManual') : ''}${custom ? ' · ' + t('logCustom') : ''}`,
       `${t('logTextLength')} : ${text.length}`,
     ] });
     const imageDataUrl = mode === 'image' ? await cardImage(settings, card) : null;
@@ -923,7 +928,11 @@ const handlers = {
     }
     return true;
   },
-  async renderTest({ slug }) { return renderCardImage(await getSettings(), slug); },
+  async renderTest({ slug, key = null }) {
+    const settings = await getSettings();
+    const entry = key ? allTargets(settings).find((g) => g.id === key) : null;
+    return renderCardImage(withCustom(settings, entry?.group || entry?.target), slug);
+  },
   async accountStatus() {
     const account = await getAccount();
     if (!account) return null;

@@ -1423,5 +1423,32 @@
         "content": "$1"
       }
     }
+  },
+  "scopeFor": {
+    "message": "ترتیبات برائے"
+  },
+  "scopeDefault": {
+    "message": "طے شدہ (تمام اہداف)"
+  },
+  "scopeGroup": {
+    "message": "گروپ"
+  },
+  "customText": {
+    "message": "اس ہدف کے لیے مخصوص متن"
+  },
+  "customStyle": {
+    "message": "اس ہدف کے لیے مخصوص کارڈ"
+  },
+  "customize": {
+    "message": "حسبِ ضرورت بنائیں"
+  },
+  "customized": {
+    "message": "مخصوص ★"
+  },
+  "customizeTitle": {
+    "message": "صرف اس ہدف کا متن اور کارڈ (ورنہ طے شدہ ترتیبات)"
+  },
+  "logCustom": {
+    "message": "مخصوص"
   }
 }

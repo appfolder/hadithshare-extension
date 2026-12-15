@@ -1423,5 +1423,32 @@
         "content": "$1"
       }
     }
+  },
+  "scopeFor": {
+    "message": "设置对象"
+  },
+  "scopeDefault": {
+    "message": "默认（所有目标）"
+  },
+  "scopeGroup": {
+    "message": "群组"
+  },
+  "customText": {
+    "message": "此目标使用自定义文字"
+  },
+  "customStyle": {
+    "message": "此目标使用自定义卡片"
+  },
+  "customize": {
+    "message": "自定义"
+  },
+  "customized": {
+    "message": "已自定义 ★"
+  },
+  "customizeTitle": {
+    "message": "此目标专用的文字和卡片（否则使用默认设置）"
+  },
+  "logCustom": {
+    "message": "自定义"
   }
 }

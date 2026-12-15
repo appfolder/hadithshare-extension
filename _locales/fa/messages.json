@@ -1423,5 +1423,32 @@
         "content": "$1"
       }
     }
+  },
+  "scopeFor": {
+    "message": "تنظیمات برای"
+  },
+  "scopeDefault": {
+    "message": "پیش‌فرض (همهٔ مقصدها)"
+  },
+  "scopeGroup": {
+    "message": "گروه"
+  },
+  "customText": {
+    "message": "متن سفارشی برای این مقصد"
+  },
+  "customStyle": {
+    "message": "کارت سفارشی برای این مقصد"
+  },
+  "customize": {
+    "message": "سفارشی‌سازی"
+  },
+  "customized": {
+    "message": "سفارشی ★"
+  },
+  "customizeTitle": {
+    "message": "متن و کارت ویژهٔ این مقصد (در غیر این صورت تنظیمات پیش‌فرض)"
+  },
+  "logCustom": {
+    "message": "سفارشی"
   }
 }

@@ -211,6 +211,16 @@ const imp = await send('importFbPages');
 const ids = (imp.data?.pages || []).map((x) => x.id).sort();
 check('import des Pages : les 2 Pages gérées, sans son profil ni les menus', JSON.stringify(ids) === JSON.stringify(['61550001111', 'HadithShareFr']), JSON.stringify(imp));
 
+// Texte personnalisé pour une cible : utilisé pour elle seule, le reste suit le modèle par défaut.
+await setSettings({ targets: [
+  { platform: 'x', id: 'me', name: 'Mon compte', enabled: true, custom: { text: { mode: 'text', template: 'PERSO {source}', hashtags: '#perso' } } },
+  { platform: 'telegram', id: '@hadith_fr', name: '@hadith_fr', enabled: true },
+] });
+({ r, p } = await post('x:me'));
+check('X personnalisé : texte propre à la cible, sans image', r.ok && p?.text.startsWith('PERSO Bukhari 1') && p.text.includes('#perso') && !p.file && r.mode === 'text', JSON.stringify({ r, p }));
+({ r, p } = await post('telegram:@hadith_fr'));
+check('Telegram non personnalisé : modèle et image par défaut', r.ok && !p?.text.startsWith('PERSO') && p.text.includes('#hadith') && !!p.file, JSON.stringify({ r, p }));
+
 // Envoi au compte : la plateforme accompagne chaque publication.
 const pending = await page.evaluate(async () => (await chrome.storage.local.get('state')).state.history.filter((h) => h.platform).length);
 check('historique : réseau noté pour chaque publication', pending >= 9, String(pending));
@@ -239,6 +249,19 @@ await page.reload(); // la page d'options a été ouverte avant que le test n'é
 await page.waitForFunction(() => document.querySelector('#targets .t-acct'));
 const acctCell = await page.evaluate(() => document.querySelector('#targets .t-acct').parentElement.innerText);
 check('options : colonne « Compte » avec le nom du compte X', /autre_compte \(222\)/.test(acctCell), acctCell);
+await page.click('#targets .t-custom.on');
+const sc = await page.evaluate(() => ({ scope: document.getElementById('scopeText').value, styleScope: document.getElementById('scopeStyle').value,
+  custom: document.getElementById('customText').checked, tpl: document.getElementById('template').value, styleLocked: document.getElementById('styleFields').disabled }));
+check('options : « Personnaliser » ouvre les réglages de la cible', sc.scope === 'x:me' && sc.styleScope === 'x:me' && sc.custom && sc.tpl === 'PERSO {source}' && sc.styleLocked, JSON.stringify(sc));
+await page.selectOption('#scopeText', 'telegram:@hadith_fr');
+await page.check('#customStyle');
+await page.selectOption('#st-bg', 'night');
+await page.waitForTimeout(800);
+const tg = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.targets.find((x) => x.key === 'telegram:@hadith_fr'));
+const def = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.cardStyle);
+check('options : carte personnalisée enregistrée pour la cible seule', tg?.custom?.style?.bg === 'night' && def.bg !== 'night' && !tg.custom.text, JSON.stringify({ tg, def }));
+await page.selectOption('#scopeText', '');
+check('options : retour aux réglages par défaut', await page.evaluate(() => !document.getElementById('textFields').disabled && document.getElementById('template').value.includes('{texte}')));
 await page.selectOption('#tPlatform', 'fbpage');
 check('options : bouton « Importer mes Pages » pour les Pages', await page.isVisible('#tImportPages'));
 

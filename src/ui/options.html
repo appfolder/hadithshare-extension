@@ -9,6 +9,11 @@
     main > * + * { margin-top: 16px; }
     .field { display: grid; grid-template-columns: 220px 1fr; gap: 8px 14px; align-items: center; }
     .field + .field { margin-top: 10px; }
+    fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }
+    fieldset.plain + .field, fieldset.plain > .field + .field { margin-top: 10px; }
+    fieldset.plain:disabled { opacity: .55; }
+    .scope { background: var(--soft, rgba(0,0,0,.04)); border-radius: 8px; padding: 8px 10px; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+    .scope select { max-width: 340px; }
     .field[hidden] { display: none; }
     @media (max-width: 640px) { .field { grid-template-columns: 1fr; } }
     .cats { columns: 2; column-gap: 24px; }
@@ -169,6 +174,9 @@
 
   <section class="card">
     <h2 data-i18n="secContent">Contenu de la publication</h2>
+    <div class="row scope"><label for="scopeText" data-i18n="scopeFor">Réglages pour</label><select id="scopeText" class="scope-select"></select>
+      <label id="customTextWrap" hidden><input type="checkbox" id="customText"> <span data-i18n="customText">Texte personnalisé pour cette cible</span></label></div>
+    <fieldset id="textFields" class="plain">
     <div class="field"><span data-i18n="format">Format</span>
       <div class="row">
         <label><input type="radio" name="mode" value="image"> <span data-i18n="modeImage">Image de la carte + texte</span></label>
@@ -183,6 +191,7 @@
       </div>
     </div>
     <div class="field"><label for="hashtags" data-i18n="hashtags">Hashtags (fin du texte)</label><input type="text" id="hashtags" placeholder="#hadith #islam"></div>
+    </fieldset>
     <div class="field"><label for="avoidRepeatDays" data-i18n="avoidRepeat">Ne pas reposter une carte dans le même groupe avant</label><div class="row"><input type="number" id="avoidRepeatDays" min="1"> <span data-i18n="daysUnit">jours</span></div></div>
     <div class="field" style="align-items:start"><span><span data-i18n="preview">Aperçu</span> <a href="#" id="shuffle" class="small" data-i18n="otherCard">(autre carte)</a></span><pre id="preview" class="preview muted" dir="auto">…</pre></div>
   </section>
@@ -190,8 +199,11 @@
   <section class="card">
     <h2 data-i18n="secStyle">Personnalisation des cartes</h2>
     <p class="small muted" style="margin-top:-6px" data-i18n="styleHelp">Les mêmes réglages que le bouton « Personnaliser » du site. L'image publiée est rendue avec ce style (format « Image de la carte »).</p>
+    <div class="row scope"><label for="scopeStyle" data-i18n="scopeFor">Réglages pour</label><select id="scopeStyle" class="scope-select"></select>
+      <label id="customStyleWrap" hidden><input type="checkbox" id="customStyle"> <span data-i18n="customStyle">Carte personnalisée pour cette cible</span></label></div>
     <div class="style-grid">
       <div>
+        <fieldset id="styleFields" class="plain">
         <div class="field"><span data-i18n="font">Police</span>
           <select id="st-font">
             <option value="amiri" data-i18n="fontAmiriBold">Amiri (gras)</option><option value="amiri-regular" data-i18n="fontAmiriRegular">Amiri (normal)</option>
@@ -220,6 +232,7 @@
         <div class="field"><label for="st-import" data-i18n="styleLink">Lien de réglages du site</label>
           <div class="row"><input type="url" dir="ltr" id="st-import" class="grow" data-i18n-placeholder="styleLinkPh" placeholder="Coller le « Lien de mes réglages »"><button id="st-import-btn" data-i18n="apply">Appliquer</button></div>
         </div>
+        </fieldset>
         <div class="row small" style="margin-top:10px"><a href="#" id="st-reset" data-i18n="styleReset">Style par défaut</a> · <a href="#" id="st-open" target="_blank" rel="noopener noreferrer" data-i18n="viewOnSite">Voir sur le site</a> · <a href="#" id="st-test" data-i18n="testRender">Tester le rendu de l'image</a></div>
         <div id="st-msg" class="small muted"></div>
       </div>

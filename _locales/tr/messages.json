@@ -1423,5 +1423,32 @@
         "content": "$1"
       }
     }
+  },
+  "scopeFor": {
+    "message": "Ayarlar:"
+  },
+  "scopeDefault": {
+    "message": "Varsayılan (tüm hedefler)"
+  },
+  "scopeGroup": {
+    "message": "Grup"
+  },
+  "customText": {
+    "message": "Bu hedef için özel metin"
+  },
+  "customStyle": {
+    "message": "Bu hedef için özel kart"
+  },
+  "customize": {
+    "message": "Özelleştir"
+  },
+  "customized": {
+    "message": "Özelleştirildi ★"
+  },
+  "customizeTitle": {
+    "message": "Yalnızca bu hedefe ait metin ve kart (aksi halde varsayılan ayarlar)"
+  },
+  "logCustom": {
+    "message": "özel"
   }
 }

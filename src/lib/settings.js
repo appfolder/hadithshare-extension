@@ -4,6 +4,7 @@
 
 import { DEFAULT_SITE_URL, isValidGroupId, sanitizeSiteUrl } from './security.js';
 import { sanitizeTarget } from './platforms.js';
+import { sanitizeCustom } from './custom.js';
 
 export const LIMITS = {
   postsPerDayMax: 20, // plafond dur, quel que soit le réglage
@@ -107,12 +108,17 @@ export function clampSettings(s) {
   if (Array.isArray(s.groups)) {
     s.groups = s.groups
       .filter((g) => g && isValidGroupId(String(g.id || '')))
-      .map((g) => ({
-        id: String(g.id),
-        name: String(g.name || g.id).slice(0, 120),
-        url: `https://www.facebook.com/groups/${String(g.id)}/`,
-        enabled: !!g.enabled,
-      }));
+      .map((g) => {
+        const out = {
+          id: String(g.id),
+          name: String(g.name || g.id).slice(0, 120),
+          url: `https://www.facebook.com/groups/${String(g.id)}/`,
+          enabled: !!g.enabled,
+        };
+        const custom = sanitizeCustom(g.custom); // texte et carte propres à ce groupe
+        if (custom) out.custom = custom;
+        return out;
+      });
   }
   if (Array.isArray(s.targets)) {
     const seen = new Set();

@@ -1423,5 +1423,32 @@
         "content": "$1"
       }
     }
+  },
+  "scopeFor": {
+    "message": "Settings for"
+  },
+  "scopeDefault": {
+    "message": "Default (all targets)"
+  },
+  "scopeGroup": {
+    "message": "Group"
+  },
+  "customText": {
+    "message": "Custom text for this target"
+  },
+  "customStyle": {
+    "message": "Custom card for this target"
+  },
+  "customize": {
+    "message": "Customize"
+  },
+  "customized": {
+    "message": "Customized ★"
+  },
+  "customizeTitle": {
+    "message": "Text and card for this target only (otherwise the default settings)"
+  },
+  "logCustom": {
+    "message": "customized"
   }
 }

@@ -1423,5 +1423,32 @@
         "content": "$1"
       }
     }
+  },
+  "scopeFor": {
+    "message": "Réglages pour"
+  },
+  "scopeDefault": {
+    "message": "Par défaut (toutes les cibles)"
+  },
+  "scopeGroup": {
+    "message": "Groupe"
+  },
+  "customText": {
+    "message": "Texte personnalisé pour cette cible"
+  },
+  "customStyle": {
+    "message": "Carte personnalisée pour cette cible"
+  },
+  "customize": {
+    "message": "Personnaliser"
+  },
+  "customized": {
+    "message": "Personnalisé ★"
+  },
+  "customizeTitle": {
+    "message": "Texte et carte propres à cette cible (sinon les réglages par défaut)"
+  },
+  "logCustom": {
+    "message": "personnalisé"
   }
 }

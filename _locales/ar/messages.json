@@ -1423,5 +1423,32 @@
         "content": "$1"
       }
     }
+  },
+  "scopeFor": {
+    "message": "الإعدادات لـ"
+  },
+  "scopeDefault": {
+    "message": "الافتراضي (كل الوجهات)"
+  },
+  "scopeGroup": {
+    "message": "مجموعة"
+  },
+  "customText": {
+    "message": "نص مخصّص لهذه الوجهة"
+  },
+  "customStyle": {
+    "message": "بطاقة مخصّصة لهذه الوجهة"
+  },
+  "customize": {
+    "message": "تخصيص"
+  },
+  "customized": {
+    "message": "مخصّص ★"
+  },
+  "customizeTitle": {
+    "message": "نص وبطاقة خاصّان بهذه الوجهة (وإلا فالإعدادات الافتراضية)"
+  },
+  "logCustom": {
+    "message": "مخصّص"
   }
 }

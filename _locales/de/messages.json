@@ -1423,5 +1423,32 @@
         "content": "$1"
       }
     }
+  },
+  "scopeFor": {
+    "message": "Einstellungen für"
+  },
+  "scopeDefault": {
+    "message": "Standard (alle Ziele)"
+  },
+  "scopeGroup": {
+    "message": "Gruppe"
+  },
+  "customText": {
+    "message": "Eigener Text für dieses Ziel"
+  },
+  "customStyle": {
+    "message": "Eigene Karte für dieses Ziel"
+  },
+  "customize": {
+    "message": "Anpassen"
+  },
+  "customized": {
+    "message": "Angepasst ★"
+  },
+  "customizeTitle": {
+    "message": "Text und Karte nur für dieses Ziel (sonst die Standardeinstellungen)"
+  },
+  "logCustom": {
+    "message": "angepasst"
   }
 }

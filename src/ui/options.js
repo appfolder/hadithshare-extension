@@ -22,6 +22,8 @@ function toast(text = t('saved')) {
   toast.t = setTimeout(() => $('toast').classList.remove('show'), 1200);
 }
 
+let scope = ''; // '' = par défaut ; 'g:<id>' = groupe ; sinon clé d'une cible (« x:me »…)
+
 async function persist({ reschedule = false } = {}) {
   settings.enabled = (await getSettings()).enabled; // Démarrer/Pause se gère depuis la fenêtre de l'extension
   await saveSettings(settings);
@@ -55,6 +57,7 @@ async function renderGroups() {
       el(
         'td',
         { className: 'row', style: 'justify-content:end' },
+        el('button', { className: 'g-custom' + (g.custom ? ' on' : ''), dataset: { key: 'g:' + g.id }, title: t('customizeTitle'), textContent: g.custom ? t('customized') : t('customize') }),
         el('button', { className: 'g-test', dataset: { i: String(i) }, textContent: t('testGroup') }),
         el('button', { className: 'g-del danger', dataset: { i: String(i) }, textContent: t('removeGroup') }),
       ),
@@ -62,6 +65,7 @@ async function renderGroups() {
   });
   tbody.replaceChildren(...rows);
   syncAllGroups();
+  fillScopes();
 }
 
 /** Case « tout sélectionner » : cochée, décochée ou intermédiaire selon les groupes. */
@@ -237,6 +241,7 @@ async function renderTargets() {
     tbody.replaceChildren(el('tr', {}, el('td'), el('td', { className: 'muted', colspan: '5', textContent: t('noTargets') })));
     return;
   }
+  fillScopes();
   tbody.replaceChildren(...settings.targets.map((tg, i) => {
     const lastTs = last(tg.key);
     const acct = accounts[acctKey(tg.platform)];
@@ -250,6 +255,7 @@ async function renderTargets() {
         el('button', { className: 't-acct small', dataset: { p: tg.platform }, title: t('changeAccountTitle'), textContent: t('changeAccount') })),
       el('td', { className: 'muted', textContent: lastTs ? fmtTime(lastTs) : '–' }),
       el('td', { className: 'row', style: 'justify-content:end' },
+        el('button', { className: 't-custom' + (tg.custom ? ' on' : ''), dataset: { key: tg.key }, title: t('customizeTitle'), textContent: tg.custom ? t('customized') : t('customize') }),
         el('button', { className: 't-test', dataset: { i: String(i) }, textContent: t('testGroup') }),
         el('button', { className: 't-del danger', dataset: { i: String(i) }, textContent: t('removeGroup') })),
     );
@@ -428,12 +434,13 @@ function pickPreview() {
 
 function renderPreview() {
   if (!previewCard) { $('preview').textContent = t('noCardsInCats'); return; }
-  const text = renderTemplate(settings.template, previewCard, {
-    hashtags: settings.hashtags,
-    includeLink: settings.mode !== 'text',
+  const c = txt();
+  const text = renderTemplate(c.template, previewCard, {
+    hashtags: c.hashtags,
+    includeLink: c.mode !== 'text',
     locale: settings.locale,
   });
-  const img = settings.mode === 'image' ? '\n\n' + t('imageAttached') : '';
+  const img = c.mode === 'image' ? '\n\n' + t('imageAttached') : '';
   $('preview').textContent = text + img;
 }
 $('shuffle').addEventListener('click', (e) => { e.preventDefault(); pickPreview(); });
@@ -452,9 +459,7 @@ function bindFields() {
     ` ${DAYS[d]}`,
   )));
   for (const k of ['start', 'end', 'postsPerDay', 'perGroupPerDay', 'minGapMinutes', 'jitterPct']) $(k).value = sc[k];
-  document.querySelector(`input[name=mode][value=${settings.mode}]`).checked = true;
-  $('template').value = settings.template;
-  $('hashtags').value = settings.hashtags;
+  bindText();
   $('avoidRepeatDays').value = settings.avoidRepeatDays;
   $('dryRun').checked = settings.safety.dryRun;
   $('foreground').checked = settings.safety.foreground;
@@ -466,8 +471,83 @@ function bindFields() {
   syncTranslateImageField();
 }
 
+// ---------- Personnalisation par cible ----------
+// « Réglages pour » : par défaut (toutes les cibles) ou une cible précise (groupe, Page, profil…).
+// Une cible sans personnalisation suit les réglages par défaut ; cocher « Texte personnalisé » ou
+// « Carte personnalisée » part d'une copie des réglages par défaut, modifiable ensuite.
+
+function scopeEntry() {
+  if (!scope) return null;
+  return scope.startsWith('g:') ? settings.groups.find((g) => 'g:' + g.id === scope) || null : settings.targets.find((x) => x.key === scope) || null;
+}
+/** Objet modifié par l'éditeur de texte : { mode, template, hashtags }. */
+const txt = () => scopeEntry()?.custom?.text || settings;
+/** Style de carte modifié par l'éditeur : { style, translate }. */
+function sty() {
+  const c = scopeEntry()?.custom;
+  return c?.style ? { style: c.style, translate: !!c.translateImage } : { style: settings.cardStyle, translate: !!settings.translateImage };
+}
+const textEditable = () => !scope || !!scopeEntry()?.custom?.text;
+const styleEditable = () => !scope || !!scopeEntry()?.custom?.style;
+
+function fillScopes() {
+  if (scope && !scopeEntry()) scope = '';
+  const opts = () => [
+    new Option(t('scopeDefault'), ''),
+    ...settings.groups.map((g) => new Option(`${t('scopeGroup')} · ${g.name}${g.custom ? ' ★' : ''}`, 'g:' + g.id)),
+    ...settings.targets.map((x) => new Option(`${pName(x.platform)} · ${x.name}${x.custom ? ' ★' : ''}`, x.key)),
+  ];
+  for (const id of ['scopeText', 'scopeStyle']) { $(id).replaceChildren(...opts()); $(id).value = scope; }
+}
+
+function setScope(key) {
+  scope = key || '';
+  fillScopes();
+  bindText();
+  bindStyle();
+}
+
+function bindText() {
+  const c = txt();
+  const e = scopeEntry();
+  $('customTextWrap').hidden = !scope;
+  $('customText').checked = !!e?.custom?.text;
+  $('textFields').disabled = !textEditable();
+  document.querySelector(`input[name=mode][value=${c.mode}]`).checked = true;
+  $('template').value = c.template;
+  $('hashtags').value = c.hashtags;
+  renderPreview();
+}
+
+for (const id of ['scopeText', 'scopeStyle']) $(id).addEventListener('change', () => setScope($(id).value));
+
+$('customText').addEventListener('change', async () => {
+  const e = scopeEntry();
+  if (!e) return;
+  if ($('customText').checked) e.custom = { ...e.custom, text: { mode: settings.mode, template: settings.template, hashtags: settings.hashtags } };
+  else { delete e.custom?.text; if (e.custom && !Object.keys(e.custom).length) delete e.custom; }
+  await persist();
+  renderGroups(); renderTargets(); bindText();
+});
+$('customStyle').addEventListener('change', async () => {
+  const e = scopeEntry();
+  if (!e) return;
+  if ($('customStyle').checked) e.custom = { ...e.custom, style: { ...DEFAULT_STYLE, ...settings.cardStyle }, translateImage: !!settings.translateImage };
+  else if (e.custom) { delete e.custom.style; delete e.custom.translateImage; if (!Object.keys(e.custom).length) delete e.custom; }
+  await persist();
+  renderGroups(); renderTargets(); bindStyle();
+});
+
+// Bouton « Personnaliser » d'une ligne : ouvre les réglages de cette cible.
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest?.('.g-custom, .t-custom');
+  if (!b) return;
+  setScope(b.dataset.key);
+  $('scopeText').closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
 function syncTranslateImageField() {
-  $('st-translate').checked = !!settings.translateImage;
+  $('st-translate').checked = sty().translate;
   $('st-translate-field').hidden = settings.locale === 'ar';
 }
 
@@ -494,14 +574,16 @@ for (const k of ['start', 'end', 'postsPerDay', 'perGroupPerDay', 'minGapMinutes
   });
 }
 document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', async () => {
-  settings.mode = r.value;
+  if (!textEditable()) return;
+  txt().mode = r.value;
   await persist();
   renderPreview();
 }));
 let typing;
 for (const k of ['template', 'hashtags']) {
   $(k).addEventListener('input', () => {
-    settings[k] = $(k).value;
+    if (!textEditable()) return;
+    txt()[k] = $(k).value;
     renderPreview();
     clearTimeout(typing);
     typing = setTimeout(persist, 600);
@@ -509,8 +591,9 @@ for (const k of ['template', 'hashtags']) {
 }
 $('resetTemplate').addEventListener('click', async (e) => {
   e.preventDefault();
-  settings.template = DEFAULT_TEMPLATE[settings.locale];
-  $('template').value = settings.template;
+  if (!textEditable()) return;
+  txt().template = DEFAULT_TEMPLATE[settings.locale];
+  $('template').value = txt().template;
   await persist();
   renderPreview();
 });
@@ -527,7 +610,10 @@ $('maxConsecutiveErrors').addEventListener('change', async () => { settings.safe
 // ---------- Personnalisation ----------
 
 function bindStyle() {
-  const st = { ...DEFAULT_STYLE, ...settings.cardStyle };
+  $('customStyleWrap').hidden = !scope;
+  $('customStyle').checked = !!scopeEntry()?.custom?.style;
+  $('styleFields').disabled = !styleEditable();
+  const st = { ...DEFAULT_STYLE, ...sty().style };
   $('st-font').value = st.font;
   $('st-size').value = st.size;
   $('st-size-label').textContent = st.size + ' %';
@@ -542,8 +628,9 @@ function bindStyle() {
 
 function updateStylePreview() {
   const slug = previewCard?.slug || feed?.cards?.[0]?.slug;
-  const renderQ = styleQuery(settings.cardStyle, { translate: settings.translateImage, locale: settings.locale });
-  const siteQ = styleQuery(settings.cardStyle);
+  const { style, translate } = sty();
+  const renderQ = styleQuery(style, { translate, locale: settings.locale });
+  const siteQ = styleQuery(style);
   if (slug) {
     const src = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${renderQ}`;
     if ($('st-preview').src !== src) $('st-preview').src = src;
@@ -553,7 +640,10 @@ function updateStylePreview() {
 
 let styleTimer;
 async function saveStyle(patch) {
-  settings.cardStyle = { ...DEFAULT_STYLE, ...settings.cardStyle, ...patch };
+  if (!styleEditable()) return;
+  const e = scopeEntry();
+  if (e) e.custom.style = { ...DEFAULT_STYLE, ...e.custom.style, ...patch };
+  else settings.cardStyle = { ...DEFAULT_STYLE, ...settings.cardStyle, ...patch };
   bindStyle();
   clearTimeout(styleTimer);
   styleTimer = setTimeout(persist, 300);
@@ -566,13 +656,19 @@ $('st-color').addEventListener('input', () => saveStyle({ color: $('st-color').v
 $('st-bg').addEventListener('change', () => saveStyle({ bg: $('st-bg').value }));
 $('st-show').addEventListener('change', () => saveStyle({ hide: [...$('st-show').querySelectorAll('input:not(:checked)')].map((c) => c.value) }));
 $('st-translate').addEventListener('change', async () => {
-  settings.translateImage = $('st-translate').checked;
+  if (!styleEditable()) return;
+  const e = scopeEntry();
+  if (e) e.custom.translateImage = $('st-translate').checked;
+  else settings.translateImage = $('st-translate').checked;
   updateStylePreview();
   await persist();
 });
 $('st-reset').addEventListener('click', (e) => {
   e.preventDefault();
-  settings.translateImage = false;
+  if (!styleEditable()) return;
+  const entry = scopeEntry();
+  if (entry) entry.custom.translateImage = false;
+  else settings.translateImage = false;
   saveStyle({ ...DEFAULT_STYLE, hide: [] });
 });
 $('st-import-btn').addEventListener('click', () => {
@@ -589,7 +685,7 @@ $('st-test').addEventListener('click', async (e) => {
   $('st-msg').textContent = t('renderingImage');
   try {
     await persist();
-    $('st-rendered').src = await send('renderTest', { slug });
+    $('st-rendered').src = await send('renderTest', { slug, key: scope.startsWith('g:') ? scope.slice(2) : scope || null });
     $('st-rendered').hidden = false;
     $('st-msg').textContent = t('renderedInfo');
   } catch (err) { $('st-msg').textContent = err.message; }

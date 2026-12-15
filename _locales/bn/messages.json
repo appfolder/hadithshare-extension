@@ -1423,5 +1423,32 @@
         "content": "$1"
       }
     }
+  },
+  "scopeFor": {
+    "message": "সেটিংস যার জন্য"
+  },
+  "scopeDefault": {
+    "message": "ডিফল্ট (সব লক্ষ্য)"
+  },
+  "scopeGroup": {
+    "message": "গ্রুপ"
+  },
+  "customText": {
+    "message": "এই লক্ষ্যের জন্য নিজস্ব লেখা"
+  },
+  "customStyle": {
+    "message": "এই লক্ষ্যের জন্য নিজস্ব কার্ড"
+  },
+  "customize": {
+    "message": "কাস্টমাইজ করুন"
+  },
+  "customized": {
+    "message": "কাস্টমাইজ করা ★"
+  },
+  "customizeTitle": {
+    "message": "শুধু এই লক্ষ্যের লেখা ও কার্ড (না হলে ডিফল্ট সেটিংস)"
+  },
+  "logCustom": {
+    "message": "কাস্টম"
   }
 }

@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { sanitizeCustom, withCustom } from '../src/lib/custom.js';
+import { clampSettings, DEFAULT_SETTINGS } from '../src/lib/settings.js';
+
+const base = { ...structuredClone(DEFAULT_SETTINGS), template: 'défaut {texte}', hashtags: '#hadith', mode: 'image' };
+
+test('personnalisation : rien de personnalisé → réglages par défaut', () => {
+  assert.equal(sanitizeCustom(undefined), undefined);
+  assert.equal(sanitizeCustom({}), undefined);
+  assert.equal(withCustom(base, { id: '1' }), base);
+});
+
+test('personnalisation : texte seul, la carte reste celle par défaut', () => {
+  const e = { custom: sanitizeCustom({ text: { mode: 'link', template: 'groupe {texte}', hashtags: '#g' } }) };
+  const s = withCustom(base, e);
+  assert.equal(s.template, 'groupe {texte}');
+  assert.equal(s.hashtags, '#g');
+  assert.equal(s.mode, 'link');
+  assert.deepEqual(s.cardStyle, base.cardStyle);
+  // Modèle laissé vide : celui par défaut.
+  assert.equal(withCustom(base, { custom: sanitizeCustom({ text: { mode: 'text', template: '  ' } }) }).template, base.template);
+});
+
+test('personnalisation : carte seule, bornée', () => {
+  const c = sanitizeCustom({ style: { font: 'kufi', size: 999, color: '#ABCDEF', bg: 'night', hide: ['title', '<script>'] }, translateImage: 1 });
+  assert.deepEqual(c, { style: { font: 'kufi', size: 130, color: 'abcdef', bg: 'night', hide: ['title'] }, translateImage: true });
+  const s = withCustom(base, { custom: c });
+  assert.equal(s.cardStyle.font, 'kufi');
+  assert.equal(s.template, base.template);
+  assert.equal(s.translateImage, true);
+});
+
+test('personnalisation : gardée par le nettoyage des réglages (groupes et cibles)', () => {
+  const s = clampSettings({
+    ...structuredClone(DEFAULT_SETTINGS),
+    groups: [{ id: '123', name: 'G', enabled: true, custom: { text: { mode: 'image', template: 'x', hashtags: '' } } }],
+    targets: [{ platform: 'x', id: 'me', name: 'Moi', enabled: true, custom: { style: { font: 'modern' } } }, { platform: 'bluesky', id: 'me', name: 'Moi', enabled: true, custom: { bad: 1 } }],
+  });
+  assert.equal(s.groups[0].custom.text.template, 'x');
+  assert.equal(s.targets[0].custom.style.font, 'modern');
+  assert.equal(s.targets[1].custom, undefined);
+});

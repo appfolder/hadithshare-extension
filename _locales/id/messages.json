@@ -1423,5 +1423,32 @@
         "content": "$1"
       }
     }
+  },
+  "scopeFor": {
+    "message": "Pengaturan untuk"
+  },
+  "scopeDefault": {
+    "message": "Bawaan (semua target)"
+  },
+  "scopeGroup": {
+    "message": "Grup"
+  },
+  "customText": {
+    "message": "Teks khusus untuk target ini"
+  },
+  "customStyle": {
+    "message": "Kartu khusus untuk target ini"
+  },
+  "customize": {
+    "message": "Sesuaikan"
+  },
+  "customized": {
+    "message": "Disesuaikan ★"
+  },
+  "customizeTitle": {
+    "message": "Teks dan kartu khusus target ini (jika tidak, pengaturan bawaan)"
+  },
+  "logCustom": {
+    "message": "khusus"
   }
 }

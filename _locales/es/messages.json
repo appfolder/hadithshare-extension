@@ -1423,5 +1423,32 @@
         "content": "$1"
       }
     }
+  },
+  "scopeFor": {
+    "message": "Ajustes para"
+  },
+  "scopeDefault": {
+    "message": "Por defecto (todos los destinos)"
+  },
+  "scopeGroup": {
+    "message": "Grupo"
+  },
+  "customText": {
+    "message": "Texto personalizado para este destino"
+  },
+  "customStyle": {
+    "message": "Tarjeta personalizada para este destino"
+  },
+  "customize": {
+    "message": "Personalizar"
+  },
+  "customized": {
+    "message": "Personalizado ★"
+  },
+  "customizeTitle": {
+    "message": "Texto y tarjeta propios de este destino (si no, los ajustes por defecto)"
+  },
+  "logCustom": {
+    "message": "personalizado"
   }
 }
