@@ -1570,5 +1570,19 @@
   },
   "allRowsTitle": {
     "message": "Cocher ou décocher toutes les lignes"
+  },
+  "customizeFor": {
+    "message": "Personnaliser : $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dlgDone": {
+    "message": "Terminé"
+  },
+  "customizeHelp": {
+    "message": "Cochez une section pour donner à cette cible ses propres réglages. Les sections non cochées suivent les réglages par défaut de la page."
   }
 }

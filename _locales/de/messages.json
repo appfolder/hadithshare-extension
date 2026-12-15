@@ -1570,5 +1570,19 @@
   },
   "allRowsTitle": {
     "message": "Alle Zeilen an- oder abhaken"
+  },
+  "customizeFor": {
+    "message": "Anpassen: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dlgDone": {
+    "message": "Fertig"
+  },
+  "customizeHelp": {
+    "message": "Haken Sie einen Abschnitt an, um diesem Ziel eigene Einstellungen zu geben. Nicht angehakte Abschnitte folgen den Standardeinstellungen der Seite."
   }
 }

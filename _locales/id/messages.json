@@ -1570,5 +1570,19 @@
   },
   "allRowsTitle": {
     "message": "Centang atau hapus centang semua baris"
+  },
+  "customizeFor": {
+    "message": "Kustomisasi: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dlgDone": {
+    "message": "Selesai"
+  },
+  "customizeHelp": {
+    "message": "Centang bagian untuk memberi target ini pengaturannya sendiri. Bagian yang tidak dicentang mengikuti pengaturan bawaan halaman."
   }
 }

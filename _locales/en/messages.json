@@ -1570,5 +1570,19 @@
   },
   "allRowsTitle": {
     "message": "Check or uncheck every row"
+  },
+  "customizeFor": {
+    "message": "Customize: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dlgDone": {
+    "message": "Done"
+  },
+  "customizeHelp": {
+    "message": "Check a section to give this target its own settings. Unchecked sections follow the default settings of the page."
   }
 }

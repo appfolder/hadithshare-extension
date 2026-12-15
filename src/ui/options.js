@@ -587,7 +587,37 @@ function bindText() {
   renderPreview();
 }
 
-$('scope').addEventListener('change', () => setScope($('scope').value));
+// Fenêtre « Personnaliser » : les sections Carte, Catégories, Planning et Contenu y sont
+// déplacées le temps de régler une ligne, puis reviennent à leur place (réglages par défaut).
+const CUSTOM_SECTIONS = ['styleCard', 'catsCard', 'planCard', 'contentCard'];
+const homes = new Map();
+const rowLabel = (key) => {
+  const g = key.startsWith('g:') ? settings.groups.find((x) => 'g:' + x.id === key) : null;
+  const x = g ? null : settings.targets.find((y) => y.key === key);
+  return g ? `${t('scopeGroup')} · ${g.name}` : x ? `${pName(x.platform)} · ${x.name}` : '';
+};
+function openCustom(key) {
+  setScope(key);
+  $('dlgTitle').textContent = t('customizeFor', rowLabel(key));
+  if ($('customDlg').open) return;
+  for (const id of CUSTOM_SECTIONS) {
+    const mark = document.createComment(id);
+    $(id).before(mark);
+    homes.set(id, mark);
+    $('dlgBody').append($(id));
+  }
+  $('customDlg').showModal();
+  $('customDlg').scrollTop = 0;
+}
+function closeCustom() {
+  for (const [id, mark] of homes) mark.replaceWith($(id));
+  homes.clear();
+  if ($('customDlg').open) $('customDlg').close();
+  if (scope) setScope('');
+}
+$('customDlg').addEventListener('close', closeCustom); // Échap
+$('dlgDone').addEventListener('click', closeCustom);
+$('scope').addEventListener('change', () => ($('scope').value ? openCustom($('scope').value) : closeCustom()));
 
 $('customText').addEventListener('change', async () => {
   const e = scopeEntry();
@@ -627,8 +657,7 @@ $('customPlan').addEventListener('change', async () => {
 document.addEventListener('click', (ev) => {
   const b = ev.target.closest?.('.g-custom, .t-custom');
   if (!b) return;
-  setScope(b.dataset.key);
-  $('scopeBar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  openCustom(b.dataset.key);
 });
 
 function syncTranslateImageField() {
