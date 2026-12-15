@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "HadithShare hadis kartlarını seçtiğiniz Facebook gruplarında, kendi hesabınızdan, planınıza göre paylaşır.",
+    "message": "HadithShare kartlarını Facebook gruplarınızda ve ağlarınızda (Pinterest, X, WhatsApp…) kendi hesabınızdan paylaşır.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – Ayarlar"
   },
   "optionsIntro": {
-    "message": "Kartların Facebook gruplarınızda planlı paylaşımı. Ayarlar otomatik olarak kaydedilir."
+    "message": "Kartların Facebook gruplarınızda ve diğer ağlarınızda planlı paylaşımı. Ayarlar otomatik kaydedilir."
   },
   "noticeWhatLabel": {
     "message": "Uzantının yaptığı:"
   },
   "noticeWhat": {
-    "message": "planlanan saatlerde gruplarınızdan birini bir sekmede açar, paylaşım kutusunu siteden bir kartla doldurur ve hesabınızdan “Paylaş”a tıklar; tıpkı sizin elle yapacağınız gibi. Mesajlarınızı veya kişilerinizi okumaz, Facebook dışında hiçbir yere bir şey göndermez (HadithShare sitesi yalnızca kartları almak için okunur)."
+    "message": "planlanan saatlerde, seçtiğiniz gruplardan veya ağlardan birini bir sekmede açar, gönderiyi sitedeki bir kartla doldurur ve elle yapacağınız gibi hesabınızdan paylaşır. Mesajlarınızı da kişilerinizi de okumaz (WhatsApp ve Telegram'da yalnızca adını verdiğiniz sohbeti açar) ve bu ağlar dışında hiçbir yere bir şey göndermez (HadithShare sitesi yalnızca kartları almak için okunur)."
   },
   "noticeWarnLabel": {
     "message": "Dikkat:"
   },
   "noticeWarn": {
-    "message": "Facebook otomatik paylaşımı yasaklar ve çok fazla ya da çok sayıda grupta paylaşım yapan bir hesabı kısıtlayabilir. Ölçülü bir tempo tutun, yalnızca bu içeriği kabul eden gruplarda paylaşın ve deneme moduyla başlayın."
+    "message": "Facebook ve diğer ağlar çoğu zaman otomatik paylaşımı yasaklar ve çok paylaşım yapan bir hesabı kısıtlayabilir. Ölçülü bir tempo koruyun, yalnızca bu içeriğin hoş karşılandığı yerlerde paylaşın ve deneme moduyla başlayın."
   },
   "secSite": {
     "message": "Site ve dil"
@@ -566,7 +566,7 @@
     "message": "Facebook yanıt vermiyor."
   },
   "errChooseGroup": {
-    "message": "Ayarlarda en az bir grup seçin."
+    "message": "Ayarlarda en az bir grup veya hedef seçin."
   },
   "errShareInvalid": {
     "message": "Geçersiz paylaşım isteği."
@@ -791,5 +791,207 @@
   },
   "fbAccountChanged": {
     "message": "Facebook hesabı değişti: paylaşımlar artık bu hesapla yapılacak."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Facebook grubu"
+  },
+  "platform_fbprofile": {
+    "message": "Facebook profili"
+  },
+  "platform_fbpage": {
+    "message": "Facebook Sayfası"
+  },
+  "targetHelp_fbprofile": {
+    "message": "Profilinizde, Facebook'taki varsayılan hedef kitlenizle paylaşır. Gruplarla aynı Facebook hesabı."
+  },
+  "targetHelp_fbpage": {
+    "message": "Yönettiğiniz bir Sayfanın adresi veya kimliği. Meta Business Suite üzerinden Sayfa adına paylaşım (beta)."
+  },
+  "targetHelp_pinterest": {
+    "message": "Panolarınızdan birinin tam adı. Pin; görseli, bir başlığı, metni ve kartın bağlantısını içerir."
+  },
+  "targetHelp_instagram": {
+    "message": "Kart görselini metinle birlikte açıklama olarak, instagram.com'da açık hesapta paylaşır (beta)."
+  },
+  "targetHelp_x": {
+    "message": "Metin 280 karaktere kısaltılır (kaynak, derece ve bağlantı korunur), x.com'da açık hesapta."
+  },
+  "targetHelp_threads": {
+    "message": "Gerekirse metin 500 karaktere kısaltılır, threads.com'da açık hesapta."
+  },
+  "targetHelp_bluesky": {
+    "message": "Metin 300 karaktere kısaltılır (kaynak, derece ve bağlantı korunur), bsky.app'te açık hesapta."
+  },
+  "targetHelp_linkedin": {
+    "message": "linkedin.com'da açık hesapla profilinizde paylaşır. Günde en fazla 2 gönderi."
+  },
+  "targetHelp_whatsapp": {
+    "message": "Bir grubun, sohbetin veya kanalın WhatsApp Web'de göründüğü tam adı (web.whatsapp.com'da oturum açık). Bu ad tam olarak bulunamazsa hiçbir şey gönderilmez."
+  },
+  "targetHelp_telegram": {
+    "message": "Yazabildiğiniz bir grup veya kanalın @adı ya da t.me bağlantısı; Telegram Web web.telegram.org'da açık olmalı."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/sayfam"
+  },
+  "targetPh_pinterest": {
+    "message": "Pano adı"
+  },
+  "targetPh_whatsapp": {
+    "message": "Grup veya sohbet adı"
+  },
+  "targetPh_telegram": {
+    "message": "@ad veya https://t.me/ad"
+  },
+  "secTargets": {
+    "message": "Diğer ağlar"
+  },
+  "targetsIntro": {
+    "message": "Facebook profilinizde veya Sayfalarınızda, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp ve Telegram'da da, bu tarayıcıda zaten açık olan hesaplarla paylaşın. Bir siteye erişim yalnızca ilk hedefini eklediğinizde istenir. Her ağın günlük bir sınırı vardır; deneme moduyla başlayın."
+  },
+  "colNetwork": {
+    "message": "Ağ"
+  },
+  "colTarget": {
+    "message": "Hedef"
+  },
+  "noTargets": {
+    "message": "Henüz hedef yok."
+  },
+  "targetExists": {
+    "message": "Bu hedef zaten listede."
+  },
+  "errBadTarget": {
+    "message": "Geçersiz hedef: adresi veya adı kontrol edin."
+  },
+  "permissionDenied": {
+    "message": "$p1$ erişimi reddedildi: hedef eklenmedi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "Facebook Sayfası okunuyor…"
+  },
+  "targetAdded": {
+    "message": "Eklendi ($p1$). Deneme modunda «Dene» ile kontrol edin.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ duraklatıldı: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "Sürdür"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ duraklatıldı",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "Hesabım"
+  },
+  "errSessionPlatform": {
+    "message": "Bu tarayıcıda $p1$ oturumunuz açık değil veya doğrulama isteniyor.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ gönderilerinizi geçici olarak sınırlıyor.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "Bu ağ kart görselini gerektirir."
+  },
+  "errBoardNotFound": {
+    "message": "«$p1$» panosu bulunamadı.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "«$p1$» sohbeti bulunamadı (ad tam olarak aynı olmalı).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "«$p1$» adında birden fazla sohbet var: hiçbir şey gönderilmedi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "«$p1$» içine yazılamıyor (yalnızca yöneticiler mi paylaşabiliyor?).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "Facebook Sayfası bulunamadı."
+  },
+  "errPermission": {
+    "message": "$p1$ erişimi kaldırıldı: izin vermek için hedefi yeniden ekleyin.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

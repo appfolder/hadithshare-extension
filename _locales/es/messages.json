@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Publica las tarjetas de hadices de HadithShare en los grupos de Facebook que elijas, desde tu cuenta, según tu horario.",
+    "message": "Publica las tarjetas de HadithShare en tus grupos de Facebook y tus redes (Pinterest, X, WhatsApp…), desde tu cuenta.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – Ajustes"
   },
   "optionsIntro": {
-    "message": "Publicación programada de tarjetas en tus grupos de Facebook. Los ajustes se guardan automáticamente."
+    "message": "Publicación programada de las tarjetas en tus grupos de Facebook y en tus otras redes. Los ajustes se guardan automáticamente."
   },
   "noticeWhatLabel": {
     "message": "Qué hace la extensión:"
   },
   "noticeWhat": {
-    "message": "a las horas previstas, abre uno de tus grupos en una pestaña, rellena el cuadro de publicación con una tarjeta del sitio y hace clic en «Publicar», desde tu cuenta, como lo harías a mano. No lee tus mensajes ni tus contactos, y no envía nada a ningún sitio salvo a Facebook (el sitio HadithShare solo se lee para obtener las tarjetas)."
+    "message": "a las horas previstas, abre en una pestaña uno de los grupos o redes que elegiste, rellena la publicación con una tarjeta del sitio y la publica desde tu cuenta, como lo harías a mano. No lee tus mensajes ni tus contactos (en WhatsApp y Telegram solo abre el chat que indicaste) y no envía nada fuera de esas redes (el sitio HadithShare solo se lee para obtener las tarjetas)."
   },
   "noticeWarnLabel": {
     "message": "Atención:"
   },
   "noticeWarn": {
-    "message": "Facebook prohíbe la publicación automatizada y puede restringir una cuenta que publica demasiado o en demasiados grupos. Mantén un ritmo moderado, publica solo en grupos que aceptan este contenido y empieza por el modo de prueba."
+    "message": "Facebook y otras redes suelen prohibir la publicación automatizada y pueden restringir una cuenta que publica demasiado. Mantén un ritmo moderado, publica solo donde este contenido sea bienvenido y empieza con el modo de prueba."
   },
   "secSite": {
     "message": "Sitio e idioma"
@@ -566,7 +566,7 @@
     "message": "Facebook no responde."
   },
   "errChooseGroup": {
-    "message": "Elige al menos un grupo en los ajustes."
+    "message": "Elige al menos un grupo o destino en los ajustes."
   },
   "errShareInvalid": {
     "message": "Solicitud de compartir no válida."
@@ -791,5 +791,207 @@
   },
   "fbAccountChanged": {
     "message": "La cuenta de Facebook ha cambiado: las publicaciones se harán ahora con esta cuenta."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Grupo de Facebook"
+  },
+  "platform_fbprofile": {
+    "message": "Perfil de Facebook"
+  },
+  "platform_fbpage": {
+    "message": "Página de Facebook"
+  },
+  "targetHelp_fbprofile": {
+    "message": "Publica en tu perfil, con el público predeterminado de Facebook. La misma cuenta de Facebook que para los grupos."
+  },
+  "targetHelp_fbpage": {
+    "message": "Dirección o ID de una página que administras. Publica en nombre de la página mediante Meta Business Suite (beta)."
+  },
+  "targetHelp_pinterest": {
+    "message": "Nombre exacto de uno de tus tableros. El pin recibe la imagen, un título, el texto y el enlace a la tarjeta."
+  },
+  "targetHelp_instagram": {
+    "message": "Publica la imagen de la tarjeta con el texto como pie de foto, en la cuenta abierta en instagram.com (beta)."
+  },
+  "targetHelp_x": {
+    "message": "Texto acortado a 280 caracteres (se conservan fuente, grado y enlace), en la cuenta abierta en x.com."
+  },
+  "targetHelp_threads": {
+    "message": "Texto acortado a 500 caracteres si hace falta, en la cuenta abierta en threads.com."
+  },
+  "targetHelp_bluesky": {
+    "message": "Texto acortado a 300 caracteres (se conservan fuente, grado y enlace), en la cuenta abierta en bsky.app."
+  },
+  "targetHelp_linkedin": {
+    "message": "Publica en tu perfil, con la cuenta abierta en linkedin.com. Como máximo 2 publicaciones al día."
+  },
+  "targetHelp_whatsapp": {
+    "message": "Nombre exacto de un grupo, chat o canal, tal como aparece en WhatsApp Web (sesión iniciada en web.whatsapp.com). No se envía nada si no se encuentra exactamente ese nombre."
+  },
+  "targetHelp_telegram": {
+    "message": "@nombre o enlace t.me de un grupo o canal donde puedas escribir, con Telegram Web abierto en web.telegram.org."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/mi-pagina"
+  },
+  "targetPh_pinterest": {
+    "message": "Nombre del tablero"
+  },
+  "targetPh_whatsapp": {
+    "message": "Nombre del grupo o chat"
+  },
+  "targetPh_telegram": {
+    "message": "@nombre o https://t.me/nombre"
+  },
+  "secTargets": {
+    "message": "Otras redes"
+  },
+  "targetsIntro": {
+    "message": "Publica también en tu perfil o páginas de Facebook, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp y Telegram, con las cuentas ya abiertas en este navegador. El acceso a un sitio solo se pide al añadir su primer destino. Cada red tiene su límite diario; empieza con el modo de prueba."
+  },
+  "colNetwork": {
+    "message": "Red"
+  },
+  "colTarget": {
+    "message": "Destino"
+  },
+  "noTargets": {
+    "message": "Todavía no hay destinos."
+  },
+  "targetExists": {
+    "message": "Este destino ya está en la lista."
+  },
+  "errBadTarget": {
+    "message": "Destino no válido: revisa la dirección o el nombre."
+  },
+  "permissionDenied": {
+    "message": "Acceso a $p1$ denegado: no se añadió el destino.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "Leyendo la página de Facebook…"
+  },
+  "targetAdded": {
+    "message": "Añadido ($p1$). Compruébalo con «Probar» en modo de prueba.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ en pausa: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "Reanudar"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ en pausa",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "Mi cuenta"
+  },
+  "errSessionPlatform": {
+    "message": "No has iniciado sesión en $p1$ en este navegador, o se pide una verificación.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ limita temporalmente tus publicaciones.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "Esta red exige la imagen de la tarjeta."
+  },
+  "errBoardNotFound": {
+    "message": "No se encontró el tablero «$p1$».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "No se encontró el chat «$p1$» (el nombre debe ser exacto).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "Varios chats se llaman «$p1$»: no se envió nada.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "No se puede escribir en «$p1$» (¿solo publican los administradores?).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "No se encontró la página de Facebook."
+  },
+  "errPermission": {
+    "message": "Se retiró el acceso a $p1$: vuelve a añadir el destino para permitirlo.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

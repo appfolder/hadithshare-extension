@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Publie les cartes HadithShare dans les groupes Facebook que vous choisissez, depuis votre compte, selon votre planning.",
+    "message": "Publie les cartes HadithShare dans vos groupes Facebook et sur vos réseaux (Pinterest, X, WhatsApp…), depuis votre compte.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – Réglages"
   },
   "optionsIntro": {
-    "message": "Publication planifiée des cartes dans vos groupes Facebook. Les réglages sont enregistrés automatiquement."
+    "message": "Publication planifiée des cartes dans vos groupes Facebook et sur vos autres réseaux. Les réglages sont enregistrés automatiquement."
   },
   "noticeWhatLabel": {
     "message": "Ce que fait l'extension :"
   },
   "noticeWhat": {
-    "message": "aux heures prévues, elle ouvre l'un de vos groupes dans un onglet, remplit la zone de publication avec une carte du site et clique sur « Publier », depuis votre compte, comme vous le feriez à la main. Elle ne lit ni vos messages ni vos contacts, et n'envoie rien ailleurs que sur Facebook (le site HadithShare n'est lu que pour récupérer les cartes)."
+    "message": "aux heures prévues, elle ouvre dans un onglet l'un des groupes ou réseaux que vous avez choisis, remplit la publication avec une carte du site et la publie, depuis votre compte, comme vous le feriez à la main. Elle ne lit ni vos messages ni vos contacts (sur WhatsApp et Telegram, elle ouvre seulement la discussion que vous avez nommée) et n'envoie rien ailleurs que sur ces réseaux (le site HadithShare n'est lu que pour récupérer les cartes)."
   },
   "noticeWarnLabel": {
     "message": "Attention :"
   },
   "noticeWarn": {
-    "message": "Facebook interdit la publication automatisée et peut restreindre un compte qui publie trop ou dans trop de groupes. Gardez un rythme modéré, ne publiez que dans des groupes qui acceptent ce contenu, et commencez par le mode essai."
+    "message": "Facebook et les autres réseaux interdisent souvent la publication automatisée et peuvent restreindre un compte qui publie trop. Gardez un rythme modéré, ne publiez que là où ce contenu est bienvenu, et commencez par le mode essai."
   },
   "secSite": {
     "message": "Site et langue"
@@ -566,7 +566,7 @@
     "message": "Facebook ne répond pas."
   },
   "errChooseGroup": {
-    "message": "Choisissez au moins un groupe dans les réglages."
+    "message": "Choisissez au moins un groupe ou une cible dans les réglages."
   },
   "errShareInvalid": {
     "message": "Demande de partage invalide."
@@ -791,5 +791,207 @@
   },
   "fbAccountChanged": {
     "message": "Le compte Facebook a changé : les publications se feront désormais avec ce compte."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Groupe Facebook"
+  },
+  "platform_fbprofile": {
+    "message": "Profil Facebook"
+  },
+  "platform_fbpage": {
+    "message": "Page Facebook"
+  },
+  "targetHelp_fbprofile": {
+    "message": "Publie sur votre profil, avec l'audience choisie par défaut sur Facebook. Même compte Facebook que pour les groupes."
+  },
+  "targetHelp_fbpage": {
+    "message": "Adresse ou identifiant d'une Page que vous gérez. Publication au nom de la Page par Meta Business Suite (bêta)."
+  },
+  "targetHelp_pinterest": {
+    "message": "Nom exact d'un de vos tableaux. L'épingle reçoit l'image, un titre, le texte et le lien vers la carte."
+  },
+  "targetHelp_instagram": {
+    "message": "Publie l'image de la carte avec le texte en légende, sur le compte ouvert sur instagram.com (bêta)."
+  },
+  "targetHelp_x": {
+    "message": "Texte raccourci à 280 caractères (source, degré et lien gardés), sur le compte ouvert sur x.com."
+  },
+  "targetHelp_threads": {
+    "message": "Texte raccourci à 500 caractères si besoin, sur le compte ouvert sur threads.com."
+  },
+  "targetHelp_bluesky": {
+    "message": "Texte raccourci à 300 caractères (source, degré et lien gardés), sur le compte ouvert sur bsky.app."
+  },
+  "targetHelp_linkedin": {
+    "message": "Publie sur votre profil, avec le compte ouvert sur linkedin.com. 2 publications par jour au plus."
+  },
+  "targetHelp_whatsapp": {
+    "message": "Nom exact d'un groupe, d'une discussion ou d'une chaîne, tel qu'affiché dans WhatsApp Web (connecté sur web.whatsapp.com). Rien n'est envoyé si ce nom n'est pas trouvé exactement."
+  },
+  "targetHelp_telegram": {
+    "message": "@nom ou lien t.me d'un groupe ou d'une chaîne où vous pouvez écrire, avec Telegram Web connecté sur web.telegram.org."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/ma-page"
+  },
+  "targetPh_pinterest": {
+    "message": "Nom du tableau"
+  },
+  "targetPh_whatsapp": {
+    "message": "Nom du groupe ou de la discussion"
+  },
+  "targetPh_telegram": {
+    "message": "@nom ou https://t.me/nom"
+  },
+  "secTargets": {
+    "message": "Autres réseaux"
+  },
+  "targetsIntro": {
+    "message": "Publiez aussi sur votre profil ou vos Pages Facebook, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp et Telegram, avec les comptes déjà ouverts dans ce navigateur. L'accès à un site n'est demandé que lorsque vous ajoutez sa première cible. Chaque réseau a son plafond par jour ; commencez par le mode essai."
+  },
+  "colNetwork": {
+    "message": "Réseau"
+  },
+  "colTarget": {
+    "message": "Cible"
+  },
+  "noTargets": {
+    "message": "Aucune cible pour l'instant."
+  },
+  "targetExists": {
+    "message": "Cette cible est déjà dans la liste."
+  },
+  "errBadTarget": {
+    "message": "Cible invalide : vérifiez l'adresse ou le nom."
+  },
+  "permissionDenied": {
+    "message": "Accès à $p1$ refusé : la cible n'a pas été ajoutée.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "Lecture de la Page Facebook…"
+  },
+  "targetAdded": {
+    "message": "Ajouté ($p1$). Vérifiez avec « Tester » en mode essai.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ en pause : $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "Reprendre"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare : $p1$ en pause",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "Mon compte"
+  },
+  "errSessionPlatform": {
+    "message": "Vous n'êtes pas connecté à $p1$ dans ce navigateur, ou une vérification est demandée.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ limite temporairement vos publications.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "Ce réseau exige l'image de la carte."
+  },
+  "errBoardNotFound": {
+    "message": "Tableau « $p1$ » introuvable.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "Discussion « $p1$ » introuvable (le nom doit être exact).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "Plusieurs discussions s'appellent « $p1$ » : rien n'a été envoyé.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "Impossible d'écrire dans « $p1$ » (seuls les administrateurs publient ?).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "Page Facebook introuvable."
+  },
+  "errPermission": {
+    "message": "L'accès à $p1$ a été retiré : ajoutez à nouveau la cible pour l'autoriser.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

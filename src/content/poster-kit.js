@@ -1,0 +1,231 @@
+// Outils communs aux scripts de publication des réseaux (src/content/platforms/*.js).
+// Injecté juste avant eux, uniquement au moment d'une publication. Comme pour Facebook,
+// on fait ce que ferait l'utilisateur : ouvrir l'éditeur, coller le texte, joindre l'image,
+// cliquer sur le bouton. Les éléments sont trouvés par rôle, attribut stable et libellé
+// (14 langues) plutôt que par classes CSS, qui changent souvent.
+
+(() => {
+  if (globalThis.__hsKit) return;
+  const t = (k, ...s) => globalThis.chrome?.i18n?.getMessage?.(k, s.map(String)) || k;
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const human = (min, max) => sleep(min + Math.random() * (max - min));
+  const norm = (s) => (s || '').replace(/[….:]+$/, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const visible = (el) => !!el && el.isConnected && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+
+  async function waitFor(fn, timeout = 15000, step = 250) {
+    const end = Date.now() + timeout;
+    while (Date.now() < end) {
+      let v = null;
+      try { v = fn(); } catch { v = null; }
+      if (v) return v;
+      await sleep(step);
+    }
+    return null;
+  }
+
+  class StepError extends Error {
+    constructor(step, message) {
+      super(message);
+      this.step = step;
+    }
+  }
+
+  const labelOf = (el) => norm(el.getAttribute('aria-label') || el.getAttribute('title') || el.getAttribute('aria-placeholder')
+    || el.getAttribute('placeholder') || el.innerText || el.textContent);
+
+  /** Bouton visible dont le libellé correspond exactement (ou commence par) l'un des libellés. */
+  function findButton(labels, root = document, { prefix = false, enabledOnly = false } = {}) {
+    const wanted = labels.map(norm);
+    const els = [...root.querySelectorAll('button, [role="button"], a[role="link"], [role="menuitem"], [role="option"]')].filter(visible);
+    return els.find((b) => {
+      if (enabledOnly && (b.disabled || b.getAttribute('aria-disabled') === 'true')) return false;
+      const l = labelOf(b);
+      const txt = norm(b.innerText || b.textContent);
+      return wanted.some((w) => l === w || txt === w || (prefix && (l.startsWith(w) || txt.startsWith(w))));
+    }) || null;
+  }
+
+  const enabled = (b) => !!b && !b.disabled && b.getAttribute('aria-disabled') !== 'true';
+
+  // Firefox : les événements, DataTransfer et File créés dans le script de contenu ne sont pas
+  // lisibles par la page sous Xray ; on les crée donc côté page (wrappedJSObject + cloneInto).
+  const pageWin = globalThis.wrappedJSObject || window;
+  const pageOpts = (o) => (typeof cloneInto === 'function' ? cloneInto(o, window, { wrapReflectors: true }) : o);
+  const newDataTransfer = () => new pageWin.DataTransfer();
+
+  function makePageFile(bytes, name, mime) {
+    if (pageWin !== window && typeof pageWin.File === 'function') {
+      try {
+        const pageBytes = new pageWin.Uint8Array(bytes.length);
+        pageBytes.set(bytes);
+        return new pageWin.File(new pageWin.Array(pageBytes), name, pageOpts({ type: mime }));
+      } catch { /* repli ci-dessous */ }
+    }
+    return new File([bytes], name, { type: mime });
+  }
+
+  function dataUrlToFile(dataUrl, name) {
+    const comma = String(dataUrl || '').indexOf(',');
+    const m = comma > 0 && dataUrl.slice(0, comma).match(/^data:(image\/(?:png|jpeg|webp));base64$/i);
+    if (!m) throw new StepError('image', t('errShareInvalid'));
+    const bin = atob(dataUrl.slice(comma + 1));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return makePageFile(bytes, name, m[1].toLowerCase());
+  }
+
+  // ---------- Texte ----------
+
+  /** Morceaux du texte qu'on doit retrouver dans l'éditeur (premier et dernier paragraphes). */
+  function textMarkers(text) {
+    const lines = String(text).split('\n').map((l) => norm(l.replace(/https?:\/\/\S+/g, ''))).filter((l) => l.length > 1);
+    return [...new Set([lines[0], lines[lines.length - 1]].filter(Boolean).map((l) => l.slice(0, 16)))];
+  }
+  const boxText = (box) => norm(box.value !== undefined && box.tagName !== 'DIV' ? box.value : box.innerText || box.textContent);
+  const hasText = (box, text) => !!box && textMarkers(text).every((m) => boxText(box).includes(m));
+  const isEmptyBox = (box) => !box || !box.isConnected || boxText(box).length === 0;
+
+  function pasteData(target, dt) {
+    target.focus?.();
+    const ev = new pageWin.ClipboardEvent('paste', pageOpts({ clipboardData: dt, bubbles: true, cancelable: true }));
+    target.dispatchEvent(ev);
+  }
+
+  function clearBox(box) {
+    box.focus();
+    if (box.tagName === 'TEXTAREA' || box.tagName === 'INPUT') { setValue(box, ''); return; }
+    document.execCommand('selectAll');
+    document.execCommand('delete');
+  }
+
+  /** Valeur d'un champ géré par React : passe par le setter natif puis signale le changement. */
+  function setValue(input, value) {
+    const proto = input.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, 'value')?.set;
+    input.focus();
+    if (setter) setter.call(input, value); else input.value = value;
+    input.dispatchEvent(new pageWin.Event('input', pageOpts({ bubbles: true })));
+    input.dispatchEvent(new pageWin.Event('change', pageOpts({ bubbles: true })));
+  }
+
+  async function typeLines(box, text) {
+    box.focus();
+    const lines = text.split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i]) document.execCommand('insertText', false, lines[i]);
+      if (i < lines.length - 1 && !document.execCommand('insertLineBreak')) document.execCommand('insertParagraph');
+      await human(20, 60);
+    }
+  }
+
+  /**
+   * Met le texte dans l'éditeur (zone contenteditable ou textarea) : collage d'abord
+   * (les éditeurs Lexical, Draft.js, ProseMirror, Quill le gèrent avec les retours à la
+   * ligne), sinon saisie ligne par ligne. Vérifie que le texte est bien là.
+   */
+  async function insertText(box, text, { replace = true } = {}) {
+    if (!box) throw new StepError('composer', t('errComposer'));
+    if (box.tagName === 'TEXTAREA' || box.tagName === 'INPUT') {
+      setValue(box, text);
+      if (await waitFor(() => hasText(box, text), 1500)) return;
+      throw new StepError('text', t('errTextIncomplete'));
+    }
+    box.focus();
+    if (replace && !isEmptyBox(box)) clearBox(box);
+    await human(150, 350);
+    const dt = newDataTransfer();
+    dt.setData('text/plain', text);
+    pasteData(box, dt);
+    if (await waitFor(() => hasText(box, text), 1500)) return;
+    clearBox(box);
+    await typeLines(box, text);
+    if (!(await waitFor(() => hasText(box, text), 2000))) throw new StepError('text', t('errTextIncomplete'));
+  }
+
+  // ---------- Image ----------
+
+  /** Joint un fichier : champ <input type=file> si présent, sinon collage, sinon dépôt (drag & drop). */
+  function attachFile(file, { input = null, pasteTarget = null, dropTarget = null } = {}) {
+    const dt = newDataTransfer();
+    dt.items.add(file);
+    if (input) {
+      input.files = dt.files;
+      input.dispatchEvent(new pageWin.Event('input', pageOpts({ bubbles: true })));
+      input.dispatchEvent(new pageWin.Event('change', pageOpts({ bubbles: true })));
+      return 'input';
+    }
+    if (pasteTarget) { pasteData(pasteTarget, dt); return 'paste'; }
+    if (dropTarget) {
+      for (const type of ['dragenter', 'dragover', 'drop']) {
+        dropTarget.dispatchEvent(new pageWin.DragEvent(type, pageOpts({ dataTransfer: dt, bubbles: true, cancelable: true })));
+      }
+      return 'drop';
+    }
+    throw new StepError('image', t('errImageMissing'));
+  }
+
+  const imageInput = (root = document) => [...root.querySelectorAll('input[type="file"]')]
+    .find((i) => !i.accept || /image|\*/.test(i.accept)) || null;
+
+  // ---------- Focus (Firefox, fenêtre séparée) ----------
+  async function tell(msg) {
+    try { await globalThis.chrome?.runtime?.sendMessage?.(msg); } catch { /* extension rechargée, page de test */ }
+  }
+  let holding = false;
+  async function borrowFocus() {
+    if (holding) return;
+    holding = true;
+    await tell({ type: 'postWindowFocus', on: true });
+    await waitFor(() => document.hasFocus(), 2000);
+  }
+  async function returnFocus() {
+    if (!holding) return;
+    holding = false;
+    await tell({ type: 'postWindowFocus', on: false });
+  }
+  /** Prévient l'extension juste avant le clic final : si l'onglet change ensuite, c'est parti. */
+  const publishClicked = () => tell({ type: 'publishClicked' });
+
+  /** Une alerte de limite ou de blocage visible (textes propres à chaque réseau). */
+  function pageSays(phrases) {
+    const txt = [...document.querySelectorAll('[role="alert"], [role="alertdialog"], [role="dialog"], [role="status"], [data-testid="toast"]')]
+      .filter(visible).map((d) => norm(d.innerText)).join(' \n ');
+    return phrases.some((p) => txt.includes(norm(p)));
+  }
+
+  // Textes de limite / blocage communs (anglais, français, arabe, espagnol…) ; chaque réseau ajoute les siens.
+  const RATE_LIMIT = [
+    'try again later', 'réessayez plus tard', 'حاول مرة أخرى لاحقًا', 'inténtalo de nuevo más tarde', 'tente novamente mais tarde',
+    'versuche es später erneut', 'daha sonra tekrar dene', 'coba lagi nanti', 'повторите попытку позже', '稍后再试',
+    'rate limit', 'too many requests', 'limite atteinte', 'temporarily blocked', 'temporairement bloqué',
+  ];
+
+  /**
+   * Enveloppe commune : erreurs → { ok:false, step, error }, focus emprunté puis rendu,
+   * pauses raccourcies (essai ou partage manuel).
+   */
+  function run(impl) {
+    return async function post(opts = {}) {
+      const fast = !!opts.fast;
+      const needFocus = !!opts.needFocus;
+      const pause = (min, max) => (fast ? sleep(150) : needFocus ? human(min / 3, max / 3) : human(min, max));
+      try {
+        await waitFor(() => document.readyState !== 'loading', 20000);
+        if (needFocus && !opts.dryRun) await borrowFocus();
+        const r = await impl({ ...opts, pause });
+        return { ok: true, ...(r || {}) };
+      } catch (e) {
+        return { ok: false, step: e.step || 'script', error: e.message || String(e) };
+      } finally {
+        await returnFocus();
+      }
+    };
+  }
+
+  globalThis.__hsKit = {
+    t, sleep, human, norm, visible, waitFor, StepError, labelOf, findButton, enabled,
+    dataUrlToFile, makePageFile, textMarkers, hasText, isEmptyBox, insertText, clearBox, setValue, pasteData,
+    attachFile, imageInput, borrowFocus, returnFocus, publishClicked, pageSays, RATE_LIMIT, run,
+  };
+})();

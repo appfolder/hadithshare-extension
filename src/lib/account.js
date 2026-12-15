@@ -105,6 +105,7 @@ export function toApiPost(h, locale) {
     ok: !!h.ok,
     manual: !!h.manual,
     postUrl: safeHttpsUrl(h.postUrl, FB_URL_HOSTS) || null,
+    platform: h.platform || 'fbgroup',
     error: h.ok ? null : (h.error ? String(h.error).slice(0, 300) : null),
     locale: locale || null,
   };

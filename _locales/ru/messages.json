@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Публикует карточки хадисов HadithShare в выбранных вами группах Facebook, с вашего аккаунта, по вашему расписанию.",
+    "message": "Публикует карточки HadithShare в ваших группах Facebook и сетях (Pinterest, X, WhatsApp…) с вашего аккаунта.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – Настройки"
   },
   "optionsIntro": {
-    "message": "Публикация карточек в ваших группах Facebook по расписанию. Настройки сохраняются автоматически."
+    "message": "Публикация карточек по расписанию в ваших группах Facebook и других сетях. Настройки сохраняются автоматически."
   },
   "noticeWhatLabel": {
     "message": "Что делает расширение:"
   },
   "noticeWhat": {
-    "message": "в назначенное время оно открывает одну из ваших групп во вкладке, заполняет поле публикации карточкой с сайта и нажимает «Опубликовать» от вашего имени, как вы сделали бы это вручную. Оно не читает ваши сообщения и контакты и ничего не отправляет никуда, кроме Facebook (сайт HadithShare читается только для получения карточек)."
+    "message": "в запланированное время оно открывает во вкладке одну из выбранных вами групп или сетей, заполняет публикацию карточкой с сайта и публикует её с вашего аккаунта — так же, как вы сделали бы вручную. Оно не читает ни ваши сообщения, ни контакты (в WhatsApp и Telegram открывает только указанный вами чат) и ничего не отправляет за пределы этих сетей (сайт HadithShare читается только для получения карточек)."
   },
   "noticeWarnLabel": {
     "message": "Внимание:"
   },
   "noticeWarn": {
-    "message": "Facebook запрещает автоматические публикации и может ограничить аккаунт, который публикует слишком много или в слишком многих группах. Соблюдайте умеренный темп, публикуйте только в группах, где такой контент приветствуется, и начните с режима проверки."
+    "message": "Facebook и другие сети часто запрещают автоматические публикации и могут ограничить аккаунт, который публикует слишком много. Держите умеренный темп, публикуйте только там, где такой контент уместен, и начните с тестового режима."
   },
   "secSite": {
     "message": "Сайт и язык"
@@ -566,7 +566,7 @@
     "message": "Facebook не отвечает."
   },
   "errChooseGroup": {
-    "message": "Выберите хотя бы одну группу в настройках."
+    "message": "Выберите в настройках хотя бы одну группу или цель."
   },
   "errShareInvalid": {
     "message": "Неверный запрос на публикацию."
@@ -791,5 +791,207 @@
   },
   "fbAccountChanged": {
     "message": "Аккаунт Facebook изменился: теперь публикации будут идти с этого аккаунта."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Группа Facebook"
+  },
+  "platform_fbprofile": {
+    "message": "Профиль Facebook"
+  },
+  "platform_fbpage": {
+    "message": "Страница Facebook"
+  },
+  "targetHelp_fbprofile": {
+    "message": "Публикует в вашем профиле с аудиторией Facebook по умолчанию. Тот же аккаунт Facebook, что и для групп."
+  },
+  "targetHelp_fbpage": {
+    "message": "Адрес или ID страницы, которой вы управляете. Публикация от имени страницы через Meta Business Suite (бета)."
+  },
+  "targetHelp_pinterest": {
+    "message": "Точное название одной из ваших досок. Пин получает изображение, заголовок, текст и ссылку на карточку."
+  },
+  "targetHelp_instagram": {
+    "message": "Публикует изображение карточки с текстом в подписи, в аккаунте, открытом на instagram.com (бета)."
+  },
+  "targetHelp_x": {
+    "message": "Текст сокращается до 280 символов (источник, степень и ссылка сохраняются), в аккаунте, открытом на x.com."
+  },
+  "targetHelp_threads": {
+    "message": "При необходимости текст сокращается до 500 символов, в аккаунте, открытом на threads.com."
+  },
+  "targetHelp_bluesky": {
+    "message": "Текст сокращается до 300 символов (источник, степень и ссылка сохраняются), в аккаунте, открытом на bsky.app."
+  },
+  "targetHelp_linkedin": {
+    "message": "Публикует в вашем профиле с аккаунтом, открытым на linkedin.com. Не более 2 публикаций в день."
+  },
+  "targetHelp_whatsapp": {
+    "message": "Точное название группы, чата или канала, как в WhatsApp Web (вход выполнен на web.whatsapp.com). Ничего не отправляется, если именно это название не найдено."
+  },
+  "targetHelp_telegram": {
+    "message": "@имя или ссылка t.me группы или канала, где вы можете писать; Telegram Web должен быть открыт на web.telegram.org."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/my-page"
+  },
+  "targetPh_pinterest": {
+    "message": "Название доски"
+  },
+  "targetPh_whatsapp": {
+    "message": "Название группы или чата"
+  },
+  "targetPh_telegram": {
+    "message": "@имя или https://t.me/имя"
+  },
+  "secTargets": {
+    "message": "Другие сети"
+  },
+  "targetsIntro": {
+    "message": "Публикуйте также в своём профиле или на страницах Facebook, в Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp и Telegram — с аккаунтами, уже открытыми в этом браузере. Доступ к сайту запрашивается, только когда вы добавляете его первую цель. У каждой сети свой дневной лимит; начните с тестового режима."
+  },
+  "colNetwork": {
+    "message": "Сеть"
+  },
+  "colTarget": {
+    "message": "Цель"
+  },
+  "noTargets": {
+    "message": "Целей пока нет."
+  },
+  "targetExists": {
+    "message": "Эта цель уже в списке."
+  },
+  "errBadTarget": {
+    "message": "Неверная цель: проверьте адрес или название."
+  },
+  "permissionDenied": {
+    "message": "Доступ к $p1$ отклонён: цель не добавлена.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "Чтение страницы Facebook…"
+  },
+  "targetAdded": {
+    "message": "Добавлено ($p1$). Проверьте кнопкой «Тест» в тестовом режиме.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ приостановлен: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "Возобновить"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ приостановлен",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "Мой аккаунт"
+  },
+  "errSessionPlatform": {
+    "message": "Вы не вошли в $p1$ в этом браузере, или требуется проверка.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ временно ограничивает ваши публикации.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "Этой сети нужно изображение карточки."
+  },
+  "errBoardNotFound": {
+    "message": "Доска «$p1$» не найдена.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "Чат «$p1$» не найден (название должно быть точным).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "Несколько чатов называются «$p1$»: ничего не отправлено.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "Нельзя писать в «$p1$» (публикуют только администраторы?).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "Страница Facebook не найдена."
+  },
+  "errPermission": {
+    "message": "Доступ к $p1$ отозван: добавьте цель снова, чтобы разрешить его.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

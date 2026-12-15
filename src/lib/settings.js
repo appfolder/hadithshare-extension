@@ -3,6 +3,7 @@
 // (voire restreint) les comptes qui publient trop souvent ou à intervalles réguliers.
 
 import { DEFAULT_SITE_URL, isValidGroupId, sanitizeSiteUrl } from './security.js';
+import { sanitizeTarget } from './platforms.js';
 
 export const LIMITS = {
   postsPerDayMax: 20, // plafond dur, quel que soit le réglage
@@ -45,6 +46,7 @@ export const DEFAULT_SETTINGS = {
   locale: defaultLocale(),
   categories: [], // vide = toutes les catégories
   groups: [], // [{ id, name, url, enabled }]
+  targets: [], // autres réseaux : [{ platform, id, key, name, enabled, pageId? }] (voir platforms.js)
   schedule: {
     days: [0, 1, 2, 3, 4, 5, 6], // 0 = dimanche
     start: '09:00',
@@ -74,6 +76,7 @@ export const DEFAULT_STATE = {
   consecutiveErrors: 0,
   pausedReason: null,
   pausedUntil: null, // limite Facebook : reprise automatique à cette heure
+  pausedPlatforms: {}, // { x: { reason, until|null } } : un réseau en pause, les autres continuent
   running: null, // { since, groupId } pendant une publication
 };
 
@@ -110,6 +113,12 @@ export function clampSettings(s) {
         url: `https://www.facebook.com/groups/${String(g.id)}/`,
         enabled: !!g.enabled,
       }));
+  }
+  if (Array.isArray(s.targets)) {
+    const seen = new Set();
+    s.targets = s.targets.map(sanitizeTarget).filter((t) => t && !seen.has(t.key) && seen.add(t.key)).slice(0, 200);
+  } else {
+    s.targets = [];
   }
   if (OLD_TEMPLATES.has(s.template)) s.template = TEMPLATE;
   return s;

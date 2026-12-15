@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Veröffentlicht HadithShare-Hadith-Karten in den von dir gewählten Facebook-Gruppen, von deinem Konto, nach deinem Zeitplan.",
+    "message": "Veröffentlicht HadithShare-Karten in deinen Facebook-Gruppen und Netzwerken (Pinterest, X, WhatsApp…) über dein Konto.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – Einstellungen"
   },
   "optionsIntro": {
-    "message": "Geplantes Posten von Karten in deinen Facebook-Gruppen. Die Einstellungen werden automatisch gespeichert."
+    "message": "Geplantes Veröffentlichen der Karten in deinen Facebook-Gruppen und in deinen weiteren Netzwerken. Einstellungen werden automatisch gespeichert."
   },
   "noticeWhatLabel": {
     "message": "Was die Erweiterung tut:"
   },
   "noticeWhat": {
-    "message": "zu den geplanten Zeiten öffnet sie eine deiner Gruppen in einem Tab, füllt das Beitragsfeld mit einer Karte der Website und klickt auf „Posten“, von deinem Konto aus, so wie du es von Hand tun würdest. Sie liest weder deine Nachrichten noch deine Kontakte und sendet nichts außer an Facebook (die Website HadithShare wird nur gelesen, um die Karten zu laden)."
+    "message": "zu den geplanten Zeiten öffnet sie in einem Tab eine der Gruppen oder eines der Netzwerke, die du gewählt hast, füllt den Beitrag mit einer Karte der Website und veröffentlicht ihn über dein Konto, so wie du es von Hand tun würdest. Sie liest weder deine Nachrichten noch deine Kontakte (bei WhatsApp und Telegram öffnet sie nur den Chat, den du genannt hast) und sendet nichts außerhalb dieser Netzwerke (die Website HadithShare wird nur gelesen, um die Karten zu holen)."
   },
   "noticeWarnLabel": {
     "message": "Achtung:"
   },
   "noticeWarn": {
-    "message": "Facebook verbietet automatisiertes Posten und kann ein Konto einschränken, das zu viel oder in zu vielen Gruppen postet. Halte ein moderates Tempo, poste nur in Gruppen, die diese Inhalte erlauben, und beginne mit dem Testmodus."
+    "message": "Facebook und andere Netzwerke verbieten oft automatisiertes Veröffentlichen und können ein Konto einschränken, das zu viel postet. Halte ein moderates Tempo, poste nur dort, wo dieser Inhalt willkommen ist, und beginne mit dem Testmodus."
   },
   "secSite": {
     "message": "Website und Sprache"
@@ -566,7 +566,7 @@
     "message": "Facebook antwortet nicht."
   },
   "errChooseGroup": {
-    "message": "Wähle in den Einstellungen mindestens eine Gruppe aus."
+    "message": "Wähle in den Einstellungen mindestens eine Gruppe oder ein Ziel."
   },
   "errShareInvalid": {
     "message": "Ungültige Teilen-Anfrage."
@@ -791,5 +791,207 @@
   },
   "fbAccountChanged": {
     "message": "Das Facebook-Konto hat sich geändert: Beiträge werden jetzt mit diesem Konto veröffentlicht."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Facebook-Gruppe"
+  },
+  "platform_fbprofile": {
+    "message": "Facebook-Profil"
+  },
+  "platform_fbpage": {
+    "message": "Facebook-Seite"
+  },
+  "targetHelp_fbprofile": {
+    "message": "Veröffentlicht in deinem Profil, mit deinem Standardpublikum auf Facebook. Dasselbe Facebook-Konto wie für die Gruppen."
+  },
+  "targetHelp_fbpage": {
+    "message": "Adresse oder ID einer Seite, die du verwaltest. Veröffentlicht im Namen der Seite über die Meta Business Suite (Beta)."
+  },
+  "targetHelp_pinterest": {
+    "message": "Genauer Name einer deiner Pinnwände. Der Pin erhält das Bild, einen Titel, den Text und den Link zur Karte."
+  },
+  "targetHelp_instagram": {
+    "message": "Veröffentlicht das Kartenbild mit dem Text als Bildunterschrift, im auf instagram.com angemeldeten Konto (Beta)."
+  },
+  "targetHelp_x": {
+    "message": "Text auf 280 Zeichen gekürzt (Quelle, Grad und Link bleiben), im auf x.com angemeldeten Konto."
+  },
+  "targetHelp_threads": {
+    "message": "Text bei Bedarf auf 500 Zeichen gekürzt, im auf threads.com angemeldeten Konto."
+  },
+  "targetHelp_bluesky": {
+    "message": "Text auf 300 Zeichen gekürzt (Quelle, Grad und Link bleiben), im auf bsky.app angemeldeten Konto."
+  },
+  "targetHelp_linkedin": {
+    "message": "Veröffentlicht in deinem Profil, mit dem auf linkedin.com angemeldeten Konto. Höchstens 2 Beiträge pro Tag."
+  },
+  "targetHelp_whatsapp": {
+    "message": "Genauer Name einer Gruppe, eines Chats oder Kanals, wie in WhatsApp Web angezeigt (angemeldet auf web.whatsapp.com). Nichts wird gesendet, wenn genau dieser Name nicht gefunden wird."
+  },
+  "targetHelp_telegram": {
+    "message": "@Name oder t.me-Link einer Gruppe oder eines Kanals, in dem du schreiben darfst, mit Telegram Web angemeldet auf web.telegram.org."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/meine-seite"
+  },
+  "targetPh_pinterest": {
+    "message": "Name der Pinnwand"
+  },
+  "targetPh_whatsapp": {
+    "message": "Name der Gruppe oder des Chats"
+  },
+  "targetPh_telegram": {
+    "message": "@name oder https://t.me/name"
+  },
+  "secTargets": {
+    "message": "Weitere Netzwerke"
+  },
+  "targetsIntro": {
+    "message": "Veröffentliche auch in deinem Facebook-Profil oder auf deinen Seiten, bei Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp und Telegram, mit den Konten, die in diesem Browser bereits angemeldet sind. Der Zugriff auf eine Website wird erst erfragt, wenn du ihr erstes Ziel hinzufügst. Jedes Netzwerk hat ein eigenes Tageslimit; beginne mit dem Testmodus."
+  },
+  "colNetwork": {
+    "message": "Netzwerk"
+  },
+  "colTarget": {
+    "message": "Ziel"
+  },
+  "noTargets": {
+    "message": "Noch keine Ziele."
+  },
+  "targetExists": {
+    "message": "Dieses Ziel ist bereits in der Liste."
+  },
+  "errBadTarget": {
+    "message": "Ungültiges Ziel: Adresse oder Name prüfen."
+  },
+  "permissionDenied": {
+    "message": "Zugriff auf $p1$ verweigert: Das Ziel wurde nicht hinzugefügt.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "Facebook-Seite wird gelesen…"
+  },
+  "targetAdded": {
+    "message": "Hinzugefügt ($p1$). Prüfe es mit „Testen“ im Testmodus.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ pausiert: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "Fortsetzen"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ pausiert",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "Mein Konto"
+  },
+  "errSessionPlatform": {
+    "message": "Du bist in diesem Browser nicht bei $p1$ angemeldet, oder eine Überprüfung ist nötig.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ begrenzt deine Beiträge vorübergehend.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "Dieses Netzwerk benötigt das Kartenbild."
+  },
+  "errBoardNotFound": {
+    "message": "Pinnwand „$p1$“ nicht gefunden.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "Chat „$p1$“ nicht gefunden (der Name muss genau stimmen).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "Mehrere Chats heißen „$p1$“: Nichts wurde gesendet.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "In „$p1$“ kann nicht geschrieben werden (nur Admins dürfen posten?).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "Facebook-Seite nicht gefunden."
+  },
+  "errPermission": {
+    "message": "Der Zugriff auf $p1$ wurde entzogen: Füge das Ziel erneut hinzu, um ihn zu erlauben.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

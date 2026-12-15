@@ -87,7 +87,7 @@ export function postsToday(history, now, groupId = null) {
  * bouton désactivé…) : on passe au groupe suivant au lieu de mettre tout en pause.
  * Les autres (session Facebook, site injoignable, rendu de l'image) concernent tous les groupes.
  */
-export const GROUP_ERROR_STEPS = ['tab', 'composer', 'dialog', 'image', 'publish', 'confirm', 'script'];
+export const GROUP_ERROR_STEPS = ['tab', 'composer', 'dialog', 'image', 'publish', 'confirm', 'script', 'board', 'chat', 'page'];
 // 'text' (texte non saisi) n'est pas propre au groupe : il compte pour la pause automatique.
 export const isGroupError = (entry) => !entry.ok && GROUP_ERROR_STEPS.includes(entry.step);
 
@@ -108,10 +108,11 @@ export function groupCoolingDown(history, groupId, now, cooldown = GROUP_COOLDOW
  * Horodatage auquel au moins un groupe activé (avec quota journalier restant) sortira de cooldown.
  * Retourne `now` si un groupe est déjà disponible, ou `null` si aucun groupe n'a de quota restant.
  */
-export function nextGroupAvailableAt(groups, history, now, perGroupPerDay, cooldown = GROUP_COOLDOWN_MS) {
+export function nextGroupAvailableAt(groups, history, now, perGroupPerDay, cooldown = GROUP_COOLDOWN_MS, platformOpts = null) {
   let earliest = null;
   for (const g of groups) {
     if (!g.enabled) continue;
+    if (platformOpts && !platformAvailable(g.platform || 'fbgroup', history, now, platformOpts)) continue;
     if (postsToday(history, now, g.id) >= perGroupPerDay) continue;
     const last = lastRealGroupAttempt(history, g.id);
     if (!last || !isGroupError(last) || now - last.ts >= cooldown) return now;
@@ -125,12 +126,33 @@ export function nextGroupAvailableAt(groups, history, now, perGroupPerDay, coold
  * Groupe activé qui n'a pas atteint son quota du jour, le moins récemment servi.
  * Les groupes qui viennent d'échouer sont sautés pendant 24 h.
  */
-export function pickGroup(groups, history, now, perGroupPerDay) {
+export function pickGroup(groups, history, now, perGroupPerDay, { pausedPlatforms = {}, platformMax = {} } = {}) {
   const lastTs = (id) => Math.max(0, ...history.filter((h) => h.groupId === id && !h.dryRun).map((h) => h.ts));
   const candidates = groups
     .filter((g) => g.enabled && postsToday(history, now, g.id) < perGroupPerDay && !groupCoolingDown(history, g.id, now))
+    .filter((g) => platformAvailable(g.platform || 'fbgroup', history, now, { pausedPlatforms, platformMax }))
     .sort((a, b) => lastTs(a.id) - lastTs(b.id));
   return candidates[0] || null;
+}
+
+/** Plateforme d'une entrée d'historique (les anciennes entrées sont des groupes Facebook). */
+export const platformOf = (h) => h.platform || 'fbgroup';
+
+/** Publications réelles réussies du jour sur un réseau (toutes cibles). */
+export function platformPostsToday(history, now, platform) {
+  const key = dayKey(now);
+  return history.filter((h) => h.ok && !h.dryRun && dayKey(h.ts) === key && platformOf(h) === platform).length;
+}
+
+/**
+ * Réseau utilisable maintenant : pas en pause (session à reconnecter, limite du réseau)
+ * et sous son plafond journalier.
+ */
+export function platformAvailable(platform, history, now, { pausedPlatforms = {}, platformMax = {} } = {}) {
+  const p = pausedPlatforms[platform];
+  if (p && (!p.until || now < p.until)) return false;
+  const max = platformMax[platform];
+  return !max || platformPostsToday(history, now, platform) < max;
 }
 
 /** Carte au hasard dans les catégories choisies, pas déjà postée récemment dans ce groupe (hors essais). */

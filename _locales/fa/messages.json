@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "کارت‌های حدیث HadithShare را از حساب خودتان و طبق برنامهٔ شما در گروه‌های فیسبوک دلخواهتان منتشر می‌کند.",
+    "message": "کارت‌های HadithShare را در گروه‌های فیس‌بوک و شبکه‌های شما (Pinterest، X، واتس‌اپ…) از حساب خودتان منتشر می‌کند.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – تنظیمات"
   },
   "optionsIntro": {
-    "message": "انتشار زمان‌بندی‌شده کارت‌ها در گروه‌های فیسبوک شما. تنظیمات به‌طور خودکار ذخیره می‌شوند."
+    "message": "انتشار زمان‌بندی‌شده کارت‌ها در گروه‌های فیس‌بوک و شبکه‌های دیگر شما. تنظیمات خودکار ذخیره می‌شوند."
   },
   "noticeWhatLabel": {
     "message": "کاری که افزونه انجام می‌دهد:"
   },
   "noticeWhat": {
-    "message": "در ساعت‌های تعیین‌شده یکی از گروه‌های شما را در یک زبانه باز می‌کند، کادر انتشار را با کارتی از سایت پر می‌کند و از حساب شما «انتشار» را می‌زند، همان‌طور که خودتان دستی انجام می‌دادید. پیام‌ها و مخاطبان شما را نمی‌خواند و جز به فیسبوک چیزی به جایی نمی‌فرستد (سایت HadithShare فقط برای دریافت کارت‌ها خوانده می‌شود)."
+    "message": "در زمان‌های تعیین‌شده، یکی از گروه‌ها یا شبکه‌هایی را که برگزیده‌اید در یک زبانه باز می‌کند، پست را با کارتی از سایت پر می‌کند و از حساب شما منتشر می‌کند، درست مثل وقتی خودتان این کار را می‌کنید. نه پیام‌هایتان را می‌خواند نه مخاطبانتان را (در واتس‌اپ و تلگرام فقط گفتگویی را که نام برده‌اید باز می‌کند) و جز به این شبکه‌ها چیزی جایی نمی‌فرستد (سایت HadithShare فقط برای گرفتن کارت‌ها خوانده می‌شود)."
   },
   "noticeWarnLabel": {
     "message": "هشدار:"
   },
   "noticeWarn": {
-    "message": "فیسبوک انتشار خودکار را ممنوع کرده و ممکن است حسابی را که زیاد یا در گروه‌های زیادی منتشر می‌کند محدود کند. ریتم معتدلی داشته باشید، فقط در گروه‌هایی منتشر کنید که این محتوا را می‌پذیرند و با حالت آزمایشی شروع کنید."
+    "message": "فیس‌بوک و شبکه‌های دیگر اغلب انتشار خودکار را ممنوع می‌کنند و ممکن است حسابی را که زیاد پست می‌کند محدود کنند. آهنگی معتدل نگه دارید، فقط جایی منتشر کنید که این محتوا پذیرفته است، و با حالت آزمایشی شروع کنید."
   },
   "secSite": {
     "message": "سایت و زبان"
@@ -566,7 +566,7 @@
     "message": "فیسبوک پاسخ نمی‌دهد."
   },
   "errChooseGroup": {
-    "message": "در تنظیمات دست‌کم یک گروه انتخاب کنید."
+    "message": "دست‌کم یک گروه یا هدف را در تنظیمات انتخاب کنید."
   },
   "errShareInvalid": {
     "message": "درخواست اشتراک‌گذاری نامعتبر است."
@@ -791,5 +791,207 @@
   },
   "fbAccountChanged": {
     "message": "حساب فیس‌بوک تغییر کرد: از این پس انتشارها با این حساب انجام می‌شود."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "گروه فیس‌بوک"
+  },
+  "platform_fbprofile": {
+    "message": "نمایه فیس‌بوک"
+  },
+  "platform_fbpage": {
+    "message": "صفحه فیس‌بوک"
+  },
+  "targetHelp_fbprofile": {
+    "message": "در نمایه شما با مخاطبان پیش‌فرض فیس‌بوک منتشر می‌کند. همان حساب فیس‌بوکِ گروه‌ها."
+  },
+  "targetHelp_fbpage": {
+    "message": "نشانی یا شناسه صفحه‌ای که مدیریت می‌کنید. انتشار به نام صفحه از طریق Meta Business Suite (آزمایشی)."
+  },
+  "targetHelp_pinterest": {
+    "message": "نام دقیق یکی از بردهای شما. پین شامل تصویر، عنوان، متن و پیوند کارت است."
+  },
+  "targetHelp_instagram": {
+    "message": "تصویر کارت را با متن به‌عنوان کپشن، در حساب باز در instagram.com منتشر می‌کند (آزمایشی)."
+  },
+  "targetHelp_x": {
+    "message": "متن تا ۲۸۰ نویسه کوتاه می‌شود (منبع، درجه و پیوند حفظ می‌شوند)، در حساب باز در x.com."
+  },
+  "targetHelp_threads": {
+    "message": "در صورت نیاز متن تا ۵۰۰ نویسه کوتاه می‌شود، در حساب باز در threads.com."
+  },
+  "targetHelp_bluesky": {
+    "message": "متن تا ۳۰۰ نویسه کوتاه می‌شود (منبع، درجه و پیوند حفظ می‌شوند)، در حساب باز در bsky.app."
+  },
+  "targetHelp_linkedin": {
+    "message": "در نمایه شما با حساب باز در linkedin.com منتشر می‌کند. حداکثر ۲ پست در روز."
+  },
+  "targetHelp_whatsapp": {
+    "message": "نام دقیق یک گروه، گفتگو یا کانال، همان‌طور که در واتس‌اپ وب دیده می‌شود (وارد شده در web.whatsapp.com). اگر دقیقاً همین نام پیدا نشود، چیزی فرستاده نمی‌شود."
+  },
+  "targetHelp_telegram": {
+    "message": "‎@نام یا پیوند t.me یک گروه یا کانال که می‌توانید در آن بنویسید، با تلگرام وب (وارد شده در web.telegram.org)."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/my-page"
+  },
+  "targetPh_pinterest": {
+    "message": "نام برد"
+  },
+  "targetPh_whatsapp": {
+    "message": "نام گروه یا گفتگو"
+  },
+  "targetPh_telegram": {
+    "message": "@name یا https://t.me/name"
+  },
+  "secTargets": {
+    "message": "شبکه‌های دیگر"
+  },
+  "targetsIntro": {
+    "message": "در نمایه یا صفحه‌های فیس‌بوک، Pinterest، Instagram، X، Threads، Bluesky، LinkedIn، واتس‌اپ و تلگرام هم منتشر کنید، با حساب‌هایی که در این مرورگر باز هستند. دسترسی به هر سایت فقط هنگام افزودن نخستین هدف آن خواسته می‌شود. هر شبکه سقف روزانه خود را دارد؛ با حالت آزمایشی شروع کنید."
+  },
+  "colNetwork": {
+    "message": "شبکه"
+  },
+  "colTarget": {
+    "message": "هدف"
+  },
+  "noTargets": {
+    "message": "هنوز هدفی نیست."
+  },
+  "targetExists": {
+    "message": "این هدف از قبل در فهرست است."
+  },
+  "errBadTarget": {
+    "message": "هدف نامعتبر: نشانی یا نام را بررسی کنید."
+  },
+  "permissionDenied": {
+    "message": "دسترسی به $p1$ رد شد: هدف افزوده نشد.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "در حال خواندن صفحه فیس‌بوک…"
+  },
+  "targetAdded": {
+    "message": "افزوده شد ($p1$). با «آزمایش» در حالت آزمایشی بررسی کنید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ متوقف است: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "ادامه"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ متوقف شد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "حساب من"
+  },
+  "errSessionPlatform": {
+    "message": "در این مرورگر وارد $p1$ نشده‌اید، یا تأیید لازم است.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ موقتاً پست‌های شما را محدود کرده است.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "این شبکه به تصویر کارت نیاز دارد."
+  },
+  "errBoardNotFound": {
+    "message": "برد «$p1$» پیدا نشد.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "گفتگوی «$p1$» پیدا نشد (نام باید دقیق باشد).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "چند گفتگو با نام «$p1$» هست: چیزی فرستاده نشد.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "نوشتن در «$p1$» ممکن نیست (فقط مدیران می‌توانند پست کنند؟).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "صفحه فیس‌بوک پیدا نشد."
+  },
+  "errPermission": {
+    "message": "دسترسی به $p1$ برداشته شد: برای اجازه دادن، هدف را دوباره بیفزایید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

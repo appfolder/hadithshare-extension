@@ -95,6 +95,23 @@
     <p class="small muted" data-i18n="groupsHelp">Cochez les groupes où publier. « Tester » publie une carte tout de suite dans ce groupe (respecte le mode essai).</p>
   </section>
 
+  <section class="card" id="targetsCard">
+    <h2 data-i18n="secTargets">Autres réseaux</h2>
+    <p class="small muted" style="margin-top:-6px" data-i18n="targetsIntro"></p>
+    <div class="row" style="margin-bottom:6px">
+      <select id="tPlatform"></select>
+      <input type="text" id="tValue" class="grow" dir="auto">
+      <button id="tAdd" data-i18n="add">Ajouter</button>
+    </div>
+    <div id="tHelp" class="small muted" style="margin-bottom:6px"></div>
+    <div id="tMsg" class="small"></div>
+    <div id="tPaused"></div>
+    <table class="groups">
+      <thead><tr><th></th><th data-i18n="colNetwork">Réseau</th><th data-i18n="colTarget">Cible</th><th data-i18n="colLastPost">Dernière publication</th><th></th></tr></thead>
+      <tbody id="targets"></tbody>
+    </table>
+  </section>
+
   <section class="card">
     <div class="row"><h2 class="grow" data-i18n="secCats">Catégories de cartes</h2>
       <label><input type="checkbox" id="allCats"> <span data-i18n="allCats">Toutes</span></label>

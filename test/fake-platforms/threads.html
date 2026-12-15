@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Threads</title><script src="/__fake/fake-lib.js"></script></head><body>
+<script>
+const { q } = fake;
+const d = fake.el(`<div role="dialog"><div contenteditable="true" role="textbox" aria-label="Empty text field"></div><div class="media"></div>
+  <input type="file" accept="image/avif,image/heic,image/jpeg,image/png,video/mp4" style="display:none">
+  <div role="button" tabindex="0">${q.has('fr') ? 'Publier' : 'Post'}</div></div>`);
+document.body.append(d);
+const box = d.querySelector('[role=textbox]'), input = d.querySelector('input'), btn = d.querySelector('[role=button]'); let file = null;
+box.innerText = q.get('text') || '';
+fake.editor(box);
+input.addEventListener('change', () => { file = input.files[0]; fake.preview(d.querySelector('.media'), file); });
+btn.addEventListener('click', async () => {
+  await fake.report({ text: box.innerText, file });
+  setTimeout(() => { d.remove(); document.body.append(fake.el('<div role="alert">Posted <a href="/@hadith/post/ABC123">View</a></div>')); }, 500);
+});
+</script></body></html>

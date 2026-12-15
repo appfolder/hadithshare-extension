@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "按照您的计划，从您自己的账户将 HadithShare 圣训卡片发布到您选择的 Facebook 群组。",
+    "message": "从你自己的帐户将 HadithShare 卡片发布到你的 Facebook 小组和其他平台（Pinterest、X、WhatsApp…）。",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – 设置"
   },
   "optionsIntro": {
-    "message": "按计划在您的 Facebook 群组中发布卡片。设置会自动保存。"
+    "message": "按计划将卡片发布到你的 Facebook 小组和其他平台。设置会自动保存。"
   },
   "noticeWhatLabel": {
     "message": "扩展的作用："
   },
   "noticeWhat": {
-    "message": "在设定的时间，它会在标签页中打开您的某个群组，用网站上的一张卡片填写发帖框，并以您的账号点击“发布”，就像您手动操作一样。它不会读取您的消息或联系人，除了 Facebook 之外不向任何地方发送内容（只读取 HadithShare 网站来获取卡片）。"
+    "message": "在计划的时间，它会在标签页中打开你选择的某个小组或平台，用网站上的一张卡片填写帖子，并从你的帐户发布，就像你手动操作一样。它不读取你的消息和联系人（在 WhatsApp 和 Telegram 中只打开你指定的聊天），也不向这些平台以外的地方发送任何内容（仅为获取卡片而读取 HadithShare 网站）。"
   },
   "noticeWarnLabel": {
     "message": "注意："
   },
   "noticeWarn": {
-    "message": "Facebook 禁止自动发布，可能会限制发帖过多或在过多群组发帖的账号。请保持适度的频率，只在接受此类内容的群组发布，并先从试运行模式开始。"
+    "message": "Facebook 和其他平台通常禁止自动发布，并可能限制发帖过多的帐户。请保持适度频率，只在欢迎此类内容的地方发布，并先使用测试模式。"
   },
   "secSite": {
     "message": "网站和语言"
@@ -566,7 +566,7 @@
     "message": "Facebook 没有响应。"
   },
   "errChooseGroup": {
-    "message": "请在设置中至少选择一个群组。"
+    "message": "请在设置中至少选择一个小组或目标。"
   },
   "errShareInvalid": {
     "message": "分享请求无效。"
@@ -791,5 +791,207 @@
   },
   "fbAccountChanged": {
     "message": "Facebook 账号已更改：今后将使用此账号发布。"
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Facebook 小组"
+  },
+  "platform_fbprofile": {
+    "message": "Facebook 个人主页"
+  },
+  "platform_fbpage": {
+    "message": "Facebook 公共主页"
+  },
+  "targetHelp_fbprofile": {
+    "message": "发布到你的个人主页，使用 Facebook 上的默认受众。与小组使用同一个 Facebook 帐户。"
+  },
+  "targetHelp_fbpage": {
+    "message": "你管理的公共主页的地址或 ID。通过 Meta Business Suite 以主页身份发布（测试版）。"
+  },
+  "targetHelp_pinterest": {
+    "message": "你的某个图板的准确名称。图钉包含图片、标题、文字和卡片链接。"
+  },
+  "targetHelp_instagram": {
+    "message": "以卡片图片发布，文字作为说明，使用 instagram.com 上已登录的帐户（测试版）。"
+  },
+  "targetHelp_x": {
+    "message": "文字缩短至 280 个字符（保留出处、等级和链接），使用 x.com 上已登录的帐户。"
+  },
+  "targetHelp_threads": {
+    "message": "必要时文字缩短至 500 个字符，使用 threads.com 上已登录的帐户。"
+  },
+  "targetHelp_bluesky": {
+    "message": "文字缩短至 300 个字符（保留出处、等级和链接），使用 bsky.app 上已登录的帐户。"
+  },
+  "targetHelp_linkedin": {
+    "message": "使用 linkedin.com 上已登录的帐户发布到你的个人主页。每天最多 2 条。"
+  },
+  "targetHelp_whatsapp": {
+    "message": "群组、聊天或频道在 WhatsApp Web 中显示的准确名称（已在 web.whatsapp.com 登录）。找不到完全相同的名称时不会发送任何内容。"
+  },
+  "targetHelp_telegram": {
+    "message": "你可以发言的群组或频道的 @名称或 t.me 链接，需在 web.telegram.org 登录 Telegram Web。"
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/my-page"
+  },
+  "targetPh_pinterest": {
+    "message": "图板名称"
+  },
+  "targetPh_whatsapp": {
+    "message": "群组或聊天名称"
+  },
+  "targetPh_telegram": {
+    "message": "@name 或 https://t.me/name"
+  },
+  "secTargets": {
+    "message": "其他平台"
+  },
+  "targetsIntro": {
+    "message": "还可以发布到你的 Facebook 个人主页或公共主页、Pinterest、Instagram、X、Threads、Bluesky、LinkedIn、WhatsApp 和 Telegram，使用此浏览器中已登录的帐户。只有在添加某个网站的第一个目标时才会请求访问该网站。每个平台都有每日上限；请先使用测试模式。"
+  },
+  "colNetwork": {
+    "message": "平台"
+  },
+  "colTarget": {
+    "message": "目标"
+  },
+  "noTargets": {
+    "message": "暂无目标。"
+  },
+  "targetExists": {
+    "message": "该目标已在列表中。"
+  },
+  "errBadTarget": {
+    "message": "目标无效：请检查地址或名称。"
+  },
+  "permissionDenied": {
+    "message": "已拒绝访问 $p1$：未添加目标。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "正在读取 Facebook 公共主页…"
+  },
+  "targetAdded": {
+    "message": "已添加（$p1$）。请在测试模式下用“测试”检查。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ 已暂停：$p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "恢复"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare：$p1$ 已暂停",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "我的帐户"
+  },
+  "errSessionPlatform": {
+    "message": "你未在此浏览器中登录 $p1$，或需要验证。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ 暂时限制了你的发布。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "该平台需要卡片图片。"
+  },
+  "errBoardNotFound": {
+    "message": "找不到图板“$p1$”。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "找不到聊天“$p1$”（名称必须完全一致）。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "有多个聊天名为“$p1$”：未发送任何内容。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "无法在“$p1$”中发言（仅管理员可发布？）。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "找不到 Facebook 公共主页。"
+  },
+  "errPermission": {
+    "message": "对 $p1$ 的访问已被撤销：请重新添加目标以授予访问。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

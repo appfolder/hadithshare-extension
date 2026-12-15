@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "আপনার বেছে নেওয়া ফেসবুক গ্রুপে HadithShare-এর হাদিস কার্ড আপনার নিজের অ্যাকাউন্ট থেকে, আপনার সময়সূচি অনুযায়ী পোস্ট করে।",
+    "message": "আপনার নিজের অ্যাকাউন্ট থেকে HadithShare কার্ড আপনার Facebook গ্রুপ ও নেটওয়ার্কে (Pinterest, X, WhatsApp…) পোস্ট করে।",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – সেটিংস"
   },
   "optionsIntro": {
-    "message": "আপনার Facebook গ্রুপে কার্ডের নির্ধারিত পোস্টিং। সেটিংস স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।"
+    "message": "আপনার Facebook গ্রুপ ও অন্যান্য নেটওয়ার্কে কার্ডের নির্ধারিত পোস্টিং। সেটিংস স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।"
   },
   "noticeWhatLabel": {
     "message": "এক্সটেনশনটি যা করে:"
   },
   "noticeWhat": {
-    "message": "নির্ধারিত সময়ে এটি আপনার একটি গ্রুপ ট্যাবে খোলে, পোস্ট বক্সে সাইটের একটি কার্ড বসায় এবং আপনার অ্যাকাউন্ট থেকে “পোস্ট করুন” চাপে, ঠিক যেমন আপনি নিজে হাতে করতেন। এটি আপনার বার্তা বা পরিচিতি পড়ে না, এবং Facebook ছাড়া কোথাও কিছু পাঠায় না (HadithShare সাইট শুধু কার্ড আনার জন্য পড়া হয়)।"
+    "message": "নির্ধারিত সময়ে এটি আপনার বেছে নেওয়া গ্রুপ বা নেটওয়ার্কগুলোর একটি ট্যাবে খোলে, সাইটের একটি কার্ড দিয়ে পোস্ট পূরণ করে এবং আপনার অ্যাকাউন্ট থেকে প্রকাশ করে, ঠিক যেমন আপনি নিজে করতেন। এটি আপনার বার্তা বা পরিচিতি পড়ে না (WhatsApp ও Telegram-এ শুধু আপনার নাম দেওয়া চ্যাটটি খোলে) এবং এই নেটওয়ার্কগুলো ছাড়া কোথাও কিছু পাঠায় না (HadithShare সাইট শুধু কার্ড আনতে পড়া হয়)।"
   },
   "noticeWarnLabel": {
     "message": "সতর্কতা:"
   },
   "noticeWarn": {
-    "message": "Facebook স্বয়ংক্রিয় পোস্টিং নিষিদ্ধ করে এবং যে অ্যাকাউন্ট খুব বেশি বা অনেক গ্রুপে পোস্ট করে তাকে সীমিত করতে পারে। পরিমিত গতি রাখুন, শুধু সেই গ্রুপে পোস্ট করুন যেখানে এই কনটেন্ট গ্রহণযোগ্য, এবং পরীক্ষা মোড দিয়ে শুরু করুন।"
+    "message": "Facebook ও অন্যান্য নেটওয়ার্ক প্রায়ই স্বয়ংক্রিয় পোস্টিং নিষেধ করে এবং বেশি পোস্ট করা অ্যাকাউন্ট সীমিত করতে পারে। মাঝারি গতি রাখুন, শুধু যেখানে এই কনটেন্ট স্বাগত সেখানে পোস্ট করুন, এবং পরীক্ষা মোড দিয়ে শুরু করুন।"
   },
   "secSite": {
     "message": "সাইট ও ভাষা"
@@ -566,7 +566,7 @@
     "message": "Facebook সাড়া দিচ্ছে না।"
   },
   "errChooseGroup": {
-    "message": "সেটিংসে অন্তত একটি গ্রুপ বাছাই করুন।"
+    "message": "সেটিংসে অন্তত একটি গ্রুপ বা লক্ষ্য বেছে নিন।"
   },
   "errShareInvalid": {
     "message": "শেয়ারের অনুরোধ অবৈধ।"
@@ -791,5 +791,207 @@
   },
   "fbAccountChanged": {
     "message": "ফেসবুক অ্যাকাউন্ট বদলেছে: এখন থেকে এই অ্যাকাউন্ট দিয়ে পোস্ট হবে।"
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Facebook গ্রুপ"
+  },
+  "platform_fbprofile": {
+    "message": "Facebook প্রোফাইল"
+  },
+  "platform_fbpage": {
+    "message": "Facebook পেজ"
+  },
+  "targetHelp_fbprofile": {
+    "message": "আপনার প্রোফাইলে, Facebook-এর ডিফল্ট দর্শকসহ পোস্ট করে। গ্রুপের মতো একই Facebook অ্যাকাউন্ট।"
+  },
+  "targetHelp_fbpage": {
+    "message": "আপনার পরিচালিত একটি পেজের ঠিকানা বা ID। Meta Business Suite দিয়ে পেজের নামে পোস্ট (বেটা)।"
+  },
+  "targetHelp_pinterest": {
+    "message": "আপনার একটি বোর্ডের হুবহু নাম। পিনে থাকে ছবি, শিরোনাম, লেখা ও কার্ডের লিংক।"
+  },
+  "targetHelp_instagram": {
+    "message": "কার্ডের ছবি লেখাসহ ক্যাপশন হিসেবে, instagram.com-এ খোলা অ্যাকাউন্টে পোস্ট করে (বেটা)।"
+  },
+  "targetHelp_x": {
+    "message": "লেখা 280 অক্ষরে ছোট করা হয় (উৎস, মান ও লিংক থাকে), x.com-এ খোলা অ্যাকাউন্টে।"
+  },
+  "targetHelp_threads": {
+    "message": "প্রয়োজনে লেখা 500 অক্ষরে ছোট করা হয়, threads.com-এ খোলা অ্যাকাউন্টে।"
+  },
+  "targetHelp_bluesky": {
+    "message": "লেখা 300 অক্ষরে ছোট করা হয় (উৎস, মান ও লিংক থাকে), bsky.app-এ খোলা অ্যাকাউন্টে।"
+  },
+  "targetHelp_linkedin": {
+    "message": "linkedin.com-এ খোলা অ্যাকাউন্ট দিয়ে আপনার প্রোফাইলে পোস্ট করে। দিনে সর্বোচ্চ 2টি পোস্ট।"
+  },
+  "targetHelp_whatsapp": {
+    "message": "WhatsApp Web-এ যেভাবে দেখায় সেভাবে কোনো গ্রুপ, চ্যাট বা চ্যানেলের হুবহু নাম (web.whatsapp.com-এ লগ ইন)। এই নামটি হুবহু না মিললে কিছুই পাঠানো হয় না।"
+  },
+  "targetHelp_telegram": {
+    "message": "যে গ্রুপ বা চ্যানেলে আপনি লিখতে পারেন তার @নাম বা t.me লিংক, Telegram Web web.telegram.org-এ লগ ইন থাকতে হবে।"
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/my-page"
+  },
+  "targetPh_pinterest": {
+    "message": "বোর্ডের নাম"
+  },
+  "targetPh_whatsapp": {
+    "message": "গ্রুপ বা চ্যাটের নাম"
+  },
+  "targetPh_telegram": {
+    "message": "@name বা https://t.me/name"
+  },
+  "secTargets": {
+    "message": "অন্যান্য নেটওয়ার্ক"
+  },
+  "targetsIntro": {
+    "message": "আপনার Facebook প্রোফাইল বা পেজ, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp ও Telegram-এও পোস্ট করুন, এই ব্রাউজারে আগে থেকে খোলা অ্যাকাউন্ট দিয়ে। কোনো সাইটে প্রবেশাধিকার কেবল তার প্রথম লক্ষ্য যোগ করার সময় চাওয়া হয়। প্রতিটি নেটওয়ার্কের দৈনিক সীমা আছে; পরীক্ষা মোড দিয়ে শুরু করুন।"
+  },
+  "colNetwork": {
+    "message": "নেটওয়ার্ক"
+  },
+  "colTarget": {
+    "message": "লক্ষ্য"
+  },
+  "noTargets": {
+    "message": "এখনো কোনো লক্ষ্য নেই।"
+  },
+  "targetExists": {
+    "message": "এই লক্ষ্যটি আগেই তালিকায় আছে।"
+  },
+  "errBadTarget": {
+    "message": "অবৈধ লক্ষ্য: ঠিকানা বা নাম যাচাই করুন।"
+  },
+  "permissionDenied": {
+    "message": "$p1$-এ প্রবেশাধিকার প্রত্যাখ্যাত: লক্ষ্য যোগ হয়নি।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "Facebook পেজ পড়া হচ্ছে…"
+  },
+  "targetAdded": {
+    "message": "যোগ হয়েছে ($p1$)। পরীক্ষা মোডে «পরীক্ষা» দিয়ে যাচাই করুন।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ বিরতিতে: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "আবার চালু করুন"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ বিরতিতে",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "আমার অ্যাকাউন্ট"
+  },
+  "errSessionPlatform": {
+    "message": "এই ব্রাউজারে আপনি $p1$-এ লগ ইন নেই, অথবা যাচাই চাওয়া হচ্ছে।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ সাময়িকভাবে আপনার পোস্ট সীমিত করছে।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "এই নেটওয়ার্কে কার্ডের ছবি প্রয়োজন।"
+  },
+  "errBoardNotFound": {
+    "message": "«$p1$» বোর্ড পাওয়া যায়নি।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "«$p1$» চ্যাট পাওয়া যায়নি (নাম হুবহু হতে হবে)।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "«$p1$» নামে একাধিক চ্যাট আছে: কিছুই পাঠানো হয়নি।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "«$p1$»-এ লেখা যাচ্ছে না (শুধু অ্যাডমিনরা পোস্ট করতে পারেন?)।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "Facebook পেজ পাওয়া যায়নি।"
+  },
+  "errPermission": {
+    "message": "$p1$-এ প্রবেশাধিকার সরানো হয়েছে: অনুমতি দিতে লক্ষ্যটি আবার যোগ করুন।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "آپ کے منتخب فیس بک گروپس میں، آپ کے اپنے اکاؤنٹ اور شیڈول کے مطابق HadithShare حدیث کارڈز شائع کرتا ہے۔",
+    "message": "HadithShare کارڈز آپ کے فیس بک گروپس اور نیٹ ورکس (Pinterest، X، WhatsApp…) پر آپ کے اپنے اکاؤنٹ سے شائع کرتا ہے۔",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – ترتیبات"
   },
   "optionsIntro": {
-    "message": "آپ کے فیس بک گروپس میں کارڈز کی شیڈول پوسٹنگ۔ ترتیبات خودکار طور پر محفوظ ہو جاتی ہیں۔"
+    "message": "آپ کے فیس بک گروپس اور دیگر نیٹ ورکس میں کارڈز کی شیڈول شدہ اشاعت۔ ترتیبات خودکار طور پر محفوظ ہوتی ہیں۔"
   },
   "noticeWhatLabel": {
     "message": "ایکسٹینشن کیا کرتی ہے:"
   },
   "noticeWhat": {
-    "message": "مقررہ اوقات میں یہ آپ کا کوئی گروپ ایک ٹیب میں کھولتی ہے، ویب سائٹ سے ایک کارڈ پوسٹ باکس میں بھرتی ہے اور آپ کے اکاؤنٹ سے «پوسٹ کریں» پر کلک کرتی ہے، بالکل ویسے جیسے آپ خود کرتے ہیں۔ یہ آپ کے پیغامات یا روابط نہیں پڑھتی اور فیس بک کے علاوہ کہیں کچھ نہیں بھیجتی (HadithShare سائٹ صرف کارڈز حاصل کرنے کے لیے پڑھی جاتی ہے)۔"
+    "message": "مقررہ اوقات پر یہ آپ کے منتخب کردہ گروپس یا نیٹ ورکس میں سے ایک کو ٹیب میں کھولتی ہے، سائٹ کے ایک کارڈ سے پوسٹ بھرتی ہے اور آپ کے اکاؤنٹ سے شائع کرتی ہے، بالکل ویسے جیسے آپ خود کرتے۔ یہ نہ آپ کے پیغامات پڑھتی ہے نہ رابطے (WhatsApp اور Telegram میں صرف وہی چیٹ کھولتی ہے جس کا آپ نے نام دیا) اور ان نیٹ ورکس کے سوا کہیں کچھ نہیں بھیجتی (HadithShare سائٹ صرف کارڈز لانے کے لیے پڑھی جاتی ہے)۔"
   },
   "noticeWarnLabel": {
     "message": "تنبیہ:"
   },
   "noticeWarn": {
-    "message": "فیس بک خودکار پوسٹنگ کی ممانعت کرتا ہے اور بہت زیادہ یا بہت سے گروپس میں پوسٹ کرنے والے اکاؤنٹ کو محدود کر سکتا ہے۔ معتدل رفتار رکھیں، صرف ان گروپس میں پوسٹ کریں جو اس مواد کو قبول کرتے ہوں، اور آزمائشی موڈ سے شروع کریں۔"
+    "message": "فیس بک اور دیگر نیٹ ورکس اکثر خودکار اشاعت سے منع کرتے ہیں اور زیادہ پوسٹ کرنے والے اکاؤنٹ کو محدود کر سکتے ہیں۔ رفتار معتدل رکھیں، صرف وہاں شائع کریں جہاں یہ مواد خوش آئند ہو، اور آزمائشی موڈ سے شروع کریں۔"
   },
   "secSite": {
     "message": "ویب سائٹ اور زبان"
@@ -572,7 +572,7 @@
     "message": "فیس بک جواب نہیں دے رہا۔"
   },
   "errChooseGroup": {
-    "message": "ترتیبات میں کم از کم ایک گروپ منتخب کریں۔"
+    "message": "ترتیبات میں کم از کم ایک گروپ یا ہدف منتخب کریں۔"
   },
   "errShareInvalid": {
     "message": "شیئر کی درخواست غلط ہے۔"
@@ -791,5 +791,207 @@
   },
   "fbAccountChanged": {
     "message": "فیس بک اکاؤنٹ بدل گیا ہے: اب اشاعتیں اسی اکاؤنٹ سے ہوں گی۔"
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "فیس بک گروپ"
+  },
+  "platform_fbprofile": {
+    "message": "فیس بک پروفائل"
+  },
+  "platform_fbpage": {
+    "message": "فیس بک پیج"
+  },
+  "targetHelp_fbprofile": {
+    "message": "آپ کی پروفائل پر، فیس بک کی ڈیفالٹ آڈینس کے ساتھ شائع کرتا ہے۔ وہی فیس بک اکاؤنٹ جو گروپس کے لیے ہے۔"
+  },
+  "targetHelp_fbpage": {
+    "message": "آپ کے زیرِ انتظام پیج کا پتہ یا آئی ڈی۔ Meta Business Suite کے ذریعے پیج کے نام سے اشاعت (بیٹا)۔"
+  },
+  "targetHelp_pinterest": {
+    "message": "آپ کے کسی بورڈ کا بالکل درست نام۔ پن میں تصویر، عنوان، متن اور کارڈ کا لنک شامل ہوتا ہے۔"
+  },
+  "targetHelp_instagram": {
+    "message": "کارڈ کی تصویر اور متن بطور کیپشن، instagram.com پر کھلے اکاؤنٹ پر شائع کرتا ہے (بیٹا)۔"
+  },
+  "targetHelp_x": {
+    "message": "متن 280 حروف تک مختصر (ماخذ، درجہ اور لنک برقرار)، x.com پر کھلے اکاؤنٹ پر۔"
+  },
+  "targetHelp_threads": {
+    "message": "ضرورت ہو تو متن 500 حروف تک مختصر، threads.com پر کھلے اکاؤنٹ پر۔"
+  },
+  "targetHelp_bluesky": {
+    "message": "متن 300 حروف تک مختصر (ماخذ، درجہ اور لنک برقرار)، bsky.app پر کھلے اکاؤنٹ پر۔"
+  },
+  "targetHelp_linkedin": {
+    "message": "linkedin.com پر کھلے اکاؤنٹ کے ساتھ آپ کی پروفائل پر۔ روزانہ زیادہ سے زیادہ 2 پوسٹس۔"
+  },
+  "targetHelp_whatsapp": {
+    "message": "کسی گروپ، چیٹ یا چینل کا بالکل درست نام جیسا WhatsApp Web میں نظر آتا ہے (web.whatsapp.com پر لاگ اِن)۔ اگر یہی نام نہ ملے تو کچھ نہیں بھیجا جاتا۔"
+  },
+  "targetHelp_telegram": {
+    "message": "کسی گروپ یا چینل کا ‎@نام یا t.me لنک جہاں آپ لکھ سکتے ہوں، Telegram Web کے ساتھ (web.telegram.org پر لاگ اِن)۔"
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/my-page"
+  },
+  "targetPh_pinterest": {
+    "message": "بورڈ کا نام"
+  },
+  "targetPh_whatsapp": {
+    "message": "گروپ یا چیٹ کا نام"
+  },
+  "targetPh_telegram": {
+    "message": "@name یا https://t.me/name"
+  },
+  "secTargets": {
+    "message": "دیگر نیٹ ورکس"
+  },
+  "targetsIntro": {
+    "message": "اپنی فیس بک پروفائل یا پیجز، Pinterest، Instagram، X، Threads، Bluesky، LinkedIn، WhatsApp اور Telegram پر بھی شائع کریں، اس براؤزر میں پہلے سے کھلے اکاؤنٹس کے ساتھ۔ کسی سائٹ تک رسائی صرف اس کا پہلا ہدف شامل کرتے وقت مانگی جاتی ہے۔ ہر نیٹ ورک کی روزانہ حد ہے؛ آزمائشی موڈ سے شروع کریں۔"
+  },
+  "colNetwork": {
+    "message": "نیٹ ورک"
+  },
+  "colTarget": {
+    "message": "ہدف"
+  },
+  "noTargets": {
+    "message": "ابھی کوئی ہدف نہیں۔"
+  },
+  "targetExists": {
+    "message": "یہ ہدف پہلے سے فہرست میں ہے۔"
+  },
+  "errBadTarget": {
+    "message": "غلط ہدف: پتہ یا نام چیک کریں۔"
+  },
+  "permissionDenied": {
+    "message": "$p1$ تک رسائی مسترد: ہدف شامل نہیں کیا گیا۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "فیس بک پیج پڑھا جا رہا ہے…"
+  },
+  "targetAdded": {
+    "message": "شامل کر دیا گیا ($p1$)۔ آزمائشی موڈ میں «ٹیسٹ» سے جانچ لیں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ موقوف: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "دوبارہ شروع کریں"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ موقوف",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "میرا اکاؤنٹ"
+  },
+  "errSessionPlatform": {
+    "message": "آپ اس براؤزر میں $p1$ پر لاگ اِن نہیں ہیں، یا تصدیق درکار ہے۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ عارضی طور پر آپ کی پوسٹس محدود کر رہا ہے۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "اس نیٹ ورک کے لیے کارڈ کی تصویر ضروری ہے۔"
+  },
+  "errBoardNotFound": {
+    "message": "بورڈ «$p1$» نہیں ملا۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "چیٹ «$p1$» نہیں ملی (نام بالکل درست ہونا چاہیے)۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "«$p1$» نام کی کئی چیٹس ہیں: کچھ نہیں بھیجا گیا۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "«$p1$» میں لکھنا ممکن نہیں (صرف منتظمین پوسٹ کر سکتے ہیں؟)۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "فیس بک پیج نہیں ملا۔"
+  },
+  "errPermission": {
+    "message": "$p1$ تک رسائی واپس لے لی گئی: اجازت دینے کے لیے ہدف دوبارہ شامل کریں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Memposting kartu hadis HadithShare ke grup Facebook pilihan Anda, dari akun Anda sendiri, sesuai jadwal Anda.",
+    "message": "Memposting kartu HadithShare ke grup Facebook dan jejaring Anda (Pinterest, X, WhatsApp…) dari akun Anda sendiri.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – Pengaturan"
   },
   "optionsIntro": {
-    "message": "Posting kartu terjadwal di grup Facebook Anda. Pengaturan disimpan otomatis."
+    "message": "Posting terjadwal kartu ke grup Facebook dan jejaring Anda yang lain. Pengaturan tersimpan otomatis."
   },
   "noticeWhatLabel": {
     "message": "Yang dilakukan ekstensi:"
   },
   "noticeWhat": {
-    "message": "pada jam yang dijadwalkan, ekstensi membuka salah satu grup Anda di tab, mengisi kotak postingan dengan kartu dari situs dan mengklik “Posting”, dari akun Anda, seperti yang Anda lakukan secara manual. Ekstensi tidak membaca pesan atau kontak Anda, dan tidak mengirim apa pun selain ke Facebook (situs HadithShare hanya dibaca untuk mengambil kartu)."
+    "message": "pada jam yang dijadwalkan, ekstensi membuka di tab salah satu grup atau jejaring yang Anda pilih, mengisi postingan dengan kartu dari situs, dan mempostingnya dari akun Anda, seperti yang Anda lakukan sendiri. Ekstensi tidak membaca pesan maupun kontak Anda (di WhatsApp dan Telegram hanya membuka obrolan yang Anda sebutkan) dan tidak mengirim apa pun selain ke jejaring tersebut (situs HadithShare hanya dibaca untuk mengambil kartu)."
   },
   "noticeWarnLabel": {
     "message": "Perhatian:"
   },
   "noticeWarn": {
-    "message": "Facebook melarang posting otomatis dan dapat membatasi akun yang terlalu sering memposting atau di terlalu banyak grup. Jaga ritme yang wajar, posting hanya di grup yang menerima konten ini, dan mulailah dengan mode uji coba."
+    "message": "Facebook dan jejaring lain sering melarang posting otomatis dan bisa membatasi akun yang terlalu banyak memposting. Jaga ritme yang wajar, posting hanya di tempat konten ini diterima, dan mulailah dengan mode uji."
   },
   "secSite": {
     "message": "Situs dan bahasa"
@@ -566,7 +566,7 @@
     "message": "Facebook tidak merespons."
   },
   "errChooseGroup": {
-    "message": "Pilih setidaknya satu grup di pengaturan."
+    "message": "Pilih setidaknya satu grup atau target di pengaturan."
   },
   "errShareInvalid": {
     "message": "Permintaan berbagi tidak valid."
@@ -791,5 +791,207 @@
   },
   "fbAccountChanged": {
     "message": "Akun Facebook telah berubah: posting sekarang akan dilakukan dengan akun ini."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Grup Facebook"
+  },
+  "platform_fbprofile": {
+    "message": "Profil Facebook"
+  },
+  "platform_fbpage": {
+    "message": "Halaman Facebook"
+  },
+  "targetHelp_fbprofile": {
+    "message": "Memposting ke profil Anda, dengan pemirsa default Facebook. Akun Facebook yang sama dengan untuk grup."
+  },
+  "targetHelp_fbpage": {
+    "message": "Alamat atau ID Halaman yang Anda kelola. Memposting atas nama Halaman lewat Meta Business Suite (beta)."
+  },
+  "targetHelp_pinterest": {
+    "message": "Nama persis salah satu papan Anda. Pin berisi gambar, judul, teks, dan tautan ke kartu."
+  },
+  "targetHelp_instagram": {
+    "message": "Memposting gambar kartu dengan teks sebagai keterangan, di akun yang masuk di instagram.com (beta)."
+  },
+  "targetHelp_x": {
+    "message": "Teks dipendekkan menjadi 280 karakter (sumber, derajat, dan tautan tetap ada), di akun yang masuk di x.com."
+  },
+  "targetHelp_threads": {
+    "message": "Teks dipendekkan menjadi 500 karakter bila perlu, di akun yang masuk di threads.com."
+  },
+  "targetHelp_bluesky": {
+    "message": "Teks dipendekkan menjadi 300 karakter (sumber, derajat, dan tautan tetap ada), di akun yang masuk di bsky.app."
+  },
+  "targetHelp_linkedin": {
+    "message": "Memposting ke profil Anda dengan akun yang masuk di linkedin.com. Paling banyak 2 postingan sehari."
+  },
+  "targetHelp_whatsapp": {
+    "message": "Nama persis grup, obrolan, atau saluran seperti yang tampil di WhatsApp Web (masuk di web.whatsapp.com). Tidak ada yang dikirim jika nama persis ini tidak ditemukan."
+  },
+  "targetHelp_telegram": {
+    "message": "@nama atau tautan t.me grup atau saluran tempat Anda bisa menulis, dengan Telegram Web masuk di web.telegram.org."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/halaman-saya"
+  },
+  "targetPh_pinterest": {
+    "message": "Nama papan"
+  },
+  "targetPh_whatsapp": {
+    "message": "Nama grup atau obrolan"
+  },
+  "targetPh_telegram": {
+    "message": "@nama atau https://t.me/nama"
+  },
+  "secTargets": {
+    "message": "Jejaring lain"
+  },
+  "targetsIntro": {
+    "message": "Posting juga ke profil atau Halaman Facebook, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp, dan Telegram, dengan akun yang sudah masuk di browser ini. Akses ke sebuah situs hanya diminta saat Anda menambahkan target pertamanya. Tiap jejaring punya batas harian; mulailah dengan mode uji."
+  },
+  "colNetwork": {
+    "message": "Jejaring"
+  },
+  "colTarget": {
+    "message": "Target"
+  },
+  "noTargets": {
+    "message": "Belum ada target."
+  },
+  "targetExists": {
+    "message": "Target ini sudah ada di daftar."
+  },
+  "errBadTarget": {
+    "message": "Target tidak valid: periksa alamat atau namanya."
+  },
+  "permissionDenied": {
+    "message": "Akses ke $p1$ ditolak: target tidak ditambahkan.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "Membaca Halaman Facebook…"
+  },
+  "targetAdded": {
+    "message": "Ditambahkan ($p1$). Periksa dengan «Uji» dalam mode uji.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ dijeda: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "Lanjutkan"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ dijeda",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "Akun saya"
+  },
+  "errSessionPlatform": {
+    "message": "Anda belum masuk ke $p1$ di browser ini, atau diminta verifikasi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ membatasi postingan Anda untuk sementara.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "Jejaring ini memerlukan gambar kartu."
+  },
+  "errBoardNotFound": {
+    "message": "Papan «$p1$» tidak ditemukan.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "Obrolan «$p1$» tidak ditemukan (nama harus persis).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "Ada beberapa obrolan bernama «$p1$»: tidak ada yang dikirim.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "Tidak bisa menulis di «$p1$» (hanya admin yang bisa memposting?).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "Halaman Facebook tidak ditemukan."
+  },
+  "errPermission": {
+    "message": "Akses ke $p1$ dicabut: tambahkan target lagi untuk mengizinkannya.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

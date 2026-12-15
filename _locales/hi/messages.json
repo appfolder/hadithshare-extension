@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "HadithShare के हदीस कार्ड आपके चुने हुए Facebook समूहों में, आपके अपने खाते से, आपके शेड्यूल के अनुसार पोस्ट करता है।",
+    "message": "HadithShare कार्ड आपके Facebook ग्रुप और नेटवर्क (Pinterest, X, WhatsApp…) पर आपके अपने खाते से पोस्ट करता है।",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – सेटिंग"
   },
   "optionsIntro": {
-    "message": "आपके Facebook समूहों में कार्डों की निर्धारित पोस्टिंग। सेटिंग अपने आप सहेजी जाती हैं।"
+    "message": "आपके Facebook ग्रुप और अन्य नेटवर्क में कार्डों की निर्धारित पोस्टिंग। सेटिंग्स अपने-आप सहेजी जाती हैं।"
   },
   "noticeWhatLabel": {
     "message": "एक्सटेंशन क्या करता है:"
   },
   "noticeWhat": {
-    "message": "तय समय पर यह आपके किसी समूह को एक टैब में खोलता है, पोस्ट बॉक्स में साइट का एक कार्ड भरता है और आपके खाते से “पोस्ट करें” पर क्लिक करता है, ठीक वैसे ही जैसे आप हाथ से करते। यह आपके संदेश या संपर्क नहीं पढ़ता, और Facebook के सिवा कहीं कुछ नहीं भेजता (HadithShare साइट को केवल कार्ड लाने के लिए पढ़ा जाता है)।"
+    "message": "तय समय पर, यह आपके चुने हुए ग्रुप या नेटवर्क में से एक को टैब में खोलता है, साइट के एक कार्ड से पोस्ट भरता है और आपके खाते से प्रकाशित करता है, जैसे आप हाथ से करते। यह न आपके संदेश पढ़ता है न संपर्क (WhatsApp और Telegram में केवल वही चैट खोलता है जिसका आपने नाम दिया) और इन नेटवर्क के अलावा कहीं कुछ नहीं भेजता (HadithShare साइट केवल कार्ड लाने के लिए पढ़ी जाती है)।"
   },
   "noticeWarnLabel": {
     "message": "ध्यान दें:"
   },
   "noticeWarn": {
-    "message": "Facebook स्वचालित पोस्टिंग की अनुमति नहीं देता और बहुत ज़्यादा या बहुत सारे समूहों में पोस्ट करने वाले खाते को सीमित कर सकता है। संतुलित गति रखें, केवल उन समूहों में पोस्ट करें जो यह सामग्री स्वीकार करते हैं, और परीक्षण मोड से शुरू करें।"
+    "message": "Facebook और अन्य नेटवर्क अक्सर स्वचालित पोस्टिंग की मनाही करते हैं और ज़्यादा पोस्ट करने वाले खाते को सीमित कर सकते हैं। रफ़्तार मध्यम रखें, केवल वहीं पोस्ट करें जहाँ यह सामग्री स्वागत योग्य हो, और परीक्षण मोड से शुरू करें।"
   },
   "secSite": {
     "message": "साइट और भाषा"
@@ -566,7 +566,7 @@
     "message": "Facebook जवाब नहीं दे रहा।"
   },
   "errChooseGroup": {
-    "message": "सेटिंग में कम से कम एक समूह चुनें।"
+    "message": "सेटिंग्स में कम से कम एक ग्रुप या लक्ष्य चुनें।"
   },
   "errShareInvalid": {
     "message": "शेयर का अनुरोध अमान्य है।"
@@ -791,5 +791,207 @@
   },
   "fbAccountChanged": {
     "message": "Facebook खाता बदल गया है: अब पोस्ट इसी खाते से होंगी।"
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Facebook ग्रुप"
+  },
+  "platform_fbprofile": {
+    "message": "Facebook प्रोफ़ाइल"
+  },
+  "platform_fbpage": {
+    "message": "Facebook पेज"
+  },
+  "targetHelp_fbprofile": {
+    "message": "आपकी प्रोफ़ाइल पर, Facebook की डिफ़ॉल्ट ऑडियंस के साथ पोस्ट करता है। ग्रुप वाला ही Facebook खाता।"
+  },
+  "targetHelp_fbpage": {
+    "message": "आपके द्वारा प्रबंधित पेज का पता या ID। Meta Business Suite के ज़रिए पेज के नाम से पोस्ट (बीटा)।"
+  },
+  "targetHelp_pinterest": {
+    "message": "आपके किसी बोर्ड का सटीक नाम। पिन में इमेज, शीर्षक, टेक्स्ट और कार्ड का लिंक होता है।"
+  },
+  "targetHelp_instagram": {
+    "message": "कार्ड की इमेज को टेक्स्ट कैप्शन के साथ, instagram.com पर खुले खाते में पोस्ट करता है (बीटा)।"
+  },
+  "targetHelp_x": {
+    "message": "टेक्स्ट 280 अक्षरों तक छोटा (स्रोत, दर्जा और लिंक बने रहते हैं), x.com पर खुले खाते में।"
+  },
+  "targetHelp_threads": {
+    "message": "ज़रूरत हो तो टेक्स्ट 500 अक्षरों तक छोटा, threads.com पर खुले खाते में।"
+  },
+  "targetHelp_bluesky": {
+    "message": "टेक्स्ट 300 अक्षरों तक छोटा (स्रोत, दर्जा और लिंक बने रहते हैं), bsky.app पर खुले खाते में।"
+  },
+  "targetHelp_linkedin": {
+    "message": "linkedin.com पर खुले खाते से आपकी प्रोफ़ाइल पर पोस्ट करता है। दिन में अधिकतम 2 पोस्ट।"
+  },
+  "targetHelp_whatsapp": {
+    "message": "किसी ग्रुप, चैट या चैनल का सटीक नाम, जैसा WhatsApp Web में दिखता है (web.whatsapp.com पर लॉग इन)। यही नाम न मिले तो कुछ नहीं भेजा जाता।"
+  },
+  "targetHelp_telegram": {
+    "message": "किसी ग्रुप या चैनल का @नाम या t.me लिंक जहाँ आप लिख सकते हैं, Telegram Web के साथ (web.telegram.org पर लॉग इन)।"
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/my-page"
+  },
+  "targetPh_pinterest": {
+    "message": "बोर्ड का नाम"
+  },
+  "targetPh_whatsapp": {
+    "message": "ग्रुप या चैट का नाम"
+  },
+  "targetPh_telegram": {
+    "message": "@name या https://t.me/name"
+  },
+  "secTargets": {
+    "message": "अन्य नेटवर्क"
+  },
+  "targetsIntro": {
+    "message": "अपनी Facebook प्रोफ़ाइल या पेजों, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp और Telegram पर भी पोस्ट करें, इस ब्राउज़र में पहले से खुले खातों के साथ। किसी साइट तक पहुँच केवल उसका पहला लक्ष्य जोड़ते समय माँगी जाती है। हर नेटवर्क की दैनिक सीमा है; परीक्षण मोड से शुरू करें।"
+  },
+  "colNetwork": {
+    "message": "नेटवर्क"
+  },
+  "colTarget": {
+    "message": "लक्ष्य"
+  },
+  "noTargets": {
+    "message": "अभी कोई लक्ष्य नहीं।"
+  },
+  "targetExists": {
+    "message": "यह लक्ष्य पहले से सूची में है।"
+  },
+  "errBadTarget": {
+    "message": "अमान्य लक्ष्य: पता या नाम जाँचें।"
+  },
+  "permissionDenied": {
+    "message": "$p1$ तक पहुँच अस्वीकृत: लक्ष्य नहीं जोड़ा गया।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "Facebook पेज पढ़ा जा रहा है…"
+  },
+  "targetAdded": {
+    "message": "जोड़ा गया ($p1$)। परीक्षण मोड में «टेस्ट» से जाँचें।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ रुका हुआ: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "फिर शुरू करें"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ रुका हुआ",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "मेरा खाता"
+  },
+  "errSessionPlatform": {
+    "message": "आप इस ब्राउज़र में $p1$ पर लॉग इन नहीं हैं, या सत्यापन माँगा गया है।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ अस्थायी रूप से आपकी पोस्ट सीमित कर रहा है।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "इस नेटवर्क के लिए कार्ड की इमेज ज़रूरी है।"
+  },
+  "errBoardNotFound": {
+    "message": "बोर्ड «$p1$» नहीं मिला।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "चैट «$p1$» नहीं मिली (नाम सटीक होना चाहिए)।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "«$p1$» नाम की कई चैट हैं: कुछ नहीं भेजा गया।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "«$p1$» में लिखना संभव नहीं (केवल एडमिन पोस्ट कर सकते हैं?)।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "Facebook पेज नहीं मिला।"
+  },
+  "errPermission": {
+    "message": "$p1$ तक पहुँच हटा दी गई: अनुमति देने के लिए लक्ष्य फिर से जोड़ें।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

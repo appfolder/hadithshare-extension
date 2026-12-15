@@ -1,0 +1,182 @@
+// Test de bout en bout des autres réseaux : charge l'extension dans Chromium, remplace chaque
+// réseau (et hadithshare.com) par un faux serveur HTTPS local (test/fake-platforms/) et passe
+// par le vrai service d'arrière-plan : choix de la carte, texte raccourci, image, onglet,
+// historique, pause d'un seul réseau. Ne touche jamais aux vrais sites.
+// Les permissions d'hôte facultatives ne peuvent pas être accordées sans clic dans un navigateur
+// de test : une copie de l'extension les déclare donc en permissions obligatoires.
+// Usage : npm run e2e:platforms
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import https from 'node:https';
+import { execFileSync } from 'node:child_process';
+
+const require = createRequire(import.meta.url);
+const { chromium } = (() => { try { return require('playwright'); } catch { return require(path.join(process.env.PLAYWRIGHT_DIR || '/home/hemiad/.npm/_npx/9833c18b2d85bc59/node_modules', 'playwright')); } })();
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const fakeDir = path.join(root, 'test/fake-platforms');
+const png = fs.readFileSync(path.join(root, 'icons/icon-128.png'));
+
+// Copie de l'extension, permissions facultatives rendues obligatoires.
+const ext = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-ext-'));
+for (const f of ['_locales', 'icons', 'src', 'vendor', 'LICENSE']) fs.cpSync(path.join(root, f), path.join(ext, f), { recursive: true });
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+manifest.host_permissions = [...manifest.host_permissions, ...manifest.optional_host_permissions];
+delete manifest.optional_host_permissions;
+fs.writeFileSync(path.join(ext, 'manifest.json'), JSON.stringify(manifest));
+
+const HOSTS = {
+  'x.com': 'x', 'bsky.app': 'bluesky', 'www.threads.com': 'threads', 'www.linkedin.com': 'linkedin', 'www.instagram.com': 'instagram',
+  'www.pinterest.com': 'pinterest', 'web.whatsapp.com': 'whatsapp', 'web.telegram.org': 'telegram', 'business.facebook.com': 'fbpage',
+};
+const certDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-cert-'));
+const san = ['hadithshare.com', 'www.facebook.com', ...Object.keys(HOSTS)].map((h) => `DNS:${h}`).join(',');
+execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=hadithshare.com', '-addext', `subjectAltName=${san}`,
+  '-keyout', path.join(certDir, 'key.pem'), '-out', path.join(certDir, 'cert.pem')], { stdio: 'ignore' });
+
+// Cartes : texte long (pour vérifier le raccourcissement sur X et Bluesky).
+const longText = 'إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى، فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله، ومن كانت هجرته لدنيا يصيبها أو امرأة ينكحها فهجرته إلى ما هاجر إليه. '.repeat(2);
+const cards = [1, 2, 3].map((i) => ({
+  id: i, slug: `carte-${i}`, intro: 'Le Prophète ﷺ a dit :', text: longText, translation: 'Les actes ne valent que par les intentions.',
+  attribution: 'Bukhari 1', grade: 'Sahih', url: `https://hadithshare.com/fr/card/carte-${i}`, image_url: 'https://hadithshare.com/card.png', category_ids: [1],
+}));
+const posted = [];
+const state = { loggedOut: new Set() };
+const server = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key.pem')), cert: fs.readFileSync(path.join(certDir, 'cert.pem')) }, (req, res) => {
+  const host = (req.headers.host || '').split(':')[0];
+  const url = new URL(req.url, `https://${host}`);
+  if (url.pathname === '/__test/posted') {
+    let body = ''; req.on('data', (c) => (body += c)); req.on('end', () => { posted.push({ host, ...JSON.parse(body) }); res.end('{}'); });
+    return;
+  }
+  if (url.pathname === '/__fake/fake-lib.js') { res.setHeader('Content-Type', 'text/javascript'); return res.end(fs.readFileSync(path.join(fakeDir, 'fake-lib.js'))); }
+  if (host === 'hadithshare.com') {
+    if (url.pathname.startsWith('/api/extension/cards')) { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ categories: [{ id: 1, title: 'Foi', count: 3 }], cards })); }
+    if (url.pathname === '/card.png') { res.setHeader('Content-Type', 'image/png'); return res.end(png); }
+    res.statusCode = 404; return res.end();
+  }
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  if (host === 'www.facebook.com') return res.end(fs.readFileSync(path.join(root, 'test/fake-facebook.html')));
+  const name = HOSTS[host];
+  if (state.loggedOut.has(host)) {
+    // Même page, en mode « déconnecté » (le script de la fausse page lit ?loggedout).
+    return res.end(fs.readFileSync(path.join(fakeDir, `${name}.html`), 'utf8').replace('const { q } = fake;', 'const { q } = fake; q.set("loggedout", "1");'));
+  }
+  return res.end(fs.readFileSync(path.join(fakeDir, `${name}.html`)));
+}).listen(8444);
+
+const rules = ['hadithshare.com', 'www.facebook.com', ...Object.keys(HOSTS)].map((h) => `MAP ${h}:443 127.0.0.1:8444`).join(', ');
+const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-prof-'));
+const ctx = await chromium.launchPersistentContext(userDir, {
+  headless: true,
+  channel: process.env.CHROME_PATH ? undefined : 'chromium',
+  executablePath: process.env.CHROME_PATH || undefined,
+  ignoreDefaultArgs: ['--disable-extensions'],
+  args: ['--lang=fr', `--disable-extensions-except=${ext}`, `--load-extension=${ext}`, '--disable-features=DisableLoadExtensionCommandLineSwitch',
+    `--host-resolver-rules=${rules}`, '--ignore-certificate-errors'],
+});
+await ctx.addCookies([{ name: 'c_user', value: '100012345', domain: '.facebook.com', path: '/', secure: true }]);
+let [sw] = ctx.serviceWorkers();
+sw ??= await ctx.waitForEvent('serviceworker');
+const extId = sw.url().split('/')[2];
+const page = await ctx.newPage();
+await page.goto(`chrome-extension://${extId}/src/ui/options.html`);
+const send = (type, extra = {}) => page.evaluate(([t, e]) => chrome.runtime.sendMessage({ type: t, ...e }), [type, extra]);
+const setSettings = (patch) => page.evaluate(async (p) => {
+  const { settings = {} } = await chrome.storage.local.get('settings');
+  await chrome.storage.local.set({ settings: { ...settings, ...p } });
+}, patch);
+
+let failures = 0;
+const check = (name, cond, info = '') => { console.log(`${cond ? 'OK  ' : 'FAIL'} ${name} ${cond ? '' : info}`); if (!cond) failures++; };
+const graphemes = (s) => [...new Intl.Segmenter().segment(s)].length;
+
+const targets = [
+  { platform: 'x', id: 'me', name: 'Mon compte', enabled: true },
+  { platform: 'bluesky', id: 'me', name: 'Mon compte', enabled: true },
+  { platform: 'whatsapp', id: 'Famille Hadith', name: 'Famille Hadith', enabled: true },
+  { platform: 'telegram', id: '@hadith_fr', name: '@hadith_fr', enabled: true },
+  { platform: 'pinterest', id: 'Hadiths du jour', name: 'Hadiths du jour', enabled: true },
+  { platform: 'fbpage', id: 'HadithShareFr', pageId: '1122334455', name: 'HadithShare FR', enabled: true },
+  { platform: 'fbprofile', id: 'me', name: 'Mon compte', enabled: true },
+];
+await setSettings({
+  siteUrl: 'https://hadithshare.com', locale: 'fr', mode: 'image', groups: [], targets,
+  template: '{intro}\n\n{texte}\n\n{traduction}\n\n📚 {source}\n{degre}\n{lien}', hashtags: '#hadith',
+  safety: { dryRun: false, foreground: false, ownWindow: false, maxConsecutiveErrors: 3 },
+});
+const stored = (await send('status')).data.settings;
+check('cibles enregistrées et nettoyées', stored.targets.length === 7 && stored.targets.every((t) => t.key), JSON.stringify(stored.targets));
+
+async function post(key) {
+  const n = posted.length;
+  const r = await send('postNow', { groupId: key });
+  return { r: r.data || r, p: posted.length > n ? posted[posted.length - 1] : null };
+}
+
+let { r, p } = await post('x:me');
+check('X : publié avec image', r.ok && p?.host === 'x.com' && p.file?.type === 'image/png', JSON.stringify({ r, p }));
+check('X : texte raccourci ≤ 280 (lien = 23), lien et hashtag gardés', p && graphemes(p.text.replace(/https?:\/\/\S+/g, '')) + 23 <= 280 && p.text.includes('https://hadithshare.com/fr/card/') && p.text.includes('#hadith') && p.text.includes('Sahih'), p?.text);
+check('X : historique (réseau, nom, lien du post)', r.platform === 'x' && r.groupName === 'X · Mon compte' && r.postUrl === 'https://x.com/hadith/status/1234567890', JSON.stringify(r));
+
+({ r, p } = await post('bluesky:me'));
+check('Bluesky : publié, ≤ 300 graphèmes', r.ok && p?.host === 'bsky.app' && graphemes(p.text) <= 300 && !!p.file, JSON.stringify({ r, len: p && graphemes(p.text) }));
+
+({ r, p } = await post('whatsapp:Famille Hadith'));
+check('WhatsApp : image + légende dans « Famille Hadith »', r.ok && p?.chat === 'Famille Hadith' && !!p.file && p.text.includes('Bukhari 1'), JSON.stringify({ r, p }));
+
+({ r, p } = await post('telegram:@hadith_fr'));
+check('Telegram : photo + légende dans @hadith_fr', r.ok && p?.chat === '#@hadith_fr' && !!p.file, JSON.stringify({ r, p }));
+
+({ r, p } = await post('pinterest:Hadiths du jour'));
+check('Pinterest : épingle (tableau, titre, lien de la carte, texte sans lien)', r.ok && p?.board === 'Hadiths du jour' && /^https:\/\/hadithshare\.com\/fr\/card\/carte-\d$/.test(p.link) && p.title === 'Le Prophète ﷺ a dit :' && !p.text.includes('https://') && !!p.file, JSON.stringify({ r, p }));
+
+({ r, p } = await post('fbpage:HadithShareFr'));
+check('Page Facebook : publiée via Business Suite pour la bonne Page', r.ok && p?.host === 'business.facebook.com' && p.asset === '1122334455' && !!p.file, JSON.stringify({ r, p }));
+
+({ r, p } = await post('fbprofile:me'));
+check('Profil Facebook : publié avec le compte attendu', r.ok && p?.host === 'www.facebook.com' && !!p.image, JSON.stringify({ r, p }));
+
+const tabs = () => ctx.pages().filter((pg) => /x\.com|bsky|whatsapp|telegram|pinterest|business\.facebook/.test(pg.url()));
+check('onglets fermés après publication', tabs().length === 0, tabs().map((t) => t.url()).join(' '));
+
+// Mode essai : rempli, rien envoyé, onglet laissé à l'utilisateur.
+await setSettings({ safety: { dryRun: true, foreground: false, ownWindow: false, maxConsecutiveErrors: 3 } });
+({ r, p } = await post('whatsapp:Famille Hadith'));
+check('mode essai : rien envoyé sur WhatsApp', r.ok && r.dryRun && !p, JSON.stringify(r));
+await setSettings({ safety: { dryRun: false, foreground: false, ownWindow: false, maxConsecutiveErrors: 3 } });
+
+// WhatsApp déconnecté : seul WhatsApp est mis en pause, les autres réseaux continuent.
+state.loggedOut.add('web.whatsapp.com');
+await send('start');
+({ r } = await post('whatsapp:Famille Hadith'));
+let st = (await send('status')).data.state;
+check('WhatsApp déconnecté → session', !r.ok && r.step === 'session', JSON.stringify(r));
+check('seul WhatsApp en pause, pas de pause générale', !!st.pausedPlatforms?.whatsapp && !st.pausedReason, JSON.stringify(st.pausedPlatforms));
+await setSettings({ targets: targets.filter((t) => ['whatsapp', 'telegram'].includes(t.platform)), schedule: { ...stored.schedule, perGroupPerDay: 3 } });
+({ r, p } = await post(undefined));
+check('planning : WhatsApp sauté, Telegram choisi', r.ok && r.platform === 'telegram', JSON.stringify(r));
+await send('resumePlatform', { platform: 'whatsapp' });
+st = (await send('status')).data.state;
+check('« Reprendre » relance WhatsApp', !st.pausedPlatforms?.whatsapp, JSON.stringify(st.pausedPlatforms));
+
+// Plafond par jour : Telegram (10) n'est pas atteint, X (3) oui après 3 publications.
+await setSettings({ targets: targets.filter((t) => t.platform === 'x') });
+await page.evaluate(async () => {
+  const { state } = await chrome.storage.local.get('state');
+  const now = Date.now();
+  for (let i = 0; i < 3; i++) state.history.push({ ts: now - (i + 1) * 60000, groupId: `x:old${i}`, platform: 'x', ok: true });
+  await chrome.storage.local.set({ state });
+});
+({ r } = await post(undefined));
+check('plafond X atteint : rien choisi', !r.ok && /groupe|group/i.test(r.error || ''), JSON.stringify(r));
+
+// Envoi au compte : la plateforme accompagne chaque publication.
+const pending = await page.evaluate(async () => (await chrome.storage.local.get('state')).state.history.filter((h) => h.platform).length);
+check('historique : réseau noté pour chaque publication', pending >= 9, String(pending));
+
+await ctx.close();
+server.close();
+console.log(failures ? `\n${failures} échec(s)` : '\nTout est bon.');
+process.exit(failures ? 1 : 0);

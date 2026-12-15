@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "ينشر بطاقات الأحاديث من HadithShare في مجموعات فيسبوك التي تختارها، من حسابك، وفق جدولك.",
+    "message": "ينشر بطاقات HadithShare في مجموعاتك على فيسبوك وفي شبكاتك (Pinterest وX وواتساب…) من حسابك.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – الإعدادات"
   },
   "optionsIntro": {
-    "message": "نشر مجدول للبطاقات في مجموعاتك على فيسبوك. تُحفظ الإعدادات تلقائيًا."
+    "message": "نشر مجدول للبطاقات في مجموعاتك على فيسبوك وفي شبكاتك الأخرى. تُحفظ الإعدادات تلقائيًا."
   },
   "noticeWhatLabel": {
     "message": "ما تفعله الإضافة:"
   },
   "noticeWhat": {
-    "message": "في الأوقات المحددة تفتح إحدى مجموعاتك في تبويب، وتملأ خانة النشر ببطاقة من الموقع وتضغط «نشر»، من حسابك، كما تفعل أنت يدويًا. لا تقرأ رسائلك ولا جهات اتصالك، ولا ترسل شيئًا إلا إلى فيسبوك (لا يُقرأ موقع HadithShare إلا لجلب البطاقات)."
+    "message": "في الأوقات المحددة، تفتح في تبويب إحدى المجموعات أو الشبكات التي اخترتها، وتملأ المنشور ببطاقة من الموقع وتنشرها من حسابك كما تفعل يدويًا. لا تقرأ رسائلك ولا جهات اتصالك (في واتساب وتيليجرام تفتح فقط المحادثة التي سمّيتها)، ولا ترسل شيئًا إلى غير هذه الشبكات (لا يُقرأ موقع HadithShare إلا لجلب البطاقات)."
   },
   "noticeWarnLabel": {
     "message": "تنبيه:"
   },
   "noticeWarn": {
-    "message": "يمنع فيسبوك النشر الآلي وقد يقيّد حسابًا ينشر كثيرًا أو في مجموعات كثيرة. حافظ على وتيرة معتدلة، ولا تنشر إلا في مجموعات تقبل هذا المحتوى، وابدأ بوضع التجربة."
+    "message": "كثيرًا ما تمنع فيسبوك والشبكات الأخرى النشر الآلي وقد تقيّد حسابًا ينشر أكثر من اللازم. حافظ على وتيرة معتدلة، وانشر فقط حيث يُرحَّب بهذا المحتوى، وابدأ بوضع التجربة."
   },
   "secSite": {
     "message": "الموقع واللغة"
@@ -566,7 +566,7 @@
     "message": "فيسبوك لا يستجيب."
   },
   "errChooseGroup": {
-    "message": "اختر مجموعة واحدة على الأقل في الإعدادات."
+    "message": "اختر مجموعة أو هدفًا واحدًا على الأقل في الإعدادات."
   },
   "errShareInvalid": {
     "message": "طلب مشاركة غير صالح."
@@ -791,5 +791,207 @@
   },
   "fbAccountChanged": {
     "message": "تغيّر حساب فيسبوك: ستتم المنشورات من الآن بهذا الحساب."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "مجموعة فيسبوك"
+  },
+  "platform_fbprofile": {
+    "message": "ملف فيسبوك الشخصي"
+  },
+  "platform_fbpage": {
+    "message": "صفحة فيسبوك"
+  },
+  "targetHelp_fbprofile": {
+    "message": "ينشر في ملفك الشخصي بالجمهور الافتراضي على فيسبوك. نفس حساب فيسبوك المستخدم للمجموعات."
+  },
+  "targetHelp_fbpage": {
+    "message": "عنوان أو معرّف صفحة تديرها. النشر باسم الصفحة عبر Meta Business Suite (تجريبي)."
+  },
+  "targetHelp_pinterest": {
+    "message": "الاسم الدقيق لإحدى لوحاتك. يتضمن الدبوس الصورة وعنوانًا والنص ورابط البطاقة."
+  },
+  "targetHelp_instagram": {
+    "message": "ينشر صورة البطاقة مع النص كتعليق، على الحساب المفتوح في instagram.com (تجريبي)."
+  },
+  "targetHelp_x": {
+    "message": "يُختصر النص إلى 280 حرفًا (مع الإبقاء على المصدر والدرجة والرابط)، على الحساب المفتوح في x.com."
+  },
+  "targetHelp_threads": {
+    "message": "يُختصر النص إلى 500 حرف عند الحاجة، على الحساب المفتوح في threads.com."
+  },
+  "targetHelp_bluesky": {
+    "message": "يُختصر النص إلى 300 حرف (مع الإبقاء على المصدر والدرجة والرابط)، على الحساب المفتوح في bsky.app."
+  },
+  "targetHelp_linkedin": {
+    "message": "ينشر في ملفك الشخصي بالحساب المفتوح في linkedin.com. منشوران في اليوم كحد أقصى."
+  },
+  "targetHelp_whatsapp": {
+    "message": "الاسم الدقيق لمجموعة أو محادثة أو قناة كما يظهر في واتساب ويب (متصل في web.whatsapp.com). لا يُرسل شيء إذا لم يوجد هذا الاسم بالضبط."
+  },
+  "targetHelp_telegram": {
+    "message": "‎@الاسم أو رابط t.me لمجموعة أو قناة يمكنك الكتابة فيها، مع تيليجرام ويب متصل في web.telegram.org."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/my-page"
+  },
+  "targetPh_pinterest": {
+    "message": "اسم اللوحة"
+  },
+  "targetPh_whatsapp": {
+    "message": "اسم المجموعة أو المحادثة"
+  },
+  "targetPh_telegram": {
+    "message": "@name أو https://t.me/name"
+  },
+  "secTargets": {
+    "message": "شبكات أخرى"
+  },
+  "targetsIntro": {
+    "message": "انشر أيضًا في ملفك الشخصي أو صفحاتك على فيسبوك، وPinterest وInstagram وX وThreads وBluesky وLinkedIn وواتساب وتيليجرام، بالحسابات المفتوحة في هذا المتصفح. لا يُطلب الوصول إلى موقع إلا عند إضافة أول هدف له. لكل شبكة حد يومي؛ ابدأ بوضع التجربة."
+  },
+  "colNetwork": {
+    "message": "الشبكة"
+  },
+  "colTarget": {
+    "message": "الهدف"
+  },
+  "noTargets": {
+    "message": "لا توجد أهداف بعد."
+  },
+  "targetExists": {
+    "message": "هذا الهدف موجود في القائمة."
+  },
+  "errBadTarget": {
+    "message": "هدف غير صالح: تحقق من العنوان أو الاسم."
+  },
+  "permissionDenied": {
+    "message": "رُفض الوصول إلى $p1$: لم يُضف الهدف.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "جارٍ قراءة صفحة فيسبوك…"
+  },
+  "targetAdded": {
+    "message": "أُضيف ($p1$). تحقق منه بزر «اختبار» في وضع التجربة.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ متوقف مؤقتًا: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "استئناف"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ متوقف مؤقتًا",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "حسابي"
+  },
+  "errSessionPlatform": {
+    "message": "لست متصلًا بـ $p1$ في هذا المتصفح، أو هناك تحقق مطلوب.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ يحدّ مؤقتًا من منشوراتك.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "هذه الشبكة تتطلب صورة البطاقة."
+  },
+  "errBoardNotFound": {
+    "message": "لم يُعثر على اللوحة «$p1$».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "لم يُعثر على المحادثة «$p1$» (يجب أن يكون الاسم مطابقًا).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "عدة محادثات باسم «$p1$»: لم يُرسل شيء.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "تعذّرت الكتابة في «$p1$» (النشر للمشرفين فقط؟).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "لم يُعثر على صفحة فيسبوك."
+  },
+  "errPermission": {
+    "message": "سُحب الوصول إلى $p1$: أضف الهدف من جديد للسماح به.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

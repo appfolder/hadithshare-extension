@@ -1,6 +1,6 @@
 # Extension Chrome HadithShare
 
-Publie les cartes du site [HadithShare](https://hadithshare.com) dans les groupes Facebook choisis par l'utilisateur, depuis son propre compte, selon un planning.
+Publie les cartes du site [HadithShare](https://hadithshare.com) dans les groupes Facebook choisis par l'utilisateur, et depuis la 1.3.0 sur son profil et ses Pages Facebook, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp Web et Telegram Web, depuis ses propres comptes, selon un planning.
 
 Éditeur : Potiza LLC · [Politique de confidentialité](https://hadithshare.com/fr/privacy)
 
@@ -32,6 +32,19 @@ Pour la boutique Chrome : `npm run zip` produit `hadithpost-extension.zip`.
 - Groupe qui refuse la publication (zone de publication absente, bouton désactivé, publication non confirmée, onglet qui ne charge pas) : le groupe est mis de côté 24 h et l'extension essaie le groupe suivant 3 à 6 minutes plus tard. Ces refus ne comptent pas pour la pause automatique.
 - Pause automatique : après N erreurs générales de suite (site injoignable, rendu de l'image…), ou tout de suite si Facebook demande une connexion / vérification (`/login`, `/checkpoint`). Notification Chrome.
 
+## Autres réseaux (1.3.0)
+
+Section **Autres réseaux** des réglages : on choisit le réseau, la cible (nom exact du tableau Pinterest ou du groupe WhatsApp, @nom Telegram, adresse de la Page Facebook ; rien pour les comptes uniques), puis **Ajouter**. L'accès au site du réseau est demandé à ce moment-là (`optional_host_permissions`) : l'extension n'a accès qu'aux réseaux choisis, et la mise à jour depuis la 1.2.x ne demande aucune nouvelle permission à l'installation.
+
+- Tout part du navigateur de l'utilisateur, avec ses sessions ouvertes. Aucun serveur ne publie, aucun cookie ne sort du navigateur.
+- `src/lib/platforms.js` : registre des réseaux (adresse ouverte, script, limites de texte, plafond par jour), lecture des cibles, raccourcissement du texte (X 280, Bluesky 300, Threads 500 ; source, degré et lien gardés).
+- `src/content/poster-kit.js` : outils communs (attente, collage du texte et de l'image, Firefox). `src/content/platforms/<réseau>.js` : un script par réseau. Le profil Facebook réutilise `fb-poster.js` ; les Pages passent par l'éditeur de Meta Business Suite pour publier au nom de la Page.
+- X, Threads et Bluesky s'ouvrent sur leur page « intent » officielle, texte déjà rempli ; LinkedIn sur `?shareActive=true` ; Pinterest sur l'outil de création d'épingle.
+- WhatsApp : la discussion est cherchée par son nom ; si le nom ne correspond pas exactement à une seule discussion, rien n'est envoyé. Telegram : `web.telegram.org/k/#@nom`.
+- Plafonds durs par jour et par réseau (toutes cibles) : profil Facebook, Instagram, X, Threads, Bluesky 3 ; LinkedIn 2 ; WhatsApp 5 ; Pages, Pinterest, Telegram 10. Ils s'ajoutent au total par jour et à l'écart minimum du planning.
+- Session fermée, accès retiré ou limite d'un réseau : seul ce réseau est mis en pause (24 h pour une limite ; sinon jusqu'à **Reprendre** ou **Démarrer**), avec une notification. Les erreurs Facebook gardent le comportement des groupes.
+- `npm run test:platforms` : chaque script sur une fausse page du réseau (`test/fake-platforms/`). La vérification sur les vrais sites se fait à la main, voir [TESTS-RESEAUX.md](TESTS-RESEAUX.md).
+
 ## Partage depuis le site (ordinateur)
 
 Sur hadithshare.com, `src/content/site-bridge.js` (script de contenu, seulement sur ce domaine) pose l'attribut `data-hadithshare-ext` sur `<html>`. Le bouton Facebook de la page d'une carte envoie alors l'image rendue et l'explication par `window.postMessage` ; l'extension ouvre Facebook au premier plan et remplit la fenêtre de publication (texte + image) sans cliquer sur « Publier » : l'utilisateur vérifie et publie. Le site ne peut demander que cette action (le service worker refuse tout autre message venant d'un onglet). Sans l'extension, le site partage le lien de la page.
@@ -62,7 +75,8 @@ Facebook interdit l'automatisation des publications et l'API Groups ne permet pl
 | `alarms` | planning |
 | `tabs`, `scripting` | ouvrir l'onglet du groupe et y remplir la publication |
 | `notifications` | prévenir en cas de pause automatique |
-| facebook.com | publier dans les groupes, lire la liste de vos groupes |
+| facebook.com | publier dans les groupes et sur le profil, lire la liste de vos groupes |
+| autres réseaux (facultatif) | demandé réseau par réseau, à l'ajout de la première cible : publier sur ce réseau |
 | hadithshare.com | lire les cartes ; signaler l'extension au site et recevoir ses demandes de partage |
 
 ## Licence

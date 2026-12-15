@@ -1,5 +1,6 @@
 import { t, uiLang } from '../lib/i18n.js';
 import { FB_URL_HOSTS, safeHttpsUrl } from '../lib/security.js';
+import { POST_URL_HOSTS } from '../lib/platforms.js';
 
 export async function send(type, payload = {}) {
   const res = await chrome.runtime.sendMessage({ type, ...payload });
@@ -44,7 +45,7 @@ export function historyLabelEl(h) {
 
 /** Lien sûr (https://facebook.com uniquement) vers le post publié ou « Votre contenu ». */
 export function postLinkEl(h) {
-  const postHref = safeHttpsUrl(h.postUrl, FB_URL_HOSTS);
+  const postHref = safeHttpsUrl(h.postUrl, POST_URL_HOSTS);
   if (postHref) {
     return el('a', { href: postHref, target: '_blank', rel: 'noopener noreferrer', textContent: t('viewPost') });
   }

@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Posts HadithShare hadith cards to the Facebook groups you choose, from your own account, on your schedule.",
+    "message": "Posts HadithShare cards to your Facebook groups and your networks (Pinterest, X, WhatsApp…), from your own account.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – Settings"
   },
   "optionsIntro": {
-    "message": "Scheduled posting of cards in your Facebook groups. Settings are saved automatically."
+    "message": "Scheduled posting of cards to your Facebook groups and other networks. Settings are saved automatically."
   },
   "noticeWhatLabel": {
     "message": "What the extension does:"
   },
   "noticeWhat": {
-    "message": "at the scheduled times, it opens one of your groups in a tab, fills the post box with a card from the site and clicks “Post”, from your account, just as you would by hand. It does not read your messages or contacts, and sends nothing anywhere except Facebook (the HadithShare site is only read to fetch the cards)."
+    "message": "at the scheduled times, it opens one of the groups or networks you chose in a tab, fills in the post with a card from the site and publishes it, from your account, just as you would by hand. It reads neither your messages nor your contacts (on WhatsApp and Telegram it only opens the chat you named) and sends nothing anywhere other than these networks (the HadithShare site is only read to fetch the cards)."
   },
   "noticeWarnLabel": {
     "message": "Warning:"
   },
   "noticeWarn": {
-    "message": "Facebook forbids automated posting and may restrict an account that posts too much or in too many groups. Keep a moderate pace, only post in groups that welcome this content, and start with test mode."
+    "message": "Facebook and other networks often forbid automated posting and may restrict an account that posts too much. Keep a moderate pace, only post where this content is welcome, and start with test mode."
   },
   "secSite": {
     "message": "Site and language"
@@ -566,7 +566,7 @@
     "message": "Facebook is not responding."
   },
   "errChooseGroup": {
-    "message": "Choose at least one group in the settings."
+    "message": "Choose at least one group or target in the settings."
   },
   "errShareInvalid": {
     "message": "Invalid share request."
@@ -791,5 +791,207 @@
   },
   "fbAccountChanged": {
     "message": "The Facebook account has changed: posts will now be made with this account."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Facebook group"
+  },
+  "platform_fbprofile": {
+    "message": "Facebook profile"
+  },
+  "platform_fbpage": {
+    "message": "Facebook Page"
+  },
+  "targetHelp_fbprofile": {
+    "message": "Posts to your profile, with your default Facebook audience. Same Facebook account as for groups."
+  },
+  "targetHelp_fbpage": {
+    "message": "Address or ID of a Page you manage. Posts as the Page through Meta Business Suite (beta)."
+  },
+  "targetHelp_pinterest": {
+    "message": "Exact name of one of your boards. The Pin gets the image, a title, the text and the link to the card."
+  },
+  "targetHelp_instagram": {
+    "message": "Posts the card image with the text as caption, on the account signed in on instagram.com (beta)."
+  },
+  "targetHelp_x": {
+    "message": "Text shortened to 280 characters (source, grade and link kept), on the account signed in on x.com."
+  },
+  "targetHelp_threads": {
+    "message": "Text shortened to 500 characters if needed, on the account signed in on threads.com."
+  },
+  "targetHelp_bluesky": {
+    "message": "Text shortened to 300 characters (source, grade and link kept), on the account signed in on bsky.app."
+  },
+  "targetHelp_linkedin": {
+    "message": "Posts to your profile, with the account signed in on linkedin.com. At most 2 posts a day."
+  },
+  "targetHelp_whatsapp": {
+    "message": "Exact name of a group, chat or channel, as shown in WhatsApp Web (signed in on web.whatsapp.com). Nothing is sent unless this exact name is found."
+  },
+  "targetHelp_telegram": {
+    "message": "@name or t.me link of a group or channel you can write in, with Telegram Web signed in on web.telegram.org."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/my-page"
+  },
+  "targetPh_pinterest": {
+    "message": "Board name"
+  },
+  "targetPh_whatsapp": {
+    "message": "Group or chat name"
+  },
+  "targetPh_telegram": {
+    "message": "@name or https://t.me/name"
+  },
+  "secTargets": {
+    "message": "Other networks"
+  },
+  "targetsIntro": {
+    "message": "Also post to your Facebook profile or Pages, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp and Telegram, with the accounts already signed in in this browser. Access to a site is only requested when you add its first target. Each network has its own daily cap; start with test mode."
+  },
+  "colNetwork": {
+    "message": "Network"
+  },
+  "colTarget": {
+    "message": "Target"
+  },
+  "noTargets": {
+    "message": "No targets yet."
+  },
+  "targetExists": {
+    "message": "This target is already in the list."
+  },
+  "errBadTarget": {
+    "message": "Invalid target: check the address or name."
+  },
+  "permissionDenied": {
+    "message": "Access to $p1$ was refused: the target was not added.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "Reading the Facebook Page…"
+  },
+  "targetAdded": {
+    "message": "Added ($p1$). Check it with “Test” in test mode.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ paused: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "Resume"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ paused",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "My account"
+  },
+  "errSessionPlatform": {
+    "message": "You are not signed in to $p1$ in this browser, or a verification is required.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ is temporarily limiting your posts.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "This network requires the card image."
+  },
+  "errBoardNotFound": {
+    "message": "Board “$p1$” not found.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "Chat “$p1$” not found (the name must be exact).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "Several chats are named “$p1$”: nothing was sent.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "Cannot write in “$p1$” (only admins can post?).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "Facebook Page not found."
+  },
+  "errPermission": {
+    "message": "Access to $p1$ was removed: add the target again to allow it.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

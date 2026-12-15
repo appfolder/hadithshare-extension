@@ -1,6 +1,7 @@
 import { getSettings, saveSettings, getState, DEFAULT_TEMPLATE, POST_LOCALES } from '../lib/settings.js';
 import { renderTemplate, styleQuery, parseStyleUrl, DEFAULT_STYLE } from '../lib/scheduler.js';
 import { ALLOWED_SITE_HOSTS, FB_URL_HOSTS, groupIdFromUrl, isValidGroupId, safeHttpsUrl } from '../lib/security.js';
+import { PLATFORMS, PLATFORM_IDS, parseTarget, targetKey } from '../lib/platforms.js';
 import { send, fmtTime, el, historyLabelEl, postLinkEl, connectAccount, accountTotals } from './common.js';
 import { t, uiLang, applyI18n } from '../lib/i18n.js';
 
@@ -177,6 +178,123 @@ $('importGroups').addEventListener('click', async () => {
   } catch (e) { groupMsg(e.message, true); }
   $('importGroups').disabled = false;
   renderGroups();
+});
+
+// ---------- Autres réseaux ----------
+// Chaque réseau demande sa permission d'accès au site au moment où l'on ajoute sa première
+// cible (permissions optionnelles) : l'extension n'a accès qu'aux réseaux choisis.
+
+const pName = (p) => t(`platform_${p}`);
+
+function targetMsg(text, isError = false) {
+  $('tMsg').textContent = text;
+  $('tMsg').className = 'small ' + (isError ? 'error' : 'muted');
+}
+
+function syncTargetForm() {
+  const p = $('tPlatform').value;
+  const P = PLATFORMS[p];
+  $('tValue').hidden = !P.multi;
+  $('tValue').value = '';
+  $('tValue').placeholder = P.multi ? t(`targetPh_${p}`) : '';
+  $('tHelp').textContent = t(`targetHelp_${p}`);
+}
+
+async function renderTargets() {
+  const state = await getState();
+  const last = (key) => Math.max(0, ...state.history.filter((h) => h.groupId === key && h.ok && !h.dryRun).map((h) => h.ts));
+  const paused = Object.entries(state.pausedPlatforms || {});
+  $('tPaused').replaceChildren(...paused.map(([p, info]) => el(
+    'div', { className: 'notice small', style: 'margin:6px 0' },
+    t('platformPausedLine', pName(p), String(info?.reason || '')), ' ',
+    el('button', { className: 't-resume', dataset: { p }, textContent: t('resumePlatform') }),
+  )));
+  const tbody = $('targets');
+  if (!settings.targets.length) {
+    tbody.replaceChildren(el('tr', {}, el('td'), el('td', { className: 'muted', colspan: '4', textContent: t('noTargets') })));
+    return;
+  }
+  tbody.replaceChildren(...settings.targets.map((tg, i) => {
+    const lastTs = last(tg.key);
+    return el(
+      'tr', {},
+      el('td', {}, el('input', { type: 'checkbox', className: 't-enable', checked: tg.enabled, dataset: { i: String(i) } })),
+      el('td', { textContent: pName(tg.platform) }),
+      el('td', { textContent: tg.name, dir: 'auto' }),
+      el('td', { className: 'muted', textContent: lastTs ? fmtTime(lastTs) : '–' }),
+      el('td', { className: 'row', style: 'justify-content:end' },
+        el('button', { className: 't-test', dataset: { i: String(i) }, textContent: t('testGroup') }),
+        el('button', { className: 't-del danger', dataset: { i: String(i) }, textContent: t('removeGroup') })),
+    );
+  }));
+}
+
+$('tPlatform').replaceChildren(...PLATFORM_IDS.map((p) => new Option(pName(p), p)));
+$('tPlatform').addEventListener('change', syncTargetForm);
+syncTargetForm();
+
+$('tAdd').addEventListener('click', async () => {
+  const p = $('tPlatform').value;
+  const P = PLATFORMS[p];
+  // Demande de permission en premier : elle exige le clic de l'utilisateur.
+  if (P.hosts.length) {
+    const granted = await chrome.permissions.request({ origins: P.hosts }).catch(() => false);
+    if (!granted) return targetMsg(t('permissionDenied', pName(p)), true);
+  }
+  const raw = $('tValue').value.trim();
+  const parsed = parseTarget(p, raw);
+  if (!parsed) return targetMsg(t('errBadTarget'), true);
+  const key = targetKey(p, parsed.id);
+  if (settings.targets.some((x) => x.key === key)) return targetMsg(t('targetExists'), true);
+  const target = { platform: p, id: parsed.id, key, name: P.multi ? parsed.id : t('myAccount'), enabled: true };
+  if (p === 'fbpage') {
+    $('tAdd').disabled = true;
+    targetMsg(t('readingPage'));
+    try {
+      const page = await send('resolveFbPage', { input: raw });
+      target.pageId = page.pageId;
+      if (page.name) target.name = page.name;
+    } catch (e) {
+      $('tAdd').disabled = false;
+      return targetMsg(e.message, true);
+    }
+    $('tAdd').disabled = false;
+  }
+  settings.targets.push(target);
+  await persist({ reschedule: true });
+  targetMsg(t('targetAdded', pName(p)));
+  syncTargetForm();
+  renderTargets();
+});
+
+$('targets').addEventListener('change', async (e) => {
+  if (!e.target.classList.contains('t-enable')) return;
+  settings.targets[+e.target.dataset.i].enabled = e.target.checked;
+  await persist({ reschedule: true });
+});
+$('targets').addEventListener('click', async (e) => {
+  const i = +e.target.dataset.i;
+  if (e.target.classList.contains('t-del')) {
+    settings.targets.splice(i, 1);
+    await persist({ reschedule: true });
+    renderTargets();
+  } else if (e.target.classList.contains('t-test')) {
+    const tg = settings.targets[i];
+    e.target.disabled = true;
+    targetMsg(t('testPosting', `${pName(tg.platform)} · ${tg.name}`));
+    try {
+      const r = await send('postNow', { groupId: tg.key });
+      targetMsg(r.ok ? (r.dryRun ? t('dryRunFilled') : t('posted')) : t('failedStep', r.step, r.error), !r.ok);
+    } catch (err) { targetMsg(err.message, true); }
+    e.target.disabled = false;
+    renderTargets();
+    renderHistory();
+  }
+});
+$('tPaused').addEventListener('click', async (e) => {
+  if (!e.target.classList.contains('t-resume')) return;
+  await send('resumePlatform', { platform: e.target.dataset.p });
+  renderTargets();
 });
 
 // ---------- Catégories ----------
@@ -450,9 +568,10 @@ settings = await getSettings();
 bindFields();
 bindStyle();
 renderGroups();
+renderTargets();
 renderHistory();
 loadFeed();
-chrome.storage.onChanged.addListener((changes) => { if (changes.state) { renderHistory(); renderGroups(); } });
+chrome.storage.onChanged.addListener((changes) => { if (changes.state) { renderHistory(); renderGroups(); renderTargets(); } });
 
 // ---------- Compte HadithShare ----------
 

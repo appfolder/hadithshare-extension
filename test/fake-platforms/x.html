@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><title>X</title><script src="/__fake/fake-lib.js"></script></head><body>
+<div id="app"></div>
+<script>
+const { q } = fake;
+if (q.has('loggedout')) document.body.innerHTML = '<a href="/login" data-testid="loginButton">Log in</a>';
+else {
+  const text = q.get('text') || '';
+  const app = document.getElementById('app');
+  app.innerHTML = `<div role="dialog"><div data-testid="tweetTextarea_0" contenteditable="true" role="textbox"></div>
+    <input type="file" data-testid="fileInput" accept="image/*" style="display:none"><div data-testid="attachments"></div>
+    <button data-testid="tweetButton" disabled>Post</button></div>`;
+  const box = app.querySelector('[data-testid=tweetTextarea_0]'), btn = app.querySelector('[data-testid=tweetButton]');
+  const input = app.querySelector('input'); let file = null;
+  box.innerText = text; // l'intention remplit le texte
+  fake.editor(box);
+  const sync = () => { btn.disabled = !box.innerText.trim(); };
+  box.addEventListener('input', sync); sync();
+  input.addEventListener('change', () => { file = input.files[0]; fake.preview(app.querySelector('[data-testid=attachments]'), file); });
+  btn.addEventListener('click', async () => {
+    if (q.has('limit')) { const t = fake.el('<div data-testid="toast" role="alert">Whoops! You already said that.</div>'); document.body.append(t); return; }
+    await fake.report({ text: box.innerText, file });
+    setTimeout(() => { app.innerHTML = ''; document.body.append(fake.el('<div data-testid="toast" role="alert">Your post was sent. <a href="/hadith/status/1234567890">View</a></div>')); }, 500);
+  });
+}
+</script></body></html>

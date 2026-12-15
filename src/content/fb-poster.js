@@ -340,7 +340,7 @@
   }
 
   let needFocus = false;
-  globalThis.__hadithpostPost = async function post({ text, imageDataUrl, imageName = 'hadithpost.png', dryRun = false, fast = false, needFocus: nf = false, expectedUser = null, checkUser = false }) {
+  globalThis.__hadithpostPost = async function post({ text, imageDataUrl, imageName = 'hadithpost.png', dryRun = false, fast = false, needFocus: nf = false, expectedUser = null, checkUser = false, kind = 'group' }) {
     needFocus = nf;
     // Partage lancé par l'utilisateur depuis le site : pas de pauses « humaines » longues.
     // Focus emprunté (Firefox) : pauses raccourcies pour le rendre au plus vite.
@@ -440,7 +440,8 @@
       }
       await returnFocus();
       await pause(1500, 2500);
-      const postUrl = await findPostUrl(text).catch(() => null);
+      // Profil : Facebook ne donne pas de lien simple vers le post ; seulement pour les groupes.
+      const postUrl = kind === 'group' ? await findPostUrl(text).catch(() => null) : null;
       return { ok: true, postUrl, fbUser };
     } catch (e) {
       return { ok: false, step: e.step || 'script', error: e.message || String(e), fbUser: e.fbUser || null };
