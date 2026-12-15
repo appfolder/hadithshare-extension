@@ -1571,20 +1571,6 @@
   "allRowsTitle": {
     "message": "Tüm satırları işaretle veya kaldır"
   },
-  "customizeFor": {
-    "message": "Özelleştir: $p1$",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "dlgDone": {
-    "message": "Bitti"
-  },
-  "customizeHelp": {
-    "message": "Bu hedefe kendi ayarlarını vermek için bir bölümü işaretleyin. İşaretlenmeyen bölümler sayfanın varsayılan ayarlarını izler."
-  },
   "perNetwork": {
     "message": "Ağa göre"
   },

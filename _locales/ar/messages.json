@@ -1571,20 +1571,6 @@
   "allRowsTitle": {
     "message": "تحديد كل الصفوف أو إلغاء تحديدها"
   },
-  "customizeFor": {
-    "message": "تخصيص: $p1$",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "dlgDone": {
-    "message": "تم"
-  },
-  "customizeHelp": {
-    "message": "حدِّد قسمًا لتمنح هذا الهدف إعداداته الخاصة. الأقسام غير المحدَّدة تتبع الإعدادات الافتراضية في الصفحة."
-  },
   "perNetwork": {
     "message": "حسب الشبكة"
   },

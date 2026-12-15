@@ -275,8 +275,8 @@ await page.click('#targets .t-custom.on');
 const sc = await page.evaluate(() => ({ scope: document.getElementById('scope').value, bodyScope: document.body.dataset.scope,
   custom: document.getElementById('customText').checked, tpl: document.getElementById('template').value, styleLocked: document.getElementById('styleFields').disabled,
   planLocked: document.getElementById('planFields').disabled, generalHidden: getComputedStyle(document.getElementById('nets').closest('.field')).display === 'none',
-  summary: document.getElementById('scopeSummary').textContent, dialog: document.getElementById('customDlg').open && !!document.querySelector('#customDlg #contentCard') }));
-check('options : « Personnaliser » ouvre les réglages de la cible', sc.dialog && sc.scope === 'x:me' && sc.bodyScope === 'x:me' && sc.custom && sc.tpl === 'PERSO {source}' && sc.styleLocked && sc.planLocked && sc.generalHidden && /Contenu/.test(sc.summary), JSON.stringify(sc));
+  summary: document.getElementById('scopeSummary').textContent }));
+check('options : « Personnaliser » ouvre les réglages de la cible', sc.scope === 'x:me' && sc.bodyScope === 'x:me' && sc.custom && sc.tpl === 'PERSO {source}' && sc.styleLocked && sc.planLocked && sc.generalHidden && /Contenu/.test(sc.summary), JSON.stringify(sc));
 await page.selectOption('#scope', 'telegram:@hadith_fr');
 await page.check('#customStyle');
 await page.selectOption('#st-bg', 'night');
@@ -301,9 +301,7 @@ const own = await page.evaluate(async () => {
 });
 check('options : catégories et planning propres à la cible', own.tg?.custom?.categories?.length === 1 && own.cats.length === 0
   && own.tg?.plan?.perDay === 3 && own.tg.plan.start === '06:00' && own.start !== '06:00' && /Carte · Catégories · Planning/.test(own.row), JSON.stringify(own));
-await page.click('#dlgDone');
-check('options : « Terminé » ferme la fenêtre, sections remises en place', await page.evaluate(() => !document.getElementById('customDlg').open && !document.body.dataset.scope
-  && document.getElementById('contentCard').parentElement.tagName === 'MAIN'));
+await page.selectOption('#scope', '');
 check('options : retour aux réglages par défaut', await page.evaluate(() => !document.getElementById('textFields').disabled && document.getElementById('template').value.includes('{texte}')));
 await page.selectOption('#tPlatform', 'fbpage');
 check('options : bouton « Importer mes Pages » pour les Pages', await page.isVisible('#tImportPages'));

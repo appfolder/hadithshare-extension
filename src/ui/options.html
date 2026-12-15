@@ -17,11 +17,9 @@
     fieldset.plain:disabled { opacity: .55; }
     .scope { background: var(--soft, rgba(0,0,0,.04)); border-radius: 8px; padding: 8px 10px; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
     .scope select { max-width: 340px; }
-    /* Fenêtre « Personnaliser » d'une ligne. */
-    #customDlg { width: min(980px, 94vw); max-height: 92vh; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: inherit; }
-    #customDlg::backdrop { background: rgba(0,0,0,.45); }
-    #customDlg .dlg-head { position: sticky; top: -18px; z-index: 2; background: var(--bg); padding: 4px 0 8px; }
-    #customDlg .card { margin: 0 0 14px; }
+    /* « Réglages pour » : une ligne choisie → seules ses sections personnalisables restent, avec leur case. */
+    #scopeBar { position: sticky; top: 0; z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    #scopeBar .row { gap: 10px; flex-wrap: wrap; }
     body:not([data-scope]) .scoped-only, body[data-scope] .general-only { display: none !important; }
     .parts { display: block; margin-top: 2px; }
     .field[hidden] { display: none; }
@@ -160,20 +158,13 @@
     <p class="small muted" data-i18n="groupsHelp">Cochez les groupes où publier. « Tester » publie une carte tout de suite dans ce groupe (respecte le mode essai).</p>
   </section>
 
-  <!-- « Personnaliser » d'une ligne : fenêtre avec ses propres Carte, Catégories, Planning et Contenu.
-       Les 4 sections de la page y sont déplacées le temps de la fenêtre ; sinon, réglages par défaut. -->
-  <dialog id="customDlg">
-    <div class="row dlg-head">
-      <h2 class="grow" style="margin:0" id="dlgTitle"></h2>
-      <button id="dlgDone" class="primary" data-i18n="dlgDone">Terminé</button>
-    </div>
-    <div class="row" style="gap:10px;flex-wrap:wrap;margin:8px 0 4px"><label for="scope" class="small" data-i18n="scopeFor">Réglages pour</label><select id="scope" class="scope-select"></select>
+  <section class="card local" id="scopeBar">
+    <div class="row"><label for="scope"><b data-i18n="scopeFor">Réglages pour</b></label><select id="scope" class="scope-select"></select>
       <span id="scopeSummary" class="small muted"></span></div>
-    <p class="small muted" style="margin:0 0 12px" data-i18n="customizeHelp"></p>
-    <div id="dlgBody"></div>
-  </dialog>
+    <p class="small muted" style="margin:6px 0 0" data-i18n="scopeHelp"></p>
+  </section>
 
-  <section class="card local custom-sec" id="styleCard">
+  <section class="card local">
     <h2 data-i18n="secStyle">Personnalisation des cartes</h2>
     <p class="small muted" style="margin-top:-6px" data-i18n="styleHelp">Les mêmes réglages que le bouton « Personnaliser » du site. L'image publiée est rendue avec ce style (format « Image de la carte »).</p>
     <div class="field general-only" style="grid-template-columns:130px 1fr;margin-bottom:12px">
@@ -225,7 +216,7 @@
   </section>
 
 
-  <section class="card local custom-sec" id="catsCard">
+  <section class="card local">
     <div class="row"><h2 class="grow" data-i18n="secCats">Catégories de cartes</h2>
       <label><input type="checkbox" id="allCats"> <span data-i18n="allCats">Toutes</span></label>
     </div>
@@ -233,7 +224,7 @@
     <div id="cats" class="cats"><span class="muted" data-i18n="loading">Chargement…</span></div>
   </section>
 
-  <section class="card local custom-sec" id="planCard">
+  <section class="card local">
     <h2 data-i18n="secSchedule">Planning</h2>
     <div class="row scope scoped-only"><label><input type="checkbox" id="customPlan"> <span data-i18n="customPlan">Planning propre à cette cible</span></label></div>
     <fieldset id="planFields" class="plain">
@@ -254,7 +245,7 @@
     <p class="small muted general-only" data-i18n="scheduleHelp">Les publications sont réparties sur la plage horaire, avec un décalage aléatoire pour ne pas tomber à heures fixes.</p>
   </section>
 
-  <section class="card local custom-sec" id="contentCard">
+  <section class="card local">
     <h2 data-i18n="secContent">Contenu de la publication</h2>
     <div class="row scope scoped-only"><label><input type="checkbox" id="customText"> <span data-i18n="customText">Texte personnalisé pour cette cible</span></label></div>
     <fieldset id="textFields" class="plain">

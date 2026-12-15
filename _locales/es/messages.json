@@ -1571,20 +1571,6 @@
   "allRowsTitle": {
     "message": "Marcar o desmarcar todas las filas"
   },
-  "customizeFor": {
-    "message": "Personalizar: $p1$",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "dlgDone": {
-    "message": "Listo"
-  },
-  "customizeHelp": {
-    "message": "Marca una sección para dar a este destino sus propios ajustes. Las secciones sin marcar siguen los ajustes predeterminados de la página."
-  },
   "perNetwork": {
     "message": "Por red"
   },

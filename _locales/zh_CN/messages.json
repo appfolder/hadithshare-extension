@@ -1571,20 +1571,6 @@
   "allRowsTitle": {
     "message": "勾选或取消勾选所有行"
   },
-  "customizeFor": {
-    "message": "单独设置：$p1$",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "dlgDone": {
-    "message": "完成"
-  },
-  "customizeHelp": {
-    "message": "勾选某个部分即可为此目标单独设置。未勾选的部分沿用页面上的默认设置。"
-  },
   "perNetwork": {
     "message": "按网络"
   },
