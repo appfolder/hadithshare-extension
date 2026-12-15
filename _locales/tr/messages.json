@@ -993,5 +993,316 @@
         "content": "$1"
       }
     }
+  },
+  "tabSettings": {
+    "message": "Ayarlar"
+  },
+  "tabLogs": {
+    "message": "Günlük"
+  },
+  "logsTitle": {
+    "message": "Eklenti günlüğü"
+  },
+  "logsFilterAll": {
+    "message": "Tümü"
+  },
+  "logsFilterPosts": {
+    "message": "Gönderiler"
+  },
+  "logsFilterErrors": {
+    "message": "Hatalar ve uyarılar"
+  },
+  "logsShowDebug": {
+    "message": "Teknik ayrıntılar"
+  },
+  "logsIntro": {
+    "message": "Eklentinin yaptığı her şey: başarılı veya başarısız gönderiler (ağ, hedef, adım, hata), planlama, duraklamalar, hesap ve güncellemeler. Son 1000 satır bu bilgisayarda tutulur; hiçbir yere gönderilmez. Adımlarını görmek için bir satıra tıklayın."
+  },
+  "logsCopy": {
+    "message": "Kopyala"
+  },
+  "logsExport": {
+    "message": "Dışa aktar"
+  },
+  "logsClear": {
+    "message": "Temizle"
+  },
+  "logsClearConfirm": {
+    "message": "Onayla: tümünü temizle"
+  },
+  "logsCopied": {
+    "message": "Günlük kopyalandı"
+  },
+  "logsEmpty": {
+    "message": "Satır yok."
+  },
+  "logsCount": {
+    "message": "$p2$ satırdan $p1$ tanesi gösteriliyor",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "Tüm ağlar"
+  },
+  "colLevel": {
+    "message": "Düzey"
+  },
+  "colCategory": {
+    "message": "Tür"
+  },
+  "colMessage": {
+    "message": "İleti"
+  },
+  "logLevel_info": {
+    "message": "bilgi"
+  },
+  "logLevel_warn": {
+    "message": "uyarı"
+  },
+  "logLevel_error": {
+    "message": "hata"
+  },
+  "logLevel_debug": {
+    "message": "ayrıntı"
+  },
+  "logCat_post": {
+    "message": "gönderi"
+  },
+  "logCat_schedule": {
+    "message": "planlama"
+  },
+  "logCat_account": {
+    "message": "hesap"
+  },
+  "logCat_system": {
+    "message": "sistem"
+  },
+  "logCat_share": {
+    "message": "paylaşım"
+  },
+  "logInstalled": {
+    "message": "Eklenti yüklendi (sürüm $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "Eklenti güncellendi (sürüm $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "Tarayıcı başlatıldı"
+  },
+  "logPostStart": {
+    "message": "Paylaşılıyor: $p1$, kart «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "Biçim"
+  },
+  "logManual": {
+    "message": "elle paylaşım"
+  },
+  "logTextLength": {
+    "message": "Metin uzunluğu"
+  },
+  "logPostOk": {
+    "message": "Paylaşıldı: $p1$ ($p2$ sn)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "Deneme dolduruldu, paylaşılmadı: $p1$ ($p2$ sn)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "Başarısız: $p1$, adım «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ duraklatıldı: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ 24 saat kenara alındı, sonraki hedef deneniyor",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "Paylaşımlar duraklatıldı: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "Sonraki gönderi: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "Duraklama bitti, otomatik devam"
+  },
+  "logSyncError": {
+    "message": "Hesap eşitlenemedi: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ gönderi HadithShare hesabına gönderildi",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "$p1$ Facebook grubu içe aktarıldı",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "Siteden paylaşım: Facebook penceresi dolduruldu"
+  },
+  "logShareSiteFail": {
+    "message": "Siteden paylaşım başarısız: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "Başlatıldı, sonraki gönderi: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "Durduruldu"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ yeniden başlatıldı",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "metin düzenleyiciye kondu ($p1$ karakter)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "metin satır satır yazıldı ($p1$ karakter)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "görsel eklendi ($p1$ bayt)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "paylaş düğmesine tıklandı"
+  },
+  "tracePage": {
+    "message": "sayfa açıldı: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "deneme modu: dolduruldu, paylaşılmadı"
+  },
+  "traceDone": {
+    "message": "paylaşım onaylandı"
+  },
+  "traceStop": {
+    "message": "«$p1$» adımında durdu: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

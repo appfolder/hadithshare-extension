@@ -993,5 +993,316 @@
         "content": "$1"
       }
     }
+  },
+  "tabSettings": {
+    "message": "设置"
+  },
+  "tabLogs": {
+    "message": "日志"
+  },
+  "logsTitle": {
+    "message": "扩展日志"
+  },
+  "logsFilterAll": {
+    "message": "全部"
+  },
+  "logsFilterPosts": {
+    "message": "发布"
+  },
+  "logsFilterErrors": {
+    "message": "错误和警告"
+  },
+  "logsShowDebug": {
+    "message": "技术细节"
+  },
+  "logsIntro": {
+    "message": "扩展所做的一切：成功或失败的发布（平台、目标、步骤、错误）、计划、暂停、帐户和更新。最近 1000 行保存在本电脑上，不会发送到任何地方。点击某一行可查看其步骤。"
+  },
+  "logsCopy": {
+    "message": "复制"
+  },
+  "logsExport": {
+    "message": "导出"
+  },
+  "logsClear": {
+    "message": "清空"
+  },
+  "logsClearConfirm": {
+    "message": "确认：全部清空"
+  },
+  "logsCopied": {
+    "message": "日志已复制"
+  },
+  "logsEmpty": {
+    "message": "没有记录。"
+  },
+  "logsCount": {
+    "message": "显示 $p1$ 行，共 $p2$ 行",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "所有平台"
+  },
+  "colLevel": {
+    "message": "级别"
+  },
+  "colCategory": {
+    "message": "类型"
+  },
+  "colMessage": {
+    "message": "消息"
+  },
+  "logLevel_info": {
+    "message": "信息"
+  },
+  "logLevel_warn": {
+    "message": "警告"
+  },
+  "logLevel_error": {
+    "message": "错误"
+  },
+  "logLevel_debug": {
+    "message": "细节"
+  },
+  "logCat_post": {
+    "message": "发布"
+  },
+  "logCat_schedule": {
+    "message": "计划"
+  },
+  "logCat_account": {
+    "message": "帐户"
+  },
+  "logCat_system": {
+    "message": "系统"
+  },
+  "logCat_share": {
+    "message": "分享"
+  },
+  "logInstalled": {
+    "message": "扩展已安装（版本 $p1$）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "扩展已更新（版本 $p1$）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "浏览器已启动"
+  },
+  "logPostStart": {
+    "message": "正在发布：$p1$，卡片“$p2$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "格式"
+  },
+  "logManual": {
+    "message": "手动发布"
+  },
+  "logTextLength": {
+    "message": "文字长度"
+  },
+  "logPostOk": {
+    "message": "已发布：$p1$（$p2$ 秒）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "测试已填写，未发布：$p1$（$p2$ 秒）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "失败：$p1$，步骤“$p2$”：$p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ 已暂停：$p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ 暂搁 24 小时，尝试下一个目标",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "发布已暂停：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "下一次发布：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "暂停结束，自动恢复"
+  },
+  "logSyncError": {
+    "message": "帐户同步失败：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "已向 HadithShare 帐户发送 $p1$ 条发布",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "已导入 $p1$ 个 Facebook 小组",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "从网站分享：Facebook 窗口已填写"
+  },
+  "logShareSiteFail": {
+    "message": "从网站分享失败：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "已启动，下一次发布：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "已停止"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ 已恢复",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "文字已放入编辑器（$p1$ 个字符）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "文字逐行输入（$p1$ 个字符）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "图片已附加（$p1$ 字节）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "点击了发布按钮"
+  },
+  "tracePage": {
+    "message": "已打开页面：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "测试模式：已填写，未发布"
+  },
+  "traceDone": {
+    "message": "发布已确认"
+  },
+  "traceStop": {
+    "message": "在步骤“$p1$”停止：$p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

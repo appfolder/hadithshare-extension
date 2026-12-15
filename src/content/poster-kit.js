@@ -24,6 +24,11 @@
     return null;
   }
 
+  // Étapes de la publication en cours, renvoyées à l'extension pour l'onglet « Logs ».
+  let trace = [];
+  let t0 = Date.now();
+  const step = (m) => { trace.push(`${((Date.now() - t0) / 1000).toFixed(1)} s  ${m}`); };
+
   class StepError extends Error {
     constructor(step, message) {
       super(message);
@@ -128,7 +133,7 @@
     if (!box) throw new StepError('composer', t('errComposer'));
     if (box.tagName === 'TEXTAREA' || box.tagName === 'INPUT') {
       setValue(box, text);
-      if (await waitFor(() => hasText(box, text), 1500)) return;
+      if (await waitFor(() => hasText(box, text), 1500)) { step(t('traceText', text.length)); return; }
       throw new StepError('text', t('errTextIncomplete'));
     }
     box.focus();
@@ -137,10 +142,11 @@
     const dt = newDataTransfer();
     dt.setData('text/plain', text);
     pasteData(box, dt);
-    if (await waitFor(() => hasText(box, text), 1500)) return;
+    if (await waitFor(() => hasText(box, text), 1500)) { step(t('traceText', text.length)); return; }
     clearBox(box);
     await typeLines(box, text);
     if (!(await waitFor(() => hasText(box, text), 2000))) throw new StepError('text', t('errTextIncomplete'));
+    step(t('traceTextTyped', text.length));
   }
 
   // ---------- Image ----------
@@ -153,13 +159,15 @@
       input.files = dt.files;
       input.dispatchEvent(new pageWin.Event('input', pageOpts({ bubbles: true })));
       input.dispatchEvent(new pageWin.Event('change', pageOpts({ bubbles: true })));
+      step(t('traceImage', file.size));
       return 'input';
     }
-    if (pasteTarget) { pasteData(pasteTarget, dt); return 'paste'; }
+    if (pasteTarget) { pasteData(pasteTarget, dt); step(t('traceImage', file.size)); return 'paste'; }
     if (dropTarget) {
       for (const type of ['dragenter', 'dragover', 'drop']) {
         dropTarget.dispatchEvent(new pageWin.DragEvent(type, pageOpts({ dataTransfer: dt, bubbles: true, cancelable: true })));
       }
+      step(t('traceImage', file.size));
       return 'drop';
     }
     throw new StepError('image', t('errImageMissing'));
@@ -185,7 +193,7 @@
     await tell({ type: 'postWindowFocus', on: false });
   }
   /** Prévient l'extension juste avant le clic final : si l'onglet change ensuite, c'est parti. */
-  const publishClicked = () => tell({ type: 'publishClicked' });
+  const publishClicked = () => { step(t('tracePublishClick')); return tell({ type: 'publishClicked' }); };
 
   /** Une alerte de limite ou de blocage visible (textes propres à chaque réseau). */
   function pageSays(phrases) {
@@ -210,13 +218,18 @@
       const fast = !!opts.fast;
       const needFocus = !!opts.needFocus;
       const pause = (min, max) => (fast ? sleep(150) : needFocus ? human(min / 3, max / 3) : human(min, max));
+      trace = [];
+      t0 = Date.now();
+      step(t('tracePage', `${location.origin}${location.pathname}`));
       try {
         await waitFor(() => document.readyState !== 'loading', 20000);
         if (needFocus && !opts.dryRun) await borrowFocus();
         const r = await impl({ ...opts, pause });
-        return { ok: true, ...(r || {}) };
+        step(t(r?.dryRun ? 'traceDry' : 'traceDone'));
+        return { ok: true, ...(r || {}), trace };
       } catch (e) {
-        return { ok: false, step: e.step || 'script', error: e.message || String(e) };
+        step(t('traceStop', e.step || 'script', e.message || String(e)));
+        return { ok: false, step: e.step || 'script', error: e.message || String(e), trace };
       } finally {
         await returnFocus();
       }
@@ -224,7 +237,7 @@
   }
 
   globalThis.__hsKit = {
-    t, sleep, human, norm, visible, waitFor, StepError, labelOf, findButton, enabled,
+    t, step, sleep, human, norm, visible, waitFor, StepError, labelOf, findButton, enabled,
     dataUrlToFile, makePageFile, textMarkers, hasText, isEmptyBox, insertText, clearBox, setValue, pasteData,
     attachFile, imageInput, borrowFocus, returnFocus, publishClicked, pageSays, RATE_LIMIT, run,
   };

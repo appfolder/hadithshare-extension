@@ -993,5 +993,316 @@
         "content": "$1"
       }
     }
+  },
+  "tabSettings": {
+    "message": "Settings"
+  },
+  "tabLogs": {
+    "message": "Logs"
+  },
+  "logsTitle": {
+    "message": "Extension log"
+  },
+  "logsFilterAll": {
+    "message": "All"
+  },
+  "logsFilterPosts": {
+    "message": "Posts"
+  },
+  "logsFilterErrors": {
+    "message": "Errors and warnings"
+  },
+  "logsShowDebug": {
+    "message": "Technical details"
+  },
+  "logsIntro": {
+    "message": "Everything the extension does: successful or failed posts (network, target, step, error), schedule, pauses, account and updates. The last 1,000 lines are kept on this computer; nothing is sent anywhere. Click a line to see its steps."
+  },
+  "logsCopy": {
+    "message": "Copy"
+  },
+  "logsExport": {
+    "message": "Export"
+  },
+  "logsClear": {
+    "message": "Clear"
+  },
+  "logsClearConfirm": {
+    "message": "Confirm: clear all"
+  },
+  "logsCopied": {
+    "message": "Logs copied"
+  },
+  "logsEmpty": {
+    "message": "No lines."
+  },
+  "logsCount": {
+    "message": "$p1$ lines shown out of $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "All networks"
+  },
+  "colLevel": {
+    "message": "Level"
+  },
+  "colCategory": {
+    "message": "Type"
+  },
+  "colMessage": {
+    "message": "Message"
+  },
+  "logLevel_info": {
+    "message": "info"
+  },
+  "logLevel_warn": {
+    "message": "warning"
+  },
+  "logLevel_error": {
+    "message": "error"
+  },
+  "logLevel_debug": {
+    "message": "detail"
+  },
+  "logCat_post": {
+    "message": "post"
+  },
+  "logCat_schedule": {
+    "message": "schedule"
+  },
+  "logCat_account": {
+    "message": "account"
+  },
+  "logCat_system": {
+    "message": "system"
+  },
+  "logCat_share": {
+    "message": "share"
+  },
+  "logInstalled": {
+    "message": "Extension installed (version $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "Extension updated (version $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "Browser started"
+  },
+  "logPostStart": {
+    "message": "Posting: $p1$, card “$p2$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "Format"
+  },
+  "logManual": {
+    "message": "manual post"
+  },
+  "logTextLength": {
+    "message": "Text length"
+  },
+  "logPostOk": {
+    "message": "Posted: $p1$ ($p2$ s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "Test filled, not posted: $p1$ ($p2$ s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "Failed: $p1$, step “$p2$”: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ paused: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ set aside for 24 h, trying the next target",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "Posting paused: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "Next post: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "Pause over, resuming automatically"
+  },
+  "logSyncError": {
+    "message": "Account sync failed: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ posts sent to the HadithShare account",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "$p1$ Facebook groups imported",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "Share from the site: Facebook window pre-filled"
+  },
+  "logShareSiteFail": {
+    "message": "Share from the site failed: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "Started, next post: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "Stopped"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ resumed",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "text put in the editor ($p1$ characters)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "text typed line by line ($p1$ characters)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "image attached ($p1$ bytes)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "clicked the post button"
+  },
+  "tracePage": {
+    "message": "page opened: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "test mode: filled, not posted"
+  },
+  "traceDone": {
+    "message": "post confirmed"
+  },
+  "traceStop": {
+    "message": "stopped at step “$p1$”: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

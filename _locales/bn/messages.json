@@ -993,5 +993,316 @@
         "content": "$1"
       }
     }
+  },
+  "tabSettings": {
+    "message": "সেটিংস"
+  },
+  "tabLogs": {
+    "message": "লগ"
+  },
+  "logsTitle": {
+    "message": "এক্সটেনশন লগ"
+  },
+  "logsFilterAll": {
+    "message": "সব"
+  },
+  "logsFilterPosts": {
+    "message": "পোস্ট"
+  },
+  "logsFilterErrors": {
+    "message": "ত্রুটি ও সতর্কতা"
+  },
+  "logsShowDebug": {
+    "message": "প্রযুক্তিগত বিবরণ"
+  },
+  "logsIntro": {
+    "message": "এক্সটেনশন যা কিছু করে: সফল বা ব্যর্থ পোস্ট (নেটওয়ার্ক, লক্ষ্য, ধাপ, ত্রুটি), সময়সূচি, বিরতি, অ্যাকাউন্ট ও আপডেট। শেষ 1000টি লাইন এই কম্পিউটারেই থাকে; কোথাও কিছু পাঠানো হয় না। ধাপগুলো দেখতে কোনো লাইনে ক্লিক করুন।"
+  },
+  "logsCopy": {
+    "message": "কপি করুন"
+  },
+  "logsExport": {
+    "message": "রপ্তানি করুন"
+  },
+  "logsClear": {
+    "message": "মুছুন"
+  },
+  "logsClearConfirm": {
+    "message": "নিশ্চিত করুন: সব মুছুন"
+  },
+  "logsCopied": {
+    "message": "লগ কপি হয়েছে"
+  },
+  "logsEmpty": {
+    "message": "কোনো লাইন নেই।"
+  },
+  "logsCount": {
+    "message": "$p2$টির মধ্যে $p1$টি লাইন দেখানো হচ্ছে",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "সব নেটওয়ার্ক"
+  },
+  "colLevel": {
+    "message": "স্তর"
+  },
+  "colCategory": {
+    "message": "ধরন"
+  },
+  "colMessage": {
+    "message": "বার্তা"
+  },
+  "logLevel_info": {
+    "message": "তথ্য"
+  },
+  "logLevel_warn": {
+    "message": "সতর্কতা"
+  },
+  "logLevel_error": {
+    "message": "ত্রুটি"
+  },
+  "logLevel_debug": {
+    "message": "বিবরণ"
+  },
+  "logCat_post": {
+    "message": "পোস্ট"
+  },
+  "logCat_schedule": {
+    "message": "সময়সূচি"
+  },
+  "logCat_account": {
+    "message": "অ্যাকাউন্ট"
+  },
+  "logCat_system": {
+    "message": "সিস্টেম"
+  },
+  "logCat_share": {
+    "message": "শেয়ার"
+  },
+  "logInstalled": {
+    "message": "এক্সটেনশন ইনস্টল হয়েছে (সংস্করণ $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "এক্সটেনশন আপডেট হয়েছে (সংস্করণ $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "ব্রাউজার চালু হয়েছে"
+  },
+  "logPostStart": {
+    "message": "প্রকাশ: $p1$, কার্ড «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "ফরম্যাট"
+  },
+  "logManual": {
+    "message": "ম্যানুয়াল পোস্ট"
+  },
+  "logTextLength": {
+    "message": "লেখার দৈর্ঘ্য"
+  },
+  "logPostOk": {
+    "message": "পোস্ট হয়েছে: $p1$ ($p2$ সে.)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "পরীক্ষা পূরণ হয়েছে, পোস্ট হয়নি: $p1$ ($p2$ সে.)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "ব্যর্থ: $p1$, ধাপ «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ বিরতিতে: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ 24 ঘণ্টার জন্য সরিয়ে রাখা হয়েছে, পরের লক্ষ্য চেষ্টা করা হচ্ছে",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "প্রকাশ বিরতিতে: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "পরের পোস্ট: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "বিরতি শেষ, স্বয়ংক্রিয়ভাবে আবার চালু"
+  },
+  "logSyncError": {
+    "message": "অ্যাকাউন্ট সিঙ্ক ব্যর্থ: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$টি পোস্ট HadithShare অ্যাকাউন্টে পাঠানো হয়েছে",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "$p1$টি Facebook গ্রুপ আমদানি হয়েছে",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "সাইট থেকে শেয়ার: Facebook উইন্ডো পূরণ হয়েছে"
+  },
+  "logShareSiteFail": {
+    "message": "সাইট থেকে শেয়ার ব্যর্থ: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "চালু হয়েছে, পরের পোস্ট: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "থামানো হয়েছে"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ আবার চালু",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "লেখা এডিটরে বসানো হয়েছে ($p1$ অক্ষর)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "লেখা লাইন ধরে টাইপ হয়েছে ($p1$ অক্ষর)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "ছবি যুক্ত হয়েছে ($p1$ বাইট)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "পোস্ট বোতামে ক্লিক"
+  },
+  "tracePage": {
+    "message": "পেজ খোলা হয়েছে: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "পরীক্ষা মোড: পূরণ হয়েছে, পোস্ট হয়নি"
+  },
+  "traceDone": {
+    "message": "পোস্ট নিশ্চিত হয়েছে"
+  },
+  "traceStop": {
+    "message": "«$p1$» ধাপে থেমেছে: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

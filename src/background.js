@@ -1,6 +1,7 @@
 // Service worker : planification et publication.
 import { getSettings, saveSettings, getState, saveState, getFbAccount, saveFbAccount, fbAccountLabel } from './lib/settings.js';
 import { t } from './lib/i18n.js';
+import { log, getLogs, clearLogs, formatLogs } from './lib/logs.js';
 import {
   getAccount, saveAccount, pendingPosts, toApiPost,
   hasDataSharingConsent, prepareLinkedAccount, mergeAccountProfile,
@@ -46,6 +47,7 @@ chrome.runtime.onUpdateAvailable.addListener(({ version }) => { markReady(versio
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   await chrome.alarms.create(TICK, { periodInMinutes: 1 });
   checkForUpdate({ force: true });
+  log('info', 'system', t(reason === 'update' ? 'logUpdated' : 'logInstalled', chrome.runtime.getManifest().version));
   if (reason === 'install') chrome.runtime.openOptionsPage();
   if (reason === 'update') await fixFalseFailures();
   updateBadge();
@@ -72,6 +74,7 @@ async function fixFalseFailures() {
 }
 chrome.runtime.onStartup.addListener(async () => {
   await chrome.alarms.create(TICK, { periodInMinutes: 1 });
+  log('debug', 'system', t('logStartup'));
   updateBadge();
 });
 chrome.alarms.onAlarm.addListener((a) => {
@@ -404,6 +407,7 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
 
   state.running = { since: now, groupId: group.id };
   await saveState(state);
+  const started = Date.now();
 
   const label = platform === 'fbgroup' ? group.name : `${platformName(platform)} · ${group.name}`;
   let entry = { ts: now, groupId: group.id, groupName: label, manual, platform };
@@ -433,6 +437,10 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
     }
     // Pinterest : le lien de la carte va dans le champ « lien » de l'épingle, pas dans le texte.
     const text = platformText(settings, card, platform, { includeLink: mode !== 'text' && platform !== 'pinterest' });
+    log('info', 'post', t('logPostStart', label, card.slug), { platform, details: [
+      `${t('logMode')} : ${mode}${settings.safety.dryRun ? ' · ' + t('dryRun') : ''}${manual ? ' · ' + t('logManual') : ''}`,
+      `${t('logTextLength')} : ${text.length}`,
+    ] });
     const imageDataUrl = mode === 'image' ? await cardImage(settings, card) : null;
     const common = { text, imageDataUrl, imageName: `${card.slug}.png`, dryRun: settings.safety.dryRun,
       needFocus: IS_FIREFOX && settings.safety.ownWindow && !settings.safety.dryRun };
@@ -475,7 +483,8 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
 
     if (settings.safety.dryRun) await releaseTab(tab.id); // l'utilisateur vérifie, puis ferme lui-même
     else await closeTab(tab.id, result?.ok ? 0 : 60000); // en échec : visible 1 min pour comprendre
-    const { fbUser = null, ...outcome } = result || { ok: false, error: t('errNoScriptReply') };
+    const { fbUser = null, trace = null, ...outcome } = result || { ok: false, error: t('errNoScriptReply') };
+    if (trace?.length) entry.trace = trace;
     entry = { ...entry, ...outcome };
     // Pas encore de compte attendu (groupes importés avant cette vérification) : le compte
     // de cette première publication devient la référence.
@@ -493,6 +502,15 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
     entry = { ...entry, ok: false, step: e.step || 'extension', error: e.message };
   }
 
+  const trace = entry.trace || null;
+  delete entry.trace; // les étapes vont dans le journal, pas dans l'historique
+  const secs = ((Date.now() - started) / 1000).toFixed(0);
+  if (entry.ok) {
+    log('info', 'post', t(entry.dryRun ? 'logPostDry' : 'logPostOk', label, secs), { platform, details: [entry.postUrl, ...(trace || [])].filter(Boolean) });
+  } else {
+    log('error', 'post', t('logPostFail', label, entry.step || '?', entry.error || ''), { platform, details: trace });
+  }
+
   const fresh = await getState();
   fresh.running = null;
   fresh.history.push(entry);
@@ -508,10 +526,12 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
     } };
     entry.skipped = true;
     notify(t('notifPlatformPausedTitle', name), entry.error);
+    log('warn', 'schedule', t('logPausedPlatform', name, entry.error || ''), { platform: entry.platform });
   } else if (isGroupError(entry)) {
     // Refus propre à ce groupe : il est mis de côté 24 h et on passe au suivant
     // (sans compter l'erreur pour la pause automatique).
     entry.skipped = true;
+    log('warn', 'schedule', t('logSkipped', label), { platform });
   } else if (entry.step === 'ratelimit') {
     // Limite anti-spam de Facebook : tout s'arrête et reprend seul plus tard (24 h, 48 h si la
     // précédente date de moins de 3 jours, 72 h au plus). Le groupe n'y est pour rien.
@@ -519,6 +539,7 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
     fresh.pausedUntil = Date.now() + Math.min(24 * (recent + 1), 72) * 3600000;
     fresh.pausedReason = t('pausedRateLimit', fmtDateTime(fresh.pausedUntil));
     notify(t('notifPausedTitle'), fresh.pausedReason);
+    log('error', 'schedule', t('logPausedAll', fresh.pausedReason));
   } else {
     fresh.consecutiveErrors += 1;
     // Session à vérifier ou mauvais compte Facebook : pause immédiate, rien n'est publié.
@@ -530,6 +551,7 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
           ? t('pausedVerify')
           : t('pausedErrors', fresh.consecutiveErrors, entry.error);
       notify(t('notifPausedTitle'), fresh.pausedReason);
+      log('error', 'schedule', t('logPausedAll', fresh.pausedReason));
     }
   }
   fresh.nextAt = computeNextAt(Date.now(), settings.schedule, postsToday(fresh.history, Date.now()));
@@ -538,6 +560,7 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
     fresh.nextAt = Math.min(fresh.nextAt, Date.now() + (3 + Math.random() * 3) * 60000);
   }
   await saveState(fresh);
+  if (fresh.nextAt && !manual) log('debug', 'schedule', t('logNextAt', fmtDateTime(fresh.nextAt)));
   updateBadge();
   syncAccount().catch(() => {}); // statistiques du compte (si lié), sans bloquer
   return entry;
@@ -551,6 +574,7 @@ async function tick() {
   if (state.pausedUntil && Date.now() >= state.pausedUntil) {
     Object.assign(state, { pausedUntil: null, pausedReason: null, consecutiveErrors: 0, nextAt: null });
     await saveState(state);
+    log('info', 'schedule', t('logAutoResume'));
   }
   if (!settings.enabled || state.pausedReason) return updateBadge();
 
@@ -620,8 +644,10 @@ async function syncAccountInner() {
     if (me.ok) mergeAccountProfile(account, await me.json());
     account.lastSyncAt = Date.now();
     account.lastError = null;
+    if (pending.length) log('info', 'account', t('logSynced', pending.length));
   } catch (e) {
     account.lastError = e.message; // hors ligne ou site indisponible : nouvel essai plus tard
+    log('warn', 'account', t('logSyncError', e.message));
   }
   await saveAccount(account);
   return account;
@@ -723,6 +749,7 @@ async function importGroups() {
   if (!Array.isArray(result?.groups)) throw new Error(result?.error || t('errImportGroups'));
   const previous = await getFbAccount();
   const account = result.account ? await saveFbAccount({ ...result.account, since: Date.now() }) : previous;
+  log('info', 'system', t('logImport', result.groups.length), { details: account ? fbAccountLabel(account) : null });
   return { groups: result.groups, account, changed: !!(previous && account && previous.id !== account.id) };
 }
 
@@ -736,6 +763,7 @@ async function shareFromSite({ text, imageDataUrl, imageName }) {
   const { tab, result } = await runInTab('https://www.facebook.com/', 'src/content/fb-poster.js', '__hadithpostPost',
     { text: cleanText, imageDataUrl, imageName: cleanName, dryRun: true, fast: true }, { active: true });
   await releaseTab(tab.id); // fenêtre pré-remplie : c'est l'utilisateur qui publie
+  log(result?.ok ? 'info' : 'error', 'share', result?.ok ? t('logShareSite') : t('logShareSiteFail', result?.error || ''));
   if (!result?.ok) throw new Error(result?.error || t('errFbNoReply'));
   return true;
 }
@@ -789,6 +817,7 @@ const handlers = {
     state.nextAt = computeNextAt(Date.now(), settings.schedule, postsToday(state.history, Date.now()));
     await saveState(state);
     updateBadge();
+    log('info', 'schedule', t('logStarted', state.nextAt ? fmtDateTime(state.nextAt) : '–'));
     return true;
   },
   async pause() {
@@ -799,6 +828,7 @@ const handlers = {
     state.nextAt = null;
     await saveState(state);
     updateBadge();
+    log('info', 'schedule', t('logStopped'));
     return true;
   },
   async postNow({ groupId }) { return runPost({ manual: true, groupId }); },
@@ -817,6 +847,7 @@ const handlers = {
     if (state.pausedPlatforms?.[platform]) {
       delete state.pausedPlatforms[platform];
       await saveState(state);
+      log('info', 'schedule', t('logResumedPlatform', platformName(platform)), { platform });
     }
     return true;
   },
@@ -843,6 +874,9 @@ const handlers = {
     await saveAccount(null);
     return true;
   },
+  async logs() { return getLogs(); },
+  async clearLogs() { await clearLogs(); return true; },
+  async logsText() { return formatLogs(await getLogs(), (ts) => new Date(ts).toLocaleString(chrome.i18n.getUILanguage())); },
   async clearHistory() {
     const state = await getState();
     state.history = [];

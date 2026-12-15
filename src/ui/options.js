@@ -2,6 +2,7 @@ import { getSettings, saveSettings, getState, DEFAULT_TEMPLATE, POST_LOCALES } f
 import { renderTemplate, styleQuery, parseStyleUrl, DEFAULT_STYLE } from '../lib/scheduler.js';
 import { ALLOWED_SITE_HOSTS, FB_URL_HOSTS, groupIdFromUrl, isValidGroupId, safeHttpsUrl } from '../lib/security.js';
 import { PLATFORMS, PLATFORM_IDS, parseTarget, targetKey } from '../lib/platforms.js';
+import { filterLogs, formatLogs, LOGS_KEY } from '../lib/logs.js';
 import { send, fmtTime, el, historyLabelEl, postLinkEl, connectAccount, accountTotals } from './common.js';
 import { t, uiLang, applyI18n } from '../lib/i18n.js';
 
@@ -572,6 +573,82 @@ renderTargets();
 renderHistory();
 loadFeed();
 chrome.storage.onChanged.addListener((changes) => { if (changes.state) { renderHistory(); renderGroups(); renderTargets(); } });
+
+
+// ---------- Onglet « Logs » ----------
+// Journal de ce que fait l'extension (publications, planning, pauses, compte, mises à jour),
+// avec les étapes des scripts de publication en « détails techniques ».
+
+function showTab(tab) {
+  document.body.dataset.tab = tab;
+  $('tabSettings').setAttribute('aria-selected', String(tab !== 'logs'));
+  $('tabLogs').setAttribute('aria-selected', String(tab === 'logs'));
+  if (tab === 'logs') renderLogs();
+  history.replaceState(null, '', tab === 'logs' ? '#logs' : '#');
+}
+$('tabSettings').addEventListener('click', () => showTab('settings'));
+$('tabLogs').addEventListener('click', () => showTab('logs'));
+
+$('logsPlatform').replaceChildren(new Option(t('logsAllNetworks'), ''), new Option(pName('fbgroup'), 'fbgroup'),
+  ...PLATFORM_IDS.map((p) => new Option(pName(p), p)));
+
+async function visibleLogs() {
+  const all = await send('logs');
+  const list = filterLogs(all, $('logsFilter').value, $('logsPlatform').value).filter((e) => $('logsDebug').checked || e.level !== 'debug');
+  return { all, list };
+}
+
+async function renderLogs() {
+  if (document.body.dataset.tab !== 'logs') return;
+  const { all, list } = await visibleLogs();
+  $('logsCount').textContent = t('logsCount', list.length, all.length);
+  const rows = list.slice(-300).reverse();
+  if (!rows.length) {
+    $('logs').replaceChildren(el('tr', {}, el('td', { colspan: '4', className: 'muted', textContent: t('logsEmpty') })));
+    return;
+  }
+  $('logs').replaceChildren(...rows.map((e) => {
+    const msg = e.details
+      ? el('details', {}, el('summary', { textContent: e.msg, dir: 'auto' }), el('pre', { textContent: e.details, dir: 'auto' }))
+      : el('span', { textContent: e.msg, dir: 'auto' });
+    const pill = e.level === 'error' ? 'pill err' : e.level === 'warn' ? 'pill warn' : e.level === 'debug' ? 'pill debug' : 'pill';
+    return el('tr', {},
+      el('td', { textContent: fmtTime(e.ts) }),
+      el('td', {}, el('span', { className: pill, textContent: t(`logLevel_${e.level}`) })),
+      el('td', { className: 'small', textContent: t(`logCat_${e.cat}`) + (e.platform ? ` · ${pName(e.platform)}` : '') }),
+      el('td', {}, msg));
+  }));
+}
+
+for (const id of ['logsFilter', 'logsPlatform', 'logsDebug']) $(id).addEventListener('change', renderLogs);
+$('logsCopy').addEventListener('click', async () => {
+  const { list } = await visibleLogs();
+  await navigator.clipboard.writeText(formatLogs(list, (ts) => new Date(ts).toLocaleString(uiLang())));
+  toast(t('logsCopied'));
+});
+$('logsExport').addEventListener('click', async () => {
+  const text = await send('logsText');
+  const a = el('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' })),
+    download: `hadithshare-logs-${new Date().toISOString().slice(0, 10)}.txt` });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+});
+let clearArmed = null;
+$('logsClear').addEventListener('click', async () => {
+  if (!clearArmed) {
+    $('logsClear').textContent = t('logsClearConfirm');
+    clearArmed = setTimeout(() => { clearArmed = null; $('logsClear').textContent = t('logsClear'); }, 5000);
+    return;
+  }
+  clearTimeout(clearArmed);
+  clearArmed = null;
+  $('logsClear').textContent = t('logsClear');
+  await send('clearLogs');
+  renderLogs();
+});
+chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes[LOGS_KEY]) renderLogs(); });
+if (location.hash === '#logs') showTab('logs');
+addEventListener('hashchange', () => showTab(location.hash === '#logs' ? 'logs' : 'settings'));
 
 // ---------- Compte HadithShare ----------
 

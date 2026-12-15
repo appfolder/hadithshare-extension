@@ -993,5 +993,316 @@
         "content": "$1"
       }
     }
+  },
+  "tabSettings": {
+    "message": "सेटिंग्स"
+  },
+  "tabLogs": {
+    "message": "लॉग"
+  },
+  "logsTitle": {
+    "message": "एक्सटेंशन लॉग"
+  },
+  "logsFilterAll": {
+    "message": "सभी"
+  },
+  "logsFilterPosts": {
+    "message": "पोस्ट"
+  },
+  "logsFilterErrors": {
+    "message": "त्रुटियाँ और चेतावनियाँ"
+  },
+  "logsShowDebug": {
+    "message": "तकनीकी विवरण"
+  },
+  "logsIntro": {
+    "message": "एक्सटेंशन जो कुछ करता है: सफल या विफल पोस्ट (नेटवर्क, लक्ष्य, चरण, त्रुटि), शेड्यूल, विराम, खाता और अपडेट। आखिरी 1000 पंक्तियाँ इसी कंप्यूटर पर रहती हैं; कहीं कुछ नहीं भेजा जाता। चरण देखने के लिए किसी पंक्ति पर क्लिक करें।"
+  },
+  "logsCopy": {
+    "message": "कॉपी करें"
+  },
+  "logsExport": {
+    "message": "निर्यात करें"
+  },
+  "logsClear": {
+    "message": "साफ़ करें"
+  },
+  "logsClearConfirm": {
+    "message": "पुष्टि: सब साफ़ करें"
+  },
+  "logsCopied": {
+    "message": "लॉग कॉपी हो गए"
+  },
+  "logsEmpty": {
+    "message": "कोई पंक्ति नहीं।"
+  },
+  "logsCount": {
+    "message": "$p2$ में से $p1$ पंक्तियाँ दिखाई गईं",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "सभी नेटवर्क"
+  },
+  "colLevel": {
+    "message": "स्तर"
+  },
+  "colCategory": {
+    "message": "प्रकार"
+  },
+  "colMessage": {
+    "message": "संदेश"
+  },
+  "logLevel_info": {
+    "message": "जानकारी"
+  },
+  "logLevel_warn": {
+    "message": "चेतावनी"
+  },
+  "logLevel_error": {
+    "message": "त्रुटि"
+  },
+  "logLevel_debug": {
+    "message": "विवरण"
+  },
+  "logCat_post": {
+    "message": "पोस्ट"
+  },
+  "logCat_schedule": {
+    "message": "शेड्यूल"
+  },
+  "logCat_account": {
+    "message": "खाता"
+  },
+  "logCat_system": {
+    "message": "सिस्टम"
+  },
+  "logCat_share": {
+    "message": "शेयर"
+  },
+  "logInstalled": {
+    "message": "एक्सटेंशन इंस्टॉल हुआ (संस्करण $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "एक्सटेंशन अपडेट हुआ (संस्करण $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "ब्राउज़र शुरू हुआ"
+  },
+  "logPostStart": {
+    "message": "प्रकाशन: $p1$, कार्ड «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "फ़ॉर्मैट"
+  },
+  "logManual": {
+    "message": "मैन्युअल पोस्ट"
+  },
+  "logTextLength": {
+    "message": "टेक्स्ट की लंबाई"
+  },
+  "logPostOk": {
+    "message": "पोस्ट हुआ: $p1$ ($p2$ से.)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "परीक्षण भरा, पोस्ट नहीं हुआ: $p1$ ($p2$ से.)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "विफल: $p1$, चरण «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ रुका: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ को 24 घंटे के लिए अलग रखा, अगला लक्ष्य आज़माया जा रहा है",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "प्रकाशन रुका: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "अगली पोस्ट: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "विराम समाप्त, अपने-आप फिर शुरू"
+  },
+  "logSyncError": {
+    "message": "खाता सिंक विफल: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ पोस्ट HadithShare खाते को भेजी गईं",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "$p1$ Facebook ग्रुप आयात हुए",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "साइट से शेयर: Facebook विंडो भरी गई"
+  },
+  "logShareSiteFail": {
+    "message": "साइट से शेयर विफल: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "शुरू हुआ, अगली पोस्ट: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "रोका गया"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ फिर शुरू हुआ",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "टेक्स्ट एडिटर में डाला ($p1$ अक्षर)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "टेक्स्ट पंक्ति-दर-पंक्ति टाइप हुआ ($p1$ अक्षर)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "इमेज जोड़ी ($p1$ बाइट)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "पोस्ट बटन पर क्लिक"
+  },
+  "tracePage": {
+    "message": "पेज खुला: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "परीक्षण मोड: भरा, पोस्ट नहीं हुआ"
+  },
+  "traceDone": {
+    "message": "पोस्ट की पुष्टि हुई"
+  },
+  "traceStop": {
+    "message": "चरण «$p1$» पर रुका: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

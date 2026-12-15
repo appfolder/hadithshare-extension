@@ -993,5 +993,316 @@
         "content": "$1"
       }
     }
+  },
+  "tabSettings": {
+    "message": "Réglages"
+  },
+  "tabLogs": {
+    "message": "Logs"
+  },
+  "logsTitle": {
+    "message": "Journal de l'extension"
+  },
+  "logsFilterAll": {
+    "message": "Tout"
+  },
+  "logsFilterPosts": {
+    "message": "Publications"
+  },
+  "logsFilterErrors": {
+    "message": "Erreurs et alertes"
+  },
+  "logsShowDebug": {
+    "message": "Détails techniques"
+  },
+  "logsIntro": {
+    "message": "Tout ce que fait l'extension : publications réussies ou en échec (réseau, cible, étape, erreur), planning, pauses, compte et mises à jour. Les 1 000 dernières lignes sont gardées sur cet ordinateur ; rien n'est envoyé ailleurs. Cliquez sur une ligne pour voir ses étapes."
+  },
+  "logsCopy": {
+    "message": "Copier"
+  },
+  "logsExport": {
+    "message": "Exporter"
+  },
+  "logsClear": {
+    "message": "Vider"
+  },
+  "logsClearConfirm": {
+    "message": "Confirmer : tout vider"
+  },
+  "logsCopied": {
+    "message": "Logs copiés"
+  },
+  "logsEmpty": {
+    "message": "Aucune ligne."
+  },
+  "logsCount": {
+    "message": "$p1$ lignes affichées sur $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "Tous les réseaux"
+  },
+  "colLevel": {
+    "message": "Niveau"
+  },
+  "colCategory": {
+    "message": "Type"
+  },
+  "colMessage": {
+    "message": "Message"
+  },
+  "logLevel_info": {
+    "message": "info"
+  },
+  "logLevel_warn": {
+    "message": "alerte"
+  },
+  "logLevel_error": {
+    "message": "erreur"
+  },
+  "logLevel_debug": {
+    "message": "détail"
+  },
+  "logCat_post": {
+    "message": "publication"
+  },
+  "logCat_schedule": {
+    "message": "planning"
+  },
+  "logCat_account": {
+    "message": "compte"
+  },
+  "logCat_system": {
+    "message": "système"
+  },
+  "logCat_share": {
+    "message": "partage"
+  },
+  "logInstalled": {
+    "message": "Extension installée (version $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "Extension mise à jour (version $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "Navigateur démarré"
+  },
+  "logPostStart": {
+    "message": "Publication : $p1$, carte « $p2$ »",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "Format"
+  },
+  "logManual": {
+    "message": "publication manuelle"
+  },
+  "logTextLength": {
+    "message": "Longueur du texte"
+  },
+  "logPostOk": {
+    "message": "Publié : $p1$ ($p2$ s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "Essai rempli, non publié : $p1$ ($p2$ s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "Échec : $p1$, étape « $p2$ » : $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ mis en pause : $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ mis de côté 24 h, essai de la cible suivante",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "Publications en pause : $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "Prochaine publication : $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "Fin de la pause, reprise automatique"
+  },
+  "logSyncError": {
+    "message": "Synchronisation du compte impossible : $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ publications envoyées au compte HadithShare",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "$p1$ groupes Facebook importés",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "Partage depuis le site : fenêtre Facebook pré-remplie"
+  },
+  "logShareSiteFail": {
+    "message": "Partage depuis le site impossible : $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "Démarré, prochaine publication : $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "Arrêté"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ relancé",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "texte mis dans l'éditeur ($p1$ caractères)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "texte tapé ligne par ligne ($p1$ caractères)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "image jointe ($p1$ octets)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "clic sur le bouton de publication"
+  },
+  "tracePage": {
+    "message": "page ouverte : $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "mode essai : rempli, non publié"
+  },
+  "traceDone": {
+    "message": "publication confirmée"
+  },
+  "traceStop": {
+    "message": "arrêt à l'étape « $p1$ » : $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

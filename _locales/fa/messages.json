@@ -993,5 +993,316 @@
         "content": "$1"
       }
     }
+  },
+  "tabSettings": {
+    "message": "تنظیمات"
+  },
+  "tabLogs": {
+    "message": "گزارش‌ها"
+  },
+  "logsTitle": {
+    "message": "گزارش افزونه"
+  },
+  "logsFilterAll": {
+    "message": "همه"
+  },
+  "logsFilterPosts": {
+    "message": "پست‌ها"
+  },
+  "logsFilterErrors": {
+    "message": "خطاها و هشدارها"
+  },
+  "logsShowDebug": {
+    "message": "جزئیات فنی"
+  },
+  "logsIntro": {
+    "message": "هر کاری که افزونه انجام می‌دهد: پست‌های موفق یا ناموفق (شبکه، هدف، مرحله، خطا)، زمان‌بندی، توقف‌ها، حساب و به‌روزرسانی‌ها. ۱۰۰۰ خط آخر روی همین رایانه نگه داشته می‌شود و به جایی فرستاده نمی‌شود. برای دیدن مراحل روی یک خط کلیک کنید."
+  },
+  "logsCopy": {
+    "message": "رونوشت"
+  },
+  "logsExport": {
+    "message": "خروجی گرفتن"
+  },
+  "logsClear": {
+    "message": "پاک کردن"
+  },
+  "logsClearConfirm": {
+    "message": "تأیید: پاک کردن همه"
+  },
+  "logsCopied": {
+    "message": "گزارش‌ها رونوشت شد"
+  },
+  "logsEmpty": {
+    "message": "خطی نیست."
+  },
+  "logsCount": {
+    "message": "$p1$ خط از $p2$ نمایش داده شد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "همه شبکه‌ها"
+  },
+  "colLevel": {
+    "message": "سطح"
+  },
+  "colCategory": {
+    "message": "نوع"
+  },
+  "colMessage": {
+    "message": "پیام"
+  },
+  "logLevel_info": {
+    "message": "اطلاعات"
+  },
+  "logLevel_warn": {
+    "message": "هشدار"
+  },
+  "logLevel_error": {
+    "message": "خطا"
+  },
+  "logLevel_debug": {
+    "message": "جزئیات"
+  },
+  "logCat_post": {
+    "message": "پست"
+  },
+  "logCat_schedule": {
+    "message": "زمان‌بندی"
+  },
+  "logCat_account": {
+    "message": "حساب"
+  },
+  "logCat_system": {
+    "message": "سامانه"
+  },
+  "logCat_share": {
+    "message": "اشتراک"
+  },
+  "logInstalled": {
+    "message": "افزونه نصب شد (نسخه $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "افزونه به‌روز شد (نسخه $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "مرورگر آغاز شد"
+  },
+  "logPostStart": {
+    "message": "انتشار: $p1$، کارت «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "قالب"
+  },
+  "logManual": {
+    "message": "انتشار دستی"
+  },
+  "logTextLength": {
+    "message": "طول متن"
+  },
+  "logPostOk": {
+    "message": "منتشر شد: $p1$ ($p2$ ثانیه)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "آزمایش پر شد، منتشر نشد: $p1$ ($p2$ ثانیه)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "ناموفق: $p1$، مرحله «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ متوقف شد: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ به مدت ۲۴ ساعت کنار گذاشته شد، هدف بعدی امتحان می‌شود",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "انتشار متوقف است: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "پست بعدی: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "توقف تمام شد، ادامه خودکار"
+  },
+  "logSyncError": {
+    "message": "همگام‌سازی حساب ناموفق: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ پست به حساب HadithShare فرستاده شد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "$p1$ گروه فیس‌بوک وارد شد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "اشتراک از سایت: پنجره فیس‌بوک پر شد"
+  },
+  "logShareSiteFail": {
+    "message": "اشتراک از سایت ناموفق: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "آغاز شد، پست بعدی: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "متوقف شد"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ از سر گرفته شد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "متن در ویرایشگر گذاشته شد ($p1$ نویسه)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "متن خط به خط تایپ شد ($p1$ نویسه)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "تصویر پیوست شد ($p1$ بایت)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "کلیک روی دکمه انتشار"
+  },
+  "tracePage": {
+    "message": "صفحه باز شد: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "حالت آزمایشی: پر شد، منتشر نشد"
+  },
+  "traceDone": {
+    "message": "انتشار تأیید شد"
+  },
+  "traceStop": {
+    "message": "توقف در مرحله «$p1$»: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

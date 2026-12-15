@@ -993,5 +993,316 @@
         "content": "$1"
       }
     }
+  },
+  "tabSettings": {
+    "message": "ترتیبات"
+  },
+  "tabLogs": {
+    "message": "لاگز"
+  },
+  "logsTitle": {
+    "message": "ایکسٹینشن کا لاگ"
+  },
+  "logsFilterAll": {
+    "message": "سب"
+  },
+  "logsFilterPosts": {
+    "message": "پوسٹس"
+  },
+  "logsFilterErrors": {
+    "message": "غلطیاں اور انتباہات"
+  },
+  "logsShowDebug": {
+    "message": "تکنیکی تفصیلات"
+  },
+  "logsIntro": {
+    "message": "ایکسٹینشن جو کچھ کرتی ہے: کامیاب یا ناکام پوسٹس (نیٹ ورک، ہدف، مرحلہ، غلطی)، شیڈول، وقفے، اکاؤنٹ اور اپ ڈیٹس۔ آخری 1000 سطریں اسی کمپیوٹر پر رکھی جاتی ہیں؛ کہیں کچھ نہیں بھیجا جاتا۔ مراحل دیکھنے کے لیے کسی سطر پر کلک کریں۔"
+  },
+  "logsCopy": {
+    "message": "کاپی کریں"
+  },
+  "logsExport": {
+    "message": "ایکسپورٹ کریں"
+  },
+  "logsClear": {
+    "message": "صاف کریں"
+  },
+  "logsClearConfirm": {
+    "message": "تصدیق: سب صاف کریں"
+  },
+  "logsCopied": {
+    "message": "لاگز کاپی ہو گئے"
+  },
+  "logsEmpty": {
+    "message": "کوئی سطر نہیں۔"
+  },
+  "logsCount": {
+    "message": "$p2$ میں سے $p1$ سطریں دکھائی گئیں",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "تمام نیٹ ورکس"
+  },
+  "colLevel": {
+    "message": "سطح"
+  },
+  "colCategory": {
+    "message": "قسم"
+  },
+  "colMessage": {
+    "message": "پیغام"
+  },
+  "logLevel_info": {
+    "message": "معلومات"
+  },
+  "logLevel_warn": {
+    "message": "انتباہ"
+  },
+  "logLevel_error": {
+    "message": "غلطی"
+  },
+  "logLevel_debug": {
+    "message": "تفصیل"
+  },
+  "logCat_post": {
+    "message": "پوسٹ"
+  },
+  "logCat_schedule": {
+    "message": "شیڈول"
+  },
+  "logCat_account": {
+    "message": "اکاؤنٹ"
+  },
+  "logCat_system": {
+    "message": "سسٹم"
+  },
+  "logCat_share": {
+    "message": "شیئر"
+  },
+  "logInstalled": {
+    "message": "ایکسٹینشن انسٹال ہوئی (ورژن $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "ایکسٹینشن اپ ڈیٹ ہوئی (ورژن $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "براؤزر شروع ہوا"
+  },
+  "logPostStart": {
+    "message": "اشاعت: $p1$، کارڈ «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "فارمیٹ"
+  },
+  "logManual": {
+    "message": "دستی پوسٹ"
+  },
+  "logTextLength": {
+    "message": "متن کی لمبائی"
+  },
+  "logPostOk": {
+    "message": "شائع ہوا: $p1$ ($p2$ سیکنڈ)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "آزمائش بھری گئی، شائع نہیں ہوئی: $p1$ ($p2$ سیکنڈ)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "ناکام: $p1$، مرحلہ «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ موقوف: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ کو 24 گھنٹے کے لیے الگ رکھا گیا، اگلا ہدف آزمایا جا رہا ہے",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "اشاعت موقوف: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "اگلی پوسٹ: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "وقفہ ختم، خودکار دوبارہ آغاز"
+  },
+  "logSyncError": {
+    "message": "اکاؤنٹ ہم آہنگی ناکام: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ پوسٹس HadithShare اکاؤنٹ کو بھیجی گئیں",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "$p1$ فیس بک گروپس درآمد ہوئے",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "سائٹ سے شیئر: فیس بک ونڈو پہلے سے بھری گئی"
+  },
+  "logShareSiteFail": {
+    "message": "سائٹ سے شیئر ناکام: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "شروع ہوا، اگلی پوسٹ: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "روک دیا گیا"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ دوبارہ شروع",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "متن ایڈیٹر میں ڈالا گیا ($p1$ حروف)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "متن سطر بہ سطر ٹائپ ہوا ($p1$ حروف)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "تصویر منسلک ہوئی ($p1$ بائٹس)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "اشاعت کے بٹن پر کلک"
+  },
+  "tracePage": {
+    "message": "صفحہ کھلا: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "آزمائشی موڈ: بھرا گیا، شائع نہیں ہوا"
+  },
+  "traceDone": {
+    "message": "اشاعت کی تصدیق"
+  },
+  "traceStop": {
+    "message": "مرحلہ «$p1$» پر رک گیا: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

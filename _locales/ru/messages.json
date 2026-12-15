@@ -993,5 +993,316 @@
         "content": "$1"
       }
     }
+  },
+  "tabSettings": {
+    "message": "Настройки"
+  },
+  "tabLogs": {
+    "message": "Журнал"
+  },
+  "logsTitle": {
+    "message": "Журнал расширения"
+  },
+  "logsFilterAll": {
+    "message": "Все"
+  },
+  "logsFilterPosts": {
+    "message": "Публикации"
+  },
+  "logsFilterErrors": {
+    "message": "Ошибки и предупреждения"
+  },
+  "logsShowDebug": {
+    "message": "Технические детали"
+  },
+  "logsIntro": {
+    "message": "Всё, что делает расширение: успешные и неудачные публикации (сеть, цель, этап, ошибка), расписание, паузы, аккаунт и обновления. Последние 1000 строк хранятся на этом компьютере и никуда не отправляются. Нажмите на строку, чтобы увидеть её этапы."
+  },
+  "logsCopy": {
+    "message": "Копировать"
+  },
+  "logsExport": {
+    "message": "Экспорт"
+  },
+  "logsClear": {
+    "message": "Очистить"
+  },
+  "logsClearConfirm": {
+    "message": "Подтвердить: очистить всё"
+  },
+  "logsCopied": {
+    "message": "Журнал скопирован"
+  },
+  "logsEmpty": {
+    "message": "Строк нет."
+  },
+  "logsCount": {
+    "message": "Показано $p1$ строк из $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "Все сети"
+  },
+  "colLevel": {
+    "message": "Уровень"
+  },
+  "colCategory": {
+    "message": "Тип"
+  },
+  "colMessage": {
+    "message": "Сообщение"
+  },
+  "logLevel_info": {
+    "message": "инфо"
+  },
+  "logLevel_warn": {
+    "message": "предупреждение"
+  },
+  "logLevel_error": {
+    "message": "ошибка"
+  },
+  "logLevel_debug": {
+    "message": "деталь"
+  },
+  "logCat_post": {
+    "message": "публикация"
+  },
+  "logCat_schedule": {
+    "message": "расписание"
+  },
+  "logCat_account": {
+    "message": "аккаунт"
+  },
+  "logCat_system": {
+    "message": "система"
+  },
+  "logCat_share": {
+    "message": "поделиться"
+  },
+  "logInstalled": {
+    "message": "Расширение установлено (версия $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "Расширение обновлено (версия $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "Браузер запущен"
+  },
+  "logPostStart": {
+    "message": "Публикация: $p1$, карточка «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "Формат"
+  },
+  "logManual": {
+    "message": "ручная публикация"
+  },
+  "logTextLength": {
+    "message": "Длина текста"
+  },
+  "logPostOk": {
+    "message": "Опубликовано: $p1$ ($p2$ с)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "Тест заполнен, не опубликован: $p1$ ($p2$ с)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "Ошибка: $p1$, этап «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ приостановлен: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ отложен на 24 ч, пробуем следующую цель",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "Публикации приостановлены: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "Следующая публикация: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "Пауза окончена, автоматическое продолжение"
+  },
+  "logSyncError": {
+    "message": "Не удалось синхронизировать аккаунт: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ публикаций отправлено в аккаунт HadithShare",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "Импортировано групп Facebook: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "Публикация с сайта: окно Facebook заполнено"
+  },
+  "logShareSiteFail": {
+    "message": "Не удалось поделиться с сайта: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "Запущено, следующая публикация: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "Остановлено"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ возобновлён",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "текст вставлен в редактор ($p1$ символов)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "текст набран построчно ($p1$ символов)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "изображение прикреплено ($p1$ байт)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "нажата кнопка публикации"
+  },
+  "tracePage": {
+    "message": "открыта страница: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "тестовый режим: заполнено, не опубликовано"
+  },
+  "traceDone": {
+    "message": "публикация подтверждена"
+  },
+  "traceStop": {
+    "message": "остановлено на этапе «$p1$»: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

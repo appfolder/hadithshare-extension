@@ -993,5 +993,316 @@
         "content": "$1"
       }
     }
+  },
+  "tabSettings": {
+    "message": "Pengaturan"
+  },
+  "tabLogs": {
+    "message": "Log"
+  },
+  "logsTitle": {
+    "message": "Log ekstensi"
+  },
+  "logsFilterAll": {
+    "message": "Semua"
+  },
+  "logsFilterPosts": {
+    "message": "Postingan"
+  },
+  "logsFilterErrors": {
+    "message": "Galat dan peringatan"
+  },
+  "logsShowDebug": {
+    "message": "Detail teknis"
+  },
+  "logsIntro": {
+    "message": "Semua yang dilakukan ekstensi: postingan berhasil atau gagal (jejaring, target, langkah, galat), jadwal, jeda, akun, dan pembaruan. 1000 baris terakhir disimpan di komputer ini; tidak ada yang dikirim. Klik sebuah baris untuk melihat langkahnya."
+  },
+  "logsCopy": {
+    "message": "Salin"
+  },
+  "logsExport": {
+    "message": "Ekspor"
+  },
+  "logsClear": {
+    "message": "Kosongkan"
+  },
+  "logsClearConfirm": {
+    "message": "Konfirmasi: kosongkan semua"
+  },
+  "logsCopied": {
+    "message": "Log disalin"
+  },
+  "logsEmpty": {
+    "message": "Tidak ada baris."
+  },
+  "logsCount": {
+    "message": "$p1$ baris ditampilkan dari $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "Semua jejaring"
+  },
+  "colLevel": {
+    "message": "Tingkat"
+  },
+  "colCategory": {
+    "message": "Jenis"
+  },
+  "colMessage": {
+    "message": "Pesan"
+  },
+  "logLevel_info": {
+    "message": "info"
+  },
+  "logLevel_warn": {
+    "message": "peringatan"
+  },
+  "logLevel_error": {
+    "message": "galat"
+  },
+  "logLevel_debug": {
+    "message": "detail"
+  },
+  "logCat_post": {
+    "message": "postingan"
+  },
+  "logCat_schedule": {
+    "message": "jadwal"
+  },
+  "logCat_account": {
+    "message": "akun"
+  },
+  "logCat_system": {
+    "message": "sistem"
+  },
+  "logCat_share": {
+    "message": "bagikan"
+  },
+  "logInstalled": {
+    "message": "Ekstensi dipasang (versi $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "Ekstensi diperbarui (versi $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "Browser dimulai"
+  },
+  "logPostStart": {
+    "message": "Memposting: $p1$, kartu «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "Format"
+  },
+  "logManual": {
+    "message": "postingan manual"
+  },
+  "logTextLength": {
+    "message": "Panjang teks"
+  },
+  "logPostOk": {
+    "message": "Diposting: $p1$ ($p2$ dtk)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "Uji diisi, tidak diposting: $p1$ ($p2$ dtk)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "Gagal: $p1$, langkah «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ dijeda: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ disisihkan 24 jam, mencoba target berikutnya",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "Posting dijeda: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "Postingan berikutnya: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "Jeda selesai, lanjut otomatis"
+  },
+  "logSyncError": {
+    "message": "Sinkronisasi akun gagal: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ postingan dikirim ke akun HadithShare",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "$p1$ grup Facebook diimpor",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "Bagikan dari situs: jendela Facebook terisi"
+  },
+  "logShareSiteFail": {
+    "message": "Bagikan dari situs gagal: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "Dimulai, postingan berikutnya: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "Dihentikan"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ dilanjutkan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "teks dimasukkan ke editor ($p1$ karakter)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "teks diketik baris demi baris ($p1$ karakter)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "gambar dilampirkan ($p1$ bita)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "klik tombol posting"
+  },
+  "tracePage": {
+    "message": "halaman dibuka: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "mode uji: diisi, tidak diposting"
+  },
+  "traceDone": {
+    "message": "postingan dikonfirmasi"
+  },
+  "traceStop": {
+    "message": "berhenti di langkah «$p1$»: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

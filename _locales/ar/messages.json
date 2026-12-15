@@ -993,5 +993,316 @@
         "content": "$1"
       }
     }
+  },
+  "tabSettings": {
+    "message": "الإعدادات"
+  },
+  "tabLogs": {
+    "message": "السجل"
+  },
+  "logsTitle": {
+    "message": "سجل الإضافة"
+  },
+  "logsFilterAll": {
+    "message": "الكل"
+  },
+  "logsFilterPosts": {
+    "message": "المنشورات"
+  },
+  "logsFilterErrors": {
+    "message": "الأخطاء والتنبيهات"
+  },
+  "logsShowDebug": {
+    "message": "تفاصيل تقنية"
+  },
+  "logsIntro": {
+    "message": "كل ما تفعله الإضافة: المنشورات الناجحة أو الفاشلة (الشبكة، الهدف، المرحلة، الخطأ)، الجدولة، الإيقاف المؤقت، الحساب والتحديثات. تُحفظ آخر 1000 سطر على هذا الحاسوب ولا يُرسل شيء إلى أي مكان. انقر على سطر لرؤية مراحله."
+  },
+  "logsCopy": {
+    "message": "نسخ"
+  },
+  "logsExport": {
+    "message": "تصدير"
+  },
+  "logsClear": {
+    "message": "مسح"
+  },
+  "logsClearConfirm": {
+    "message": "تأكيد: مسح الكل"
+  },
+  "logsCopied": {
+    "message": "تم نسخ السجل"
+  },
+  "logsEmpty": {
+    "message": "لا توجد أسطر."
+  },
+  "logsCount": {
+    "message": "$p1$ سطر معروض من $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "كل الشبكات"
+  },
+  "colLevel": {
+    "message": "المستوى"
+  },
+  "colCategory": {
+    "message": "النوع"
+  },
+  "colMessage": {
+    "message": "الرسالة"
+  },
+  "logLevel_info": {
+    "message": "معلومة"
+  },
+  "logLevel_warn": {
+    "message": "تنبيه"
+  },
+  "logLevel_error": {
+    "message": "خطأ"
+  },
+  "logLevel_debug": {
+    "message": "تفصيل"
+  },
+  "logCat_post": {
+    "message": "نشر"
+  },
+  "logCat_schedule": {
+    "message": "جدولة"
+  },
+  "logCat_account": {
+    "message": "حساب"
+  },
+  "logCat_system": {
+    "message": "نظام"
+  },
+  "logCat_share": {
+    "message": "مشاركة"
+  },
+  "logInstalled": {
+    "message": "تم تثبيت الإضافة (الإصدار $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "تم تحديث الإضافة (الإصدار $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "بدأ تشغيل المتصفح"
+  },
+  "logPostStart": {
+    "message": "نشر: $p1$، البطاقة «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "الصيغة"
+  },
+  "logManual": {
+    "message": "نشر يدوي"
+  },
+  "logTextLength": {
+    "message": "طول النص"
+  },
+  "logPostOk": {
+    "message": "تم النشر: $p1$ ($p2$ ث)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "تجربة مُعبّأة دون نشر: $p1$ ($p2$ ث)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "فشل: $p1$، المرحلة «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "إيقاف $p1$ مؤقتًا: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "تنحية $p1$ لمدة 24 ساعة وتجربة الهدف التالي",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "النشر متوقف مؤقتًا: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "المنشور التالي: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "انتهى الإيقاف، استئناف تلقائي"
+  },
+  "logSyncError": {
+    "message": "تعذّرت مزامنة الحساب: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "أُرسل $p1$ منشور إلى حساب HadithShare",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "تم استيراد $p1$ مجموعة فيسبوك",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "مشاركة من الموقع: نافذة فيسبوك مُعبّأة"
+  },
+  "logShareSiteFail": {
+    "message": "تعذّرت المشاركة من الموقع: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "بدأ التشغيل، المنشور التالي: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "متوقف"
+  },
+  "logResumedPlatform": {
+    "message": "استؤنف $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "وُضع النص في المحرر ($p1$ حرفًا)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "كُتب النص سطرًا سطرًا ($p1$ حرفًا)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "أُرفقت الصورة ($p1$ بايت)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "نقر على زر النشر"
+  },
+  "tracePage": {
+    "message": "فُتحت الصفحة: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "وضع التجربة: مُعبّأ دون نشر"
+  },
+  "traceDone": {
+    "message": "تأكّد النشر"
+  },
+  "traceStop": {
+    "message": "توقف عند المرحلة «$p1$»: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

@@ -176,6 +176,27 @@ check('plafond X atteint : rien choisi', !r.ok && /groupe|group/i.test(r.error |
 const pending = await page.evaluate(async () => (await chrome.storage.local.get('state')).state.history.filter((h) => h.platform).length);
 check('historique : réseau noté pour chaque publication', pending >= 9, String(pending));
 
+// Onglet « Logs » : publications réussies et en échec, avec les étapes du script.
+const logs = await page.evaluate(async () => (await chrome.storage.local.get('logs')).logs || []);
+const okLog = logs.find((e) => e.cat === 'post' && e.platform === 'whatsapp' && e.level === 'info' && e.details?.includes('image'));
+const koLog = logs.find((e) => e.level === 'error' && e.platform === 'whatsapp');
+check('logs : publication réussie avec ses étapes', !!okLog, JSON.stringify(logs.slice(-5)));
+check('logs : échec avec réseau, étape et erreur', !!koLog && /session/.test(koLog.msg), JSON.stringify(koLog));
+check('logs : pause d\'un réseau notée', logs.some((e) => e.level === 'warn' && e.cat === 'schedule' && e.platform === 'whatsapp'));
+await page.goto(`chrome-extension://${extId}/src/ui/options.html#logs`);
+await page.waitForSelector('#logs tr td');
+const shown = await page.evaluate(() => ({
+  tab: document.body.dataset.tab, rows: document.querySelectorAll('#logs tr').length,
+  settingsHidden: getComputedStyle(document.getElementById('targetsCard')).display === 'none',
+}));
+check('onglet Logs : affiché, réglages masqués', shown.tab === 'logs' && shown.rows > 5 && shown.settingsHidden, JSON.stringify(shown));
+await page.selectOption('#logsFilter', 'errors');
+await page.waitForTimeout(300);
+const onlyErrors = await page.$$eval('#logs .pill', (els) => els.every((e) => e.classList.contains('err') || e.classList.contains('warn')));
+check('onglet Logs : filtre « erreurs »', onlyErrors);
+await page.click('#tabSettings');
+check('retour aux réglages', await page.evaluate(() => getComputedStyle(document.getElementById('targetsCard')).display !== 'none'));
+
 await ctx.close();
 server.close();
 console.log(failures ? `\n${failures} échec(s)` : '\nTout est bon.');

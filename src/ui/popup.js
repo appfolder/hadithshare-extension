@@ -103,6 +103,7 @@ $('updateBtn').addEventListener('click', async () => {
 });
 
 $('options').addEventListener('click', (e) => { e.preventDefault(); chrome.runtime.openOptionsPage(); });
+$('logsLink').addEventListener('click', (e) => { e.preventDefault(); chrome.tabs.create({ url: chrome.runtime.getURL('src/ui/options.html#logs') }); });
 
 render();
 renderUpdate();
