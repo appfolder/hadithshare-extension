@@ -1,5 +1,6 @@
 import { getSettings, saveSettings, getState, DEFAULT_TEMPLATE, POST_LOCALES } from '../lib/settings.js';
 import { renderTemplate, styleQuery, parseStyleUrl, DEFAULT_STYLE } from '../lib/scheduler.js';
+import { customParts } from '../lib/custom.js';
 import { ALLOWED_SITE_HOSTS, FB_URL_HOSTS, groupIdFromUrl, isValidGroupId, safeHttpsUrl } from '../lib/security.js';
 import { PLATFORMS, PLATFORM_IDS, parseTarget, targetKey } from '../lib/platforms.js';
 import { filterLogs, formatLogs, LOGS_KEY } from '../lib/logs.js';
@@ -59,14 +60,14 @@ async function renderGroups() {
       {},
       el('td', {}, el('input', { type: 'checkbox', className: 'g-enable', checked: g.enabled, disabled: isRemote(), dataset: { i: String(i) } })),
       el('td', { textContent: pName('fbgroup') }),
-      el('td', {}, el('a', { href, target: '_blank', rel: 'noopener noreferrer', textContent: g.name })),
+      el('td', {}, el('a', { href, target: '_blank', rel: 'noopener noreferrer', textContent: g.name }), partsEl(g)),
       el('td', { dir: 'auto' },
         el('span', { className: fb ? '' : 'muted', textContent: fb ? acctLabel(fb) : t('accountNotDetected') })),
       el('td', { className: 'muted', textContent: lastTs ? fmtTime(lastTs) : '–' }),
       el(
         'td',
         { className: 'row', style: 'justify-content:end' },
-        el('button', { className: 'g-custom' + (g.custom ? ' on' : ''), dataset: { key: 'g:' + g.id }, title: t('customizeTitle'), textContent: g.custom ? t('customized') : t('customize') }),
+        customBtn('g-custom', 'g:' + g.id, g),
         el('button', { className: 'g-test', dataset: { i: String(i) }, textContent: t('testGroup') }),
         el('button', { className: 'g-del danger', dataset: { i: String(i) }, textContent: t('removeGroup') }),
       ),
@@ -266,13 +267,13 @@ async function renderTargets() {
       'tr', {},
       el('td', {}, el('input', { type: 'checkbox', className: 't-enable', checked: tg.enabled, disabled: isRemote(), dataset: { i: String(i) } })),
       el('td', { textContent: pName(tg.platform) }),
-      el('td', { textContent: tg.name, dir: 'auto' }),
+      el('td', { dir: 'auto' }, tg.name, partsEl(tg)),
       el('td', { dir: 'auto' },
         el('span', { className: acct ? '' : 'muted', textContent: acct ? acctLabel(acct) : t('accountNotDetected') }), ' ',
         el('button', { className: 't-acct small', dataset: { p: tg.platform }, title: t('changeAccountTitle'), textContent: t('changeAccount') })),
       el('td', { className: 'muted', textContent: lastTs ? fmtTime(lastTs) : '–' }),
       el('td', { className: 'row', style: 'justify-content:end' },
-        el('button', { className: 't-custom' + (tg.custom ? ' on' : ''), dataset: { key: tg.key }, title: t('customizeTitle'), textContent: tg.custom ? t('customized') : t('customize') }),
+        customBtn('t-custom', tg.key, tg),
         el('button', { className: 't-test', dataset: { i: String(i) }, textContent: t('testGroup') }),
         el('button', { className: 't-del danger', dataset: { i: String(i) }, textContent: t('removeGroup') })),
     );
@@ -394,13 +395,15 @@ function renderCats() {
   if (!feed) return;
   const roots = feed.categories.filter((c) => !c.parent_id);
   // Aucune catégorie choisie = toutes : toutes les cases sont alors cochées.
-  const all = !settings.categories.length;
-  const chosen = new Set(settings.categories);
+  const cats = catsOf();
+  const all = !cats.length;
+  const chosen = new Set(cats);
+  const locked = !catsEditable();
   const nodes = [];
   const makeBox = (c, cls = '') => el(
     'label',
     { className: cls || undefined },
-    el('input', { type: 'checkbox', value: String(c.id), checked: all || chosen.has(c.id) }),
+    el('input', { type: 'checkbox', value: String(c.id), checked: all || chosen.has(c.id), disabled: locked }),
     ` ${String(c.title ?? '')} `,
     el('span', { className: 'muted small', textContent: `(${Number(c.count) || 0})` }),
   );
@@ -411,6 +414,7 @@ function renderCats() {
     }
   }
   $('cats').replaceChildren(...nodes);
+  $('allCats').disabled = locked;
   syncAllCats();
 }
 
@@ -428,8 +432,11 @@ async function saveCats() {
   const boxes = [...$('cats').querySelectorAll('input')];
   const checked = boxes.filter((b) => b.checked).map((b) => +b.value);
   syncAllCats();
-  if (!checked.length) return;
-  settings.categories = checked.length === boxes.length ? [] : checked;
+  if (!checked.length || !catsEditable()) return;
+  const value = checked.length === boxes.length ? [] : checked;
+  const e = scopeEntry();
+  if (e) e.custom.categories = value;
+  else settings.categories = value;
   await persist();
   pickPreview();
 }
@@ -461,7 +468,7 @@ async function loadFeed(force = false) {
 
 function pickPreview() {
   if (!feed) return;
-  const wanted = new Set(settings.categories);
+  const wanted = new Set(catsOf());
   const pool = feed.cards.filter((c) => !wanted.size || c.category_ids.some((id) => wanted.has(id)));
   previewCard = pool[Math.floor(Math.random() * pool.length)] || null;
   renderPreview();
@@ -486,14 +493,7 @@ $('shuffle').addEventListener('click', (e) => { e.preventDefault(); pickPreview(
 function bindFields() {
   $('locale').replaceChildren(...Object.entries(POST_LOCALES).map(([code, name]) => new Option(name, code)));
   $('locale').value = settings.locale;
-  const sc = settings.schedule;
-  $('days').replaceChildren(...[1, 2, 3, 4, 5, 6, 0].map((d) => el(
-    'label',
-    {},
-    el('input', { type: 'checkbox', value: String(d), checked: sc.days.includes(d) }),
-    ` ${DAYS[d]}`,
-  )));
-  for (const k of ['start', 'end', 'postsPerDay', 'perGroupPerDay', 'minGapMinutes', 'jitterPct']) $(k).value = sc[k];
+  bindPlan();
   bindText();
   $('avoidRepeatDays').value = settings.avoidRepeatDays;
   $('dryRun').checked = settings.safety.dryRun;
@@ -524,15 +524,39 @@ function sty() {
 }
 const textEditable = () => !scope || !!scopeEntry()?.custom?.text;
 const styleEditable = () => !scope || !!scopeEntry()?.custom?.style;
+/** Catégories de la ligne choisie si elle en a, sinon celles par défaut ([] = toutes). */
+const catsOf = () => (Array.isArray(scopeEntry()?.custom?.categories) ? scopeEntry().custom.categories : settings.categories);
+const catsEditable = () => !scope || Array.isArray(scopeEntry()?.custom?.categories);
+const planEditable = () => !scope || !!scopeEntry()?.plan;
+
+const PART_KEYS = { style: 'partStyle', categories: 'partCats', plan: 'partPlan', text: 'partText' };
+const partsLabel = (entry) => customParts(entry).map((p) => t(PART_KEYS[p])).join(' · ');
+/** Sous le nom d'une ligne : ce qu'elle personnalise (carte, catégories, planning, contenu). */
+function partsEl(entry) {
+  const label = partsLabel(entry);
+  return label ? el('span', { className: 'parts small muted', textContent: `★ ${label}` }) : '';
+}
+function customBtn(cls, key, entry) {
+  const on = customParts(entry).length > 0;
+  return el('button', { className: cls + (on ? ' on' : ''), dataset: { key }, title: t('customizeTitle'), textContent: on ? t('customized') : t('customize') });
+}
+/** Personnalisation vide : retirée, la ligne suit de nouveau les réglages par défaut. */
+function tidyCustom(e) {
+  if (e.custom && !Object.keys(e.custom).length) delete e.custom;
+}
 
 function fillScopes() {
   if (scope && !scopeEntry()) scope = '';
-  const opts = () => [
+  const star = (e) => (customParts(e).length ? ' ★' : '');
+  $('scope').replaceChildren(
     new Option(t('scopeDefault'), ''),
-    ...settings.groups.map((g) => new Option(`${t('scopeGroup')} · ${g.name}${g.custom ? ' ★' : ''}`, 'g:' + g.id)),
-    ...settings.targets.map((x) => new Option(`${pName(x.platform)} · ${x.name}${x.custom ? ' ★' : ''}`, x.key)),
-  ];
-  for (const id of ['scopeText', 'scopeStyle']) { $(id).replaceChildren(...opts()); $(id).value = scope; }
+    ...settings.groups.map((g) => new Option(`${t('scopeGroup')} · ${g.name}${star(g)}`, 'g:' + g.id)),
+    ...settings.targets.map((x) => new Option(`${pName(x.platform)} · ${x.name}${star(x)}`, x.key)),
+  );
+  $('scope').value = scope;
+  if (scope) document.body.dataset.scope = scope; else delete document.body.dataset.scope;
+  const label = scope ? partsLabel(scopeEntry()) : '';
+  $('scopeSummary').textContent = scope ? (label ? t('scopeCustomized', label) : t('scopeInherits')) : '';
 }
 
 function setScope(key) {
@@ -540,12 +564,19 @@ function setScope(key) {
   fillScopes();
   bindText();
   bindStyle();
+  bindPlan();
+  renderCats();
+  pickPreview();
+}
+
+/** Après un changement de personnalisation : lignes, sélecteur et résumé à jour. */
+function refreshScoped() {
+  renderGroups(); renderTargets(); fillScopes();
 }
 
 function bindText() {
   const c = txt();
   const e = scopeEntry();
-  $('customTextWrap').hidden = !scope;
   $('customText').checked = !!e?.custom?.text;
   $('textFields').disabled = !textEditable();
   document.querySelector(`input[name=mode][value=${c.mode}]`).checked = true;
@@ -554,23 +585,40 @@ function bindText() {
   renderPreview();
 }
 
-for (const id of ['scopeText', 'scopeStyle']) $(id).addEventListener('change', () => setScope($(id).value));
+$('scope').addEventListener('change', () => setScope($('scope').value));
 
 $('customText').addEventListener('change', async () => {
   const e = scopeEntry();
   if (!e) return;
   if ($('customText').checked) e.custom = { ...e.custom, text: { mode: settings.mode, template: settings.template, hashtags: settings.hashtags } };
-  else { delete e.custom?.text; if (e.custom && !Object.keys(e.custom).length) delete e.custom; }
+  else if (e.custom) { delete e.custom.text; tidyCustom(e); }
   await persist();
-  renderGroups(); renderTargets(); bindText();
+  refreshScoped(); bindText();
 });
 $('customStyle').addEventListener('change', async () => {
   const e = scopeEntry();
   if (!e) return;
   if ($('customStyle').checked) e.custom = { ...e.custom, style: { ...DEFAULT_STYLE, ...settings.cardStyle }, translateImage: !!settings.translateImage };
-  else if (e.custom) { delete e.custom.style; delete e.custom.translateImage; if (!Object.keys(e.custom).length) delete e.custom; }
+  else if (e.custom) { delete e.custom.style; delete e.custom.translateImage; tidyCustom(e); }
   await persist();
-  renderGroups(); renderTargets(); bindStyle();
+  refreshScoped(); bindStyle();
+});
+$('customCats').addEventListener('change', async () => {
+  const e = scopeEntry();
+  if (!e) return;
+  if ($('customCats').checked) e.custom = { ...e.custom, categories: [...settings.categories] };
+  else if (e.custom) { delete e.custom.categories; tidyCustom(e); }
+  await persist();
+  refreshScoped(); renderCats(); pickPreview();
+});
+$('customPlan').addEventListener('change', async () => {
+  const e = scopeEntry();
+  if (!e) return;
+  const sc = settings.schedule;
+  if ($('customPlan').checked) e.plan = { days: [...sc.days], start: sc.start, end: sc.end, perDay: 1 };
+  else delete e.plan;
+  await persist({ reschedule: true });
+  refreshScoped(); bindPlan();
 });
 
 // Bouton « Personnaliser » d'une ligne : ouvre les réglages de cette cible.
@@ -578,7 +626,7 @@ document.addEventListener('click', (ev) => {
   const b = ev.target.closest?.('.g-custom, .t-custom');
   if (!b) return;
   setScope(b.dataset.key);
-  $('scopeText').closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('scopeBar').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 function syncTranslateImageField() {
@@ -596,13 +644,46 @@ $('locale').addEventListener('change', async () => {
   updateStylePreview();
   loadFeed(true);
 });
+// Planning : celui par défaut, ou le planning propre de la ligne choisie (jours, horaires, par jour).
+const planObj = () => scopeEntry()?.plan || settings.schedule;
+function bindPlan() {
+  const sc = settings.schedule;
+  const p = planObj();
+  $('customPlan').checked = !!scopeEntry()?.plan;
+  $('planFields').disabled = !planEditable();
+  $('days').replaceChildren(...[1, 2, 3, 4, 5, 6, 0].map((d) => el(
+    'label',
+    {},
+    el('input', { type: 'checkbox', value: String(d), checked: p.days.includes(d) }),
+    ` ${DAYS[d]}`,
+  )));
+  for (const k of ['start', 'end']) $(k).value = p[k];
+  for (const k of ['postsPerDay', 'perGroupPerDay', 'minGapMinutes', 'jitterPct']) $(k).value = sc[k];
+  $('planPerDay').value = scopeEntry()?.plan?.perDay || 1;
+}
 $('days').addEventListener('change', async () => {
-  settings.schedule.days = [...$('days').querySelectorAll('input:checked')].map((i) => +i.value);
+  if (!planEditable()) return;
+  planObj().days = [...$('days').querySelectorAll('input:checked')].map((i) => +i.value);
   await persist({ reschedule: true });
 });
-for (const k of ['start', 'end', 'postsPerDay', 'perGroupPerDay', 'minGapMinutes', 'jitterPct']) {
+for (const k of ['start', 'end']) {
   $(k).addEventListener('change', async () => {
-    settings.schedule[k] = $(k).type === 'number' ? +$(k).value : $(k).value;
+    if (!planEditable()) return;
+    planObj()[k] = $(k).value;
+    await persist({ reschedule: true });
+    bindPlan();
+  });
+}
+$('planPerDay').addEventListener('change', async () => {
+  const e = scopeEntry();
+  if (!e?.plan) return;
+  e.plan.perDay = +$('planPerDay').value || 1;
+  await persist({ reschedule: true });
+  bindPlan();
+});
+for (const k of ['postsPerDay', 'perGroupPerDay', 'minGapMinutes', 'jitterPct']) {
+  $(k).addEventListener('change', async () => {
+    settings.schedule[k] = +$(k).value;
     await persist({ reschedule: true });
     $(k).value = settings.schedule[k];
   });
@@ -644,7 +725,6 @@ $('maxConsecutiveErrors').addEventListener('change', async () => { settings.safe
 // ---------- Personnalisation ----------
 
 function bindStyle() {
-  $('customStyleWrap').hidden = !scope;
   $('customStyle').checked = !!scopeEntry()?.custom?.style;
   $('styleFields').disabled = !styleEditable();
   const st = { ...DEFAULT_STYLE, ...sty().style };

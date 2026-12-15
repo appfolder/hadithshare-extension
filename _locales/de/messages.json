@@ -1523,5 +1523,46 @@
   },
   "multiProfileHelp": {
     "message": "Die Erweiterung postet mit dem Konto, das in diesem Browser angemeldet ist, und wechselt das Konto nie von selbst. Nutzen Sie ein Browserprofil pro Konto (Profilmenü › Hinzufügen): Installieren Sie die Erweiterung in jedem Profil, melden Sie sich beim richtigen Konto an (Facebook, X…) und verknüpfen Sie jedes Profil mit demselben hadithshare.com-Konto. Lassen Sie pro Profil ein Fenster offen (es darf minimiert sein): Jedes Profil postet nach seinem eigenen Zeitplan an seine Ziele. Auf hadithshare.com wählen Sie, welches Profil welchen Link bedient."
+  },
+  "scopeHelp": {
+    "message": "Wählen Sie ein Ziel (Gruppe, Profil, Seite…), um ihm eigene Einstellungen für Karte, Kategorien, Zeitplan und Inhalt zu geben. Was nicht angepasst ist, folgt den Standardeinstellungen."
+  },
+  "customCats": {
+    "message": "Eigene Kategorien für dieses Ziel"
+  },
+  "customPlan": {
+    "message": "Eigener Zeitplan für dieses Ziel"
+  },
+  "planPerDay": {
+    "message": "Beiträge pro Tag in diesem Ziel"
+  },
+  "max10": {
+    "message": "höchstens 10"
+  },
+  "planHelp": {
+    "message": "Diese Beiträge zählen nicht zur Tagessumme des Standardzeitplans."
+  },
+  "scopeCustomized": {
+    "message": "Angepasst: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "Folgt den Standardeinstellungen"
+  },
+  "partStyle": {
+    "message": "Karte"
+  },
+  "partCats": {
+    "message": "Kategorien"
+  },
+  "partPlan": {
+    "message": "Zeitplan"
+  },
+  "partText": {
+    "message": "Inhalt"
   }
 }

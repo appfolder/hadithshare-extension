@@ -17,6 +17,11 @@
     fieldset.plain:disabled { opacity: .55; }
     .scope { background: var(--soft, rgba(0,0,0,.04)); border-radius: 8px; padding: 8px 10px; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
     .scope select { max-width: 340px; }
+    /* « Réglages pour » : une ligne choisie → seules ses sections personnalisables restent, avec leur case. */
+    #scopeBar { position: sticky; top: 0; z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    #scopeBar .row { gap: 10px; flex-wrap: wrap; }
+    body:not([data-scope]) .scoped-only, body[data-scope] .general-only { display: none !important; }
+    .parts { display: block; margin-top: 2px; }
     .field[hidden] { display: none; }
     @media (max-width: 640px) { .field { grid-template-columns: 1fr; } }
     .cats { columns: 2; column-gap: 24px; }
@@ -111,15 +116,59 @@
     </div>
   </section>
 
+  <section class="card" id="targetsCard">
+    <h2 data-i18n="secSocial">Réseaux sociaux</h2>
+    <p class="small muted" style="margin-top:-6px" data-i18n="targetsIntro"></p>
+    <div class="notice small" id="multiProfile" style="margin-bottom:10px"><b data-i18n="multiProfileTitle">Plusieurs comptes sur un même réseau ?</b> <span data-i18n="multiProfileHelp"></span></div>
+    <div class="row" style="margin-bottom:6px">
+      <select id="tPlatform"></select>
+      <!-- Groupe Facebook -->
+      <input type="url" dir="ltr" id="groupUrl" class="grow fbg" placeholder="https://www.facebook.com/groups/123456789/">
+      <input type="text" id="groupName" class="fbg" data-i18n-placeholder="groupNamePh" placeholder="Nom (facultatif)">
+      <button id="addGroup" class="fbg" data-i18n="add">Ajouter</button>
+      <!-- Autres réseaux -->
+      <input type="text" id="tValue" class="grow oth" dir="auto">
+      <button id="tAdd" class="oth" data-i18n="add">Ajouter</button>
+      <button id="tImportPages" data-i18n="importPages" hidden>Importer mes Pages</button>
+    </div>
+    <div class="row fbg" style="margin-bottom:6px">
+      <button id="importGroups" data-i18n-title="importGroupsTitle" data-i18n="importGroups">Importer mes groupes Facebook</button>
+      <label class="small" data-i18n-title="allGroupsTitle"><input type="checkbox" id="allGroups"> <span data-i18n="allGroupsLabel">Tous les groupes</span> <span id="groupCount" class="muted"></span></label>
+      <span class="grow"></span>
+      <button id="removeAllGroups" class="danger" data-i18n-title="removeAllTitle" data-i18n="removeAll">Tout retirer</button>
+    </div>
+    <div class="row remote-only" style="margin-bottom:6px">
+      <button id="rImportGroups" data-i18n="importGroups">Importer mes groupes Facebook</button>
+      <button id="rImportPages" data-i18n="importPages">Importer mes Pages</button>
+    </div>
+    <p class="small muted remote-only" data-i18n="remoteTargetsHelp"></p>
+    <div id="tHelp" class="small muted" style="margin-bottom:6px"></div>
+    <div id="fbAccount" class="small muted fbg" style="margin-bottom:6px"></div>
+    <div id="groupMsg" class="small"></div>
+    <div id="tMsg" class="small"></div>
+    <div id="tPaused"></div>
+    <table class="groups">
+      <thead><tr><th></th><th data-i18n="colNetwork">Réseau</th><th data-i18n="colTarget">Cible</th><th data-i18n="colAccount">Compte</th><th data-i18n="colLastPost">Dernière publication</th><th></th></tr></thead>
+      <tbody id="groups"></tbody>
+      <tbody id="targets"></tbody>
+    </table>
+    <p class="small muted" data-i18n="groupsHelp">Cochez les groupes où publier. « Tester » publie une carte tout de suite dans ce groupe (respecte le mode essai).</p>
+  </section>
+
+  <section class="card local" id="scopeBar">
+    <div class="row"><label for="scope"><b data-i18n="scopeFor">Réglages pour</b></label><select id="scope" class="scope-select"></select>
+      <span id="scopeSummary" class="small muted"></span></div>
+    <p class="small muted" style="margin:6px 0 0" data-i18n="scopeHelp"></p>
+  </section>
+
   <section class="card local">
     <h2 data-i18n="secStyle">Personnalisation des cartes</h2>
     <p class="small muted" style="margin-top:-6px" data-i18n="styleHelp">Les mêmes réglages que le bouton « Personnaliser » du site. L'image publiée est rendue avec ce style (format « Image de la carte »).</p>
-    <div class="field" style="grid-template-columns:130px 1fr;margin-bottom:12px">
+    <div class="field general-only" style="grid-template-columns:130px 1fr;margin-bottom:12px">
       <label for="locale" data-i18n="postLang">Langue des publications</label>
       <div class="row"><select id="locale"></select> <span id="feedInfo" class="small muted"></span></div>
     </div>
-    <div class="row scope"><label for="scopeStyle" data-i18n="scopeFor">Réglages pour</label><select id="scopeStyle" class="scope-select"></select>
-      <label id="customStyleWrap" hidden><input type="checkbox" id="customStyle"> <span data-i18n="customStyle">Carte personnalisée pour cette cible</span></label></div>
+    <div class="row scope scoped-only"><label><input type="checkbox" id="customStyle"> <span data-i18n="customStyle">Carte personnalisée pour cette cible</span></label></div>
     <div class="style-grid">
       <div>
         <fieldset id="styleFields" class="plain">
@@ -163,67 +212,34 @@
     </div>
   </section>
 
-  <section class="card" id="targetsCard">
-    <h2 data-i18n="secSocial">Réseaux sociaux</h2>
-    <p class="small muted" style="margin-top:-6px" data-i18n="targetsIntro"></p>
-    <div class="notice small" id="multiProfile" style="margin-bottom:10px"><b data-i18n="multiProfileTitle">Plusieurs comptes sur un même réseau ?</b> <span data-i18n="multiProfileHelp"></span></div>
-    <div class="row" style="margin-bottom:6px">
-      <select id="tPlatform"></select>
-      <!-- Groupe Facebook -->
-      <input type="url" dir="ltr" id="groupUrl" class="grow fbg" placeholder="https://www.facebook.com/groups/123456789/">
-      <input type="text" id="groupName" class="fbg" data-i18n-placeholder="groupNamePh" placeholder="Nom (facultatif)">
-      <button id="addGroup" class="fbg" data-i18n="add">Ajouter</button>
-      <!-- Autres réseaux -->
-      <input type="text" id="tValue" class="grow oth" dir="auto">
-      <button id="tAdd" class="oth" data-i18n="add">Ajouter</button>
-      <button id="tImportPages" data-i18n="importPages" hidden>Importer mes Pages</button>
-    </div>
-    <div class="row fbg" style="margin-bottom:6px">
-      <button id="importGroups" data-i18n-title="importGroupsTitle" data-i18n="importGroups">Importer mes groupes Facebook</button>
-      <label class="small" data-i18n-title="allGroupsTitle"><input type="checkbox" id="allGroups"> <span data-i18n="allGroupsLabel">Tous les groupes</span> <span id="groupCount" class="muted"></span></label>
-      <span class="grow"></span>
-      <button id="removeAllGroups" class="danger" data-i18n-title="removeAllTitle" data-i18n="removeAll">Tout retirer</button>
-    </div>
-    <div class="row remote-only" style="margin-bottom:6px">
-      <button id="rImportGroups" data-i18n="importGroups">Importer mes groupes Facebook</button>
-      <button id="rImportPages" data-i18n="importPages">Importer mes Pages</button>
-    </div>
-    <p class="small muted remote-only" data-i18n="remoteTargetsHelp"></p>
-    <div id="tHelp" class="small muted" style="margin-bottom:6px"></div>
-    <div id="fbAccount" class="small muted fbg" style="margin-bottom:6px"></div>
-    <div id="groupMsg" class="small"></div>
-    <div id="tMsg" class="small"></div>
-    <div id="tPaused"></div>
-    <table class="groups">
-      <thead><tr><th></th><th data-i18n="colNetwork">Réseau</th><th data-i18n="colTarget">Cible</th><th data-i18n="colAccount">Compte</th><th data-i18n="colLastPost">Dernière publication</th><th></th></tr></thead>
-      <tbody id="groups"></tbody>
-      <tbody id="targets"></tbody>
-    </table>
-    <p class="small muted" data-i18n="groupsHelp">Cochez les groupes où publier. « Tester » publie une carte tout de suite dans ce groupe (respecte le mode essai).</p>
-  </section>
 
   <section class="card local">
     <div class="row"><h2 class="grow" data-i18n="secCats">Catégories de cartes</h2>
       <label><input type="checkbox" id="allCats"> <span data-i18n="allCats">Toutes</span></label>
     </div>
+    <div class="row scope scoped-only"><label><input type="checkbox" id="customCats"> <span data-i18n="customCats">Catégories propres à cette cible</span></label></div>
     <div id="cats" class="cats"><span class="muted" data-i18n="loading">Chargement…</span></div>
   </section>
 
   <section class="card local">
     <h2 data-i18n="secSchedule">Planning</h2>
+    <div class="row scope scoped-only"><label><input type="checkbox" id="customPlan"> <span data-i18n="customPlan">Planning propre à cette cible</span></label></div>
+    <fieldset id="planFields" class="plain">
     <div class="field"><span data-i18n="days">Jours</span><div class="days" id="days"></div></div>
     <div class="field"><span data-i18n="timeRange">Plage horaire</span><div class="row"><span data-i18n="timeFrom">de</span> <input type="time" id="start"> <span data-i18n="timeTo">à</span> <input type="time" id="end"></div></div>
-    <div class="field"><label for="postsPerDay" data-i18n="postsPerDay">Publications par jour (total)</label><div class="row"><input type="number" id="postsPerDay" min="1" max="20"> <span class="small muted" data-i18n="max20">maximum 20</span></div></div>
-    <div class="field"><label for="perGroupPerDay" data-i18n="perGroupPerDay">Par groupe et par jour</label><input type="number" id="perGroupPerDay" min="1" max="10"></div>
-    <div class="field"><label for="minGapMinutes" data-i18n="minGap">Écart minimum entre deux publications</label><div class="row"><input type="number" id="minGapMinutes" min="10"> <span data-i18n="minutes">minutes</span> <span class="small muted" data-i18n="min10">(10 minimum)</span></div></div>
-    <div class="field"><label for="jitterPct" data-i18n="jitter">Variation aléatoire de l'horaire</label><div class="row">± <input type="number" id="jitterPct" min="0" max="80"> %</div></div>
-    <p class="small muted" data-i18n="scheduleHelp">Les publications sont réparties sur la plage horaire, avec un décalage aléatoire pour ne pas tomber à heures fixes.</p>
+    <div class="field scoped-only"><label for="planPerDay" data-i18n="planPerDay">Publications par jour sur cette cible</label><div class="row"><input type="number" id="planPerDay" min="1" max="10"> <span class="small muted" data-i18n="max10">maximum 10</span></div></div>
+    </fieldset>
+    <div class="field general-only"><label for="postsPerDay" data-i18n="postsPerDay">Publications par jour (total)</label><div class="row"><input type="number" id="postsPerDay" min="1" max="20"> <span class="small muted" data-i18n="max20">maximum 20</span></div></div>
+    <div class="field general-only"><label for="perGroupPerDay" data-i18n="perGroupPerDay">Par groupe et par jour</label><input type="number" id="perGroupPerDay" min="1" max="10"></div>
+    <div class="field general-only"><label for="minGapMinutes" data-i18n="minGap">Écart minimum entre deux publications</label><div class="row"><input type="number" id="minGapMinutes" min="10"> <span data-i18n="minutes">minutes</span> <span class="small muted" data-i18n="min10">(10 minimum)</span></div></div>
+    <div class="field general-only"><label for="jitterPct" data-i18n="jitter">Variation aléatoire de l'horaire</label><div class="row">± <input type="number" id="jitterPct" min="0" max="80"> %</div></div>
+    <p class="small muted scoped-only" data-i18n="planHelp"></p>
+    <p class="small muted general-only" data-i18n="scheduleHelp">Les publications sont réparties sur la plage horaire, avec un décalage aléatoire pour ne pas tomber à heures fixes.</p>
   </section>
 
   <section class="card local">
     <h2 data-i18n="secContent">Contenu de la publication</h2>
-    <div class="row scope"><label for="scopeText" data-i18n="scopeFor">Réglages pour</label><select id="scopeText" class="scope-select"></select>
-      <label id="customTextWrap" hidden><input type="checkbox" id="customText"> <span data-i18n="customText">Texte personnalisé pour cette cible</span></label></div>
+    <div class="row scope scoped-only"><label><input type="checkbox" id="customText"> <span data-i18n="customText">Texte personnalisé pour cette cible</span></label></div>
     <fieldset id="textFields" class="plain">
     <div class="field"><span data-i18n="format">Format</span>
       <div class="row">
@@ -240,7 +256,7 @@
     </div>
     <div class="field"><label for="hashtags" data-i18n="hashtags">Hashtags (fin du texte)</label><input type="text" id="hashtags" placeholder="#hadith #islam"></div>
     </fieldset>
-    <div class="field"><label for="avoidRepeatDays" data-i18n="avoidRepeat">Ne pas reposter une carte dans le même groupe avant</label><div class="row"><input type="number" id="avoidRepeatDays" min="1"> <span data-i18n="daysUnit">jours</span></div></div>
+    <div class="field general-only"><label for="avoidRepeatDays" data-i18n="avoidRepeat">Ne pas reposter une carte dans le même groupe avant</label><div class="row"><input type="number" id="avoidRepeatDays" min="1"> <span data-i18n="daysUnit">jours</span></div></div>
     <div class="field" style="align-items:start"><span><span data-i18n="preview">Aperçu</span> <a href="#" id="shuffle" class="small" data-i18n="otherCard">(autre carte)</a></span><pre id="preview" class="preview muted" dir="auto">…</pre></div>
   </section>
 

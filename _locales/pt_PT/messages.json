@@ -1523,5 +1523,46 @@
   },
   "multiProfileHelp": {
     "message": "A extensão publica com a conta aberta neste navegador e nunca muda de conta sozinha. Utilize um perfil do navegador por conta (menu do perfil › Adicionar): instale a extensão em cada perfil, inicie sessão na conta certa (Facebook, X…) e associe cada perfil à mesma conta hadithshare.com. Mantenha uma janela aberta por perfil (pode estar minimizada): cada perfil publica nos seus destinos segundo a sua programação. No hadithshare.com escolhe qual o perfil que publica cada ligação."
+  },
+  "scopeHelp": {
+    "message": "Escolha um destino (grupo, perfil, página…) para lhe dar definições próprias de cartão, categorias, programação e conteúdo. O que não for personalizado segue as definições predefinidas."
+  },
+  "customCats": {
+    "message": "Categorias próprias deste destino"
+  },
+  "customPlan": {
+    "message": "Programação própria deste destino"
+  },
+  "planPerDay": {
+    "message": "Publicações por dia neste destino"
+  },
+  "max10": {
+    "message": "máximo 10"
+  },
+  "planHelp": {
+    "message": "Estas publicações não contam para o total diário da programação predefinida."
+  },
+  "scopeCustomized": {
+    "message": "Personalizado: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "Segue as definições predefinidas"
+  },
+  "partStyle": {
+    "message": "Cartão"
+  },
+  "partCats": {
+    "message": "Categorias"
+  },
+  "partPlan": {
+    "message": "Programação"
+  },
+  "partText": {
+    "message": "Conteúdo"
   }
 }

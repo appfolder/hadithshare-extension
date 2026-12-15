@@ -1523,5 +1523,46 @@
   },
   "multiProfileHelp": {
     "message": "L'extension publie avec le compte ouvert dans ce navigateur et ne change pas de compte toute seule. Utilisez un profil du navigateur par compte (menu du profil › Ajouter) : installez l'extension dans chaque profil, connectez-vous au bon compte (Facebook, X…), puis liez chaque profil au même compte hadithshare.com. Gardez une fenêtre ouverte par profil (elle peut être réduite) : chaque profil publie ses propres cibles selon son planning. Sur hadithshare.com, vous choisissez quel profil publie chaque lien."
+  },
+  "scopeHelp": {
+    "message": "Choisissez une cible (groupe, profil, Page…) pour lui donner ses propres réglages de carte, de catégories, de planning et de contenu. Ce qui n'est pas personnalisé suit les réglages par défaut."
+  },
+  "customCats": {
+    "message": "Catégories propres à cette cible"
+  },
+  "customPlan": {
+    "message": "Planning propre à cette cible"
+  },
+  "planPerDay": {
+    "message": "Publications par jour sur cette cible"
+  },
+  "max10": {
+    "message": "maximum 10"
+  },
+  "planHelp": {
+    "message": "Ces publications ne comptent pas dans le total par jour du planning par défaut."
+  },
+  "scopeCustomized": {
+    "message": "Personnalisé : $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "Suit les réglages par défaut"
+  },
+  "partStyle": {
+    "message": "Carte"
+  },
+  "partCats": {
+    "message": "Catégories"
+  },
+  "partPlan": {
+    "message": "Planning"
+  },
+  "partText": {
+    "message": "Contenu"
   }
 }

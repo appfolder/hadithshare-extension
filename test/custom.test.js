@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sanitizeCustom, withCustom } from '../src/lib/custom.js';
+import { sanitizeCustom, withCustom, customParts } from '../src/lib/custom.js';
 import { clampSettings, DEFAULT_SETTINGS } from '../src/lib/settings.js';
 
 const base = { ...structuredClone(DEFAULT_SETTINGS), template: 'défaut {texte}', hashtags: '#hadith', mode: 'image' };
@@ -40,4 +40,19 @@ test('personnalisation : gardée par le nettoyage des réglages (groupes et cibl
   assert.equal(s.groups[0].custom.text.template, 'x');
   assert.equal(s.targets[0].custom.style.font, 'modern');
   assert.equal(s.targets[1].custom, undefined);
+});
+
+test('personnalisation : catégories propres à une ligne', () => {
+  const c = sanitizeCustom({ categories: ['3', 7, 7, -1, 'x'] });
+  assert.deepEqual(c.categories, [3, 7]);
+  assert.deepEqual(withCustom({ ...base, categories: [1] }, { custom: c }).categories, [3, 7]);
+  // [] = toutes les catégories pour cette ligne, même si les réglages par défaut en limitent.
+  assert.deepEqual(withCustom({ ...base, categories: [1] }, { custom: sanitizeCustom({ categories: [] }) }).categories, []);
+  assert.deepEqual(withCustom({ ...base, categories: [1] }, { custom: sanitizeCustom({ text: { mode: 'text', template: 'x' } }) }).categories, [1]);
+});
+
+test('personnalisation : sections personnalisées d\'une ligne', () => {
+  assert.deepEqual(customParts({}), []);
+  assert.deepEqual(customParts({ custom: { text: {}, categories: [] }, plan: { days: [] } }), ['categories', 'plan', 'text']);
+  assert.deepEqual(customParts({ custom: { style: {} } }), ['style']);
 });

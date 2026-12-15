@@ -1523,5 +1523,46 @@
   },
   "multiProfileHelp": {
     "message": "扩展使用此浏览器中已登录的账号发布，不会自行切换账号。请为每个账号使用一个浏览器个人资料（个人资料菜单 › 添加）：在每个个人资料中安装扩展，登录对应的账号（Facebook、X…），然后把每个个人资料关联到同一个 hadithshare.com 账号。每个个人资料保持一个窗口打开（可以最小化）：每个个人资料按自己的计划发布到自己的目标。在 hadithshare.com 上您可以选择由哪个个人资料发布每个链接。"
+  },
+  "scopeHelp": {
+    "message": "选择一个目标（群组、个人主页、公共主页…），为它单独设置卡片、分类、计划和内容。未单独设置的部分沿用默认设置。"
+  },
+  "customCats": {
+    "message": "此目标专属分类"
+  },
+  "customPlan": {
+    "message": "此目标专属计划"
+  },
+  "planPerDay": {
+    "message": "此目标每天发布数"
+  },
+  "max10": {
+    "message": "最多 10"
+  },
+  "planHelp": {
+    "message": "这些发布不计入默认计划的每日总数。"
+  },
+  "scopeCustomized": {
+    "message": "已单独设置：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "沿用默认设置"
+  },
+  "partStyle": {
+    "message": "卡片"
+  },
+  "partCats": {
+    "message": "分类"
+  },
+  "partPlan": {
+    "message": "计划"
+  },
+  "partText": {
+    "message": "内容"
   }
 }

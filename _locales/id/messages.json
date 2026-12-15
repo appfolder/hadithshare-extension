@@ -1523,5 +1523,46 @@
   },
   "multiProfileHelp": {
     "message": "Ekstensi memposting dengan akun yang terbuka di browser ini dan tidak pernah berganti akun sendiri. Gunakan satu profil browser per akun (menu profil › Tambah): pasang ekstensi di setiap profil, masuk ke akun yang benar (Facebook, X…), lalu tautkan setiap profil ke akun hadithshare.com yang sama. Biarkan satu jendela terbuka per profil (boleh diperkecil): setiap profil memposting ke targetnya sesuai jadwalnya sendiri. Di hadithshare.com Anda memilih profil mana yang memposting setiap tautan."
+  },
+  "scopeHelp": {
+    "message": "Pilih target (grup, profil, Halaman…) untuk memberinya pengaturan kartu, kategori, jadwal, dan konten sendiri. Yang tidak dikustomisasi mengikuti pengaturan bawaan."
+  },
+  "customCats": {
+    "message": "Kategori khusus target ini"
+  },
+  "customPlan": {
+    "message": "Jadwal khusus target ini"
+  },
+  "planPerDay": {
+    "message": "Posting per hari di target ini"
+  },
+  "max10": {
+    "message": "maksimum 10"
+  },
+  "planHelp": {
+    "message": "Posting ini tidak dihitung dalam total harian jadwal bawaan."
+  },
+  "scopeCustomized": {
+    "message": "Dikustomisasi: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "Mengikuti pengaturan bawaan"
+  },
+  "partStyle": {
+    "message": "Kartu"
+  },
+  "partCats": {
+    "message": "Kategori"
+  },
+  "partPlan": {
+    "message": "Jadwal"
+  },
+  "partText": {
+    "message": "Konten"
   }
 }

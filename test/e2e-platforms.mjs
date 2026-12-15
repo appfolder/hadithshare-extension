@@ -52,7 +52,7 @@ const server = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key
   }
   if (url.pathname === '/__fake/fake-lib.js') { res.setHeader('Content-Type', 'text/javascript'); return res.end(fs.readFileSync(path.join(fakeDir, 'fake-lib.js'))); }
   if (host === 'hadithshare.com') {
-    if (url.pathname.startsWith('/api/extension/cards')) { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ categories: [{ id: 1, title: 'Foi', count: 3 }], cards })); }
+    if (url.pathname.startsWith('/api/extension/cards')) { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ categories: [{ id: 1, title: 'Foi', count: 3 }, { id: 2, title: 'Prière', count: 0 }], cards })); }
     if (url.pathname === '/card.png') { res.setHeader('Content-Type', 'image/png'); return res.end(png); }
     res.statusCode = 404; return res.end();
   }
@@ -263,17 +263,36 @@ await page.evaluate(() => chrome.storage.local.remove(['account', 'remote']));
 await page.reload();
 await page.waitForFunction(() => !document.body.dataset.remote && document.querySelector('#targets .t-custom.on'));
 await page.click('#targets .t-custom.on');
-const sc = await page.evaluate(() => ({ scope: document.getElementById('scopeText').value, styleScope: document.getElementById('scopeStyle').value,
-  custom: document.getElementById('customText').checked, tpl: document.getElementById('template').value, styleLocked: document.getElementById('styleFields').disabled }));
-check('options : « Personnaliser » ouvre les réglages de la cible', sc.scope === 'x:me' && sc.styleScope === 'x:me' && sc.custom && sc.tpl === 'PERSO {source}' && sc.styleLocked, JSON.stringify(sc));
-await page.selectOption('#scopeText', 'telegram:@hadith_fr');
+const sc = await page.evaluate(() => ({ scope: document.getElementById('scope').value, bodyScope: document.body.dataset.scope,
+  custom: document.getElementById('customText').checked, tpl: document.getElementById('template').value, styleLocked: document.getElementById('styleFields').disabled,
+  planLocked: document.getElementById('planFields').disabled, generalHidden: getComputedStyle(document.getElementById('postsPerDay').closest('.field')).display === 'none',
+  summary: document.getElementById('scopeSummary').textContent }));
+check('options : « Personnaliser » ouvre les réglages de la cible', sc.scope === 'x:me' && sc.bodyScope === 'x:me' && sc.custom && sc.tpl === 'PERSO {source}' && sc.styleLocked && sc.planLocked && sc.generalHidden && /Contenu/.test(sc.summary), JSON.stringify(sc));
+await page.selectOption('#scope', 'telegram:@hadith_fr');
 await page.check('#customStyle');
 await page.selectOption('#st-bg', 'night');
 await page.waitForTimeout(800);
 const tg = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.targets.find((x) => x.key === 'telegram:@hadith_fr'));
 const def = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.cardStyle);
 check('options : carte personnalisée enregistrée pour la cible seule', tg?.custom?.style?.bg === 'night' && def.bg !== 'night' && !tg.custom.text, JSON.stringify({ tg, def }));
-await page.selectOption('#scopeText', '');
+// Catégories et planning propres à la même cible.
+await page.check('#customCats');
+await page.waitForFunction(() => !document.querySelector('#cats input')?.disabled);
+await page.evaluate(() => { const boxes = [...document.querySelectorAll('#cats input')]; boxes.forEach((b, i) => { b.checked = i === 0; }); document.getElementById('cats').dispatchEvent(new Event('change', { bubbles: true })); });
+await page.check('#customPlan');
+await page.fill('#planPerDay', '3');
+await page.dispatchEvent('#planPerDay', 'change');
+await page.fill('#start', '06:00');
+await page.dispatchEvent('#start', 'change');
+await page.waitForTimeout(800);
+const own = await page.evaluate(async () => {
+  const s = (await chrome.storage.local.get('settings')).settings;
+  return { tg: s.targets.find((x) => x.key === 'telegram:@hadith_fr'), cats: s.categories, start: s.schedule.start,
+    row: [...document.querySelectorAll('#targets tr')].map((r) => r.innerText).find((x) => x.includes('hadith_fr')) || '' };
+});
+check('options : catégories et planning propres à la cible', own.tg?.custom?.categories?.length === 1 && own.cats.length === 0
+  && own.tg?.plan?.perDay === 3 && own.tg.plan.start === '06:00' && own.start !== '06:00' && /Carte · Catégories · Planning/.test(own.row), JSON.stringify(own));
+await page.selectOption('#scope', '');
 check('options : retour aux réglages par défaut', await page.evaluate(() => !document.getElementById('textFields').disabled && document.getElementById('template').value.includes('{texte}')));
 await page.selectOption('#tPlatform', 'fbpage');
 check('options : bouton « Importer mes Pages » pour les Pages', await page.isVisible('#tImportPages'));

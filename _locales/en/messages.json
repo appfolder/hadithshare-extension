@@ -1523,5 +1523,46 @@
   },
   "multiProfileHelp": {
     "message": "The extension posts with the account signed in to this browser and never switches accounts by itself. Use one browser profile per account (profile menu › Add): install the extension in each profile, sign in to the right account (Facebook, X…), then link every profile to the same hadithshare.com account. Keep one window open per profile (it can be minimized): each profile posts to its own targets on its own schedule. On hadithshare.com you choose which profile posts each link."
+  },
+  "scopeHelp": {
+    "message": "Choose a target (group, profile, Page…) to give it its own card, categories, schedule and content settings. Whatever is not customized follows the default settings."
+  },
+  "customCats": {
+    "message": "Categories for this target only"
+  },
+  "customPlan": {
+    "message": "Schedule for this target only"
+  },
+  "planPerDay": {
+    "message": "Posts per day on this target"
+  },
+  "max10": {
+    "message": "maximum 10"
+  },
+  "planHelp": {
+    "message": "These posts don't count toward the daily total of the default schedule."
+  },
+  "scopeCustomized": {
+    "message": "Customized: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "Follows the default settings"
+  },
+  "partStyle": {
+    "message": "Card"
+  },
+  "partCats": {
+    "message": "Categories"
+  },
+  "partPlan": {
+    "message": "Schedule"
+  },
+  "partText": {
+    "message": "Content"
   }
 }

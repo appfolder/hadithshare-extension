@@ -20,6 +20,7 @@ Pour la boutique Chrome : `npm run zip` produit `hadithpost-extension.zip`.
 4. **Planning** : jours, plage horaire, publications par jour (20 max), par groupe et par jour, écart minimum (10 min minimum), variation aléatoire.
 5. **Contenu** : image de la carte + texte, texte + lien (aperçu Facebook) ou texte seul ; modèle de texte avec `{intro} {texte} {traduction} {source} {degre} {lien}` ; hashtags.
 6. **Personnalisation des cartes** : police, taille (75–130 %), couleur (#A34728 par défaut), fond, éléments affichés ; mêmes paramètres GET que le site (`font`, `size`, `color`, `bg`, `hide`). On peut coller le « Lien de mes réglages » du site. Aperçu en direct et bouton « Tester le rendu de l'image ».
+7. **Réglages par cible** : le sélecteur « Réglages pour » (en haut des réglages) choisit « Par défaut » ou une cible (groupe, profil, Page…). Chaque cible peut remplacer, section par section, la carte (`custom.style`), les catégories (`custom.categories`, `[]` = toutes), le planning (`plan` : jours, plage, publications par jour, hors total du planning par défaut) et le contenu (`custom.text`). Ce qui n'est pas personnalisé suit les réglages par défaut.
 7. **Sécurité** : mode essai (remplit sans publier), onglet au premier plan, pause automatique après N erreurs.
 8. Icône de l'extension → **Démarrer**. Le badge indique le nombre de publications du jour ; « ! » = mis en pause.
 

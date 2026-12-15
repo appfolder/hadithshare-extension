@@ -1523,5 +1523,46 @@
   },
   "multiProfileHelp": {
     "message": "Eklenti bu tarayıcıda açık olan hesapla paylaşır ve hesabı asla kendiliğinden değiştirmez. Her hesap için bir tarayıcı profili kullanın (profil menüsü › Ekle): eklentiyi her profile kurun, doğru hesaba (Facebook, X…) giriş yapın, ardından her profili aynı hadithshare.com hesabına bağlayın. Her profil için bir pencere açık tutun (simge durumuna küçültülebilir): her profil kendi planına göre kendi hedeflerine paylaşır. hadithshare.com'da her bağlantıyı hangi profilin paylaşacağını siz seçersiniz."
+  },
+  "scopeHelp": {
+    "message": "Bir hedef (grup, profil, sayfa…) seçerek ona kendi kart, kategori, plan ve içerik ayarlarını verin. Özelleştirilmeyenler varsayılan ayarları izler."
+  },
+  "customCats": {
+    "message": "Bu hedefe özel kategoriler"
+  },
+  "customPlan": {
+    "message": "Bu hedefe özel plan"
+  },
+  "planPerDay": {
+    "message": "Bu hedefte günlük paylaşım"
+  },
+  "max10": {
+    "message": "en fazla 10"
+  },
+  "planHelp": {
+    "message": "Bu paylaşımlar varsayılan planın günlük toplamına sayılmaz."
+  },
+  "scopeCustomized": {
+    "message": "Özelleştirildi: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "Varsayılan ayarları izler"
+  },
+  "partStyle": {
+    "message": "Kart"
+  },
+  "partCats": {
+    "message": "Kategoriler"
+  },
+  "partPlan": {
+    "message": "Plan"
+  },
+  "partText": {
+    "message": "İçerik"
   }
 }
