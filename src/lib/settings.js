@@ -60,7 +60,7 @@ export const DEFAULT_SETTINGS = {
     jitterPct: 30,
   },
   mode: 'image', // image | link | text
-  translateImage: false, // ajoute ?lang=<locale> au rendu de la carte lorsque locale !== 'ar'
+  translateImage: false, // ancien réglage, plus utilisé : la traduction est toujours sur la carte hors arabe
   cardStyle: { font: 'amiri', size: 100, color: '', bg: 'cream', hide: [] }, // mêmes réglages que « Personnaliser » sur le site
   template: DEFAULT_TEMPLATE[defaultLocale()],
   hashtags: '',

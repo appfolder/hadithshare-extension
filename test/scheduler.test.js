@@ -138,7 +138,7 @@ test('personnalisation : paramètres GET et traduction sur image (?lang=)', () =
   assert.equal(styleQuery({}, { translate: true, locale: 'fr' }), '?lang=fr&labels=fr');
   assert.equal(styleQuery({}, { translate: true, locale: 'ur' }), '?lang=ur&labels=ur');
   assert.equal(styleQuery({}, { translate: true, locale: 'ar' }), '');
-  assert.equal(styleQuery({}, { translate: false, locale: 'fr' }), '?labels=fr'); // titre et degré traduits, même sans traduction
+  assert.equal(styleQuery({}, { translate: false, locale: 'fr' }), '?lang=fr&labels=fr'); // traduction toujours sur la carte hors arabe
   assert.equal(styleQuery({ hide: ['arabic'] }, { translate: true, locale: 'fr' }), '?hide=arabic&lang=fr&labels=fr');
   assert.equal(styleQuery({ bg: 'night' }, { translate: true, locale: 'en' }), '?bg=night&lang=en&labels=en');
 });

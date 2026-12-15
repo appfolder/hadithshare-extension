@@ -738,12 +738,6 @@
       }
     }
   },
-  "cardTranslate": {
-    "message": "Görselde çeviri"
-  },
-  "cardTranslateHelp": {
-    "message": "Kart görseline çeviriyi dahil et"
-  },
   "errConfirmBlocked": {
     "message": "Facebook gönderiyi engelleyen bir uyarı veya onay penceresi gösterdi."
   },
@@ -1721,6 +1715,9 @@
     "message": "Ayarlar hesaba gönderildi."
   },
   "showArabic": {
-    "message": "Arapça metni de göster"
+    "message": "Kart görselinde orijinal metni göster"
+  },
+  "cardOriginal": {
+    "message": "Orijinal metin"
   }
 }

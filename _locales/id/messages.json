@@ -738,12 +738,6 @@
       }
     }
   },
-  "cardTranslate": {
-    "message": "Terjemahan pada gambar"
-  },
-  "cardTranslateHelp": {
-    "message": "Sertakan terjemahan pada gambar kartu"
-  },
   "errConfirmBlocked": {
     "message": "Facebook menampilkan peringatan atau konfirmasi yang menghalangi publikasi."
   },
@@ -1721,6 +1715,9 @@
     "message": "Pengaturan dikirim ke akun."
   },
   "showArabic": {
-    "message": "Tampilkan juga teks Arab"
+    "message": "Sertakan teks asli pada gambar kartu"
+  },
+  "cardOriginal": {
+    "message": "Teks asli"
   }
 }

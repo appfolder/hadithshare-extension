@@ -738,12 +738,6 @@
       }
     }
   },
-  "cardTranslate": {
-    "message": "图片上的翻译"
-  },
-  "cardTranslateHelp": {
-    "message": "在卡片图片中包含翻译"
-  },
   "errConfirmBlocked": {
     "message": "Facebook 显示了阻止发布的警告或确认提示。"
   },
@@ -1721,6 +1715,9 @@
     "message": "设置已发送到账号。"
   },
   "showArabic": {
-    "message": "同时显示阿拉伯语原文"
+    "message": "在卡片图片上包含原文"
+  },
+  "cardOriginal": {
+    "message": "原文"
   }
 }

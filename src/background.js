@@ -187,7 +187,8 @@ async function cardImage(settings, card) {
   try {
     return await renderCardImage(settings, card.slug);
   } catch (e) {
-    if (!settings.translateImage && card.image_url) return toDataUrl(card.image_url); // repli : design par défaut
+    // Repli : design par défaut (texte arabe seul), sauf si le texte original doit être retiré.
+    if (!(settings.cardStyle?.hide || []).includes('arabic') && card.image_url) return toDataUrl(card.image_url);
     throw e;
   }
 }

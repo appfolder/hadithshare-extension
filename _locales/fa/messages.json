@@ -738,12 +738,6 @@
       }
     }
   },
-  "cardTranslate": {
-    "message": "ترجمه روی تصویر"
-  },
-  "cardTranslateHelp": {
-    "message": "درج ترجمه روی تصویر کارت"
-  },
   "errConfirmBlocked": {
     "message": "فیسبوک هشدار یا پنجرهٔ تأییدی نمایش داد که مانع انتشار شد."
   },
@@ -1721,6 +1715,9 @@
     "message": "تنظیمات به حساب ارسال شد."
   },
   "showArabic": {
-    "message": "متن عربی هم نمایش داده شود"
+    "message": "متن اصلی روی تصویر کارت باشد"
+  },
+  "cardOriginal": {
+    "message": "متن اصلی"
   }
 }

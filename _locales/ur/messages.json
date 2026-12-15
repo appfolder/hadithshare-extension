@@ -323,12 +323,6 @@
   "showFrame": {
     "message": "فریم"
   },
-  "cardTranslate": {
-    "message": "تصویر پر ترجمہ"
-  },
-  "cardTranslateHelp": {
-    "message": "کارڈ کی تصویر پر ترجمہ شامل کریں"
-  },
   "styleLink": {
     "message": "سائٹ کی ترتیبات کا لنک"
   },
@@ -1721,6 +1715,9 @@
     "message": "ترتیبات اکاؤنٹ میں بھیجی گئیں۔"
   },
   "showArabic": {
-    "message": "عربی متن بھی دکھائیں"
+    "message": "کارڈ کی تصویر پر اصل متن شامل کریں"
+  },
+  "cardOriginal": {
+    "message": "اصل متن"
   }
 }

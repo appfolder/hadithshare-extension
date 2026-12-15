@@ -738,12 +738,6 @@
       }
     }
   },
-  "cardTranslate": {
-    "message": "Tradução na imagem"
-  },
-  "cardTranslateHelp": {
-    "message": "Incluir a tradução na imagem do cartão"
-  },
   "errConfirmBlocked": {
     "message": "O Facebook exibiu um alerta ou confirmação que impediu a publicação."
   },
@@ -1721,6 +1715,9 @@
     "message": "Configurações enviadas à conta."
   },
   "showArabic": {
-    "message": "Mostrar também o texto árabe"
+    "message": "Incluir o texto original na imagem do cartão"
+  },
+  "cardOriginal": {
+    "message": "Texto original"
   }
 }

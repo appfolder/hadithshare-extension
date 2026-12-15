@@ -688,9 +688,7 @@ document.addEventListener('click', (ev) => {
 });
 
 function syncTranslateImageField() {
-  $('st-translate').checked = sty().translate;
   $('st-arabic').checked = !(sty().style?.hide || []).includes('arabic');
-  $('st-arabic').disabled = !sty().translate;
   $('st-translate-field').hidden = curLocale() === 'ar';
 }
 
@@ -884,15 +882,6 @@ $('st-bg').addEventListener('change', () => saveStyle({ bg: $('st-bg').value }))
 const hiddenParts = () => [...$('st-show').querySelectorAll('input:not(:checked)')].map((c) => c.value).concat($('st-arabic').checked ? [] : ['arabic']);
 $('st-show').addEventListener('change', () => saveStyle({ hide: hiddenParts() }));
 $('st-arabic').addEventListener('change', () => saveStyle({ hide: hiddenParts() }));
-$('st-translate').addEventListener('change', async () => {
-  if (!styleEditable()) return;
-  const e = scopeEntry();
-  if (e) e.custom.translateImage = $('st-translate').checked;
-  else settings.translateImage = $('st-translate').checked;
-  syncTranslateImageField();
-  updateStylePreview();
-  await persist();
-});
 $('st-reset').addEventListener('click', (e) => {
   e.preventDefault();
   if (!styleEditable()) return;

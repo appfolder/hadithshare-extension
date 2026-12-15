@@ -275,9 +275,9 @@ export function styleQuery(style = {}, { translate = false, locale = null } = {}
   if (s.bg !== 'cream' && STYLE_BGS.includes(s.bg)) q.set('bg', s.bg);
   const hide = (s.hide || []).filter((h) => STYLE_HIDE.includes(h));
   if (hide.length) q.set('hide', hide.join(','));
-  if (translate && locale && locale !== 'ar' && locale in POST_LOCALES) q.set('lang', locale);
-  // Titre et degré de la carte dans la langue des publications.
-  if (locale && locale !== 'ar' && locale in POST_LOCALES) q.set('labels', locale);
+  // Langue autre que l'arabe : traduction, titre et degré dans cette langue sur la carte
+  // (le texte original se retire avec hide=arabic). « translate » n'est plus utilisé.
+  if (locale && locale !== 'ar' && locale in POST_LOCALES) { q.set('lang', locale); q.set('labels', locale); }
   const str = q.toString().replace(/%2C/g, ',');
   return str ? '?' + str : '';
 }

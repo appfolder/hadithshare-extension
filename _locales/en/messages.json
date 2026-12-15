@@ -738,12 +738,6 @@
       }
     }
   },
-  "cardTranslate": {
-    "message": "Translation on image"
-  },
-  "cardTranslateHelp": {
-    "message": "Include the translation on the card image"
-  },
   "errConfirmBlocked": {
     "message": "Facebook displayed an alert or confirmation blocking the post."
   },
@@ -1721,6 +1715,9 @@
     "message": "Settings sent to the account."
   },
   "showArabic": {
-    "message": "Also show the Arabic text"
+    "message": "Include the original text on the card image"
+  },
+  "cardOriginal": {
+    "message": "Original text"
   }
 }
