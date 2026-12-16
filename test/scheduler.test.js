@@ -271,3 +271,22 @@ test('cartes : au hasard, mais tout le tour avant de répéter dans un même gro
   // Un autre groupe a son propre tour.
   assert.ok(pickCard(cards, { groupId: 'h', now: at(13), history, used: null, random: () => 0 }));
 });
+
+// ---------- Plusieurs cibles d'un même réseau ----------
+import { platformAvailable } from '../src/lib/scheduler.js';
+
+test('Pinterest : 3 cartes par tableau sur 19 tableaux, jamais deux tableaux coup sur coup', () => {
+  const sc = { networks: { pinterest: { perDay: 57, perTarget: 3 } } };
+  assert.deepEqual(netPlan(sc, 'pinterest'), { perDay: 57, perTarget: 3, max: 60 }, 'plafond Pinterest à 60');
+  assert.equal(netPlan(sc, 'fbgroup').max, 20, 'groupes inchangés');
+  const history = [{ ts: at(12), platform: 'pinterest', groupId: 'pinterest:a', ok: true }];
+  const gap = 15 * 60000;
+  assert.equal(platformAvailable('pinterest', history, at(12, 10), { minGap: gap }), false, 'un autre tableau attend l’écart minimum');
+  assert.equal(platformAvailable('pinterest', history, at(12, 16), { minGap: gap }), true);
+  assert.equal(platformAvailable('x', history, at(12, 1), { minGap: gap }), true, 'les autres réseaux ne sont pas gênés');
+  // Une cible à planning propre ne publie pas juste après un autre tableau.
+  const entries = [{ id: 'pinterest:b', platform: 'pinterest', enabled: true, plan: { days: [0, 1, 2, 3, 4, 5, 6], start: '09:00', end: '22:00', perDay: 3 } }];
+  const r = planTick(entries, history, at(12, 5), { 'pinterest:b': at(12, 4) }, { minGapMinutes: 15, jitterPct: 0 }, { minGap: gap }, () => 0.5);
+  assert.equal(r.due, null);
+  assert.ok(r.planNext['pinterest:b'] >= at(12, 5) + gap, 'replanifié après l’écart');
+});

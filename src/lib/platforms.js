@@ -87,7 +87,7 @@ export const PLATFORMS = {
     url: (t) => `https://business.facebook.com/latest/composer/?asset_id=${enc(t.pageId || t.id)}`,
   },
   pinterest: {
-    hosts: ['https://*.pinterest.com/*'], multi: true, needsImage: true, textMax: 500, dailyMax: 10,
+    hosts: ['https://*.pinterest.com/*'], multi: true, needsImage: true, textMax: 500, dailyMax: 60,
     script: 'src/content/platforms/pinterest.js', parse: parseName,
     url: () => 'https://www.pinterest.com/pin-creation-tool/',
   },

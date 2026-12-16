@@ -147,13 +147,23 @@ export function platformPostsToday(history, now, platform) {
   return history.filter((h) => h.ok && !h.dryRun && dayKey(h.ts) === key && platformOf(h) === platform).length;
 }
 
+/** Dernière tentative réelle (réussie ou non, hors essais) sur un réseau, toutes cibles. */
+export function lastPlatformAttempt(history, platform) {
+  let ts = 0;
+  for (const h of history) if (!h.dryRun && platformOf(h) === platform && h.ts > ts) ts = h.ts;
+  return ts;
+}
+
 /**
- * Réseau utilisable maintenant : pas en pause (session à reconnecter, limite du réseau)
- * et sous son plafond journalier.
+ * Réseau utilisable maintenant : pas en pause (session à reconnecter, limite du réseau),
+ * sous son plafond journalier et, si `minGap` est donné, sans publication sur ce réseau depuis
+ * moins de `minGap` ms. Deux cibles d'un même réseau (deux tableaux Pinterest, une cible à
+ * planning propre et une autre…) ne publient ainsi jamais coup sur coup.
  */
-export function platformAvailable(platform, history, now, { pausedPlatforms = {}, platformMax = {} } = {}) {
+export function platformAvailable(platform, history, now, { pausedPlatforms = {}, platformMax = {}, minGap = 0 } = {}) {
   const p = pausedPlatforms[platform];
   if (p && (!p.until || now < p.until)) return false;
+  if (minGap > 0 && now - lastPlatformAttempt(history, platform) < minGap) return false;
   const max = platformMax[platform];
   return !max || platformPostsToday(history, now, platform) < max;
 }
@@ -340,8 +350,9 @@ export function planTick(entries, history, now, planNext = {}, schedule, opts = 
 // s'applique entre deux publications d'un même réseau. Les cibles à planning propre n'en font
 // pas partie.
 
+// Plafond par défaut d'un réseau ; un réseau qui déclare son propre plafond (dailyMax) l'utilise.
 export const NET_PER_DAY_MAX = 20;
-const netMax = (platform) => Math.min(NET_PER_DAY_MAX, PLATFORMS[platform]?.dailyMax || NET_PER_DAY_MAX);
+const netMax = (platform) => PLATFORMS[platform]?.dailyMax || NET_PER_DAY_MAX;
 
 /** Réglage d'un réseau : { perDay, perTarget }, ou les valeurs par défaut. */
 export function netPlan(schedule, platform) {

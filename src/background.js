@@ -363,8 +363,8 @@ const netNextAt = (settings, history, now, platform) =>
 function replanAll(settings, state, now = Date.now()) {
   const entries = allTargets(settings);
   state.nextAt = null;
-  state.netNext = netTick(entries, state.history, now, {}, settings.schedule, platformOpts(state)).netNext;
-  state.planNext = planTick(entries, state.history, now, {}, settings.schedule, platformOpts(state)).planNext;
+  state.netNext = netTick(entries, state.history, now, {}, settings.schedule, tickOpts(state, settings)).netNext;
+  state.planNext = planTick(entries, state.history, now, {}, settings.schedule, tickOpts(state, settings)).planNext;
 }
 
 /** Groupes Facebook et cibles des autres réseaux, dans une seule liste pour le planning. */
@@ -377,6 +377,9 @@ function allTargets(settings) {
 
 const PLATFORM_MAX = Object.fromEntries(Object.entries(PLATFORMS).map(([k, v]) => [k, v.dailyMax]));
 const platformOpts = (state) => ({ pausedPlatforms: state.pausedPlatforms || {}, platformMax: PLATFORM_MAX });
+// Pour le planning : en plus, l'écart minimum s'applique à tout le réseau (cibles à planning propre
+// comprises), pour ne jamais publier sur deux cibles d'un même réseau en même temps.
+const tickOpts = (state, settings) => ({ ...platformOpts(state), minGap: (settings.schedule.minGapMinutes || 0) * 60000 });
 const isFacebookFamily = (platform) => platform === 'fbgroup' || PLATFORMS[platform]?.family === 'facebook';
 // Nom affiché d'un réseau (les noms de marque ne se traduisent pas, sauf « Profil / Page Facebook »).
 const platformName = (platform) => t(`platform_${platform}`);
@@ -643,7 +646,7 @@ async function tick() {
   const now = Date.now();
   const entries = allTargets(settings);
   // Cibles à planning propre : chacune son créneau.
-  const plans = planTick(entries, state.history, now, state.planNext || {}, settings.schedule, platformOpts(state));
+  const plans = planTick(entries, state.history, now, state.planNext || {}, settings.schedule, tickOpts(state, settings));
   if (JSON.stringify(plans.planNext) !== JSON.stringify(state.planNext || {})) {
     state.planNext = plans.planNext;
     await saveState(state);
@@ -654,7 +657,7 @@ async function tick() {
     return;
   }
   // Planning par réseau, pour les autres cibles : chaque réseau a son créneau.
-  const nets = netTick(entries, state.history, now, state.netNext || {}, settings.schedule, platformOpts(state));
+  const nets = netTick(entries, state.history, now, state.netNext || {}, settings.schedule, tickOpts(state, settings));
   if (JSON.stringify(nets.netNext) !== JSON.stringify(state.netNext || {}) || state.nextAt) {
     state.netNext = nets.netNext;
     state.nextAt = null;
