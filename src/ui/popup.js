@@ -1,4 +1,4 @@
-import { send, fmtTime, el, historyLabelEl, postLinkEl, connectAccount, accountTotals, renderPermissionButtons } from './common.js';
+import { send, fmtTime, el, historyLabelEl, postLinkEl, retryButtonEl, connectAccount, accountTotals, renderPermissionButtons } from './common.js';
 import { t, applyI18n } from '../lib/i18n.js';
 import { ALLOWED_SITE_HOSTS, safeHttpsUrl } from '../lib/security.js';
 import { nextPostAt } from '../lib/scheduler.js';
@@ -55,7 +55,14 @@ async function render() {
     );
     const link = postLinkEl(h);
     if (link) li.append(' ', link);
-    if (!h.ok) li.append(el('div', { className: 'error', textContent: String(h.error || '') }));
+    if (!h.ok) {
+      li.append(el('div', { className: 'error', textContent: String(h.error || '') }));
+      const retry = retryButtonEl(h, (r) => {
+        say(r.ok ? (r.dryRun ? t('dryRunDone') : t('postedIn', r.groupName || h.groupName)) : r.error, !r.ok);
+        render();
+      });
+      if (retry) li.append(retry);
+    }
     return li;
   });
   $('history').replaceChildren(...lis);

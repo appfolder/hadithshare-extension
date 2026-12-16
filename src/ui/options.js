@@ -4,7 +4,7 @@ import { customParts } from '../lib/custom.js';
 import { ALLOWED_SITE_HOSTS, FB_URL_HOSTS, groupIdFromUrl, isValidGroupId, safeHttpsUrl } from '../lib/security.js';
 import { PLATFORMS, PLATFORM_IDS, parseTarget, targetKey } from '../lib/platforms.js';
 import { filterLogs, formatLogs, LOGS_KEY } from '../lib/logs.js';
-import { send, fmtTime, el, historyLabelEl, postLinkEl, connectAccount, accountTotals, renderPermissionButtons } from './common.js';
+import { send, fmtTime, el, historyLabelEl, retryButtonEl, postLinkEl, connectAccount, accountTotals, renderPermissionButtons } from './common.js';
 import { t, uiLang, applyI18n } from '../lib/i18n.js';
 
 applyI18n();
@@ -933,6 +933,12 @@ async function renderHistory() {
     if (link) resultCell.append(' ', link);
     if (!h.ok) {
       resultCell.append(' ', el('span', { className: 'error small', textContent: `${h.step || ''} : ${h.error || ''}` }));
+      const retry = retryButtonEl(h, (r) => {
+        $('histMsg').textContent = r.ok ? (r.dryRun ? t('dryRunFilled') : t('posted')) : (r.error || '');
+        $('histMsg').className = 'small ' + (r.ok ? 'muted' : 'error');
+        renderHistory(); renderGroups(); renderTargets();
+      });
+      if (retry) resultCell.append(' ', retry);
     }
     return el(
       'tr',

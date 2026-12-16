@@ -1733,5 +1733,11 @@
         "content": "$1"
       }
     }
+  },
+  "retry": {
+    "message": "重试"
+  },
+  "retrying": {
+    "message": "正在重试…"
   }
 }

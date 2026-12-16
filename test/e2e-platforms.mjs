@@ -343,6 +343,26 @@ await page.waitForTimeout(300);
 const allNets = await shownNets();
 check('options : filtre par réseau (Telegram seul, puis tous)', onlyTg.length > 0 && onlyTg.every((n) => n === 'Telegram') && allNets.length > onlyTg.length, JSON.stringify({ onlyTg, allNets }));
 
+// « Réessayer » sur un échec de l'historique : même cible, même carte, tout de suite.
+// Extension arrêtée et aucune publication en cours : seul le clic publie.
+await send('pause');
+await page.waitForFunction(async () => !(await chrome.storage.local.get('state')).state.running, null, { timeout: 90000 });
+const failed = { ts: Date.now(), groupId: 'telegram:@hadith_fr', groupName: 'Telegram · @hadith_fr', platform: 'telegram',
+  cardId: 2, cardSlug: 'carte-2', ok: false, step: 'publish', error: 'échec simulé' };
+await page.evaluate(async (f) => {
+  const { state } = await chrome.storage.local.get('state');
+  await chrome.storage.local.set({ state: { ...state, history: [...state.history, f] } });
+}, failed);
+await page.waitForSelector('#history tr:first-child .retry');
+const nBefore = await page.evaluate(async () => (await chrome.storage.local.get('state')).state.history.length);
+await page.evaluate(() => document.querySelector('#history tr:first-child .retry').click());
+// Sondage espacé : waitForFunction (à chaque image) ralentit trop l'extension dans ce banc.
+for (let i = 0; i < 60 && (await page.evaluate(async () => (await chrome.storage.local.get('state')).state.history.length)) <= nBefore; i++) await page.waitForTimeout(2000);
+await page.waitForTimeout(500);
+const retried = await page.evaluate(async (n) => (await chrome.storage.local.get('state')).state.history[n] || {}, nBefore);
+const histMsg = await page.textContent('#histMsg');
+check('« Réessayer » : même cible et même carte, publiée', retried.ok && retried.groupId === failed.groupId && retried.cardId === failed.cardId && retried.manual && !!histMsg, JSON.stringify({ histMsg, retried }));
+
 // Image de carte générée (sans arabe) : fabriquée une fois, puis reprise du cache.
 await page.evaluate(async () => {
   const { settings } = await chrome.storage.local.get('settings');

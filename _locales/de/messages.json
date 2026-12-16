@@ -1733,5 +1733,11 @@
         "content": "$1"
       }
     }
+  },
+  "retry": {
+    "message": "Erneut versuchen"
+  },
+  "retrying": {
+    "message": "Neuer Versuch…"
   }
 }

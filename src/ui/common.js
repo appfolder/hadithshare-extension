@@ -44,6 +44,25 @@ export function historyLabelEl(h) {
   return el('span', { className: 'pill err', textContent: t('pillFailed') });
 }
 
+/**
+ * Bouton « Réessayer » d'une publication ratée : relance tout de suite la même cible avec la
+ * même carte (sans attendre la fin de la mise de côté de 24 h). onDone(résultat) après l'essai.
+ */
+export function retryButtonEl(h, onDone) {
+  if (h.ok || !h.groupId) return null;
+  const btn = el('button', { type: 'button', className: 'secondary small retry', textContent: t('retry') });
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    btn.textContent = t('retrying');
+    let r;
+    try { r = await send('postNow', { groupId: h.groupId, cardId: h.cardId || null }); } catch (err) { r = { ok: false, error: err.message }; }
+    btn.disabled = false;
+    btn.textContent = t('retry');
+    onDone?.(r);
+  });
+  return btn;
+}
+
 /** Lien sûr (https://facebook.com uniquement) vers le post publié ou « Votre contenu ». */
 export function postLinkEl(h) {
   const postHref = safeHttpsUrl(h.postUrl, POST_URL_HOSTS);

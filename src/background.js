@@ -432,7 +432,7 @@ async function resolveFbPageId(id) {
   return { id: result.id, name: result.name };
 }
 
-async function runPostInner({ manual = false, groupId = null, planned = false, platform: net = null } = {}) {
+async function runPostInner({ manual = false, groupId = null, planned = false, platform: net = null, cardId = null } = {}) {
   const base = await getSettings();
   let settings = base;
   const state = await getState();
@@ -466,7 +466,8 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
     const P = PLATFORMS[platform];
     const mode = P?.needsImage ? 'image' : settings.mode;
     // Tour des cartes de cette cible (au hasard, sans répéter avant d'avoir tout publié).
-    let card = pickCard(feed.cards, {
+    // « Réessayer » : la même carte que la publication ratée, si elle est toujours dans le flux.
+    let card = (cardId && feed.cards.find((c) => c.id === cardId)) || pickCard(feed.cards, {
       categories: settings.categories, history: state.history, groupId: group.id, now,
       avoidRepeatDays: settings.avoidRepeatDays, used: state.cardRounds?.[group.id] || null,
     });
@@ -1266,12 +1267,12 @@ const handlers = {
     if (await isRemoteManaged()) reportToAccount({ enabled: false }).catch(() => {});
     return true;
   },
-  async postNow({ groupId }) {
+  async postNow({ groupId, cardId = null }) {
     // Limite anti-spam de Facebook en cours : un « Tester » sur Facebook l'aggraverait.
     const state = await getState();
     const target = allTargets(await getSettings()).find((g) => g.id === groupId);
     if (state.pausedUntil > Date.now() && (!target || isFacebookFamily(target.platform))) return { ok: false, error: state.pausedReason };
-    return runPost({ manual: true, groupId });
+    return runPost({ manual: true, groupId, cardId });
   },
   importGroups,
   async fbAccount() { return getFbAccount(); },
