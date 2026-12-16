@@ -184,11 +184,21 @@ $u->forceFill(['extension_config' => App\\Support\\ExtensionConfig::sanitize($c)
   await site.waitForTimeout(2000);
   const feat = await site.evaluate(() => document.documentElement.getAttribute('data-hadithshare-ext-features'));
   const banner = await site.getByText("n'est pas détectée").count();
-  check('site : extension détectée (import possible)', feat === 'import' && banner === 0, JSON.stringify({ feat, banner }));
+  check('site : extension détectée (import possible)', /\bimport\b/.test(feat || '') && banner === 0, JSON.stringify({ feat, banner }));
   await site.locator('select').filter({ has: site.locator('option[value=all]') }).selectOption('telegram');
   await site.getByRole('button', { name: "Importer avec l'extension" }).click();
   const msg = await site.getByText(/Telegram/).filter({ hasText: /autoris|accès|permission/i }).first().textContent({ timeout: 15000 }).catch(() => '');
   check('site : import Telegram relayé à l\'extension (accès à autoriser)', !!msg, msg);
+
+  // Bouton Démarrer / Mettre en pause : suit l'extension de ce navigateur et la pilote.
+  await page.evaluate(() => chrome.runtime.sendMessage({ type: 'pause' }));
+  await site.reload();
+  const line = await site.getByText(/Extension de ce navigateur/).first().textContent({ timeout: 15000 }).catch(() => '');
+  check('site : état de l\'extension affiché', /arrêtée|en pause/.test(line), line);
+  await site.getByRole('button', { name: 'Démarrer', exact: true }).click();
+  await site.getByRole('button', { name: 'Mettre en pause', exact: true }).waitFor({ timeout: 15000 }).catch(() => {});
+  const on = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings?.enabled);
+  check('site : « Démarrer » démarre l\'extension', on === true, String(on));
 } finally {
   await ctx.close();
   proxy.close();

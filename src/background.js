@@ -977,6 +977,26 @@ async function isRemoteManaged() {
   return !!account?.token && (await getRemote()).rev > 0;
 }
 
+/**
+ * Bouton « Démarrer / Mettre en pause » du site : état de l'extension de ce navigateur, et
+ * démarrage ou pause directs. Seulement si l'extension est liée à un compte (le site vérifie
+ * ensuite que c'est le même, avec le nom de l'appareil).
+ */
+async function controlFromSite(action) {
+  if (!(await isRemoteManaged())) return { ok: true, linked: false };
+  if (action === 'start') await handlers.start();
+  else if (action === 'pause') await handlers.pause();
+  const settings = await getSettings();
+  const state = await getState();
+  const now = Date.now();
+  return {
+    ok: true, linked: true, deviceId: await getDeviceId(),
+    enabled: !!settings.enabled, pausedReason: state.pausedReason || null,
+    nextAt: settings.enabled && !state.pausedReason ? nextPostAt(state) : null,
+    today: postsToday(state.history, now), perDay: plannedPerDay(allTargets(settings), settings.schedule),
+  };
+}
+
 async function startPosting() {
   const settings = await getSettings();
   if (!allTargets(settings).some((g) => g.enabled)) throw new Error(t('errChooseGroup'));
@@ -1347,6 +1367,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (viaSite && fromSite(sender) && msg?.type === 'importFromSite') {
     importFromSite(msg).then((data) => sendResponse({ ok: true, ...data })).catch((e) => sendResponse({ ok: false, error: e.message }));
+    return true;
+  }
+  if (viaSite && fromSite(sender) && msg?.type === 'controlFromSite') {
+    controlFromSite(msg.action).then(sendResponse).catch((e) => sendResponse({ ok: false, error: e.message }));
     return true;
   }
   if (viaSite && fromSite(sender) && msg?.type === 'syncFromSite') {
