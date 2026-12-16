@@ -367,12 +367,18 @@ await page.evaluate(async (f) => {
 }, failed);
 await page.waitForSelector('#history tr:first-child .retry');
 const nBefore = await page.evaluate(async () => (await chrome.storage.local.get('state')).state.history.length);
+const buttonsBefore = await page.evaluate(() => document.querySelectorAll('#history .retry').length);
 await page.evaluate(() => document.querySelector('#history tr:first-child .retry').click());
 // Sondage espacé : waitForFunction (à chaque image) ralentit trop l'extension dans ce banc.
 for (let i = 0; i < 60 && (await page.evaluate(async () => (await chrome.storage.local.get('state')).state.history.length)) <= nBefore; i++) await page.waitForTimeout(2000);
 await page.waitForTimeout(500);
 const retried = await page.evaluate(async (n) => (await chrome.storage.local.get('state')).state.history[n] || {}, nBefore);
 const histMsg = await page.textContent('#histMsg');
+const retryGone = await page.evaluate(async (ts) => ({
+  marked: !!(await chrome.storage.local.get('state')).state.history.find((h) => h.ts === ts)?.retried,
+  buttons: document.querySelectorAll('#history .retry').length,
+}), failed.ts);
+check('« Réessayer » : bouton retiré après le clic', retryGone.marked && retryGone.buttons === buttonsBefore - 1, JSON.stringify({ ...retryGone, buttonsBefore }));
 check('« Réessayer » : même cible et même carte, publiée', retried.ok && retried.groupId === failed.groupId && retried.cardId === failed.cardId && retried.manual && !!histMsg, JSON.stringify({ histMsg, retried }));
 
 // Image de carte générée (sans arabe) : fabriquée une fois, puis reprise du cache.

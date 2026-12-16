@@ -49,15 +49,15 @@ export function historyLabelEl(h) {
  * même carte (sans attendre la fin de la mise de côté de 24 h). onDone(résultat) après l'essai.
  */
 export function retryButtonEl(h, onDone) {
-  if (h.ok || !h.groupId) return null;
+  if (h.ok || !h.groupId || h.retried) return null;
   const btn = el('button', { type: 'button', className: 'secondary small retry', textContent: t('retry') });
   btn.addEventListener('click', async () => {
-    btn.disabled = true;
-    btn.textContent = t('retrying');
+    // Un seul essai par échec : le bouton disparaît au clic.
+    const status = el('span', { className: 'small muted', textContent: t('retrying') });
+    btn.replaceWith(status);
     let r;
-    try { r = await send('postNow', { groupId: h.groupId, cardId: h.cardId || null }); } catch (err) { r = { ok: false, error: err.message }; }
-    btn.disabled = false;
-    btn.textContent = t('retry');
+    try { r = await send('postNow', { groupId: h.groupId, cardId: h.cardId || null, retryOf: h.ts }); } catch (err) { r = { ok: false, error: err.message }; }
+    status.remove();
     onDone?.(r);
   });
   return btn;

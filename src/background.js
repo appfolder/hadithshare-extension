@@ -1270,11 +1270,16 @@ const handlers = {
     if (await isRemoteManaged()) reportToAccount({ enabled: false }).catch(() => {});
     return true;
   },
-  async postNow({ groupId, cardId = null }) {
+  async postNow({ groupId, cardId = null, retryOf = null }) {
     // Limite anti-spam de Facebook en cours : un « Tester » sur Facebook l'aggraverait.
     const state = await getState();
     const target = allTargets(await getSettings()).find((g) => g.id === groupId);
     if (state.pausedUntil > Date.now() && (!target || isFacebookFamily(target.platform))) return { ok: false, error: state.pausedReason };
+    // « Réessayer » : l'échec d'origine est marqué, son bouton ne revient plus.
+    if (retryOf) {
+      const failed = state.history.find((h) => h.ts === retryOf && h.groupId === groupId && !h.ok);
+      if (failed) { failed.retried = true; await saveState(state); }
+    }
     return runPost({ manual: true, groupId, cardId });
   },
   importGroups,
