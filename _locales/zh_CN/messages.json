@@ -625,7 +625,7 @@
     }
   },
   "accountSync": {
-    "message": "同步"
+    "message": "从网站加载设置"
   },
   "accountSynced": {
     "message": "统计已发送"
@@ -1634,7 +1634,7 @@
     "message": "此网络上还没有目标。"
   },
   "remoteSynced": {
-    "message": "设置已与您的 hadithshare.com 账号同步（版本 $p1$）：在此处的更改会发送到网站，在网站上的更改会在 5 分钟内到达这里（或点“同步”立即到达）。",
+    "message": "设置已与您的 hadithshare.com 账号同步（版本 $p1$）：在此处的更改会发送到网站，在网站上的更改会在 5 分钟内到达这里（或点“从网站加载设置”立即到达）。",
     "placeholders": {
       "p1": {
         "content": "$1"

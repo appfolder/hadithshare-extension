@@ -625,7 +625,7 @@
     }
   },
   "accountSync": {
-    "message": "Eşitle"
+    "message": "Ayarları siteden yükle"
   },
   "accountSynced": {
     "message": "İstatistikler gönderildi"
@@ -1634,7 +1634,7 @@
     "message": "Bu ağda henüz hedef yok."
   },
   "remoteSynced": {
-    "message": "Ayarlar hadithshare.com hesabınızla eşitlendi (sürüm $p1$): burada değiştirdikleriniz siteye gönderilir, sitede değiştirdikleriniz 5 dakika içinde buraya gelir (ya da «Eşitle» ile hemen).",
+    "message": "Ayarlar hadithshare.com hesabınızla eşitlendi (sürüm $p1$): burada değiştirdikleriniz siteye gönderilir, sitede değiştirdikleriniz 5 dakika içinde buraya gelir (ya da «Ayarları siteden yükle» ile hemen).",
     "placeholders": {
       "p1": {
         "content": "$1"

@@ -625,7 +625,7 @@
     }
   },
   "accountSync": {
-    "message": "Sincronizar"
+    "message": "Carregar a configuração do site"
   },
   "accountSynced": {
     "message": "Estatísticas enviadas"
@@ -1634,7 +1634,7 @@
     "message": "Ainda não há destinos nesta rede."
   },
   "remoteSynced": {
-    "message": "Definições sincronizadas com a sua conta hadithshare.com (versão $p1$): o que altera aqui é enviado ao site, e o que altera no site chega aqui em 5 minutos (ou de imediato com «Sincronizar»).",
+    "message": "Definições sincronizadas com a sua conta hadithshare.com (versão $p1$): o que altera aqui é enviado ao site, e o que altera no site chega aqui em 5 minutos (ou de imediato com «Carregar a configuração do site»).",
     "placeholders": {
       "p1": {
         "content": "$1"

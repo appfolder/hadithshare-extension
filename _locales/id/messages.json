@@ -625,7 +625,7 @@
     }
   },
   "accountSync": {
-    "message": "Sinkronkan"
+    "message": "Muat pengaturan dari situs"
   },
   "accountSynced": {
     "message": "Statistik terkirim"
@@ -1634,7 +1634,7 @@
     "message": "Belum ada target di jaringan ini."
   },
   "remoteSynced": {
-    "message": "Pengaturan disinkronkan dengan akun hadithshare.com Anda (versi $p1$): yang Anda ubah di sini dikirim ke situs, dan yang Anda ubah di situs tiba di sini dalam 5 menit (atau langsung dengan «Sinkronkan»).",
+    "message": "Pengaturan disinkronkan dengan akun hadithshare.com Anda (versi $p1$): yang Anda ubah di sini dikirim ke situs, dan yang Anda ubah di situs tiba di sini dalam 5 menit (atau langsung dengan «Muat pengaturan dari situs»).",
     "placeholders": {
       "p1": {
         "content": "$1"

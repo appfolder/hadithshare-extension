@@ -625,7 +625,7 @@
     }
   },
   "accountSync": {
-    "message": "Synchronisieren"
+    "message": "Einstellungen von der Website laden"
   },
   "accountSynced": {
     "message": "Statistiken gesendet"
@@ -1634,7 +1634,7 @@
     "message": "Noch keine Ziele in diesem Netzwerk."
   },
   "remoteSynced": {
-    "message": "Einstellungen mit Ihrem hadithshare.com-Konto synchronisiert (Version $p1$): Was Sie hier ändern, wird an die Website gesendet, und Änderungen auf der Website kommen innerhalb von 5 Minuten hier an (oder sofort mit „Synchronisieren“).",
+    "message": "Einstellungen mit Ihrem hadithshare.com-Konto synchronisiert (Version $p1$): Was Sie hier ändern, wird an die Website gesendet, und Änderungen auf der Website kommen innerhalb von 5 Minuten hier an (oder sofort mit „Einstellungen von der Website laden“).",
     "placeholders": {
       "p1": {
         "content": "$1"
