@@ -24,7 +24,10 @@
     }
     if (!imageDataUrl) throw new StepError('image', t('errImageRequired'));
     const create = await waitFor(() => {
-      const svg = [...document.querySelectorAll('svg[aria-label]')].find((s) => CREATE.includes(norm(s.getAttribute('aria-label'))));
+      const svgs = [...document.querySelectorAll('svg[aria-label]')];
+      // Nouvelle barre latérale : l'entrée « Créer » est libellée « Publication » (lien href="#").
+      const svg = svgs.find((s) => CREATE.includes(norm(s.getAttribute('aria-label'))))
+        || svgs.find((s) => POST_MENU.includes(norm(s.getAttribute('aria-label'))) && s.closest('a[href="#"], [role="button"]'));
       return svg?.closest('a, [role="button"], [role="link"]') || findButton(CREATE);
     }, 25000);
     if (!create) throw new StepError('composer', t('errComposer'));

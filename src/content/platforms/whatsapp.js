@@ -8,8 +8,15 @@
 
   const side = () => document.querySelector('#side');
   const footerBox = () => document.querySelector('#main footer [contenteditable="true"][role="textbox"], #main footer [contenteditable="true"]');
-  const headerTitle = () => norm(document.querySelector('#main header span[title], #main header [title]')?.getAttribute('title')
-    || document.querySelector('#main header')?.innerText?.split('\n')[0]);
+  // Nom affiché dans l'en-tête de la discussion. Les attributs title de l'en-tête peuvent être
+  // ceux d'un bouton (« Infos du groupe ») : on compare donc chaque libellé candidat.
+  const headerNames = () => {
+    const h = document.querySelector('#main header');
+    if (!h) return [];
+    return [h.innerText?.split('\n')[0], ...[...h.querySelectorAll('span[dir="auto"], span[title]')].map((s) => s.getAttribute('title') || s.innerText)]
+      .map(norm).filter(Boolean);
+  };
+  const headerIs = (wanted) => headerNames().includes(wanted);
   const sendButton = (root = document) => {
     const icon = [...root.querySelectorAll('[data-icon="send"], [data-icon="wds-ic-send-filled"], [data-icon^="send"]')].find(K.visible);
     const byIcon = icon?.closest('button, [role="button"]');
@@ -37,10 +44,10 @@
     const el = matches[0];
     const row = el.closest('[role="listitem"], [role="row"], [role="gridcell"], [tabindex="-1"], [tabindex="0"]') || el;
     for (const type of ['mousedown', 'mouseup', 'click']) row.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, view: window }));
-    const opened = await waitFor(() => headerTitle() === wanted && footerBox(), 10000);
+    const opened = await waitFor(() => headerIs(wanted) && footerBox(), 10000);
     if (!opened) {
       // Chaîne ou groupe où l'on ne peut pas écrire (seuls les admins publient) : pas de zone de message.
-      if (headerTitle() === wanted) throw new StepError('composer', t('errCannotWrite', name));
+      if (headerIs(wanted)) throw new StepError('composer', t('errCannotWrite', name));
       throw new StepError('chat', t('errChatNotFound', name));
     }
   }

@@ -46,7 +46,13 @@
     await K.insertText(desc, text);
     await pause(400, 900);
     const linkBox = q('#WebsiteField, input[id*="link" i], input[name="link"]');
-    if (linkBox && link) { K.setValue(linkBox, link); await pause(400, 900); }
+    if (linkBox && link) {
+      K.setValue(linkBox, link);
+      // Pinterest ne valide le lien (et réactive « Publier ») qu'en quittant le champ.
+      linkBox.focus();
+      linkBox.blur();
+      await pause(800, 1500);
+    }
     await chooseBoard(board, pause);
     if (!K.hasText(desc, text)) throw new StepError('text', t('errTextGone'));
     if (dryRun) return { dryRun: true };

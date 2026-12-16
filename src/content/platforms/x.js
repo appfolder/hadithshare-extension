@@ -2,7 +2,13 @@
 // le texte, on joint l'image, puis on clique « Poster ». Attributs data-testid stables de X.
 (() => {
   const K = globalThis.__hsKit;
-  const { t, waitFor, StepError, findButton, enabled } = K;
+  const { t, waitFor, StepError, findButton, enabled, norm } = K;
+  // Éditeur : l'ancien (data-testid, contenteditable) ou le nouveau (fin 2026 : textarea dans
+  // le formulaire de la fenêtre « Poster », sans data-testid).
+  const BOX = '[data-testid="tweetTextarea_0"][contenteditable="true"], [data-testid="tweetTextarea_0"] [contenteditable="true"]';
+  const findBox = () => document.querySelector(BOX)
+    || [...document.querySelectorAll('[role="dialog"] form textarea, form textarea[aria-multiline="true"]')].find(K.visible) || null;
+  const scope = (box) => box.closest('form, [role="dialog"]') || document;
   const POST = ['post', 'poster', 'publier', 'نشر', 'postear', 'publicar', 'postar', 'posten', 'gönder', 'posting', 'опубликовать',
     '发帖', '發佈', 'پست', 'ارسال', 'پوسٹ کریں', 'পোস্ট করুন', 'पोस्ट करें'];
   const LIMIT = [...K.RATE_LIMIT, 'daily limit', 'limite quotidienne', 'over the daily limit', 'automated', 'automatisé',
@@ -10,23 +16,25 @@
 
   globalThis.__hsPost = K.run(async ({ text, imageDataUrl, imageName = 'hadithshare.png', dryRun, pause }) => {
     if (/\/(i\/flow\/login|login|logout)\b/.test(location.pathname)) throw new StepError('session', t('errSessionPlatform', 'X'));
-    const box = await waitFor(() => document.querySelector('[data-testid="tweetTextarea_0"][contenteditable="true"], [data-testid="tweetTextarea_0"] [contenteditable="true"]')
+    const box = await waitFor(() => findBox()
       || (document.querySelector('[data-testid="loginButton"], a[href="/login"]') ? 'login' : null), 25000);
     if (box === 'login') throw new StepError('session', t('errSessionPlatform', 'X'));
     if (!box) throw new StepError('composer', t('errComposer'));
     await pause(600, 1400);
     if (!K.hasText(box, text)) await K.insertText(box, text);
     if (imageDataUrl) {
-      const input = document.querySelector('input[data-testid="fileInput"]') || K.imageInput();
+      const input = document.querySelector('input[data-testid="fileInput"]') || K.imageInput(scope(box)) || K.imageInput();
       K.attachFile(K.dataUrlToFile(imageDataUrl, imageName), input ? { input } : { pasteTarget: box });
-      const ok = await waitFor(() => document.querySelector('[data-testid="attachments"] img, [data-testid="attachments"] [style*="blob:"]'), 25000);
+      const ok = await waitFor(() => document.querySelector('[data-testid="attachments"] img, [data-testid="attachments"] [style*="blob:"]')
+        || scope(box).querySelector('img[src^="blob:"]'), 25000);
       if (!ok) throw new StepError('image', t('errImageMissing'));
       await pause(1500, 3000);
     }
     if (!K.hasText(box, text)) throw new StepError('text', t('errTextGone'));
     if (dryRun) return { dryRun: true };
     const btn = await waitFor(() => {
-      const b = document.querySelector('[data-testid="tweetButton"], [data-testid="tweetButtonInline"]') || findButton(POST);
+      const b = document.querySelector('[data-testid="tweetButton"], [data-testid="tweetButtonInline"]')
+        || [...scope(box).querySelectorAll('button')].find((x) => POST.includes(norm(x.innerText))) || findButton(POST);
       return enabled(b) ? b : null;
     }, 20000);
     if (!btn) throw new StepError('publish', t('errPublishButton'));
