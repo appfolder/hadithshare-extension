@@ -4,7 +4,7 @@ const { q } = fake;
 if (q.has('loggedout')) document.body.innerHTML = '<button data-test-id="simple-login-button">Log in</button>';
 else {
   const page = fake.el(`<div><input type="file" id="storyboard-upload-input" accept="image/*,video/*" style="opacity:0;width:1px;height:1px">
-    <div data-test-id="storyboard-media-preview"></div>
+    <div data-test-id="story-pin-image-block"></div>
     <input id="storyboard-selector-title" disabled placeholder="Add a title">
     <div data-test-id="storyboard-description-field-container"><div contenteditable="true" role="combobox"></div></div>
     <input id="WebsiteField" placeholder="Add a link">
@@ -14,7 +14,7 @@ else {
   const input = page.querySelector('#storyboard-upload-input'), title = page.querySelector('#storyboard-selector-title');
   const desc = fake.editor(page.querySelector('[contenteditable]')), link = page.querySelector('#WebsiteField');
   const dd = page.querySelector('[data-test-id="board-dropdown-select-button"]'); let file = null;
-  input.addEventListener('change', () => { file = input.files[0]; fake.preview(page.querySelector('[data-test-id="storyboard-media-preview"]'), file); title.disabled = false; });
+  input.addEventListener('change', () => { file = input.files[0]; fake.preview(page.querySelector('[data-test-id="story-pin-image-block"]'), file); title.disabled = false; });
   dd.addEventListener('click', () => {
     const pop = fake.el(`<div role="dialog"><input id="pickerSearchField" placeholder="Search">
       <div data-test-id="board-row-Hadiths du jour" title="Hadiths du jour" role="button">Hadiths du jour</div>

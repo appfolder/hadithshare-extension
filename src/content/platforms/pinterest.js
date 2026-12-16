@@ -35,7 +35,7 @@
     if (!input) throw new StepError('composer', t('errComposer'));
     await pause(800, 1500);
     K.attachFile(K.dataUrlToFile(imageDataUrl, imageName), { input });
-    const ok = await waitFor(() => q('[data-test-id="storyboard-media-preview"] img, img[src^="blob:"], [data-test-id="pin-draft-image"] img'), 30000);
+    const ok = await waitFor(() => q('[data-test-id="story-pin-image-block"] img, [data-test-id="storyboard-media-preview"] img, img[src^="blob:"], [data-test-id="pin-draft-image"] img'), 30000);
     if (!ok) throw new StepError('image', t('errImageMissing'));
     await pause(1200, 2400);
 
