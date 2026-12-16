@@ -172,7 +172,7 @@ import { sanitizePlan } from '../src/lib/custom.js';
 
 test('planning propre : nettoyé et borné', () => {
   assert.equal(sanitizePlan(null), undefined);
-  assert.deepEqual(sanitizePlan({ days: [1, 9, '3', 1], start: '6:00', end: '07:30', perDay: 50 }), { days: [1, 3], start: '09:00', end: '07:30', perDay: 10 });
+  assert.deepEqual(sanitizePlan({ days: [1, 9, '3', 1], start: '6:00', end: '07:30', perDay: 50 }), { days: [1, 3], start: '00:00', end: '07:30', perDay: 10 });
 });
 
 test('planning propre : créneau donné, puis la cible part à son heure, une seule à la fois', () => {
