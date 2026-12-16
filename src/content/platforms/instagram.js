@@ -41,14 +41,23 @@
     }
     if (!input) throw new StepError('dialog', t('errDialog'));
     K.attachFile(K.dataUrlToFile(imageDataUrl, imageName), { input });
-    // Recadrage puis filtres : deux « Suivant ».
-    for (let i = 0; i < 2; i++) {
+    // Recadrage puis filtres (« Modifier ») : « Suivant » jusqu'à la légende. Après chaque clic, on
+    // attend que l'étape change (titre de la fenêtre) : sinon le 2e clic tombait encore sur la 1re
+    // étape et la fenêtre restait sur « Modifier ».
+    const caption = () => (dialog() || document).querySelector('[contenteditable="true"][role="textbox"], textarea');
+    const stepTitle = () => norm((dialog() || document).querySelector('h1, h2, [role="heading"]')?.innerText);
+    for (let i = 0; i < 4 && !caption(); i++) {
       const next = await waitFor(() => { const b = findButton(NEXT, dialog() || document); return enabled(b) ? b : null; }, 20000);
-      if (!next) throw new StepError('image', t('errImageMissing'));
+      if (!next) {
+        if (caption()) break;
+        throw new StepError('image', t('errImageMissing'));
+      }
       await pause(900, 1800);
+      const before = stepTitle();
       next.click();
+      await waitFor(() => caption() || (stepTitle() !== before ? true : null), 8000, 300);
     }
-    const box = await waitFor(() => (dialog() || document).querySelector('[contenteditable="true"][role="textbox"], textarea'), 15000);
+    const box = await waitFor(() => caption(), 15000);
     if (!box) throw new StepError('text', t('errTextIncomplete'));
     await pause(600, 1200);
     await K.insertText(box, text);
