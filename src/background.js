@@ -3,6 +3,7 @@ import { getSettings, saveSettings, getState, saveState, getFbAccount, saveFbAcc
 import { t } from './lib/i18n.js';
 import { log, getLogs, clearLogs, formatLogs } from './lib/logs.js';
 import { withCustom } from './lib/custom.js';
+import { getCachedImage, putCachedImage } from './lib/image-cache.js';
 import { getRemote, saveRemote, applyRemoteConfig, toRemoteConfig, deviceReport, getDeviceId } from './lib/remote.js';
 import {
   getAccount, saveAccount, pendingPosts, toApiPost,
@@ -174,11 +175,16 @@ function cardQuery(settings) {
 
 // Image de la carte : le PNG du serveur si le style est celui par défaut et sans traduction
 // sur l'image, sinon rendu de la carte personnalisée dans un onglet de la page de rendu du site.
+// Chaque image fabriquée est gardée (IndexedDB) : la même carte, dans le même style et la même
+// langue, n'est plus refaite.
 async function renderCardImage(settings, slug, { active = false } = {}) {
   const url = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${cardQuery(settings)}`;
+  const cached = await getCachedImage(url);
+  if (cached) return cached;
   const { tab, result } = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {}, { active });
   await closeTab(tab.id);
   if (!result?.ok) throw Object.assign(new Error(result?.error || t('errRender')), { step: 'render' });
+  await putCachedImage(url, result.dataUrl);
   return result.dataUrl;
 }
 

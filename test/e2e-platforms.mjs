@@ -31,6 +31,7 @@ const HOSTS = {
   'www.pinterest.com': 'pinterest', 'web.whatsapp.com': 'whatsapp', 'web.telegram.org': 'telegram', 'business.facebook.com': 'fbpage',
 };
 const certDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-cert-'));
+let renders = 0;
 const san = ['hadithshare.com', 'www.facebook.com', ...Object.keys(HOSTS)].map((h) => `DNS:${h}`).join(',');
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=hadithshare.com', '-addext', `subjectAltName=${san}`,
   '-keyout', path.join(certDir, 'key.pem'), '-out', path.join(certDir, 'cert.pem')], { stdio: 'ignore' });
@@ -53,6 +54,11 @@ const server = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key
   if (url.pathname === '/__fake/fake-lib.js') { res.setHeader('Content-Type', 'text/javascript'); return res.end(fs.readFileSync(path.join(fakeDir, 'fake-lib.js'))); }
   if (host === 'hadithshare.com') {
     if (url.pathname.startsWith('/api/extension/cards')) { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ categories: [{ id: 1, title: 'Foi', count: 3 }, { id: 2, title: 'Prière', count: 0 }], cards })); }
+    if (url.pathname.startsWith('/render/card/')) {
+      if (req.headers['sec-fetch-dest'] === 'document') renders++; else if (process.env.DEBUG_RENDER) console.log('render req', req.headers['sec-fetch-dest'], url.href);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return res.end('<!doctype html><meta charset="utf-8"><body style="margin:0"><div data-card-face class="hp-card" style="width:540px;height:540px;background:#f8f5f0">Hadith</div></body>');
+    }
     if (url.pathname === '/card.png') { res.setHeader('Content-Type', 'image/png'); return res.end(png); }
     res.statusCode = 404; return res.end();
   }
@@ -334,6 +340,16 @@ await page.selectOption('#tPlatform', 'all');
 await page.waitForTimeout(300);
 const allNets = await shownNets();
 check('options : filtre par réseau (Telegram seul, puis tous)', onlyTg.length > 0 && onlyTg.every((n) => n === 'Telegram') && allNets.length > onlyTg.length, JSON.stringify({ onlyTg, allNets }));
+
+// Image de carte générée (sans arabe) : fabriquée une fois, puis reprise du cache.
+await page.evaluate(async () => {
+  const { settings } = await chrome.storage.local.get('settings');
+  await chrome.storage.local.set({ settings: { ...settings, locale: 'en', cardStyle: { ...(settings.cardStyle || {}), hide: ['arabic'] } } });
+});
+const before = renders;
+const r1 = await send('renderTest', { slug: 'carte-cache' });
+const r2 = await send('renderTest', { slug: 'carte-cache' });
+check('image générée gardée : une seule fabrication pour deux demandes', r1?.ok && r2?.ok && r1.data === r2.data && renders - before === 1, JSON.stringify({ ok: [r1?.ok, r2?.ok], renders: renders - before, err: r1?.error }));
 
 await ctx.close();
 server.close();

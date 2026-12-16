@@ -298,3 +298,19 @@ test('total par jour : même calcul que le site (cibles × par cible, plage et �
   assert.equal(plannedPerDay(boards, { ...sc, minGapMinutes: 60 }), 13, 'limité par la plage : 13 h / 60 min');
   assert.equal(plannedPerDay([...boards, { id: 'x:me', platform: 'x', enabled: true }], sc), 48);
 });
+
+// ---------- Cache des images générées ----------
+import { evictions } from '../src/lib/image-cache.js';
+
+test('cache des images : trop anciennes, puis les moins récemment utilisées', () => {
+  const now = 1e12;
+  const day = 86400000;
+  const e = [
+    { key: 'vieille', createdAt: now - 40 * day, usedAt: now },
+    { key: 'a', createdAt: now - day, usedAt: now - 3 },
+    { key: 'b', createdAt: now - day, usedAt: now - 1 },
+    { key: 'c', createdAt: now - day, usedAt: now - 2 },
+  ];
+  assert.deepEqual(evictions(e, now, { max: 2 }), ['vieille', 'a']);
+  assert.deepEqual(evictions(e.slice(1), now), []);
+});
