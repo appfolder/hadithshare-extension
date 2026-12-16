@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "Abre facebook.com/groups/joins e lê a lista dos seus grupos"
   },
-  "removeAll": {
-    "message": "Remover todos"
-  },
   "removeAllTitle": {
-    "message": "Remove todos os grupos da lista (clique duas vezes para confirmar)"
+    "message": "Remover as linhas selecionadas (o histórico é mantido)"
   },
   "groupNamePh": {
     "message": "Nome (opcional)"
@@ -162,7 +159,7 @@
     "message": "Última publicação"
   },
   "groupsHelp": {
-    "message": "Marque os destinos onde publicar. “Testar” publica um cartão na hora nesse destino (respeita o modo de teste)."
+    "message": "Cada destino da lista recebe publicações; remova-o para parar. As caixas servem para selecionar linhas e removê-las juntas. «Testar» publica um cartão agora neste destino (respeita o modo de teste)."
   },
   "secCats": {
     "message": "Categorias de cartões"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "Nenhum grupo. Importe seus grupos ou cole o endereço de um grupo."
   },
-  "groupsChecked": {
-    "message": "($p1$/$p2$ marcados)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "Confirmar: remover os $p1$ grupos",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "Grupos removidos: $p1$. O histórico de publicações é mantido.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "Publicação de teste em “$p1$”…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "Lendo seus grupos no Facebook… (uma aba abre por alguns segundos)"
   },
   "groupsImported": {
-    "message": "$p1$ grupos encontrados, $p2$ adicionados e marcados (desmarque os que não quiser usar).",
+    "message": "$p1$ grupos encontrados, $p2$ adicionados.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1392,7 +1362,7 @@
     "message": "Lendo suas Páginas do Facebook…"
   },
   "pagesImported": {
-    "message": "$p1$ página(s) encontrada(s), $p2$ adicionada(s) sem marcar: marque aquelas onde publicar.",
+    "message": "$p1$ página(s) encontrada(s), $p2$ adicionada(s).",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1466,10 +1436,10 @@
     }
   },
   "remoteTargetsHelp": {
-    "message": "Grupos e páginas importados aqui chegam à sua conta marcados: desmarque-os no hadithshare.com se precisar."
+    "message": "Os grupos e páginas importados aqui vão para sua conta: remova-os em hadithshare.com se precisar."
   },
   "permsNeeded": {
-    "message": "Estas redes estão marcadas na sua conta, mas a extensão ainda não tem permissão para acessá-las:"
+    "message": "Estas redes têm destinos na sua conta, mas a extensão ainda não pode acessá-las:"
   },
   "allowPlatform": {
     "message": "Permitir $p1$",
@@ -1563,7 +1533,7 @@
     "message": "Todos"
   },
   "allRowsTitle": {
-    "message": "Marcar ou desmarcar todas as linhas"
+    "message": "Selecionar ou desmarcar as linhas exibidas"
   },
   "perNetwork": {
     "message": "Por rede"
@@ -1625,18 +1595,7 @@
     }
   },
   "listImported": {
-    "message": "$p1$ encontrados, $p2$ adicionados sem marcar: marque aqueles onde publicar.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "listImportedUnchecked": {
-    "message": "$p1$ conversas encontradas, $p2$ adicionadas sem marcar: marque aquelas onde publicar.",
+    "message": "$p1$ encontrados, $p2$ adicionados.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1742,6 +1701,33 @@
   },
   "errUiLanguage": {
     "message": "A rede está em «$p1$», um idioma que a extensão ainda não reconhece: mude a interface dela para português, inglês ou outro idioma da extensão.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "Remover seleção"
+  },
+  "confirmRemoveSelected": {
+    "message": "Confirmar: remover $p1$ linha(s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "$p1$ selecionada(s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "Linhas removidas: $p1$. O histórico é mantido.",
     "placeholders": {
       "p1": {
         "content": "$1"

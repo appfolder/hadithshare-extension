@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "Ouvre facebook.com/groups/joins et lit la liste de vos groupes"
   },
-  "removeAll": {
-    "message": "Tout retirer"
-  },
   "removeAllTitle": {
-    "message": "Retire tous les groupes de la liste (cliquez deux fois pour confirmer)"
+    "message": "Retirer les lignes sélectionnées (l'historique des publications est conservé)"
   },
   "groupNamePh": {
     "message": "Nom (facultatif)"
@@ -162,7 +159,7 @@
     "message": "Dernière publication"
   },
   "groupsHelp": {
-    "message": "Cochez les cibles où publier. « Tester » publie une carte tout de suite sur cette cible (respecte le mode essai)."
+    "message": "Chaque cible de la liste reçoit des publications ; retirez-la pour arrêter. Les cases servent à sélectionner des lignes pour les retirer ensemble. « Tester » publie une carte tout de suite sur cette cible (respecte le mode essai)."
   },
   "secCats": {
     "message": "Catégories de cartes"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "Aucun groupe. Importez vos groupes ou collez l'adresse d'un groupe."
   },
-  "groupsChecked": {
-    "message": "($p1$/$p2$ cochés)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "Confirmer : retirer les $p1$ groupes",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "Groupes retirés : $p1$. L'historique des publications est conservé.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "Publication de test dans « $p1$ »…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "Lecture de vos groupes sur Facebook… (un onglet s'ouvre quelques secondes)"
   },
   "groupsImported": {
-    "message": "$p1$ groupes trouvés, $p2$ ajoutés et cochés (décochez ceux où ne pas publier).",
+    "message": "$p1$ groupes trouvés, $p2$ ajoutés.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1392,7 +1362,7 @@
     "message": "Lecture de vos Pages Facebook…"
   },
   "pagesImported": {
-    "message": "$p1$ Page(s) trouvée(s), $p2$ ajoutée(s) sans être cochée(s) : cochez celles où publier.",
+    "message": "$p1$ Page(s) trouvée(s), $p2$ ajoutée(s).",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1466,10 +1436,10 @@
     }
   },
   "remoteTargetsHelp": {
-    "message": "Les groupes et Pages importés ici arrivent dans votre compte, cochés : décochez-les sur hadithshare.com si besoin."
+    "message": "Les groupes et Pages importés ici arrivent dans votre compte : retirez-les sur hadithshare.com si besoin."
   },
   "permsNeeded": {
-    "message": "Ces réseaux sont cochés dans votre compte, mais l'extension n'a pas encore le droit d'y accéder :"
+    "message": "Ces réseaux ont des cibles dans votre compte, mais l'extension n'a pas encore le droit d'y accéder :"
   },
   "allowPlatform": {
     "message": "Autoriser $p1$",
@@ -1563,7 +1533,7 @@
     "message": "Tous"
   },
   "allRowsTitle": {
-    "message": "Cocher ou décocher toutes les lignes"
+    "message": "Sélectionner ou désélectionner les lignes affichées"
   },
   "perNetwork": {
     "message": "Par réseau"
@@ -1625,18 +1595,7 @@
     }
   },
   "listImported": {
-    "message": "$p1$ trouvés, $p2$ ajoutés sans être cochés : cochez ceux où publier.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "listImportedUnchecked": {
-    "message": "$p1$ discussions trouvées, $p2$ ajoutées sans être cochées : cochez celles où publier.",
+    "message": "$p1$ trouvés, $p2$ ajoutés.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1742,6 +1701,33 @@
   },
   "errUiLanguage": {
     "message": "Le réseau est affiché en « $p1$ », langue que l'extension ne reconnaît pas encore : passez son interface en français, anglais, arabe ou une autre langue de l'extension.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "Retirer la sélection"
+  },
+  "confirmRemoveSelected": {
+    "message": "Confirmer : retirer $p1$ ligne(s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "$p1$ sélectionnée(s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "Lignes retirées : $p1$. L'historique des publications est conservé.",
     "placeholders": {
       "p1": {
         "content": "$1"

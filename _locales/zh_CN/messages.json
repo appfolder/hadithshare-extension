@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "打开 facebook.com/groups/joins 并读取您的群组列表"
   },
-  "removeAll": {
-    "message": "全部移除"
-  },
   "removeAllTitle": {
-    "message": "从列表中移除所有群组（点击两次确认）"
+    "message": "移除所选行（发布历史会保留）"
   },
   "groupNamePh": {
     "message": "名称（可选）"
@@ -162,7 +159,7 @@
     "message": "最近发布"
   },
   "groupsHelp": {
-    "message": "勾选要发布的目标。“测试”会立即向该目标发布一张卡片（遵守测试模式）。"
+    "message": "列表中的每个目标都会收到发布；要停止请移除它。复选框用于选择多行并一起移除。“测试”会立即向该目标发布一张卡片（遵守测试模式）。"
   },
   "secCats": {
     "message": "卡片分类"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "没有群组。请导入您的群组或粘贴群组地址。"
   },
-  "groupsChecked": {
-    "message": "（已勾选 $p1$/$p2$）",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "确认：移除 $p1$ 个群组",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "已移除 $p1$ 个群组。发布历史仍保留。",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "正在“$p1$”中测试发布…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "正在读取您在 Facebook 的群组…（将打开一个标签页几秒钟）"
   },
   "groupsImported": {
-    "message": "找到 $p1$ 个群组，已添加并勾选 $p2$ 个（不想发布的请取消勾选）。",
+    "message": "找到 $p1$ 个群组，已添加 $p2$ 个。",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1392,7 +1362,7 @@
     "message": "正在读取你的 Facebook 主页…"
   },
   "pagesImported": {
-    "message": "找到 $p1$ 个主页，已添加 $p2$ 个（未勾选）：请勾选要发布的主页。",
+    "message": "找到 $p1$ 个主页，已添加 $p2$ 个。",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1466,10 +1436,10 @@
     }
   },
   "remoteTargetsHelp": {
-    "message": "在此导入的群组和公共主页会以已勾选状态加入您的账号：如有需要，请在 hadithshare.com 上取消勾选。"
+    "message": "在这里导入的群组和主页会进入您的账户：如有需要，请在 hadithshare.com 上移除。"
   },
   "permsNeeded": {
-    "message": "这些网络已在你的账户中勾选，但扩展尚未获准访问："
+    "message": "这些网络在您的账户中有目标，但扩展尚未获得访问权限："
   },
   "allowPlatform": {
     "message": "允许 $p1$",
@@ -1563,7 +1533,7 @@
     "message": "全部"
   },
   "allRowsTitle": {
-    "message": "勾选或取消勾选所有行"
+    "message": "选择或取消选择显示的行"
   },
   "perNetwork": {
     "message": "按网络"
@@ -1625,18 +1595,7 @@
     }
   },
   "listImported": {
-    "message": "找到 $p1$ 个，已添加 $p2$ 个（未勾选）：请勾选要发布的目标。",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "listImportedUnchecked": {
-    "message": "找到 $p1$ 个聊天，已添加 $p2$ 个（未勾选）：勾选要发布的项。",
+    "message": "找到 $p1$ 个，已添加 $p2$ 个。",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1742,6 +1701,33 @@
   },
   "errUiLanguage": {
     "message": "该网络以“$p1$”显示，扩展暂时无法识别这种语言：请将其界面切换为中文、英文或扩展支持的其他语言。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "移除所选"
+  },
+  "confirmRemoveSelected": {
+    "message": "确认：移除 $p1$ 行",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "已选 $p1$ 行",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "已移除 $p1$ 行。发布历史会保留。",
     "placeholders": {
       "p1": {
         "content": "$1"

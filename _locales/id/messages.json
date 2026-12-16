@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "Membuka facebook.com/groups/joins dan membaca daftar grup Anda"
   },
-  "removeAll": {
-    "message": "Hapus semua"
-  },
   "removeAllTitle": {
-    "message": "Menghapus semua grup dari daftar (klik dua kali untuk konfirmasi)"
+    "message": "Hapus baris terpilih (riwayat postingan tetap disimpan)"
   },
   "groupNamePh": {
     "message": "Nama (opsional)"
@@ -162,7 +159,7 @@
     "message": "Postingan terakhir"
   },
   "groupsHelp": {
-    "message": "Centang target tempat memposting. «Uji» langsung memposting kartu ke target itu (mengikuti mode uji)."
+    "message": "Setiap target di daftar menerima postingan; hapus untuk berhenti. Kotak centang untuk memilih baris lalu menghapusnya bersama. «Uji» langsung memposting kartu ke target ini (mengikuti mode uji)."
   },
   "secCats": {
     "message": "Kategori kartu"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "Tidak ada grup. Impor grup Anda atau tempel alamat grup."
   },
-  "groupsChecked": {
-    "message": "($p1$/$p2$ dicentang)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "Konfirmasi: hapus $p1$ grup",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "Grup dihapus: $p1$. Riwayat postingan tetap disimpan.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "Postingan uji di “$p1$”…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "Membaca grup Anda di Facebook… (tab terbuka beberapa detik)"
   },
   "groupsImported": {
-    "message": "$p1$ grup ditemukan, $p2$ ditambahkan dan dicentang (hapus centang yang tidak ingin dipakai).",
+    "message": "$p1$ grup ditemukan, $p2$ ditambahkan.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1392,7 +1362,7 @@
     "message": "Membaca Halaman Facebook Anda…"
   },
   "pagesImported": {
-    "message": "$p1$ Halaman ditemukan, $p2$ ditambahkan tanpa dicentang: centang yang ingin diposting.",
+    "message": "$p1$ Halaman ditemukan, $p2$ ditambahkan.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1466,10 +1436,10 @@
     }
   },
   "remoteTargetsHelp": {
-    "message": "Grup dan Halaman yang diimpor di sini masuk ke akun Anda dalam keadaan dicentang: hapus centangnya di hadithshare.com bila perlu."
+    "message": "Grup dan Halaman yang diimpor di sini masuk ke akun Anda: hapus di hadithshare.com bila perlu."
   },
   "permsNeeded": {
-    "message": "Jaringan ini dicentang di akun Anda, tetapi ekstensi belum diizinkan mengaksesnya:"
+    "message": "Jaringan ini punya target di akun Anda, tetapi ekstensi belum diizinkan mengaksesnya:"
   },
   "allowPlatform": {
     "message": "Izinkan $p1$",
@@ -1563,7 +1533,7 @@
     "message": "Semua"
   },
   "allRowsTitle": {
-    "message": "Centang atau hapus centang semua baris"
+    "message": "Pilih atau batalkan pilihan baris yang ditampilkan"
   },
   "perNetwork": {
     "message": "Per jaringan"
@@ -1625,18 +1595,7 @@
     }
   },
   "listImported": {
-    "message": "$p1$ ditemukan, $p2$ ditambahkan tanpa dicentang: centang yang ingin diposting.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "listImportedUnchecked": {
-    "message": "$p1$ obrolan ditemukan, $p2$ ditambahkan tanpa centang: centang yang ingin diposting.",
+    "message": "$p1$ ditemukan, $p2$ ditambahkan.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1742,6 +1701,33 @@
   },
   "errUiLanguage": {
     "message": "Jaringan ditampilkan dalam «$p1$», bahasa yang belum dikenali ekstensi: ubah antarmukanya ke Bahasa Indonesia, Inggris, atau bahasa lain dari ekstensi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "Hapus pilihan"
+  },
+  "confirmRemoveSelected": {
+    "message": "Konfirmasi: hapus $p1$ baris",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "$p1$ dipilih",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "Baris dihapus: $p1$. Riwayat postingan tetap disimpan.",
     "placeholders": {
       "p1": {
         "content": "$1"

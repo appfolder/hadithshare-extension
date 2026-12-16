@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "Öffnet facebook.com/groups/joins und liest die Liste deiner Gruppen"
   },
-  "removeAll": {
-    "message": "Alle entfernen"
-  },
   "removeAllTitle": {
-    "message": "Entfernt alle Gruppen aus der Liste (zum Bestätigen zweimal klicken)"
+    "message": "Ausgewählte Zeilen entfernen (der Verlauf bleibt erhalten)"
   },
   "groupNamePh": {
     "message": "Name (optional)"
@@ -162,7 +159,7 @@
     "message": "Letzter Beitrag"
   },
   "groupsHelp": {
-    "message": "Hake die Ziele an, in denen gepostet werden soll. „Testen“ postet sofort eine Karte in diesem Ziel (beachtet den Testmodus)."
+    "message": "Jedes Ziel in der Liste erhält Beiträge; entfernen Sie es, um aufzuhören. Mit den Kästchen wählen Sie Zeilen aus, um sie gemeinsam zu entfernen. „Testen“ veröffentlicht sofort eine Karte in diesem Ziel (beachtet den Testmodus)."
   },
   "secCats": {
     "message": "Kartenkategorien"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "Keine Gruppen. Importiere deine Gruppen oder füge die Adresse einer Gruppe ein."
   },
-  "groupsChecked": {
-    "message": "($p1$/$p2$ ausgewählt)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "Bestätigen: die $p1$ Gruppen entfernen",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "Entfernte Gruppen: $p1$. Der Beitragsverlauf bleibt erhalten.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "Testbeitrag in „$p1$“…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "Deine Gruppen auf Facebook werden gelesen… (ein Tab öffnet sich für einige Sekunden)"
   },
   "groupsImported": {
-    "message": "$p1$ Gruppen gefunden, $p2$ hinzugefügt und angehakt (Haken entfernen, wo nicht gepostet werden soll).",
+    "message": "$p1$ Gruppen gefunden, $p2$ hinzugefügt.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1392,7 +1362,7 @@
     "message": "Deine Facebook-Seiten werden gelesen…"
   },
   "pagesImported": {
-    "message": "$p1$ Seite(n) gefunden, $p2$ ohne Häkchen hinzugefügt: Haken Sie die an, auf denen gepostet werden soll.",
+    "message": "$p1$ Seite(n) gefunden, $p2$ hinzugefügt.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1466,10 +1436,10 @@
     }
   },
   "remoteTargetsHelp": {
-    "message": "Hier importierte Gruppen und Seiten kommen angehakt in Ihr Konto: bei Bedarf auf hadithshare.com abhaken."
+    "message": "Hier importierte Gruppen und Seiten landen in Ihrem Konto: Entfernen Sie sie bei Bedarf auf hadithshare.com."
   },
   "permsNeeded": {
-    "message": "Diese Netzwerke sind in deinem Konto angehakt, aber die Erweiterung darf noch nicht darauf zugreifen:"
+    "message": "Diese Netzwerke haben Ziele in Ihrem Konto, aber die Erweiterung darf noch nicht darauf zugreifen:"
   },
   "allowPlatform": {
     "message": "$p1$ erlauben",
@@ -1563,7 +1533,7 @@
     "message": "Alle"
   },
   "allRowsTitle": {
-    "message": "Alle Zeilen an- oder abhaken"
+    "message": "Angezeigte Zeilen auswählen oder abwählen"
   },
   "perNetwork": {
     "message": "Pro Netzwerk"
@@ -1625,18 +1595,7 @@
     }
   },
   "listImported": {
-    "message": "$p1$ gefunden, $p2$ ohne Häkchen hinzugefügt: Haken Sie die an, in denen gepostet werden soll.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "listImportedUnchecked": {
-    "message": "$p1$ Chats gefunden, $p2$ ohne Haken hinzugefügt: haken Sie die an, in denen gepostet werden soll.",
+    "message": "$p1$ gefunden, $p2$ hinzugefügt.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1742,6 +1701,33 @@
   },
   "errUiLanguage": {
     "message": "Das Netzwerk wird auf „$p1$“ angezeigt, einer Sprache, die die Erweiterung noch nicht erkennt: Stellen Sie die Oberfläche auf Deutsch, Englisch oder eine andere Sprache der Erweiterung um.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "Auswahl entfernen"
+  },
+  "confirmRemoveSelected": {
+    "message": "Bestätigen: $p1$ Zeile(n) entfernen",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "$p1$ ausgewählt",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "Zeilen entfernt: $p1$. Der Verlauf bleibt erhalten.",
     "placeholders": {
       "p1": {
         "content": "$1"

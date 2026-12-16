@@ -166,7 +166,7 @@ export function sanitizeTarget(t) {
     id: parsed.id,
     key: targetKey(t.platform, parsed.id),
     name: String(t.name || parsed.id).slice(0, 120),
-    enabled: !!t.enabled,
+    enabled: true, // toute cible de la liste publie ; on la retire pour l'arrêter
   };
   if (t.platform === 'fbpage' && /^\d{5,20}$/.test(String(t.pageId || ''))) out.pageId = String(t.pageId);
   const custom = sanitizeCustom(t.custom); // texte et carte propres à cette cible

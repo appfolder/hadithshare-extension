@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "facebook.com/groups/joins sayfasını açar ve gruplarınızın listesini okur"
   },
-  "removeAll": {
-    "message": "Tümünü kaldır"
-  },
   "removeAllTitle": {
-    "message": "Tüm grupları listeden kaldırır (onaylamak için iki kez tıklayın)"
+    "message": "Seçili satırları kaldır (paylaşım geçmişi korunur)"
   },
   "groupNamePh": {
     "message": "Ad (isteğe bağlı)"
@@ -162,7 +159,7 @@
     "message": "Son paylaşım"
   },
   "groupsHelp": {
-    "message": "Paylaşılacak hedefleri işaretleyin. «Test et» bu hedefe hemen bir kart paylaşır (deneme modunu dikkate alır)."
+    "message": "Listedeki her hedefe paylaşım yapılır; durdurmak için kaldırın. Kutular, satırları seçip birlikte kaldırmak içindir. «Dene», bu hedefe hemen bir kart paylaşır (deneme moduna uyar)."
   },
   "secCats": {
     "message": "Kart kategorileri"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "Grup yok. Gruplarınızı içe aktarın veya bir grup adresi yapıştırın."
   },
-  "groupsChecked": {
-    "message": "($p1$/$p2$ işaretli)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "Onayla: $p1$ grubu kaldır",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "Kaldırılan gruplar: $p1$. Paylaşım geçmişi korunur.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "“$p1$” grubunda deneme paylaşımı…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "Facebook'taki gruplarınız okunuyor… (birkaç saniyeliğine bir sekme açılır)"
   },
   "groupsImported": {
-    "message": "$p1$ grup bulundu, $p2$ grup eklendi ve işaretlendi (paylaşmak istemediklerinizin işaretini kaldırın).",
+    "message": "$p1$ grup bulundu, $p2$ eklendi.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1392,7 +1362,7 @@
     "message": "Facebook Sayfalarınız okunuyor…"
   },
   "pagesImported": {
-    "message": "$p1$ sayfa bulundu, $p2$ işaretlenmeden eklendi: paylaşım yapılacakları işaretleyin.",
+    "message": "$p1$ sayfa bulundu, $p2$ eklendi.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1466,10 +1436,10 @@
     }
   },
   "remoteTargetsHelp": {
-    "message": "Burada içe aktarılan gruplar ve sayfalar hesabınıza işaretli gelir: gerekirse hadithshare.com'da işaretlerini kaldırın."
+    "message": "Burada içe aktarılan gruplar ve sayfalar hesabınıza gider: gerekirse hadithshare.com'da kaldırın."
   },
   "permsNeeded": {
-    "message": "Bu ağlar hesabınızda işaretli, ancak uzantının henüz bunlara erişim izni yok:"
+    "message": "Bu ağların hesabınızda hedefleri var, ancak eklentinin henüz erişim izni yok:"
   },
   "allowPlatform": {
     "message": "$p1$ için izin ver",
@@ -1563,7 +1533,7 @@
     "message": "Tümü"
   },
   "allRowsTitle": {
-    "message": "Tüm satırları işaretle veya kaldır"
+    "message": "Gösterilen satırları seç veya seçimi kaldır"
   },
   "perNetwork": {
     "message": "Ağa göre"
@@ -1625,18 +1595,7 @@
     }
   },
   "listImported": {
-    "message": "$p1$ bulundu, $p2$ işaretlenmeden eklendi: paylaşım yapılacakları işaretleyin.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "listImportedUnchecked": {
-    "message": "$p1$ sohbet bulundu, $p2$ işaretsiz eklendi: paylaşım yapılacakları işaretleyin.",
+    "message": "$p1$ bulundu, $p2$ eklendi.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1742,6 +1701,33 @@
   },
   "errUiLanguage": {
     "message": "Ağ, eklentinin henüz tanımadığı «$p1$» dilinde görüntüleniyor: arayüzünü Türkçe, İngilizce veya eklentinin başka bir diline geçirin.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "Seçimi kaldır"
+  },
+  "confirmRemoveSelected": {
+    "message": "Onayla: $p1$ satırı kaldır",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "$p1$ seçili",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "Kaldırılan satırlar: $p1$. Paylaşım geçmişi korunur.",
     "placeholders": {
       "p1": {
         "content": "$1"

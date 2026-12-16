@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "Opens facebook.com/groups/joins and reads the list of your groups"
   },
-  "removeAll": {
-    "message": "Remove all"
-  },
   "removeAllTitle": {
-    "message": "Removes all groups from the list (click twice to confirm)"
+    "message": "Remove the selected rows (post history is kept)"
   },
   "groupNamePh": {
     "message": "Name (optional)"
@@ -162,7 +159,7 @@
     "message": "Last post"
   },
   "groupsHelp": {
-    "message": "Tick the targets to post to. “Test” posts a card right away to that target (follows test mode)."
+    "message": "Every target in the list receives posts; remove it to stop. The boxes select rows to remove them together. “Test” posts a card right away to this target (follows test mode)."
   },
   "secCats": {
     "message": "Card categories"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "No groups. Import your groups or paste a group's address."
   },
-  "groupsChecked": {
-    "message": "($p1$/$p2$ checked)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "Confirm: remove the $p1$ groups",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "Groups removed: $p1$. The post history is kept.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "Test post in “$p1$”…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "Reading your groups on Facebook… (a tab opens for a few seconds)"
   },
   "groupsImported": {
-    "message": "$p1$ groups found, $p2$ added and checked (uncheck the ones not to post in).",
+    "message": "$p1$ groups found, $p2$ added.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1392,7 +1362,7 @@
     "message": "Reading your Facebook Pages…"
   },
   "pagesImported": {
-    "message": "$p1$ Page(s) found, $p2$ added unchecked: check the ones to post to.",
+    "message": "$p1$ Page(s) found, $p2$ added.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1466,10 +1436,10 @@
     }
   },
   "remoteTargetsHelp": {
-    "message": "Groups and Pages imported here are added to your account, checked: uncheck them on hadithshare.com if needed."
+    "message": "Groups and Pages imported here go to your account: remove them on hadithshare.com if needed."
   },
   "permsNeeded": {
-    "message": "These networks are ticked in your account, but the extension is not yet allowed to access them:"
+    "message": "These networks have targets in your account, but the extension isn't allowed to access them yet:"
   },
   "allowPlatform": {
     "message": "Allow $p1$",
@@ -1563,7 +1533,7 @@
     "message": "All"
   },
   "allRowsTitle": {
-    "message": "Check or uncheck every row"
+    "message": "Select or unselect the rows shown"
   },
   "perNetwork": {
     "message": "Per network"
@@ -1625,18 +1595,7 @@
     }
   },
   "listImported": {
-    "message": "$p1$ found, $p2$ added unchecked: check the ones to post to.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "listImportedUnchecked": {
-    "message": "$p1$ chats found, $p2$ added unchecked: check the ones to post to.",
+    "message": "$p1$ found, $p2$ added.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -1742,6 +1701,33 @@
   },
   "errUiLanguage": {
     "message": "The network is shown in “$p1$”, a language the extension doesn't recognize yet: switch its interface to English, French, Arabic or another language of the extension.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "Remove selection"
+  },
+  "confirmRemoveSelected": {
+    "message": "Confirm: remove $p1$ row(s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "$p1$ selected",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "Rows removed: $p1$. Post history is kept.",
     "placeholders": {
       "p1": {
         "content": "$1"

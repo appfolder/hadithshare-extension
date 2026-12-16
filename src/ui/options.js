@@ -28,6 +28,9 @@ const LIST_IMPORT = ['pinterest', 'whatsapp', 'telegram']; // réseaux dont la l
 // Réseau choisi dans la liste : seules ses lignes sont affichées (« Tous les réseaux » : toutes).
 const netFilter = () => $('tPlatform')?.value || 'all';
 const shownNet = (p) => netFilter() === 'all' || netFilter() === p;
+// Cases du tableau : sélection pour « Retirer la sélection » (pas enregistrée). Toute ligne de la liste publie.
+const selected = new Set();
+const rowKey = (x) => (x.key ? x.key : 'g:' + x.id);
 const visibleRows = () => [...(shownNet('fbgroup') ? settings.groups : []), ...settings.targets.filter((x) => shownNet(x.platform))];
 let accounts = {};
 const acctLabel = (a) => (a ? (a.name && a.name !== a.id ? `${a.name} (${a.id})` : a.id) : '');
@@ -65,7 +68,7 @@ async function renderGroups() {
     return el(
       'tr',
       { hidden: !shownNet('fbgroup') },
-      el('td', {}, el('input', { type: 'checkbox', className: 'g-enable', checked: g.enabled, dataset: { i: String(i) } })),
+      el('td', {}, el('input', { type: 'checkbox', className: 'g-enable', checked: selected.has('g:' + g.id), dataset: { k: 'g:' + g.id } })),
       el('td', { textContent: pName('fbgroup') }),
       el('td', {}, el('a', { href, target: '_blank', rel: 'noopener noreferrer', textContent: g.name }), partsEl(g)),
       el('td', { dir: 'auto' },
@@ -85,40 +88,46 @@ async function renderGroups() {
   fillScopes();
 }
 
-/** Case « Tous » de l'en-tête : cochée, décochée ou intermédiaire selon toutes les lignes. */
+/** Case « Tous » de l'en-tête : cochée, décochée ou intermédiaire selon les lignes affichées sélectionnées. */
 function syncAllGroups() {
+  for (const k of [...selected]) if (!settings.groups.some((g) => 'g:' + g.id === k) && !settings.targets.some((x) => x.key === k)) selected.delete(k);
   const rows = visibleRows();
-  const on = rows.filter((g) => g.enabled).length;
+  const on = rows.filter((x) => selected.has(rowKey(x))).length;
   $('allGroups').checked = rows.length > 0 && on === rows.length;
   $('allGroups').indeterminate = on > 0 && on < rows.length;
   $('allGroups').disabled = rows.length === 0;
-  $('groupCount').textContent = rows.length ? t('groupsChecked', on, rows.length) : '';
-  $('removeAllGroups').disabled = settings.groups.length === 0;
+  $('groupCount').textContent = selected.size ? t('rowsSelected', selected.size) : '';
+  $('removeAllGroups').disabled = selected.size === 0;
+  if (!removeAllArmed) $('removeAllGroups').textContent = t('removeSelected');
 }
 
-// « Tout retirer » : un premier clic demande confirmation, le second vide la liste.
+// « Retirer la sélection » : un premier clic demande confirmation, le second retire les lignes cochées.
 let removeAllArmed = null;
 $('removeAllGroups').addEventListener('click', async () => {
   const btn = $('removeAllGroups');
+  if (!selected.size) return;
   if (!removeAllArmed) {
-    btn.textContent = t('confirmRemoveAll', settings.groups.length);
-    removeAllArmed = setTimeout(() => { removeAllArmed = null; btn.textContent = t('removeAll'); }, 5000);
+    btn.textContent = t('confirmRemoveSelected', selected.size);
+    removeAllArmed = setTimeout(() => { removeAllArmed = null; btn.textContent = t('removeSelected'); }, 5000);
     return;
   }
   clearTimeout(removeAllArmed);
   removeAllArmed = null;
-  btn.textContent = t('removeAll');
-  const n = settings.groups.length;
-  settings.groups = [];
+  btn.textContent = t('removeSelected');
+  const n = selected.size;
+  settings.groups = settings.groups.filter((g) => !selected.has('g:' + g.id));
+  settings.targets = settings.targets.filter((x) => !selected.has(x.key));
+  if (scope && selected.has(scope)) scope = '';
+  selected.clear();
   await persist({ reschedule: true });
   renderGroups();
-  groupMsg(t('groupsRemoved', n));
+  renderTargets();
+  groupMsg(t('rowsRemoved', n));
 });
 
-$('allGroups').addEventListener('change', async () => {
+$('allGroups').addEventListener('change', () => {
   const on = $('allGroups').checked;
-  visibleRows().forEach((x) => { x.enabled = on; }); // lignes du réseau affiché seulement
-  await persist({ reschedule: true });
+  visibleRows().forEach((x) => { if (on) selected.add(rowKey(x)); else selected.delete(rowKey(x)); }); // lignes affichées seulement
   renderGroups();
   renderTargets();
 });
@@ -139,9 +148,8 @@ function groupMsg(text, isError = false) {
 
 $('groups').addEventListener('change', async (e) => {
   if (!e.target.classList.contains('g-enable')) return;
-  settings.groups[+e.target.dataset.i].enabled = e.target.checked;
+  if (e.target.checked) selected.add(e.target.dataset.k); else selected.delete(e.target.dataset.k);
   syncAllGroups();
-  await persist({ reschedule: true });
 });
 $('groups').addEventListener('click', async (e) => {
   const i = +e.target.dataset.i;
@@ -285,7 +293,7 @@ async function renderTargets() {
     const acct = accounts[acctKey(tg.platform)];
     return el(
       'tr', { hidden: !shownNet(tg.platform) },
-      el('td', {}, el('input', { type: 'checkbox', className: 't-enable', checked: tg.enabled, dataset: { i: String(i) } })),
+      el('td', {}, el('input', { type: 'checkbox', className: 't-enable', checked: selected.has(tg.key), dataset: { k: tg.key } })),
       el('td', { textContent: pName(tg.platform) }),
       el('td', { dir: 'auto' }, tg.name, partsEl(tg)),
       el('td', { dir: 'auto' },
@@ -362,7 +370,7 @@ $('tImportPages').addEventListener('click', async () => {
       const key = targetKey('fbpage', pg.id);
       const known = settings.targets.find((x) => x.key === key);
       if (known) { if (pg.name) known.name = pg.name; continue; }
-      const target = { platform: 'fbpage', id: pg.id, key, name: pg.name || pg.id, enabled: false }; // importées décochées : à cocher soi-même
+      const target = { platform: 'fbpage', id: pg.id, key, name: pg.name || pg.id, enabled: true };
       if (!pg.vanity) target.pageId = pg.id; // nom de Page : l'identifiant numérique est lu à la première publication
       settings.targets.push(target);
       added++;
@@ -393,11 +401,11 @@ async function importListFor(p) {
       const key = targetKey(p, it.id);
       const known = settings.targets.find((x) => x.key === key);
       if (known) { if (it.name) known.name = it.name; continue; }
-      settings.targets.push({ platform: p, id: it.id, key, name: it.name || it.id, enabled: false }); // importées décochées
+      settings.targets.push({ platform: p, id: it.id, key, name: it.name || it.id, enabled: true });
       added++;
     }
     await persist({ reschedule: true });
-    const done = t(p === 'whatsapp' && !res.enabled ? 'listImportedUnchecked' : 'listImported', String(res.items.length), String(added));
+    const done = t('listImported', String(res.items.length), String(added));
     // Compte connecté sur ce réseau : lu tout de suite (colonne « Compte »), comme à l'ajout d'une cible.
     if (!accounts[p]) await detectAccount(p);
     const acct = accounts[p];
@@ -411,9 +419,8 @@ $('tImportList').addEventListener('click', () => importListFor($('tPlatform').va
 
 $('targets').addEventListener('change', async (e) => {
   if (!e.target.classList.contains('t-enable')) return;
-  settings.targets[+e.target.dataset.i].enabled = e.target.checked;
+  if (e.target.checked) selected.add(e.target.dataset.k); else selected.delete(e.target.dataset.k);
   syncAllGroups();
-  await persist({ reschedule: true });
 });
 $('targets').addEventListener('click', async (e) => {
   if (e.target.classList.contains('t-acct')) {

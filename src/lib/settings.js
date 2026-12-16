@@ -121,7 +121,7 @@ export function clampSettings(s) {
           id: String(g.id),
           name: String(g.name || g.id).slice(0, 120),
           url: `https://www.facebook.com/groups/${String(g.id)}/`,
-          enabled: !!g.enabled,
+          enabled: true, // tout groupe de la liste publie ; on le retire pour l'arrêter
         };
         const custom = sanitizeCustom(g.custom); // texte et carte propres à ce groupe
         if (custom) out.custom = custom;
