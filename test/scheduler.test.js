@@ -290,3 +290,11 @@ test('Pinterest : 3 cartes par tableau sur 19 tableaux, jamais deux tableaux cou
   assert.equal(r.due, null);
   assert.ok(r.planNext['pinterest:b'] >= at(12, 5) + gap, 'replanifié après l’écart');
 });
+
+test('total par jour : même calcul que le site (cibles × par cible, plage et écart)', () => {
+  const boards = Array.from({ length: 15 }, (_, i) => ({ id: `pinterest:${i}`, platform: 'pinterest', enabled: true }));
+  const sc = { days: [0, 1, 2, 3, 4, 5, 6], start: '09:00', end: '22:00', minGapMinutes: 15, networks: { pinterest: { perDay: 60, perTarget: 3 } } };
+  assert.equal(plannedPerDay(boards, sc), 45, '15 tableaux × 3');
+  assert.equal(plannedPerDay(boards, { ...sc, minGapMinutes: 60 }), 13, 'limité par la plage : 13 h / 60 min');
+  assert.equal(plannedPerDay([...boards, { id: 'x:me', platform: 'x', enabled: true }], sc), 48);
+});

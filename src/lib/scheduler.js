@@ -418,12 +418,29 @@ export function netTick(entries, history, now, netNext = {}, schedule, opts = {}
   return { due, netNext: next };
 }
 
-/** Total prévu par jour : les réseaux utilisés et les cibles à planning propre. */
+/** Publications qui tiennent dans une plage horaire en respectant l'écart minimum. */
+export function windowCap(plan, minGapMinutes) {
+  let w = parseHM(plan.end) - parseHM(plan.start);
+  if (w <= 0) w += 24 * 60;
+  return Math.max(1, Math.floor(w / Math.max(10, +minGapMinutes || 60)));
+}
+
+/**
+ * Cartes réellement publiées par jour (même calcul que le site) : pour chaque réseau, son réglage
+ * limité par le nombre de cibles × le nombre par cible, et par ce que la plage horaire permet
+ * avec l'écart minimum ; plus les cibles à planning propre.
+ */
 export function plannedPerDay(entries, schedule) {
-  const nets = new Set(entries.filter((g) => g.enabled && !g.plan).map((g) => g.platform || 'fbgroup'));
+  const cap = windowCap(schedule, schedule.minGapMinutes);
+  const count = {};
+  for (const g of entries) if (g.enabled && !g.plan) { const p = g.platform || 'fbgroup'; count[p] = (count[p] || 0) + 1; }
   let total = 0;
-  for (const p of nets) total += netPlan(schedule, p).perDay;
-  for (const g of entries) if (g.enabled && g.plan) total += g.plan.perDay;
+  for (const [p, n] of Object.entries(count)) {
+    const { perDay, perTarget } = netPlan(schedule, p);
+    const multi = p === 'fbgroup' || PLATFORMS[p]?.multi;
+    total += Math.min(perDay, multi ? perTarget * n : perDay, cap);
+  }
+  for (const g of entries) if (g.enabled && g.plan) total += Math.min(g.plan.perDay || 1, windowCap(g.plan, schedule.minGapMinutes));
   return total;
 }
 
