@@ -175,16 +175,46 @@ function cardQuery(settings) {
 
 // Image de la carte : le PNG du serveur si le style est celui par défaut et sans traduction
 // sur l'image, sinon rendu de la carte personnalisée dans un onglet de la page de rendu du site.
-// Chaque image fabriquée est gardée (IndexedDB) : la même carte, dans le même style et la même
-// langue, n'est plus refaite.
+// Chaque image fabriquée est gardée : dans l'extension (IndexedDB) et, si un compte est lié, sur
+// le serveur HadithShare (rangée par compte). La même carte, dans le même style et la même langue,
+// n'est plus refaite, même sur un autre appareil du compte.
+async function cardImageApi(settings, { method = 'GET', slug, query, image = null }) {
+  const account = await getAccount();
+  if (!account?.token || !(await hasDataSharingConsent(IS_FIREFOX)) || !isAllowedSiteOrigin(settings.siteUrl)) return null;
+  const qs = new URLSearchParams({ card: slug, q: query });
+  return fetchWithTimeout(`${settings.siteUrl}/api/extension/card-image${method === 'GET' ? `?${qs}` : ''}`, {
+    method, cache: 'no-store',
+    headers: { Authorization: `Bearer ${account.token}`, Accept: method === 'GET' ? 'image/png' : 'application/json', ...(image ? { 'Content-Type': 'application/json' } : {}) },
+    body: image ? JSON.stringify({ card: slug, q: query, image }) : undefined,
+  }, IMAGE_TIMEOUT_MS);
+}
+
+async function serverCardImage(settings, slug, query) {
+  try {
+    const res = await cardImageApi(settings, { slug, query });
+    if (!res?.ok || !/^image\/png/.test(res.headers.get('content-type') || '')) return null;
+    const buf = new Uint8Array(await res.arrayBuffer());
+    if (!buf.byteLength || buf.byteLength > MAX_DOWNLOAD_IMAGE_BYTES) return null;
+    let bin = '';
+    for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+    return `data:image/png;base64,${btoa(bin)}`;
+  } catch {
+    return null;
+  }
+}
+
 async function renderCardImage(settings, slug, { active = false } = {}) {
-  const url = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${cardQuery(settings)}`;
+  const query = cardQuery(settings);
+  const url = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${query}`;
   const cached = await getCachedImage(url);
   if (cached) return cached;
+  const stored = await serverCardImage(settings, slug, query);
+  if (stored) { await putCachedImage(url, stored); return stored; }
   const { tab, result } = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {}, { active });
   await closeTab(tab.id);
   if (!result?.ok) throw Object.assign(new Error(result?.error || t('errRender')), { step: 'render' });
   await putCachedImage(url, result.dataUrl);
+  cardImageApi(settings, { method: 'PUT', slug, query, image: result.dataUrl }).catch(() => {});
   return result.dataUrl;
 }
 

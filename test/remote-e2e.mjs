@@ -199,6 +199,28 @@ $u->forceFill(['extension_config' => App\\Support\\ExtensionConfig::sanitize($c)
   await site.getByRole('button', { name: 'Mettre en pause', exact: true }).waitFor({ timeout: 15000 }).catch(() => {});
   const on = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings?.enabled);
   check('site : « Démarrer » démarre l\'extension', on === true, String(on));
+
+  // Image de carte fabriquée (sans arabe, en anglais) : gardée sur le serveur, rangée par compte.
+  const slug = tinker(`echo App\\Models\\Card::where('is_published', true)->value('slug');`);
+  // Réglages poussés au compte, pour qu'une synchro ne les remplace pas entre les deux rendus.
+  const noArabic = () => page.evaluate(async () => {
+    const { settings } = await chrome.storage.local.get('settings');
+    await chrome.storage.local.set({ settings: { ...settings, locale: 'en', cardStyle: { ...(settings.cardStyle || {}), hide: ['arabic'] } } });
+  });
+  await noArabic();
+  await send('pushConfig', { now: true });
+  await noArabic();
+  const img = await send('renderTest', { slug });
+  await page.waitForTimeout(3000);
+  const kept = +tinker(`$u = App\\Models\\User::where('email', '${EMAIL}')->first(); echo count(glob(storage_path('app/card-renders/'.$u->id.'/*.png')) ?: []);`);
+  check('image générée gardée sur le serveur (par compte)', img?.ok && kept >= 1, JSON.stringify({ ok: img?.ok, kept, err: img?.error }));
+  // Plus dans l'extension (autre appareil) : reprise du serveur, sans nouveau rendu.
+  await page.evaluate(() => new Promise((res) => { const r = indexedDB.deleteDatabase('hadithshare-images'); r.onsuccess = r.onerror = r.onblocked = () => res(); }));
+  await noArabic();
+  const img2 = await send('renderTest', { slug });
+  await page.waitForTimeout(2000);
+  const kept2 = +tinker(`$u = App\\Models\\User::where('email', '${EMAIL}')->first(); echo count(glob(storage_path('app/card-renders/'.$u->id.'/*.png')) ?: []);`);
+  check('image reprise du serveur', img2?.ok && img2.data === img.data && kept2 === kept, JSON.stringify({ ok: img2?.ok, same: img2?.data === img?.data, kept, kept2 }));
 } finally {
   await ctx.close();
   proxy.close();
