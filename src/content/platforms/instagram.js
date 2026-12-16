@@ -67,6 +67,6 @@
     }, 90000, 700);
     if (out === 'ratelimit') throw new StepError('ratelimit', t('errRateLimitedPlatform', 'Instagram'));
     if (!out) throw new StepError('confirm', t('errNotSent'));
-    return { postUrl: null };
+    return { postUrl: await K.capturedPostUrl() };
   });
 })();

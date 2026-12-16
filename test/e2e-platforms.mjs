@@ -64,6 +64,15 @@ const server = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key
     if (url.pathname === '/card.png') { res.setHeader('Content-Type', 'image/png'); return res.end(png); }
     res.statusCode = 404; return res.end();
   }
+  // Réponses des réseaux à la création du post (lues par post-id-hook.js pour le lien direct).
+  if (req.method === 'POST') {
+    const api = {
+      'bsky.app /xrpc/com.atproto.repo.createRecord': { uri: 'at://did:plc:abc123xyz/app.bsky.feed.post/3kabcdefg12', cid: 'x' },
+      'www.instagram.com /api/v1/media/configure/': { media: { code: 'CabcDEF123' }, status: 'ok' },
+      'business.facebook.com /api/graphql/': { data: { publish: { post_id: '998877665544' } } },
+    }[`${host} ${url.pathname}`];
+    if (api) { req.resume(); res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify(api)); }
+  }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   if (host === 'www.facebook.com' && url.pathname === '/pages/') {
     // « Vos Pages » : deux Pages gérées, plus son propre profil et des liens de menu à ignorer.
@@ -156,18 +165,21 @@ check('X : texte raccourci ≤ 280 (lien = 23), lien et hashtag gardés', p && g
 check('X : historique (réseau, nom, lien du post)', r.platform === 'x' && r.groupName === 'X · Mon compte' && r.postUrl === 'https://x.com/hadith/status/1234567890', JSON.stringify(r));
 
 ({ r, p } = await post('bluesky:me'));
+check('Bluesky : lien direct du post', r.postUrl === 'https://bsky.app/profile/did:plc:abc123xyz/post/3kabcdefg12', String(r.postUrl));
 check('Bluesky : publié, ≤ 300 graphèmes', r.ok && p?.host === 'bsky.app' && graphemes(p.text) <= 300 && !!p.file, JSON.stringify({ r, len: p && graphemes(p.text) }));
 
 ({ r, p } = await post('whatsapp:Famille Hadith'));
 check('WhatsApp : image + légende dans « Famille Hadith »', r.ok && p?.chat === 'Famille Hadith' && !!p.file && p.text.includes('Bukhari 1'), JSON.stringify({ r, p }));
 
 ({ r, p } = await post('telegram:@hadith_fr'));
+check('Telegram : lien t.me du message', r.postUrl === 'https://t.me/hadith_fr/4567', String(r.postUrl));
 check('Telegram : photo + légende dans @hadith_fr', r.ok && p?.chat === '#@hadith_fr' && !!p.file, JSON.stringify({ r, p }));
 
 ({ r, p } = await post('pinterest:Hadiths du jour'));
 check('Pinterest : épingle (tableau, titre, lien de la carte, texte sans lien)', r.ok && p?.board === 'Hadiths du jour' && /^https:\/\/hadithshare\.com\/fr\/card\/carte-\d$/.test(p.link) && p.title === 'Le Prophète ﷺ a dit :' && !p.text.includes('https://') && !!p.file, JSON.stringify({ r, p }));
 
 ({ r, p } = await post('fbpage:HadithShareFr'));
+check('Page Facebook : lien direct du post', r.postUrl === 'https://www.facebook.com/1122334455/posts/998877665544/', String(r.postUrl));
 check('Page Facebook : publiée via Business Suite pour la bonne Page', r.ok && p?.host === 'business.facebook.com' && p.asset === '1122334455' && !!p.file, JSON.stringify({ r, p }));
 
 ({ r, p } = await post('fbprofile:me'));

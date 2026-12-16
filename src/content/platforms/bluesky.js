@@ -40,6 +40,6 @@
     }, 60000, 500);
     if (out === 'ratelimit') throw new StepError('ratelimit', t('errRateLimitedPlatform', 'Bluesky'));
     if (!out) throw new StepError('confirm', t('errNotSent'));
-    return { postUrl: null };
+    return { postUrl: await K.capturedPostUrl() };
   });
 })();

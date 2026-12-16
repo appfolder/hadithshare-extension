@@ -146,7 +146,7 @@ export function isPlatformUrl(raw) {
 /** Hôtes où un lien vers la publication peut être affiché. */
 export const POST_URL_HOSTS = [
   'facebook.com', 'www.facebook.com', 'web.facebook.com', 'm.facebook.com', 'business.facebook.com',
-  'www.pinterest.com', 'www.instagram.com', 'x.com', 'www.threads.com', 'www.threads.net', 'bsky.app', 'www.linkedin.com',
+  'www.pinterest.com', 'www.instagram.com', 'x.com', 'www.threads.com', 'www.threads.net', 'bsky.app', 'www.linkedin.com', 't.me',
 ];
 
 /** Lit ce que l'utilisateur a saisi pour une cible : { id, … } ou null si invalide. */

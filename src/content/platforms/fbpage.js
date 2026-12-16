@@ -19,6 +19,7 @@
 
   globalThis.__hsPost = K.run(async ({ text, imageDataUrl, imageName = 'hadithshare.png', dryRun, pause, expectedUser = null }) => {
     if (/\/(login|checkpoint)/.test(location.pathname)) throw new StepError('session', t('errSession'));
+    const page = new URLSearchParams(location.search).get('asset_id'); // l'adresse change après « Publier »
     // Même règle que pour les groupes : seulement avec le compte Facebook attendu.
     if (expectedUser && globalThis.__hadithpostFbUser) {
       const me = await globalThis.__hadithpostFbUser({ timeout: 8000 });
@@ -65,7 +66,10 @@
     }, 60000, 600);
     if (out === 'ratelimit') throw new StepError('ratelimit', t('errRateLimited'));
     if (!out) throw new StepError('confirm', t('errNotSent'));
-    return { postUrl: null };
+    // Lien direct : identifiant du post lu dans la réponse de Business Suite (post-id-hook.js).
+    const postUrl = await K.capturedPostUrl((id) => (page && /^\d+$/.test(page)
+      ? `https://www.facebook.com/${page}/posts/${id}/` : `https://www.facebook.com/${id}`));
+    return { postUrl };
   });
 
   // Identifiant numérique d'une Page à partir de sa page publique (facebook.com/nom-de-la-page).

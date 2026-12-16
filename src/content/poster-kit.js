@@ -202,7 +202,25 @@
     await tell({ type: 'postWindowFocus', on: false });
   }
   /** Prévient l'extension juste avant le clic final : si l'onglet change ensuite, c'est parti. */
-  const publishClicked = () => { step(t('tracePublishClick')); return tell({ type: 'publishClicked' }); };
+  /** Avant le clic « Publier » : oublie l'identifiant d'un post précédent (post-id-hook.js). */
+  function forgetCapturedPost() {
+    document.documentElement.removeAttribute('data-hs-post-id');
+    document.documentElement.removeAttribute('data-hs-post-url');
+  }
+  const publishClicked = () => { forgetCapturedPost(); step(t('tracePublishClick')); return tell({ type: 'publishClicked' }); };
+
+  /**
+   * Lien direct vers le post, d'après la réponse du réseau lue par post-id-hook.js : son adresse,
+   * ou son identifiant passé à toUrl(id). null si rien n'a été lu dans le délai.
+   */
+  async function capturedPostUrl(toUrl = null, timeout = 6000) {
+    return waitFor(() => {
+      const u = document.documentElement.getAttribute('data-hs-post-url');
+      if (u && /^https:\/\/[a-z0-9.-]+\/[\w\-./:%@]*$/i.test(u)) return u;
+      const id = document.documentElement.getAttribute('data-hs-post-id');
+      return id && toUrl && /^\d{5,25}$/.test(id) ? toUrl(id) : null;
+    }, timeout, 250);
+  }
 
   /** Une alerte de limite ou de blocage visible (textes propres à chaque réseau). */
   function pageSays(phrases) {
@@ -260,6 +278,6 @@
   globalThis.__hsKit = {
     t, step, sleep, human, norm, visible, waitFor, StepError, labelOf, findButton, enabled,
     dataUrlToFile, makePageFile, textMarkers, hasText, isEmptyBox, insertText, clearBox, setValue, pasteData,
-    attachFile, imageInput, borrowFocus, returnFocus, publishClicked, pageSays, RATE_LIMIT, run,
+    attachFile, imageInput, borrowFocus, returnFocus, publishClicked, capturedPostUrl, pageSays, RATE_LIMIT, run,
   };
 })();

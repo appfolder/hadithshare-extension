@@ -10,7 +10,12 @@ else if (location.hash === '#@chaine_lecture') document.body.innerHTML = '<div c
 else {
   document.body.innerHTML = '<div class="bubbles"></div><div class="chat-input"><div class="input-message-input" contenteditable="true"></div><button class="btn-send">Send</button></div>';
   const box = document.querySelector('.input-message-input');
-  const out = (text, file) => { const b = fake.el('<div class="bubble is-out"></div>'); b.innerText = text; document.querySelector('.bubbles').append(b); fake.report({ chat: location.hash, text, file }); };
+  const out = (text, file) => {
+    // Comme Telegram Web K : numéro provisoire (décimal) puis numéro du message une fois reçu.
+    const b = fake.el('<div class="bubble is-out" data-mid="4566.0001"></div>'); b.innerText = text; document.querySelector('.bubbles').append(b);
+    setTimeout(() => b.setAttribute('data-mid', '4567'), 700);
+    fake.report({ chat: location.hash, text, file });
+  };
   fake.editor(box, { onFile: (file) => {
     const p = fake.el('<div class="popup popup-send-photo active"><img><div class="popup-input-container"><div class="input-message-input" contenteditable="true"></div></div><div class="popup-footer"><button class="btn-primary">Send</button></div></div>');
     document.body.append(p);

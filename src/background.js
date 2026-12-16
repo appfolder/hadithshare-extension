@@ -536,8 +536,8 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
       };
     }
 
-    // Groupes : identifiant du post lu dans la réponse de Facebook, pour un lien direct.
-    if (platform === 'fbgroup') tabOpts.mainFiles = ['src/content/fb-post-id.js'];
+    // Lien direct vers le post : identifiant ou adresse lus dans la réponse du réseau à la publication.
+    if (['fbgroup', 'fbpage', 'instagram', 'bluesky'].includes(platform)) tabOpts.mainFiles = ['src/content/post-id-hook.js'];
     const { tab, result } = await runInTab(url, files, fn, arg, tabOpts);
 
     if (settings.safety.dryRun) await releaseTab(tab.id); // l'utilisateur vérifie, puis ferme lui-même

@@ -27,6 +27,7 @@ document.getElementById('create')?.addEventListener('click', (e) => {
           stage.append(box, share);
           share.addEventListener('click', async () => {
             await fake.report({ text: box.innerText, file });
+            fetch('/api/v1/media/configure/', { method: 'POST', body: 'caption=x&upload_id=1' });
             setTimeout(() => { stage.innerHTML = '<h2>Post shared</h2><div>Your post has been shared.</div>'; }, 700);
           });
         }

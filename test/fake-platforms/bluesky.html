@@ -13,6 +13,8 @@ else {
   btn.addEventListener('click', async () => {
     if (!box.innerText.trim()) return;
     await fake.report({ text: box.innerText, file });
+    // Comme bsky.app : création du post par l'API, qui renvoie son adresse at://
+    fetch('/xrpc/com.atproto.repo.createRecord', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"collection":"app.bsky.feed.post"}' });
     setTimeout(() => { app.innerHTML = ''; }, 500);
   });
 }

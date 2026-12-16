@@ -11,6 +11,20 @@
     .filter(K.visible).find((b) => !b.closest('.popup'));
   const popup = () => [...document.querySelectorAll('.popup-send-photo, .popup-new-media, .popup.active')].find(K.visible);
 
+  // Lien public du message (t.me/nom/123) : seulement pour une chaîne ou un groupe public (#@nom).
+  // Tant que le message part, son data-mid est provisoire (décimal) ; il devient le numéro du
+  // message une fois reçu par Telegram.
+  async function messageLink(bubble) {
+    const name = decodeURIComponent(location.hash.slice(1)).match(/^@([A-Za-z0-9_]{4,64})$/)?.[1];
+    if (!name || !bubble) return null;
+    const mid = await waitFor(() => {
+      const el = bubble.isConnected ? bubble : null;
+      const v = el?.getAttribute('data-mid') || el?.dataset?.mid;
+      return v && /^\d{1,10}$/.test(v) ? v : null;
+    }, 8000, 400);
+    return mid ? `https://t.me/${name}/${mid}` : null;
+  }
+
   globalThis.__hsPost = K.run(async ({ text, imageDataUrl, imageName = 'hadithshare.png', dryRun, pause }) => {
     const ready = await waitFor(() => (loggedOut() ? 'login' : messageBox() || document.querySelector('.chat-input .btn-primary, .chat-join, .chat-input-control')), 45000, 500);
     if (ready === 'login') throw new StepError('session', t('errSessionPlatform', 'Telegram'));
@@ -37,12 +51,14 @@
     await K.publishClicked();
     btn.click();
     const marker = K.textMarkers(text)[0] || '';
+    let mine = null;
     const out = await waitFor(() => {
       if (p && K.visible(p)) return null;
       const outs = [...document.querySelectorAll('.bubbles .bubble.is-out')].slice(-3);
-      return outs.some((m) => norm(m.innerText).includes(marker)) ? 'sent' : null;
+      mine = outs.reverse().find((m) => norm(m.innerText).includes(marker)) || null;
+      return mine ? 'sent' : null;
     }, 45000, 500);
     if (!out) throw new StepError('confirm', t('errNotSent'));
-    return { postUrl: null };
+    return { postUrl: await messageLink(mine) };
   });
 })();

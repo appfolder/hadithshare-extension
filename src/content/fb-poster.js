@@ -338,7 +338,7 @@
     return null;
   }
 
-  /** Lien direct à partir de l'identifiant lu dans la réponse de Facebook (fb-post-id.js). */
+  /** Lien direct à partir de l'identifiant lu dans la réponse de Facebook (post-id-hook.js). */
   async function capturedPostUrl() {
     const id = await waitFor(() => {
       const v = document.documentElement.getAttribute('data-hs-post-id');

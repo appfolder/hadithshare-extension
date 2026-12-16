@@ -27,6 +27,13 @@ await ctx.route(/^https:\/\/(x\.com|bsky\.app|www\.threads\.com|www\.linkedin\.c
   const u = new URL(route.request().url());
   if (u.pathname === '/__test/posted') { posted.push(JSON.parse(route.request().postData())); return route.fulfill({ status: 200, body: '{}' }); }
   if (u.pathname === '/__fake/fake-lib.js') return route.fulfill({ status: 200, contentType: 'text/javascript', body: fs.readFileSync(path.join(fakeDir, 'fake-lib.js')) });
+  // Réponses à la création du post (lues par post-id-hook.js pour le lien direct).
+  const api = {
+    'bsky.app /xrpc/com.atproto.repo.createRecord': { uri: 'at://did:plc:abc123xyz/app.bsky.feed.post/3kabcdefg12' },
+    'www.instagram.com /api/v1/media/configure/': { media: { code: 'CabcDEF123' } },
+    'business.facebook.com /api/graphql/': { data: { publish: { post_id: '998877665544' } } },
+  }[`${u.hostname} ${u.pathname}`];
+  if (api && route.request().method() === 'POST') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(api) });
   const name = HOSTS[u.hostname];
   return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: fs.readFileSync(path.join(fakeDir, `${name}.html`)) });
 });
@@ -36,6 +43,7 @@ const check = (name, cond, info = '') => { console.log(`${cond ? 'OK  ' : 'FAIL'
 async function run(url, script, arg, fn = '__hsPost') {
   const page = await ctx.newPage();
   await page.goto(url);
+  await page.addScriptTag({ path: path.join(root, 'src/content/post-id-hook.js') });
   await page.addScriptTag({ path: path.join(root, 'src/content/poster-kit.js') });
   await page.addScriptTag({ path: path.join(root, script) });
   const r = await page.evaluate(([f, a]) => globalThis[f](a), [fn, { fast: true, ...arg }]);
@@ -96,6 +104,7 @@ const same = (a, b) => String(a || '').trim() === String(b || '').trim();
   check('Instagram : essai (Créer → Publication → Suivant ×2 → légende), rien publié', r.ok && r.dryRun && posted.length === n, JSON.stringify(r));
   ({ r } = await run('https://www.instagram.com/', P, { text, imageDataUrl }));
   check('Instagram : image + légende partagées', r.ok && same(last()?.text, text) && !!last()?.file, JSON.stringify({ r, p: last() }));
+  check('Instagram : lien direct du post', r.postUrl === 'https://www.instagram.com/p/CabcDEF123/', String(r.postUrl));
   ({ r } = await run('https://www.instagram.com/', P, { text }));
   check('Instagram : sans image → refus', !r.ok && r.step === 'image', JSON.stringify(r));
   ({ r } = await run('https://www.instagram.com/?loggedout=1', P, { text, imageDataUrl }));

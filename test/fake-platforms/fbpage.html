@@ -22,6 +22,8 @@ if (location.pathname.startsWith('/latest/composer')) {
   pub.addEventListener('click', async () => {
     if (pub.getAttribute('aria-disabled') === 'true') return;
     await fake.report({ asset: new URLSearchParams(location.search).get('asset_id'), text: box.innerText, file });
+    const xhr = new XMLHttpRequest(); xhr.open('POST', '/api/graphql/');
+    xhr.send('fb_api_req_friendly_name=BizComposerPublishMutation&variables=%7B%7D');
     setTimeout(() => history.pushState({}, '', '/latest/posts/published_posts'), 500);
   });
 }

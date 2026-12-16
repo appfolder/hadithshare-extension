@@ -72,7 +72,7 @@ if (posted[0]) console.log('---- texte reçu ----\n' + posted[0].text + '\n----'
   // Post en attente d'approbation : lien direct grâce à l'identifiant lu dans la réponse de Facebook.
   const p = await ctx.newPage();
   await p.goto('https://www.facebook.com/groups/111/?pending&graphql');
-  await p.addScriptTag({ path: path.join(root, 'src/content/fb-post-id.js') });
+  await p.addScriptTag({ path: path.join(root, 'src/content/post-id-hook.js') });
   await p.addScriptTag({ path: path.join(root, 'src/content/fb-poster.js') });
   const g = await p.evaluate((a) => globalThis.__hadithpostPost(a), { text });
   check('post en attente : lien direct par l\'identifiant', g.ok && g.postUrl === 'https://www.facebook.com/groups/111/posts/555666777888/', String(g.postUrl));
