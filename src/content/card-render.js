@@ -5,6 +5,14 @@
 (() => {
   const ALLOWED_HIDE = ['title', 'intro', 'ref', 'grade', 'quotes', 'pattern', 'frame', 'arabic'];
   const t = (k, ...s) => globalThis.chrome?.i18n?.getMessage?.(k, s.map(String)) || k; // textes traduits (_locales)
+  // html-to-image attend une image (frame) avec requestAnimationFrame, qui ne se déclenche jamais
+  // dans un onglet en arrière-plan : le rendu restait bloqué. On le remplace par un minuteur.
+  if (typeof globalThis.requestAnimationFrame === 'function') {
+    const raf = globalThis.requestAnimationFrame.bind(globalThis);
+    globalThis.requestAnimationFrame = (cb) => (document.hidden ? setTimeout(() => cb(performance.now()), 16) : raf(cb));
+  }
+  const within = (p, ms) => Promise.race([p, new Promise((res) => setTimeout(res, ms))]);
+
   globalThis.__hadithpostRenderCard = async function renderCard() {
     try {
       // La page applique déjà les paramètres GET ; on les réapplique au cas où
@@ -20,7 +28,7 @@
       const hide = (q.get('hide') || '').split(',').filter((x) => ALLOWED_HIDE.includes(x));
       if (hide.length) r.dataset.hpHide = hide.join(' ');
 
-      await document.fonts.ready;
+      await within(document.fonts.ready, 5000);
       await new Promise((res) => setTimeout(res, 300));
       const node = document.querySelector('[data-card-face]') || document.querySelector('.hp-card');
       if (!node) return { ok: false, error: t('errCardNotFound') };
@@ -29,7 +37,10 @@
         return { ok: false, error: t('errCardNotFound') };
       }
       const ratio = 1080 / width;
-      const dataUrl = await htmlToImage.toPng(node, { pixelRatio: ratio, cacheBust: true, style: { borderRadius: '0', margin: '0' } });
+      const dataUrl = await Promise.race([
+        htmlToImage.toPng(node, { pixelRatio: ratio, cacheBust: true, style: { borderRadius: '0', margin: '0' } }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 60000)),
+      ]);
       return { ok: true, dataUrl };
     } catch (e) {
       return { ok: false, error: t('errRenderDetail', e.message || e) };

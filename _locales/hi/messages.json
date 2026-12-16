@@ -476,7 +476,7 @@
     "message": "अभी कुछ नहीं।"
   },
   "errTabClosed": {
-    "message": "Facebook टैब बंद कर दिया गया।"
+    "message": "टैब पूरा होने से पहले बंद कर दिया गया।"
   },
   "errPageNotLoading": {
     "message": "Facebook पेज लोड नहीं हो रहा।"

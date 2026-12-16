@@ -476,7 +476,7 @@
     "message": "暂无记录。"
   },
   "errTabClosed": {
-    "message": "Facebook 标签页已关闭。"
+    "message": "标签页在完成前被关闭了。"
   },
   "errPageNotLoading": {
     "message": "Facebook 页面无法加载。"

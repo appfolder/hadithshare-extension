@@ -476,7 +476,7 @@
     "message": "Nada de momento."
   },
   "errTabClosed": {
-    "message": "O separador do Facebook foi fechado."
+    "message": "O separador foi fechado antes do fim."
   },
   "errPageNotLoading": {
     "message": "A página do Facebook não carrega."

@@ -476,7 +476,7 @@
     "message": "Nothing yet."
   },
   "errTabClosed": {
-    "message": "The Facebook tab was closed."
+    "message": "The tab was closed before the end."
   },
   "errPageNotLoading": {
     "message": "The Facebook page does not load."

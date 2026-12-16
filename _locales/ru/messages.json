@@ -476,7 +476,7 @@
     "message": "Пока ничего."
   },
   "errTabClosed": {
-    "message": "Вкладка Facebook была закрыта."
+    "message": "Вкладка была закрыта до завершения."
   },
   "errPageNotLoading": {
     "message": "Страница Facebook не загружается."

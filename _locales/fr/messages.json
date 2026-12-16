@@ -476,7 +476,7 @@
     "message": "Rien pour l'instant."
   },
   "errTabClosed": {
-    "message": "L'onglet Facebook a été fermé."
+    "message": "L'onglet a été fermé avant la fin."
   },
   "errPageNotLoading": {
     "message": "La page Facebook ne se charge pas."

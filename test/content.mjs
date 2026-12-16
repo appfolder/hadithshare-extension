@@ -133,6 +133,18 @@ check('rendu de la carte personnalisée (1080×1080)', r.ok && dims[0] === 1080 
 check('card-render.js : whitelist de hide respectée', hpHide === 'title pattern', JSON.stringify(hpHide));
 if (buf && process.env.RENDER_OUT) fs.writeFileSync(process.env.RENDER_OUT, buf);
 
+// Onglet en arrière-plan : requestAnimationFrame ne se déclenche jamais, le rendu doit aboutir.
+page = await ctx.newPage();
+await page.addInitScript(() => {
+  Object.defineProperty(document, 'hidden', { get: () => true });
+  globalThis.requestAnimationFrame = () => 0;
+});
+await page.goto('https://hadithshare.com/render/card/hidden-tab');
+await page.addScriptTag({ path: path.join(root, 'vendor/html-to-image.js') });
+await page.addScriptTag({ path: path.join(root, 'src/content/card-render.js') });
+r = await Promise.race([page.evaluate(() => globalThis.__hadithpostRenderCard()), new Promise((res) => setTimeout(() => res({ ok: false, error: 'bloqué' }), 20000))]);
+check('rendu dans un onglet en arrière-plan (sans requestAnimationFrame)', r.ok, r.ok ? '' : r.error);
+
 page = await ctx.newPage();
 await page.goto('https://hadithshare.com/render/card/zero-width');
 await page.addScriptTag({ path: path.join(root, 'vendor/html-to-image.js') });

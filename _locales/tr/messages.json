@@ -476,7 +476,7 @@
     "message": "Henüz bir şey yok."
   },
   "errTabClosed": {
-    "message": "Facebook sekmesi kapatıldı."
+    "message": "Sekme bitmeden kapatıldı."
   },
   "errPageNotLoading": {
     "message": "Facebook sayfası yüklenmiyor."

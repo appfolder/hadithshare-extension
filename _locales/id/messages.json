@@ -476,7 +476,7 @@
     "message": "Belum ada apa-apa."
   },
   "errTabClosed": {
-    "message": "Tab Facebook ditutup."
+    "message": "Tab ditutup sebelum selesai."
   },
   "errPageNotLoading": {
     "message": "Halaman Facebook tidak termuat."

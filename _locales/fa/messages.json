@@ -476,7 +476,7 @@
     "message": "هنوز چیزی نیست."
   },
   "errTabClosed": {
-    "message": "زبانه فیسبوک بسته شد."
+    "message": "زبانه پیش از پایان بسته شد."
   },
   "errPageNotLoading": {
     "message": "صفحه فیسبوک بارگذاری نمی‌شود."

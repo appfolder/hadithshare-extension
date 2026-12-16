@@ -476,7 +476,7 @@
     "message": "এখনও কিছু নেই।"
   },
   "errTabClosed": {
-    "message": "Facebook ট্যাব বন্ধ করা হয়েছে।"
+    "message": "শেষ হওয়ার আগেই ট্যাবটি বন্ধ করা হয়েছে।"
   },
   "errPageNotLoading": {
     "message": "Facebook পেজ লোড হচ্ছে না।"

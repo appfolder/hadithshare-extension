@@ -476,7 +476,7 @@
     "message": "Nada por ahora."
   },
   "errTabClosed": {
-    "message": "Se cerró la pestaña de Facebook."
+    "message": "La pestaña se cerró antes de terminar."
   },
   "errPageNotLoading": {
     "message": "La página de Facebook no carga."

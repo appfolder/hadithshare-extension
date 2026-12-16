@@ -476,7 +476,7 @@
     "message": "لا شيء حتى الآن."
   },
   "errTabClosed": {
-    "message": "أُغلق تبويب فيسبوك."
+    "message": "أُغلق التبويب قبل الانتهاء."
   },
   "errPageNotLoading": {
     "message": "صفحة فيسبوك لا تُحمَّل."
