@@ -1739,5 +1739,13 @@
         "content": "$1"
       }
     }
+  },
+  "errUiLanguage": {
+    "message": "Le réseau est affiché en « $p1$ », langue que l'extension ne reconnaît pas encore : passez son interface en français, anglais, arabe ou une autre langue de l'extension.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -78,6 +78,15 @@
     '我们限制了你', '我們限制了你', '暂时被屏蔽', '暫時遭到封鎖', '暂时无法使用', '暫時無法使用',
   ];
 
+  // Boutons trouvés par leur libellé : langues reconnues = celles de l'extension (+ italien).
+  // Réseau affiché dans une autre langue : on le dit, plutôt qu'un « bouton introuvable » sans explication.
+  const UI_LANGS = ['fr', 'en', 'ar', 'es', 'pt', 'de', 'it', 'tr', 'id', 'ru', 'fa', 'ur', 'bn', 'hi', 'zh'];
+  const LABEL_STEPS = ['composer', 'dialog', 'publish', 'button', 'next', 'share', 'media', 'confirm'];
+  const withLangHint = (stepName, message) => {
+    const lang = String(document.documentElement.lang || '').slice(0, 2).toLowerCase();
+    return lang && !UI_LANGS.includes(lang) && LABEL_STEPS.includes(stepName) ? `${message} ${t('errUiLanguage', lang)}` : message;
+  };
+
   // Exposé pour vérification par les tests automatisés (aucun effet fonctionnel).
   globalThis.__hadithpostLabels = { COMPOSER_LABELS, POST_LABELS, RATE_LIMIT_TEXTS };
 
@@ -444,7 +453,7 @@
       const postUrl = kind === 'group' ? await findPostUrl(text).catch(() => null) : null;
       return { ok: true, postUrl, fbUser };
     } catch (e) {
-      return { ok: false, step: e.step || 'script', error: e.message || String(e), fbUser: e.fbUser || null };
+      return { ok: false, step: e.step || 'script', error: withLangHint(e.step, e.message || String(e)), fbUser: e.fbUser || null };
     } finally {
       await returnFocus();
     }

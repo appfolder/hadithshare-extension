@@ -1739,5 +1739,13 @@
         "content": "$1"
       }
     }
+  },
+  "errUiLanguage": {
+    "message": "Das Netzwerk wird auf „$p1$“ angezeigt, einer Sprache, die die Erweiterung noch nicht erkennt: Stellen Sie die Oberfläche auf Deutsch, Englisch oder eine andere Sprache der Erweiterung um.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -1739,5 +1739,13 @@
         "content": "$1"
       }
     }
+  },
+  "errUiLanguage": {
+    "message": "Jaringan ditampilkan dalam «$p1$», bahasa yang belum dikenali ekstensi: ubah antarmukanya ke Bahasa Indonesia, Inggris, atau bahasa lain dari ekstensi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

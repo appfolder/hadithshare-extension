@@ -1739,5 +1739,13 @@
         "content": "$1"
       }
     }
+  },
+  "errUiLanguage": {
+    "message": "Ağ, eklentinin henüz tanımadığı «$p1$» dilinde görüntüleniyor: arayüzünü Türkçe, İngilizce veya eklentinin başka bir diline geçirin.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

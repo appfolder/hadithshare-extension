@@ -1739,5 +1739,13 @@
         "content": "$1"
       }
     }
+  },
+  "errUiLanguage": {
+    "message": "The network is shown in “$p1$”, a language the extension doesn't recognize yet: switch its interface to English, French, Arabic or another language of the extension.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

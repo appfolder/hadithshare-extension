@@ -36,6 +36,15 @@
     }
   }
 
+  // Boutons trouvés par leur libellé : langues reconnues = celles de l'extension (+ italien).
+  // Réseau affiché dans une autre langue : on le dit, plutôt qu'un « bouton introuvable » sans explication.
+  const UI_LANGS = ['fr', 'en', 'ar', 'es', 'pt', 'de', 'it', 'tr', 'id', 'ru', 'fa', 'ur', 'bn', 'hi', 'zh'];
+  const LABEL_STEPS = ['composer', 'dialog', 'publish', 'button', 'next', 'share', 'media', 'confirm'];
+  const withLangHint = (stepName, message) => {
+    const lang = String(document.documentElement.lang || '').slice(0, 2).toLowerCase();
+    return lang && !UI_LANGS.includes(lang) && LABEL_STEPS.includes(stepName) ? `${message} ${t('errUiLanguage', lang)}` : message;
+  };
+
   const labelOf = (el) => norm(el.getAttribute('aria-label') || el.getAttribute('title') || el.getAttribute('aria-placeholder')
     || el.getAttribute('placeholder') || el.innerText || el.textContent);
 
@@ -241,7 +250,7 @@
         return { ok: true, ...(r || {}), account, trace };
       } catch (e) {
         step(t('traceStop', e.step || 'script', e.message || String(e)));
-        return { ok: false, step: e.step || 'script', error: e.message || String(e), account, trace };
+        return { ok: false, step: e.step || 'script', error: withLangHint(e.step, e.message || String(e)), account, trace };
       } finally {
         await returnFocus();
       }

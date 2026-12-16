@@ -1739,5 +1739,13 @@
         "content": "$1"
       }
     }
+  },
+  "errUiLanguage": {
+    "message": "La red se muestra en «$p1$», un idioma que la extensión aún no reconoce: cambie su interfaz a español, inglés u otro idioma de la extensión.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

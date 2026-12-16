@@ -1739,5 +1739,13 @@
         "content": "$1"
       }
     }
+  },
+  "errUiLanguage": {
+    "message": "A rede está em «$p1$», um idioma que a extensão ainda não reconhece: mude a interface dela para português, inglês ou outro idioma da extensão.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }
