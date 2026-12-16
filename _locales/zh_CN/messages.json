@@ -1738,6 +1738,6 @@
     "message": "重试"
   },
   "retrying": {
-    "message": "正在重试…"
+    "message": "正在发布…"
   }
 }

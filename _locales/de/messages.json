@@ -1738,6 +1738,6 @@
     "message": "Erneut versuchen"
   },
   "retrying": {
-    "message": "Neuer Versuch…"
+    "message": "Wird veröffentlicht…"
   }
 }

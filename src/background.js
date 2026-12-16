@@ -1276,11 +1276,23 @@ const handlers = {
     const target = allTargets(await getSettings()).find((g) => g.id === groupId);
     if (state.pausedUntil > Date.now() && (!target || isFacebookFamily(target.platform))) return { ok: false, error: state.pausedReason };
     // « Réessayer » : l'échec d'origine est marqué, son bouton ne revient plus.
+    const isFailed = (h) => h.ts === retryOf && h.groupId === groupId && !h.ok;
     if (retryOf) {
-      const failed = state.history.find((h) => h.ts === retryOf && h.groupId === groupId && !h.ok);
+      const failed = state.history.find(isFailed);
       if (failed) { failed.retried = true; await saveState(state); }
     }
-    return runPost({ manual: true, groupId, cardId });
+    const r = await runPost({ manual: true, groupId, cardId });
+    if (retryOf) {
+      // Le nouvel essai remplace l'échec dans l'historique ; s'il n'a pas eu lieu (déjà occupé…),
+      // l'échec retrouve son bouton.
+      const fresh = await getState();
+      const i = fresh.history.findIndex(isFailed);
+      if (i >= 0) {
+        if (r?.ts) fresh.history.splice(i, 1); else delete fresh.history[i].retried;
+        await saveState(fresh);
+      }
+    }
+    return r;
   },
   importGroups,
   async fbAccount() { return getFbAccount(); },

@@ -369,16 +369,22 @@ await page.waitForSelector('#history tr:first-child .retry');
 const nBefore = await page.evaluate(async () => (await chrome.storage.local.get('state')).state.history.length);
 const buttonsBefore = await page.evaluate(() => document.querySelectorAll('#history .retry').length);
 await page.evaluate(() => document.querySelector('#history tr:first-child .retry').click());
+await page.waitForTimeout(1000);
+const during = await page.evaluate(() => document.querySelector('#history tr:first-child .retrying')?.textContent || '');
+check('« Réessayer » devient « Publication en cours… »', /Publication en cours/.test(during), during);
 // Sondage espacé : waitForFunction (à chaque image) ralentit trop l'extension dans ce banc.
-for (let i = 0; i < 60 && (await page.evaluate(async () => (await chrome.storage.local.get('state')).state.history.length)) <= nBefore; i++) await page.waitForTimeout(2000);
+const newEntry = () => page.evaluate(async (f) => (await chrome.storage.local.get('state')).state.history.find((h) => h.groupId === f.groupId && h.ts > f.ts) || null, failed);
+for (let i = 0; i < 60 && !(await newEntry()) ; i++) await page.waitForTimeout(2000);
+await page.waitForTimeout(1500); // remplacement de l'échec, juste après l'enregistrement du nouvel essai
 await page.waitForTimeout(500);
-const retried = await page.evaluate(async (n) => (await chrome.storage.local.get('state')).state.history[n] || {}, nBefore);
+const retried = (await newEntry()) || {};
+const nAfter = await page.evaluate(async () => (await chrome.storage.local.get('state')).state.history.length);
 const histMsg = await page.textContent('#histMsg');
 const retryGone = await page.evaluate(async (ts) => ({
-  marked: !!(await chrome.storage.local.get('state')).state.history.find((h) => h.ts === ts)?.retried,
+  marked: !(await chrome.storage.local.get('state')).state.history.some((h) => h.ts === ts),
   buttons: document.querySelectorAll('#history .retry').length,
 }), failed.ts);
-check('« Réessayer » : bouton retiré après le clic', retryGone.marked && retryGone.buttons === buttonsBefore - 1, JSON.stringify({ ...retryGone, buttonsBefore }));
+check('« Réessayer » : l\'échec est remplacé par le nouvel essai, bouton retiré', retryGone.marked && nAfter === nBefore && retryGone.buttons === buttonsBefore - 1, JSON.stringify({ ...retryGone, buttonsBefore, nBefore, nAfter }));
 check('« Réessayer » : même cible et même carte, publiée', retried.ok && retried.groupId === failed.groupId && retried.cardId === failed.cardId && retried.manual && !!histMsg, JSON.stringify({ histMsg, retried }));
 
 // Image de carte générée (sans arabe) : fabriquée une fois, puis reprise du cache.

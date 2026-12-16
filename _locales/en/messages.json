@@ -1738,6 +1738,6 @@
     "message": "Retry"
   },
   "retrying": {
-    "message": "Retrying…"
+    "message": "Posting…"
   }
 }

@@ -1738,6 +1738,6 @@
     "message": "Réessayer"
   },
   "retrying": {
-    "message": "Nouvel essai…"
+    "message": "Publication en cours…"
   }
 }

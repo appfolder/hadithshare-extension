@@ -1738,6 +1738,6 @@
     "message": "Tekrar dene"
   },
   "retrying": {
-    "message": "Yeniden deneniyor…"
+    "message": "Yayınlanıyor…"
   }
 }
