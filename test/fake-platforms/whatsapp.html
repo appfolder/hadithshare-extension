@@ -29,11 +29,11 @@ else {
     const box = main.querySelector('footer [role=textbox]');
     const addOut = (text, file) => { const m = fake.el('<div class="message-out"></div>'); m.innerText = text; main.querySelector('.msgs').append(m); fake.report({ chat: name, text, file }); };
     fake.editor(box, { onFile: (file) => {
-      const pv = fake.el('<div class="media-preview"><img><div contenteditable="true" role="textbox" aria-label="Add a caption"></div><div role="button" aria-label="Send"><span data-icon="wds-ic-send-filled"></span></div></div>');
+      const pv = fake.el('<div class="media-preview"><img><div contenteditable="true" role="textbox" aria-label="Add a caption"></div><div role="button" aria-label="Send 1 selected item"><span data-icon="wds-ic-send-filled-new"></span></div></div>');
       pv.querySelector('img').src = URL.createObjectURL(file);
       document.body.append(pv);
       const cap = fake.editor(pv.querySelector('[role=textbox]'));
-      pv.querySelector('[aria-label=Send]').addEventListener('click', () => { const tx = cap.innerText; pv.remove(); setTimeout(() => addOut(tx, file), 400); });
+      pv.querySelector('[role=button]').addEventListener('click', () => { const tx = cap.innerText; pv.remove(); setTimeout(() => addOut(tx, file), 400); });
     } });
     main.querySelector('footer button').addEventListener('click', () => { const tx = box.innerText; box.innerText = ''; setTimeout(() => addOut(tx, null), 300); });
   }

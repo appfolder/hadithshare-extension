@@ -21,8 +21,9 @@
     const icon = [...root.querySelectorAll('[data-icon="send"], [data-icon="wds-ic-send-filled"], [data-icon^="send"]')].find(K.visible);
     const byIcon = icon?.closest('button, [role="button"]');
     if (byIcon) return byIcon;
+    // Aperçu d'image : « Envoyer 1 élément sélectionné » (fin 2026), d'où le libellé qui commence par « Envoyer ».
     return [...root.querySelectorAll('button[aria-label], [role="button"][aria-label]')].filter(K.visible)
-      .find((b) => SEND.includes(norm(b.getAttribute('aria-label'))));
+      .find((b) => { const l = norm(b.getAttribute('aria-label')); return SEND.some((w) => l === w || l.startsWith(`${w} `)); });
   };
   // Zone de légende de l'aperçu d'image : éditeur visible qui n'est ni la recherche ni la zone de message.
   const captionBox = () => [...document.querySelectorAll('[contenteditable="true"][role="textbox"], [contenteditable="true"]')]
