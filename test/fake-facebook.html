@@ -76,6 +76,14 @@ document.getElementById('trigger').addEventListener('click', () => {
         return;
       }
       const sent = box.innerText;
+      // ?graphql : comme Facebook, la création du post passe par /api/graphql/ (XHR) et la
+      // réponse donne l'identifiant du post, même en attente d'approbation.
+      if (location.search.includes('graphql')) {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', '/api/graphql/');
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        xhr.send('fb_api_req_friendly_name=ComposerStoryCreateMutation&variables=%7B%7D');
+      }
       await fetch('/__test/posted', { method: 'POST', body: JSON.stringify({ text: box.innerText, image: image ? { name: image.name, size: image.size, type: image.type } : null }) });
       // Comme le vrai Facebook (07/12/2026) : la fenêtre n'est pas retirée du DOM,
       // elle est vidée et masquée (aria-hidden + opacité 0).

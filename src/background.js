@@ -297,7 +297,7 @@ async function focusPostWindow(tab, on) {
 const clickedTabs = new Set();
 const isFrameGone = (e) => /frame|removed|navigat|closed|no tab|receiving end/i.test(e?.message || '');
 
-async function runInTab(url, files, fnName, arg, { active = false, ownWindow = false } = {}) {
+async function runInTab(url, files, fnName, arg, { active = false, ownWindow = false, mainFiles = null } = {}) {
   const isFb = FB_HOST.test(url);
   const isSocial = isPlatformUrl(url);
   const target = isFb ? await preferredFbUrl(url) : url;
@@ -310,6 +310,7 @@ async function runInTab(url, files, fnName, arg, { active = false, ownWindow = f
     else if (isSocial) await waitUrlSettled(tab.id);
     for (let attempt = 1; ; attempt++) {
       try {
+        if (mainFiles) await chrome.scripting.executeScript({ target: { tabId: tab.id }, world: 'MAIN', files: [].concat(mainFiles) });
         await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: [].concat(files) });
         const [{ result }] = await chrome.scripting.executeScript({
           target: { tabId: tab.id },
@@ -535,6 +536,8 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
       };
     }
 
+    // Groupes : identifiant du post lu dans la réponse de Facebook, pour un lien direct.
+    if (platform === 'fbgroup') tabOpts.mainFiles = ['src/content/fb-post-id.js'];
     const { tab, result } = await runInTab(url, files, fn, arg, tabOpts);
 
     if (settings.safety.dryRun) await releaseTab(tab.id); // l'utilisateur vérifie, puis ferme lui-même

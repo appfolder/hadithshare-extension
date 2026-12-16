@@ -338,6 +338,16 @@
     return null;
   }
 
+  /** Lien direct à partir de l'identifiant lu dans la réponse de Facebook (fb-post-id.js). */
+  async function capturedPostUrl() {
+    const id = await waitFor(() => {
+      const v = document.documentElement.getAttribute('data-hs-post-id');
+      return v && /^\d{5,25}$/.test(v) ? v : null;
+    }, 5000, 250);
+    const group = location.pathname.match(/^\/groups\/([^/?#]+)/)?.[1];
+    return id && group ? `https://www.facebook.com/groups/${group}/posts/${id}/` : null;
+  }
+
   async function findPostUrl(text) {
     const snip = snippetOf(text);
     if (!snip) return null;
@@ -416,6 +426,7 @@
       if (!button) throw new StepError('publish', t('errPublishButton'));
       await pause(500, 1500);
       try { await chrome.runtime.sendMessage({ type: 'publishClicked' }); } catch {}
+      document.documentElement.removeAttribute('data-hs-post-id');
       button.click(); // un simple clic : c'est ce qui publiait déjà correctement
 
       // Facebook ne retire pas toujours la fenêtre du DOM : elle peut rester, vidée, masquée
@@ -450,7 +461,7 @@
       await returnFocus();
       await pause(1500, 2500);
       // Profil : Facebook ne donne pas de lien simple vers le post ; seulement pour les groupes.
-      const postUrl = kind === 'group' ? await findPostUrl(text).catch(() => null) : null;
+      const postUrl = kind === 'group' ? (await capturedPostUrl()) || (await findPostUrl(text).catch(() => null)) : null;
       return { ok: true, postUrl, fbUser };
     } catch (e) {
       return { ok: false, step: e.step || 'script', error: withLangHint(e.step, e.message || String(e)), fbUser: e.fbUser || null };
