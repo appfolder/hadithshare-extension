@@ -1739,5 +1739,8 @@
   },
   "retrying": {
     "message": "Wird veröffentlicht…"
+  },
+  "errExtReloaded": {
+    "message": "Die HadithShare-Erweiterung wurde aktualisiert oder neu geladen: Lade diese Seite neu."
   }
 }

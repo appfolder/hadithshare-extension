@@ -1739,5 +1739,8 @@
   },
   "retrying": {
     "message": "पोस्ट हो रहा है…"
+  },
+  "errExtReloaded": {
+    "message": "HadithShare एक्सटेंशन अपडेट या रीलोड हुआ है: यह पेज रीलोड करें।"
   }
 }

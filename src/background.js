@@ -55,8 +55,18 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   log('info', 'system', t(reason === 'update' ? 'logUpdated' : 'logInstalled', chrome.runtime.getManifest().version));
   if (reason === 'install') chrome.runtime.openOptionsPage();
   if (reason === 'update') await fixFalseFailures();
+  if (reason === 'update' || reason === 'install') reinjectSiteBridge();
   updateBadge();
 });
+
+// Pages hadithshare.com déjà ouvertes : leur ancien pont ne parle plus à l'extension après une
+// mise à jour (« Extension context invalidated ») ; on y remet le pont, sans recharger la page.
+async function reinjectSiteBridge() {
+  const tabs = await chrome.tabs.query({ url: ['https://hadithshare.com/*', 'https://www.hadithshare.com/*'] }).catch(() => []);
+  for (const tab of tabs) {
+    chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['src/content/site-bridge.js'] }).catch(() => {});
+  }
+}
 
 // Versions ≤ 1.1.3 : des publications bien parties étaient notées en échec
 // (« fenêtre toujours ouverte ») et le groupe sauté 24 h ; et la redirection

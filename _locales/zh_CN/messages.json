@@ -1739,5 +1739,8 @@
   },
   "retrying": {
     "message": "正在发布…"
+  },
+  "errExtReloaded": {
+    "message": "HadithShare 扩展已更新或重新加载：请刷新此页面。"
   }
 }

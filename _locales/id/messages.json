@@ -1739,5 +1739,8 @@
   },
   "retrying": {
     "message": "Sedang memposting…"
+  },
+  "errExtReloaded": {
+    "message": "Ekstensi HadithShare diperbarui atau dimuat ulang: muat ulang halaman ini."
   }
 }

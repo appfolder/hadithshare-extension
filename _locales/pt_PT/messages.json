@@ -1739,5 +1739,8 @@
   },
   "retrying": {
     "message": "A publicar…"
+  },
+  "errExtReloaded": {
+    "message": "A extensão HadithShare foi atualizada ou recarregada: recarregue esta página."
   }
 }

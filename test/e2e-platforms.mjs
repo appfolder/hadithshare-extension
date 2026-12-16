@@ -62,6 +62,7 @@ const server = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key
       return res.end('<!doctype html><meta charset="utf-8"><body style="margin:0"><div data-card-face class="hp-card" style="width:540px;height:540px;background:#f8f5f0">Hadith</div></body>');
     }
     if (url.pathname === '/card.png') { res.setHeader('Content-Type', 'image/png'); return res.end(png); }
+    if (url.pathname === '/fr/account/extension/settings') { res.setHeader('Content-Type', 'text/html; charset=utf-8'); return res.end('<!doctype html><meta charset="utf-8"><body>Réglages</body>'); }
     res.statusCode = 404; return res.end();
   }
   // Réponses des réseaux à la création du post (lues par post-id-hook.js pour le lien direct).
@@ -401,6 +402,40 @@ check('image générée gardée : une seule fabrication pour deux demandes', r1?
 const rBefore = renders;
 const r3 = await send('renderTest', { slug: 'carte-serveur' });
 check('image de carte fabriquée par le serveur, sans rendu local', r3?.ok && apiImages === 1 && renders === rBefore && r3.data.startsWith('data:image/png;base64,'), JSON.stringify({ ok: r3?.ok, apiImages, renders: renders - rBefore, err: r3?.error }));
+
+// Extension rechargée (mise à jour) pendant qu'une page hadithshare.com est ouverte : pas
+// d'« Extension context invalidated » ; le site reçoit une réponse claire. À la fin : l'extension n'est plus utilisable.
+{
+  const site = await ctx.newPage();
+  const errors = [];
+  site.on('pageerror', (e) => errors.push(e.message));
+  site.on('console', (m) => { if (/context invalidated/i.test(m.text())) errors.push(m.text()); });
+  await site.goto('https://hadithshare.com/fr/account/extension/settings');
+  await site.waitForFunction(() => document.documentElement.hasAttribute('data-hadithshare-ext-gen'));
+  const ask = () => site.evaluate(() => new Promise((resolve) => {
+    const id = Math.random().toString(36).slice(2);
+    const answers = [];
+    window.addEventListener('message', (e) => { if (e.data?.source === 'hadithshare-ext' && e.data.id === id) answers.push(e.data); });
+    window.postMessage({ source: 'hadithshare-site', type: 'control', action: 'status', id }, location.origin);
+    setTimeout(() => resolve(answers), 3000);
+  }));
+  const before = await ask();
+  const gen0 = await site.evaluate(() => document.documentElement.getAttribute('data-hadithshare-ext-gen'));
+  const swUrl = sw.url();
+  await sw.evaluate(() => chrome.runtime.reload()).catch(() => {});
+  for (let i = 0; i < 30; i++) {
+    const w = ctx.serviceWorkers().find((x) => x.url() === swUrl && x !== sw);
+    if (w) break;
+    await site.waitForTimeout(500);
+  }
+  await site.waitForFunction((g) => document.documentElement.getAttribute('data-hadithshare-ext-gen') !== g, gen0, { timeout: 15000 }).catch(() => {});
+  const after = await ask();
+  check('site : réponse du pont avant mise à jour', before.length === 1 && before[0].ok, JSON.stringify(before));
+  // Le banc (Playwright) ne relance pas une extension après chrome.runtime.reload() : on vérifie
+  // ici l'ancien pont (pas d'erreur, réponse claire) ; dans Chrome, onInstalled en remet un neuf.
+  check('site : extension rechargée → une réponse claire, sans « context invalidated »', after.length === 1 && (after[0].ok || (after[0].reload && /recharg/i.test(after[0].error))) && !errors.length, JSON.stringify({ after, errors }));
+  await site.close();
+}
 
 await ctx.close();
 server.close();

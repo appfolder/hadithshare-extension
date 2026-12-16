@@ -1739,5 +1739,8 @@
   },
   "retrying": {
     "message": "جارٍ النشر…"
+  },
+  "errExtReloaded": {
+    "message": "تم تحديث إضافة HadithShare أو إعادة تحميلها: أعد تحميل هذه الصفحة."
   }
 }
