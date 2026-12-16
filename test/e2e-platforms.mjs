@@ -32,6 +32,7 @@ const HOSTS = {
 };
 const certDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-cert-'));
 let renders = 0;
+let apiImages = 0;
 const san = ['hadithshare.com', 'www.facebook.com', ...Object.keys(HOSTS)].map((h) => `DNS:${h}`).join(',');
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=hadithshare.com', '-addext', `subjectAltName=${san}`,
   '-keyout', path.join(certDir, 'key.pem'), '-out', path.join(certDir, 'cert.pem')], { stdio: 'ignore' });
@@ -54,6 +55,7 @@ const server = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key
   if (url.pathname === '/__fake/fake-lib.js') { res.setHeader('Content-Type', 'text/javascript'); return res.end(fs.readFileSync(path.join(fakeDir, 'fake-lib.js'))); }
   if (host === 'hadithshare.com') {
     if (url.pathname.startsWith('/api/extension/cards')) { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ categories: [{ id: 1, title: 'Foi', count: 3 }, { id: 2, title: 'Prière', count: 0 }], cards })); }
+    if (url.pathname === '/api/v1/hadiths/carte-serveur/image') { apiImages++; res.setHeader('Content-Type', 'image/png'); return res.end(png); }
     if (url.pathname.startsWith('/render/card/')) {
       if (req.headers['sec-fetch-dest'] === 'document') renders++; else if (process.env.DEBUG_RENDER) console.log('render req', req.headers['sec-fetch-dest'], url.href);
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -350,6 +352,11 @@ const before = renders;
 const r1 = await send('renderTest', { slug: 'carte-cache' });
 const r2 = await send('renderTest', { slug: 'carte-cache' });
 check('image générée gardée : une seule fabrication pour deux demandes', r1?.ok && r2?.ok && r1.data === r2.data && renders - before === 1, JSON.stringify({ ok: [r1?.ok, r2?.ok], renders: renders - before, err: r1?.error }));
+
+// Image fabriquée par le serveur (API publique) : reprise telle quelle, sans rendu dans le navigateur.
+const rBefore = renders;
+const r3 = await send('renderTest', { slug: 'carte-serveur' });
+check('image de carte fabriquée par le serveur, sans rendu local', r3?.ok && apiImages === 1 && renders === rBefore && r3.data.startsWith('data:image/png;base64,'), JSON.stringify({ ok: r3?.ok, apiImages, renders: renders - rBefore, err: r3?.error }));
 
 await ctx.close();
 server.close();
