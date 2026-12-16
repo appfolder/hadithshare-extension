@@ -807,6 +807,7 @@ async function revoke(token) {
 const CONFIG_EVERY_MS = 5 * 60000;
 const DEVICE_EVERY_MS = 60 * 60000;
 let configSyncing = null;
+let lastSiteSync = 0;
 
 /** Appel authentifié à l'API des réglages ; null si pas de compte lié ou pas de consentement. */
 async function configApi(path, { method = 'GET', body } = {}) {
@@ -1347,6 +1348,13 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (viaSite && fromSite(sender) && msg?.type === 'importFromSite') {
     importFromSite(msg).then((data) => sendResponse({ ok: true, ...data })).catch((e) => sendResponse({ ok: false, error: e.message }));
     return true;
+  }
+  if (viaSite && fromSite(sender) && msg?.type === 'syncFromSite') {
+    // Au plus une relecture toutes les 5 s, quoi que demande la page.
+    const now = Date.now();
+    if (now - lastSiteSync >= 5000) { lastSiteSync = now; syncConfigNow().catch(() => {}); }
+    sendResponse({ ok: true });
+    return false;
   }
   if (viaSite && fromSite(sender) && msg?.type === 'unlinkAccount') {
     unlinkFromSite().then((ok) => sendResponse({ ok })).catch((e) => sendResponse({ ok: false, error: e.message }));

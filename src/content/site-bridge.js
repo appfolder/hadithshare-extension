@@ -22,7 +22,7 @@
   const t = (k, ...s) => globalThis.chrome?.i18n?.getMessage?.(k, s.map(String)) || k; // textes traduits (_locales)
   const version = chrome.runtime.getManifest().version;
   document.documentElement.setAttribute('data-hadithshare-ext', version);
-  document.documentElement.setAttribute('data-hadithshare-ext-features', 'import'); // ce que le site peut demander en plus du partage
+  document.documentElement.setAttribute('data-hadithshare-ext-features', 'import sync'); // ce que le site peut demander en plus du partage
 
   window.addEventListener('message', (event) => {
     const msg = event.data;
@@ -47,6 +47,11 @@
       chrome.runtime.sendMessage({ type: 'importFromSite', platform })
         .then((res) => answer(res?.ok ? { ok: true, count: Number(res.count) || 0 } : { ok: false, error: res?.error || t('errUnknown') }))
         .catch((e) => answer({ ok: false, error: e.message }));
+      return;
+    }
+    // Réglages enregistrés sur le site (dont Démarrer / Pause) : l'extension les relit tout de suite.
+    if (msg.type === 'sync') {
+      chrome.runtime.sendMessage({ type: 'syncFromSite' }).catch(() => {});
       return;
     }
     if (msg.type !== 'share') return;
