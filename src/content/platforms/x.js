@@ -6,8 +6,10 @@
   // Éditeur : l'ancien (data-testid, contenteditable) ou le nouveau (fin 2026 : textarea dans
   // le formulaire de la fenêtre « Poster », sans data-testid).
   const BOX = '[data-testid="tweetTextarea_0"][contenteditable="true"], [data-testid="tweetTextarea_0"] [contenteditable="true"]';
-  const findBox = () => document.querySelector(BOX)
-    || [...document.querySelectorAll('[role="dialog"] form textarea, form textarea[aria-multiline="true"]')].find(K.visible) || null;
+  // La fenêtre « Poster » passe avant la zone de saisie de l'accueil, qui reste visible derrière.
+  const findBox = () => [...document.querySelectorAll(`[role="dialog"] :is(${BOX}), [role="dialog"] form textarea`)].find(K.visible)
+    || document.querySelector(BOX)
+    || [...document.querySelectorAll('form textarea[aria-multiline="true"]')].find(K.visible) || null;
   const scope = (box) => box.closest('form, [role="dialog"]') || document;
   const POST = ['post', 'poster', 'publier', 'نشر', 'postear', 'publicar', 'postar', 'posten', 'gönder', 'posting', 'опубликовать',
     '发帖', '發佈', 'پست', 'ارسال', 'پوسٹ کریں', 'পোস্ট করুন', 'पोस्ट करें'];
