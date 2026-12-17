@@ -41,7 +41,7 @@ execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days
 const longText = 'إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى، فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله، ومن كانت هجرته لدنيا يصيبها أو امرأة ينكحها فهجرته إلى ما هاجر إليه. '.repeat(2);
 const cards = [1, 2, 3].map((i) => ({
   id: i, slug: `carte-${i}`, intro: 'Le Prophète ﷺ a dit :', text: longText, translation: 'Les actes ne valent que par les intentions.',
-  attribution: 'Bukhari 1', grade: 'Sahih', url: `https://hadithshare.com/fr/card/carte-${i}`, image_url: 'https://hadithshare.com/card.png', category_ids: [1],
+  attribution: 'Bukhari 1', grade: 'Sahih', local: { intro: 'Le Prophète ﷺ a dit :', attribution: 'Bukhari 1', grade: 'Sahih' }, url: `https://hadithshare.com/fr/card/carte-${i}`, image_url: 'https://hadithshare.com/card.png', category_ids: [1],
 }));
 const posted = [];
 const state = { loggedOut: new Set(), xAccount: '111' };
@@ -177,7 +177,7 @@ check('Telegram : lien t.me du message', r.postUrl === 'https://t.me/hadith_fr/4
 check('Telegram : photo + légende dans @hadith_fr', r.ok && p?.chat === '#@hadith_fr' && !!p.file, JSON.stringify({ r, p }));
 
 ({ r, p } = await post('pinterest:Hadiths du jour'));
-check('Pinterest : épingle (tableau, titre, lien de la carte, texte sans lien)', r.ok && p?.board === 'Hadiths du jour' && /^https:\/\/hadithshare\.com\/fr\/card\/carte-\d$/.test(p.link) && p.title === 'Le Prophète ﷺ a dit :' && !p.text.includes('https://') && !!p.file, JSON.stringify({ r, p }));
+check('Pinterest : épingle (tableau, titre, lien de la carte, texte sans lien)', r.ok && p?.board === 'Hadiths du jour' && /^https:\/\/hadithshare\.com\/fr\/card\/carte-\d$/.test(p.link) && p.title === 'Les actes ne valent que par les intentions.' && !p.text.includes('https://') && !!p.file, JSON.stringify({ r, p }));
 
 ({ r, p } = await post('fbpage:HadithShareFr'));
 check('Page Facebook : lien direct du post', r.postUrl === 'https://www.facebook.com/1122334455/posts/998877665544/', String(r.postUrl));

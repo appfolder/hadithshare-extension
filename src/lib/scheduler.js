@@ -241,8 +241,7 @@ export function computeNextAt(now, schedule, doneToday, random = Math.random) {
 
 /** Texte de la publication à partir du modèle. Les lignes dont la variable est vide disparaissent. */
 export function renderTemplate(template, card, { hashtags = '', includeLink = true, locale = 'fr', aiNotice = null, original = true } = {}) {
-  // Sans le texte original (carte « sans arabe », langue autre que l'arabe) : tout dans la langue
-  // de la cible. {texte} devient la traduction ; intro, référence et degré viennent de card.local
+  // Sans le texte original (langue autre que l'arabe) : tout dans la langue de la cible. {texte} devient la traduction ; intro, référence et degré viennent de card.local
   // (rien plutôt que de l'arabe s'ils manquent).
   const noAr = !original && locale !== 'ar' && !!card.translation;
   const loc = card.local || {};

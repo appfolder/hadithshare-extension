@@ -545,6 +545,7 @@ function renderPreview() {
     hashtags: c.hashtags,
     includeLink: c.mode !== 'text',
     locale: settings.locale,
+    original: settings.locale === 'ar',
   });
   const img = c.mode === 'image' ? '\n\n' + t('imageAttached') : '';
   $('preview').textContent = text + img;

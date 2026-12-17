@@ -425,7 +425,9 @@ async function hasHostPermission(platform) {
 const SHORT_TAIL = '📚 {source}\n{degre}\n{lien}';
 function platformText(settings, card, platform, { includeLink }) {
   const opts = { hashtags: settings.hashtags, includeLink, locale: settings.locale,
-    original: !(settings.cardStyle?.hide || []).includes('arabic') };
+    // Langue autre que l'arabe : tout le texte dans cette langue (traduction, intro, référence,
+    // degré, explication), sur tous les réseaux.
+    original: settings.locale === 'ar' };
   const full = renderTemplate(settings.template, card, opts);
   if (!PLATFORMS[platform]?.textMax) return full;
   const fitted = fitText(platform, full);
@@ -479,7 +481,9 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
     const mode = P?.needsImage ? 'image' : settings.mode;
     // Tour des cartes de cette cible (au hasard, sans répéter avant d'avoir tout publié).
     // « Réessayer » : la même carte que la publication ratée, si elle est toujours dans le flux.
-    let card = (cardId && feed.cards.find((c) => c.id === cardId)) || pickCard(feed.cards, {
+    // Langue autre que l'arabe : seulement les cartes traduites dans cette langue.
+    const pool = settings.locale === 'ar' ? feed.cards : feed.cards.filter((c) => c.translation);
+    let card = (cardId && feed.cards.find((c) => c.id === cardId)) || pickCard(pool, {
       categories: settings.categories, history: state.history, groupId: group.id, now,
       avoidRepeatDays: settings.avoidRepeatDays, used: state.cardRounds?.[group.id] || null,
     });
@@ -538,7 +542,7 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
         ...common,
         board: platform === 'pinterest' ? tg.id : undefined,
         chat: platform === 'whatsapp' ? tg.id : undefined,
-        title: platform === 'pinterest' ? shortTitle(card, 100, { original: !(settings.cardStyle?.hide || []).includes('arabic') || settings.locale === 'ar' }) : undefined,
+        title: platform === 'pinterest' ? shortTitle(card, 100, { original: settings.locale === 'ar' }) : undefined,
         link: platform === 'pinterest' ? card.url || '' : undefined,
         expectedUser: platform === 'fbpage' ? expectedFb?.id || null : undefined,
         platform: platform === 'fbpage' ? undefined : platform,
