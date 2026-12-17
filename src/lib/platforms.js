@@ -87,7 +87,7 @@ export const PLATFORMS = {
     url: (t) => `https://business.facebook.com/latest/composer/?asset_id=${enc(t.pageId || t.id)}`,
   },
   pinterest: {
-    hosts: ['https://*.pinterest.com/*'], multi: true, needsImage: true, textMax: 500, dailyMax: 60,
+    hosts: ['https://*.pinterest.com/*'], multi: true, needsImage: true, textMax: 500, units: true, dailyMax: 60,
     script: 'src/content/platforms/pinterest.js', parse: parseName,
     url: () => 'https://www.pinterest.com/pin-creation-tool/',
   },
@@ -192,7 +192,9 @@ export function platformLength(platform, text) {
   if (P?.urlWeight) {
     s = s.replace(URL_RE, () => { extra += P.urlWeight; return ''; });
   }
-  return graphemes(s).length + extra;
+  // Pinterest compte les caractères comme JavaScript (unités UTF-16) : un signe combinant
+  // (voyelle hindi, voyelle arabe, ZWNJ persan) y compte pour un.
+  return (P?.units ? s.length : graphemes(s).length) + extra;
 }
 
 /**
@@ -209,12 +211,17 @@ export function fitText(platform, text, { keepTail = '' } = {}) {
   const sep = tail ? '…\n\n' : '…';
   const budget = max - (tail ? platformLength(platform, tail) : 0) - platformLength(platform, sep);
   if (budget < 20) {
-    return graphemes(full.replace(URL_RE, '')).slice(0, max - 1).join('').trimEnd() + '…';
+    const g0 = graphemes(full.replace(URL_RE, '')).slice(0, max - 1);
+    while (g0.length && platformLength(platform, g0.join('')) > max - 1) g0.pop();
+    return g0.join('').trimEnd() + '…';
   }
   const g = graphemes(head);
   let cut = Math.min(g.length, budget);
   let piece = g.slice(0, cut).join('');
-  while (cut > 0 && platformLength(platform, piece) > budget) piece = g.slice(0, --cut).join('');
+  while (cut > 0 && platformLength(platform, piece) > budget) {
+    cut = Math.max(0, Math.min(cut - 1, cut - Math.floor((platformLength(platform, piece) - budget) / 3)));
+    piece = g.slice(0, cut).join('');
+  }
   // Pas de mot ni de lien coupé au milieu.
   const sp = piece.search(/\s\S*$/);
   if (sp > budget * 0.6) piece = piece.slice(0, sp);
@@ -223,9 +230,15 @@ export function fitText(platform, text, { keepTail = '' } = {}) {
 }
 
 /** Titre court (Pinterest : 100 caractères) : première ligne utile du texte. */
-export function shortTitle(card, max = 100) {
-  const pick = [card.title, card.intro, card.translation, card.text].find((v) => typeof v === 'string' && v.trim()) || '';
+export function shortTitle(card, max = 100, { original = true } = {}) {
+  // max en unités UTF-16, comme Pinterest (« seuls les 100 premiers caractères s'afficheront »).
+  // Sans le texte original : la traduction, jamais l'intro ni le texte arabes.
+  const order = original || !card.translation ? [card.title, card.intro, card.translation, card.text] : [card.title, card.translation];
+  const pick = order.find((v) => typeof v === 'string' && v.trim()) || '';
   const line = pick.split('\n').map((l) => l.trim()).find(Boolean) || '';
+  if (line.length <= max) return line;
   const g = graphemes(line);
-  return g.length <= max ? line : g.slice(0, max - 1).join('').trimEnd() + '…';
+  let out = '';
+  for (const x of g) { if (out.length + x.length > max - 1) break; out += x; }
+  return out.trimEnd() + '…';
 }

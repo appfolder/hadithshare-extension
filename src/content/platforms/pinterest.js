@@ -57,11 +57,24 @@
     if (!K.hasText(desc, text)) throw new StepError('text', t('errTextGone'));
     if (dryRun) return { dryRun: true };
 
-    const btn = await waitFor(() => {
-      const b = q('[data-test-id="storyboard-creation-nav-done"] button') || q('[data-test-id="storyboard-creation-nav-done"]') || findButton(PUBLISH);
-      return enabled(b) ? b : null;
-    }, 15000);
-    if (!btn) throw new StepError('publish', t('errPublishButton'));
+    const publishBtn = () => q('[data-test-id="storyboard-creation-nav-done"] button') || q('[data-test-id="storyboard-creation-nav-done"]') || findButton(PUBLISH);
+    let btn = await waitFor(() => (enabled(publishBtn()) ? publishBtn() : null), 20000);
+    if (!btn && linkBox && link) {
+      // Pinterest garde « Publier » désactivé pendant qu'il vérifie le lien (parfois longtemps) :
+      // on quitte encore le champ et on attend un peu plus.
+      linkBox.focus();
+      linkBox.blur();
+      btn = await waitFor(() => (enabled(publishBtn()) ? publishBtn() : null), 25000);
+    }
+    if (!btn) {
+      // Raison affichée par Pinterest (champ trop long, lien refusé, limite…), pour le journal.
+      if (K.pageSays(K.RATE_LIMIT)) throw new StepError('ratelimit', t('errRateLimitedPlatform', 'Pinterest'));
+      const b = publishBtn();
+      const why = [...document.querySelectorAll('[role="alert"], [id*="error" i], [class*="error" i], [data-test-id*="error" i]')]
+        .filter(K.visible).map((e) => (e.innerText || '').trim()).filter((x) => x && x.length < 200);
+      const state = b ? (b.disabled || b.getAttribute('aria-disabled') === 'true' ? 'disabled' : 'enabled') : 'absent';
+      throw new StepError('publish', `${t('errPublishButton')} [${state}${why.length ? ' · ' + [...new Set(why)].slice(0, 3).join(' · ') : ''}]`);
+    }
     await pause(600, 1400);
     await K.publishClicked();
     btn.click();

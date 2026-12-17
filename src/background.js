@@ -424,7 +424,8 @@ async function hasHostPermission(platform) {
 // mais source, degré, lien et hashtags gardés.
 const SHORT_TAIL = '📚 {source}\n{degre}\n{lien}';
 function platformText(settings, card, platform, { includeLink }) {
-  const opts = { hashtags: settings.hashtags, includeLink, locale: settings.locale };
+  const opts = { hashtags: settings.hashtags, includeLink, locale: settings.locale,
+    original: !(settings.cardStyle?.hide || []).includes('arabic') };
   const full = renderTemplate(settings.template, card, opts);
   if (!PLATFORMS[platform]?.textMax) return full;
   const fitted = fitText(platform, full);
@@ -537,7 +538,7 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
         ...common,
         board: platform === 'pinterest' ? tg.id : undefined,
         chat: platform === 'whatsapp' ? tg.id : undefined,
-        title: platform === 'pinterest' ? shortTitle(card) : undefined,
+        title: platform === 'pinterest' ? shortTitle(card, 100, { original: !(settings.cardStyle?.hide || []).includes('arabic') || settings.locale === 'ar' }) : undefined,
         link: platform === 'pinterest' ? card.url || '' : undefined,
         expectedUser: platform === 'fbpage' ? expectedFb?.id || null : undefined,
         platform: platform === 'fbpage' ? undefined : platform,
