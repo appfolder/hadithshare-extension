@@ -1140,3 +1140,5 @@ for (const [id, choice] of [['linkChoiceServer', 'server'], ['linkChoiceLocal', 
   });
 }
 getSettings().then((s) => { settings ||= s; renderAccount(); });
+
+document.getElementById('appVersion').textContent = `v${chrome.runtime.getManifest().version}`;
