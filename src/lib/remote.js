@@ -53,14 +53,17 @@ const clone = (v) => (v === undefined ? v : JSON.parse(JSON.stringify(v)));
  * trouvé par l'extension est gardé si le site ne l'a pas encore.
  */
 export function applyRemoteConfig(local, config, device = {}) {
+  // « claimAll » : chargement demandé à la main sur une installation que le compte ne reconnaît pas
+  // (extension réinstallée = nouvel appareil) : tous les liens du compte sont repris ici.
+  const mine = (e) => device.claimAll || isMine(e, device);
   const next = { ...local };
   for (const k of REMOTE_FIELDS) if (config[k] !== undefined) next[k] = clone(config[k]);
   // Seulement les liens publiés par cet appareil.
-  next.groups = (Array.isArray(config.groups) ? config.groups : []).filter((g) => isMine(g, device)).map((g) => ({
+  next.groups = (Array.isArray(config.groups) ? config.groups : []).filter(mine).map((g) => ({
     ...clone(g), url: `https://www.facebook.com/groups/${g.id}/`,
   }));
   const oldTargets = new Map((local.targets || []).map((tg) => [tg.key, tg]));
-  next.targets = (Array.isArray(config.targets) ? config.targets : []).filter((tg) => isMine(tg, device)).map((tg) => {
+  next.targets = (Array.isArray(config.targets) ? config.targets : []).filter(mine).map((tg) => {
     const old = oldTargets.get(tg.key);
     return old?.pageId && !tg.pageId ? { ...clone(tg), pageId: old.pageId } : clone(tg);
   });
@@ -99,4 +102,10 @@ export function deviceReport({ accounts, granted, version, browser, name, settin
     name: String(name || '').trim().slice(0, 40), // nom de l'appareil, affiché sur le site
     nextAt: settings.enabled && !state.pausedReason ? nextPostAt(state) : null,
   };
+}
+
+/** Liens du compte qu'aucun filtre d'appareil ne laisse à cette installation, alors qu'il y en a. */
+export function orphanedByDevice(config, device = {}) {
+  const all = [...(Array.isArray(config?.groups) ? config.groups : []), ...(Array.isArray(config?.targets) ? config.targets : [])];
+  return all.length > 0 && !all.some((e) => isMine(e, device));
 }

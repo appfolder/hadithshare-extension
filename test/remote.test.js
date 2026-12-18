@@ -73,3 +73,14 @@ test('compte : plusieurs appareils, chacun ses liens', () => {
   const first = applyRemoteConfig(structuredClone(DEFAULT_SETTINGS), cfg, { deviceId: 'dev-main-0001', mainDevice: null });
   assert.deepEqual(first.groups.map((g) => g.id), ['1'], 'aucun appareil encore connu : celui-ci est le principal');
 });
+
+test('chargement forcé : les liens d\'un autre appareil sont repris après réinstallation', async () => {
+  const { applyRemoteConfig, orphanedByDevice } = await import('../src/lib/remote.js');
+  const config = { groups: [{ id: '1', name: 'g' }], targets: [{ key: 'pinterest:a', platform: 'pinterest', device: 'old' }] };
+  const device = { deviceId: 'new', mainDevice: 'old' };
+  assert.equal(orphanedByDevice(config, device), true);
+  assert.equal(applyRemoteConfig({}, config, device).groups.length, 0);
+  const next = applyRemoteConfig({}, config, { ...device, claimAll: true });
+  assert.equal(next.groups.length, 1);
+  assert.equal(next.targets.length, 1);
+});

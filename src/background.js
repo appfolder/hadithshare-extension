@@ -4,7 +4,7 @@ import { t } from './lib/i18n.js';
 import { log, getLogs, clearLogs, formatLogs } from './lib/logs.js';
 import { withCustom } from './lib/custom.js';
 import { getCachedImage, putCachedImage } from './lib/image-cache.js';
-import { getRemote, saveRemote, applyRemoteConfig, toRemoteConfig, deviceReport, getDeviceId } from './lib/remote.js';
+import { getRemote, saveRemote, applyRemoteConfig, orphanedByDevice, toRemoteConfig, deviceReport, getDeviceId } from './lib/remote.js';
 import {
   getAccount, saveAccount, pendingPosts, toApiPost,
   hasDataSharingConsent, prepareLinkedAccount, mergeAccountProfile,
@@ -864,18 +864,22 @@ async function configApi(path, { method = 'GET', body } = {}) {
 }
 
 /** Applique la réponse du site si sa version est plus récente que celle déjà appliquée. */
-async function applyConfigResponse(data) {
+async function applyConfigResponse(data, { force = false } = {}) {
   if (!data || !data.config) return false;
   const remote = await getRemote();
   const rev = Number(data.revision) || 0;
   const mainDevice = data.mainDevice || null;
   // Nouvelle version, ou appareil principal connu / changé : les liens de cet appareil changent.
-  if (rev <= (remote.rev || 0) && mainDevice === (remote.mainDevice || null)) return false;
+  if (!force && rev <= (remote.rev || 0) && mainDevice === (remote.mainDevice || null)) return false;
   const before = await getSettings();
-  const next = applyRemoteConfig(before, data.config, { deviceId: await getDeviceId(), mainDevice });
+  const device = { deviceId: await getDeviceId(), mainDevice };
+  // Chargement manuel : si le compte a des liens mais qu'aucun n'est attribué à cet appareil
+  // (extension réinstallée), on les reprend tous plutôt que de ne rien charger.
+  if ((force || remote.claimed) && orphanedByDevice(data.config, device)) device.claimAll = true;
+  const next = applyRemoteConfig(before, data.config, device);
   next.enabled = before.enabled; // Démarrer / Pause passe par startPosting / pausePosting
   await saveSettings(next);
-  await saveRemote({ ...remote, rev, mainDevice, appliedAt: Date.now(), error: null });
+  await saveRemote({ ...remote, rev, mainDevice, claimed: !!device.claimAll, appliedAt: Date.now(), error: null });
   log('info', 'account', t('logConfigApplied', rev));
   if (data.config.enabled && !before.enabled) {
     await startPosting().catch((e) => log('warn', 'schedule', e.message));
@@ -887,18 +891,18 @@ async function applyConfigResponse(data) {
   return true;
 }
 
-function syncConfig() {
-  configSyncing ||= syncConfigInner().finally(() => { configSyncing = null; });
+function syncConfig(force = false) {
+  configSyncing ||= syncConfigInner(force).finally(() => { configSyncing = null; });
   return configSyncing;
 }
 
 /** Synchro qui voit l'état actuel : une synchro déjà en cours a pu partir avant la liaison du compte. */
-async function syncConfigNow() {
+async function syncConfigNow(force = false) {
   if (configSyncing) await configSyncing.catch(() => {});
-  return syncConfig();
+  return syncConfig(force);
 }
 
-async function syncConfigInner() {
+async function syncConfigInner(force = false) {
   const remote = await getRemote();
   if (remote.pendingChoice) return remote; // en attente du choix « compte » ou « extension »
   try {
@@ -924,7 +928,7 @@ async function syncConfigInner() {
         r = null;
       }
     }
-    if (r) await applyConfigResponse(r.data);
+    if (r) await applyConfigResponse(r.data, { force });
     const now = await getRemote();
     await saveRemote({ ...now, checkedAt: Date.now(), error: null });
     await reportDevice();
@@ -1373,7 +1377,7 @@ const handlers = {
   },
   async accountSync() {
     const a = await syncAccount();
-    if (a && !a.revoked) await syncConfigNow();
+    if (a && !a.revoked) await syncConfigNow(true); // clic sur « Charger la config » : on réapplique même à version égale
     return a ? { lastError: a.lastError || null, revoked: !!a.revoked } : null;
   },
   // Réseaux autorisés : renvoyé au compte juste après un clic « Autoriser » dans la fenêtre.
