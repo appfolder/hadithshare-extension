@@ -204,7 +204,15 @@ async function renderCardImage(settings, slug, { active = false } = {}) {
   if (cached) return cached;
   const stored = await serverCardImage(settings, slug, query);
   if (stored) { await putCachedImage(url, stored); return stored; }
-  const { tab, result } = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {}, { active });
+  // Onglet de rendu fermé avant la fin (Chrome peut le jeter en arrière-plan) : un second essai, au premier plan.
+  let run;
+  try {
+    run = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {}, { active });
+  } catch (e) {
+    if (e.message !== t('errTabClosed')) throw e;
+    run = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {}, { active: true });
+  }
+  const { tab, result } = run;
   await closeTab(tab.id);
   if (!result?.ok) throw Object.assign(new Error(result?.error || t('errRender')), { step: 'render' });
   await putCachedImage(url, result.dataUrl);
@@ -843,6 +851,7 @@ async function revoke(token) {
 // les 5 minutes et les applique dès que leur version augmente.
 
 const CONFIG_EVERY_MS = 5 * 60000;
+const CONFIG_TIMEOUT_MS = 60000;
 const DEVICE_EVERY_MS = 60 * 60000;
 let configSyncing = null;
 let lastSiteSync = 0;
@@ -857,7 +866,7 @@ async function configApi(path, { method = 'GET', body } = {}) {
   const res = await fetchWithTimeout(`${settings.siteUrl}/api/extension/config${path}`, {
     method, cache: 'no-store', body: body ? JSON.stringify(body) : undefined,
     headers: { Authorization: `Bearer ${account.token}`, Accept: 'application/json', 'Content-Type': 'application/json', 'X-Extension-Device': await getDeviceId() },
-  });
+  }, CONFIG_TIMEOUT_MS); // le site (Cloudflare) peut répondre lentement : 20 s coupaient la synchro
   if (res.status === 401) { await unlinked(account); await saveRemote(null); return null; }
   if (!res.ok && res.status !== 409) throw new Error(`HTTP ${res.status}`);
   return { status: res.status, data: await res.json() };
