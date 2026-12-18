@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Meta Business Suite</title>
+<meta property="al:android:url" content="fb://page/?id=1122334455"><meta property="og:title" content="HadithShare FR">
+<script src="/__fake/fake-lib.js"></script></head><body>
+<script>
+if (location.pathname.startsWith('/latest/composer')) {
+  const page = fake.el(`<div><div contenteditable="true" role="textbox" aria-label="Text"></div><div class="media"></div>
+    <div role="button" tabindex="0">Add photo</div><div role="button" tabindex="0" aria-disabled="true">Publish</div></div>`);
+  document.body.append(page);
+  const box = fake.editor(page.querySelector('[role=textbox]'));
+  const [add, pub] = page.querySelectorAll('[role=button]'); let file = null;
+  box.addEventListener('input', () => pub.setAttribute('aria-disabled', box.innerText.trim() ? 'false' : 'true'));
+  add.addEventListener('click', () => {
+    const m = fake.el('<div role="menu"><div role="menuitem">Upload from desktop</div></div>');
+    document.body.append(m);
+    m.firstElementChild.addEventListener('click', () => {
+      m.remove();
+      const input = fake.el('<input type="file" accept="image/*,video/*">');
+      document.body.append(input);
+      input.addEventListener('change', () => { file = input.files[0]; fake.preview(page.querySelector('.media'), file); });
+    });
+  });
+  pub.addEventListener('click', async () => {
+    if (pub.getAttribute('aria-disabled') === 'true') return;
+    await fake.report({ asset: new URLSearchParams(location.search).get('asset_id'), text: box.innerText, file });
+    const xhr = new XMLHttpRequest(); xhr.open('POST', '/api/graphql/');
+    xhr.send('fb_api_req_friendly_name=BizComposerPublishMutation&variables=%7B%7D');
+    setTimeout(() => history.pushState({}, '', '/latest/posts/published_posts'), 500);
+  });
+}
+</script></body></html>

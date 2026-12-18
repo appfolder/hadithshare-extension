@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Memposting kartu hadis HadithShare ke grup Facebook pilihan Anda, dari akun Anda sendiri, sesuai jadwal Anda.",
+    "message": "Memposting kartu HadithShare ke grup Facebook dan jejaring Anda (Pinterest, X, WhatsApp…) dari akun Anda sendiri.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – Pengaturan"
   },
   "optionsIntro": {
-    "message": "Posting kartu terjadwal di grup Facebook Anda. Pengaturan disimpan otomatis."
+    "message": "Posting terjadwal kartu ke grup Facebook dan jejaring Anda yang lain. Pengaturan tersimpan otomatis."
   },
   "noticeWhatLabel": {
     "message": "Yang dilakukan ekstensi:"
   },
   "noticeWhat": {
-    "message": "pada jam yang dijadwalkan, ekstensi membuka salah satu grup Anda di tab, mengisi kotak postingan dengan kartu dari situs dan mengklik “Posting”, dari akun Anda, seperti yang Anda lakukan secara manual. Ekstensi tidak membaca pesan atau kontak Anda, dan tidak mengirim apa pun selain ke Facebook (situs HadithShare hanya dibaca untuk mengambil kartu)."
+    "message": "pada jam yang dijadwalkan, ekstensi membuka di tab salah satu grup atau jejaring yang Anda pilih, mengisi postingan dengan kartu dari situs, dan mempostingnya dari akun Anda, seperti yang Anda lakukan sendiri. Ekstensi tidak membaca pesan maupun kontak Anda (di WhatsApp dan Telegram hanya membuka obrolan yang Anda sebutkan) dan tidak mengirim apa pun selain ke jejaring tersebut (situs HadithShare hanya dibaca untuk mengambil kartu)."
   },
   "noticeWarnLabel": {
     "message": "Perhatian:"
   },
   "noticeWarn": {
-    "message": "Facebook melarang posting otomatis dan dapat membatasi akun yang terlalu sering memposting atau di terlalu banyak grup. Jaga ritme yang wajar, posting hanya di grup yang menerima konten ini, dan mulailah dengan mode uji coba."
+    "message": "Facebook dan jejaring lain sering melarang posting otomatis dan bisa membatasi akun yang terlalu banyak memposting. Jaga ritme yang wajar, posting hanya di tempat konten ini diterima, dan mulailah dengan mode uji."
   },
   "secSite": {
     "message": "Situs dan bahasa"
@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "Membuka facebook.com/groups/joins dan membaca daftar grup Anda"
   },
-  "removeAll": {
-    "message": "Hapus semua"
-  },
   "removeAllTitle": {
-    "message": "Menghapus semua grup dari daftar (klik dua kali untuk konfirmasi)"
+    "message": "Hapus baris terpilih (riwayat postingan tetap disimpan)"
   },
   "groupNamePh": {
     "message": "Nama (opsional)"
@@ -162,7 +159,7 @@
     "message": "Postingan terakhir"
   },
   "groupsHelp": {
-    "message": "Centang grup tempat memposting. “Uji” memposting kartu sekarang juga di grup itu (mengikuti mode uji coba)."
+    "message": "Setiap target di daftar menerima postingan; hapus untuk berhenti. Kotak centang untuk memilih baris lalu menghapusnya bersama. «Uji» langsung memposting kartu ke target ini (mengikuti mode uji)."
   },
   "secCats": {
     "message": "Kategori kartu"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "Tidak ada grup. Impor grup Anda atau tempel alamat grup."
   },
-  "groupsChecked": {
-    "message": "($p1$/$p2$ dicentang)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "Konfirmasi: hapus $p1$ grup",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "Grup dihapus: $p1$. Riwayat postingan tetap disimpan.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "Postingan uji di “$p1$”…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "Membaca grup Anda di Facebook… (tab terbuka beberapa detik)"
   },
   "groupsImported": {
-    "message": "$p1$ grup ditemukan, $p2$ ditambahkan (tidak dicentang: centang yang ingin diposting).",
+    "message": "$p1$ grup ditemukan, $p2$ ditambahkan.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -506,7 +476,7 @@
     "message": "Belum ada apa-apa."
   },
   "errTabClosed": {
-    "message": "Tab Facebook ditutup."
+    "message": "Tab ditutup sebelum selesai."
   },
   "errPageNotLoading": {
     "message": "Halaman Facebook tidak termuat."
@@ -566,7 +536,7 @@
     "message": "Facebook tidak merespons."
   },
   "errChooseGroup": {
-    "message": "Pilih setidaknya satu grup di pengaturan."
+    "message": "Pilih setidaknya satu grup atau target di pengaturan."
   },
   "errShareInvalid": {
     "message": "Permintaan berbagi tidak valid."
@@ -655,7 +625,7 @@
     }
   },
   "accountSync": {
-    "message": "Sinkronkan"
+    "message": "Muat pengaturan dari situs"
   },
   "accountSynced": {
     "message": "Statistik terkirim"
@@ -738,12 +708,6 @@
       }
     }
   },
-  "cardTranslate": {
-    "message": "Terjemahan pada gambar"
-  },
-  "cardTranslateHelp": {
-    "message": "Sertakan terjemahan pada gambar kartu"
-  },
   "errConfirmBlocked": {
     "message": "Facebook menampilkan peringatan atau konfirmasi yang menghalangi publikasi."
   },
@@ -791,5 +755,992 @@
   },
   "fbAccountChanged": {
     "message": "Akun Facebook telah berubah: posting sekarang akan dilakukan dengan akun ini."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Grup Facebook"
+  },
+  "platform_fbprofile": {
+    "message": "Profil Facebook"
+  },
+  "platform_fbpage": {
+    "message": "Halaman Facebook"
+  },
+  "targetHelp_fbprofile": {
+    "message": "Memposting ke profil Anda, dengan pemirsa default Facebook. Akun Facebook yang sama dengan untuk grup."
+  },
+  "targetHelp_fbpage": {
+    "message": "Alamat atau ID Halaman yang Anda kelola (bisa beberapa, dipisah koma), atau «Impor Halaman saya». Diposting atas nama Halaman lewat Meta Business Suite (beta)."
+  },
+  "targetHelp_pinterest": {
+    "message": "Nama persis salah satu papan Anda. Pin berisi gambar, judul, teks, dan tautan ke kartu."
+  },
+  "targetHelp_instagram": {
+    "message": "Memposting gambar kartu dengan teks sebagai keterangan, di akun yang masuk di instagram.com (beta)."
+  },
+  "targetHelp_x": {
+    "message": "Teks dipendekkan menjadi 280 karakter (sumber, derajat, dan tautan tetap ada), di akun yang masuk di x.com."
+  },
+  "targetHelp_threads": {
+    "message": "Teks dipendekkan menjadi 500 karakter bila perlu, di akun yang masuk di threads.com."
+  },
+  "targetHelp_bluesky": {
+    "message": "Teks dipendekkan menjadi 300 karakter (sumber, derajat, dan tautan tetap ada), di akun yang masuk di bsky.app."
+  },
+  "targetHelp_linkedin": {
+    "message": "Memposting ke profil Anda dengan akun yang masuk di linkedin.com. Paling banyak 2 postingan sehari."
+  },
+  "targetHelp_whatsapp": {
+    "message": "Nama persis grup, obrolan, atau saluran seperti yang tampil di WhatsApp Web (masuk di web.whatsapp.com). Tidak ada yang dikirim jika nama persis ini tidak ditemukan."
+  },
+  "targetHelp_telegram": {
+    "message": "@nama atau tautan t.me grup atau saluran tempat Anda bisa menulis, dengan Telegram Web masuk di web.telegram.org."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/halaman-saya"
+  },
+  "targetPh_pinterest": {
+    "message": "Nama papan"
+  },
+  "targetPh_whatsapp": {
+    "message": "Nama grup atau obrolan"
+  },
+  "targetPh_telegram": {
+    "message": "@nama atau https://t.me/nama"
+  },
+  "secTargets": {
+    "message": "Jejaring lain"
+  },
+  "targetsIntro": {
+    "message": "Posting ke grup Facebook, profil atau Halaman Anda, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp, dan Telegram dengan akun yang sudah terbuka di browser ini. Akses ke situs hanya diminta saat Anda menambahkan target pertamanya. Setiap jaringan punya batas harian; mulailah dengan mode uji."
+  },
+  "colNetwork": {
+    "message": "Jaringan"
+  },
+  "colTarget": {
+    "message": "Target"
+  },
+  "noTargets": {
+    "message": "Belum ada target."
+  },
+  "targetExists": {
+    "message": "Target ini sudah ada di daftar."
+  },
+  "errBadTarget": {
+    "message": "Target tidak valid: periksa alamat atau namanya."
+  },
+  "permissionDenied": {
+    "message": "Akses ke $p1$ ditolak: target tidak ditambahkan.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "Membaca Halaman Facebook…"
+  },
+  "targetAdded": {
+    "message": "Ditambahkan ($p1$). Periksa dengan «Uji» dalam mode uji.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ dijeda: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "Lanjutkan"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ dijeda",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "Akun saya"
+  },
+  "errSessionPlatform": {
+    "message": "Anda belum masuk ke $p1$ di browser ini, atau diminta verifikasi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ membatasi postingan Anda untuk sementara.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "Jejaring ini memerlukan gambar kartu."
+  },
+  "errBoardNotFound": {
+    "message": "Papan «$p1$» tidak ditemukan.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "Obrolan «$p1$» tidak ditemukan (nama harus persis).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "Ada beberapa obrolan bernama «$p1$»: tidak ada yang dikirim.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "Tidak bisa menulis di «$p1$» (hanya admin yang bisa memposting?).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "Halaman Facebook tidak ditemukan."
+  },
+  "errPermission": {
+    "message": "Akses ke $p1$ dicabut: tambahkan target lagi untuk mengizinkannya.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabSettings": {
+    "message": "Pengaturan"
+  },
+  "tabLogs": {
+    "message": "Log"
+  },
+  "logsTitle": {
+    "message": "Log ekstensi"
+  },
+  "logsFilterAll": {
+    "message": "Semua"
+  },
+  "logsFilterPosts": {
+    "message": "Postingan"
+  },
+  "logsFilterErrors": {
+    "message": "Galat dan peringatan"
+  },
+  "logsShowDebug": {
+    "message": "Detail teknis"
+  },
+  "logsIntro": {
+    "message": "Semua yang dilakukan ekstensi: postingan berhasil atau gagal (jejaring, target, langkah, galat), jadwal, jeda, akun, dan pembaruan. 1000 baris terakhir disimpan di komputer ini; tidak ada yang dikirim. Klik sebuah baris untuk melihat langkahnya."
+  },
+  "logsCopy": {
+    "message": "Salin"
+  },
+  "logsExport": {
+    "message": "Ekspor"
+  },
+  "logsClear": {
+    "message": "Kosongkan"
+  },
+  "logsClearConfirm": {
+    "message": "Konfirmasi: kosongkan semua"
+  },
+  "logsCopied": {
+    "message": "Log disalin"
+  },
+  "logsEmpty": {
+    "message": "Tidak ada baris."
+  },
+  "logsCount": {
+    "message": "$p1$ baris ditampilkan dari $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "Semua jejaring"
+  },
+  "colLevel": {
+    "message": "Tingkat"
+  },
+  "colCategory": {
+    "message": "Jenis"
+  },
+  "colMessage": {
+    "message": "Pesan"
+  },
+  "logLevel_info": {
+    "message": "info"
+  },
+  "logLevel_warn": {
+    "message": "peringatan"
+  },
+  "logLevel_error": {
+    "message": "galat"
+  },
+  "logLevel_debug": {
+    "message": "detail"
+  },
+  "logCat_post": {
+    "message": "postingan"
+  },
+  "logCat_schedule": {
+    "message": "jadwal"
+  },
+  "logCat_account": {
+    "message": "akun"
+  },
+  "logCat_system": {
+    "message": "sistem"
+  },
+  "logCat_share": {
+    "message": "bagikan"
+  },
+  "logInstalled": {
+    "message": "Ekstensi dipasang (versi $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "Ekstensi diperbarui (versi $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "Browser dimulai"
+  },
+  "logPostStart": {
+    "message": "Memposting: $p1$, kartu «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "Format"
+  },
+  "logManual": {
+    "message": "postingan manual"
+  },
+  "logTextLength": {
+    "message": "Panjang teks"
+  },
+  "logPostOk": {
+    "message": "Diposting: $p1$ ($p2$ dtk)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "Uji diisi, tidak diposting: $p1$ ($p2$ dtk)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "Gagal: $p1$, langkah «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ dijeda: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ disisihkan 24 jam, mencoba target berikutnya",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "Posting dijeda: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "Postingan berikutnya: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "Jeda selesai, lanjut otomatis"
+  },
+  "logSyncError": {
+    "message": "Sinkronisasi akun gagal: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ postingan dikirim ke akun HadithShare",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "$p1$ grup Facebook diimpor",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "Bagikan dari situs: jendela Facebook terisi"
+  },
+  "logShareSiteFail": {
+    "message": "Bagikan dari situs gagal: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "Dimulai, postingan berikutnya: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "Dihentikan"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ dilanjutkan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "teks dimasukkan ke editor ($p1$ karakter)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "teks diketik baris demi baris ($p1$ karakter)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "gambar dilampirkan ($p1$ bita)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "klik tombol posting"
+  },
+  "tracePage": {
+    "message": "halaman dibuka: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "mode uji: diisi, tidak diposting"
+  },
+  "traceDone": {
+    "message": "postingan dikonfirmasi"
+  },
+  "traceStop": {
+    "message": "berhenti di langkah «$p1$»: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "Akun"
+  },
+  "accountNotDetected": {
+    "message": "tidak terdeteksi"
+  },
+  "changeAccount": {
+    "message": "Ganti akun"
+  },
+  "changeAccountTitle": {
+    "message": "Baca ulang akun yang masuk di jaringan ini dan mulai sekarang hanya posting dengannya"
+  },
+  "accountDetected": {
+    "message": "Akun terdeteksi di $p1$: $p2$. Ekstensi hanya akan posting dengan akun ini.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "Perhatian: di $p1$, akun yang masuk adalah $p2$ tetapi akun yang diatur adalah $p3$. Tidak ada yang diposting sampai akun yang benar masuk (atau klik «Ganti akun»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "Tidak dapat membaca akun yang masuk di $p1$. Masuk ke jaringan ini di browser ini, lalu klik «Ganti akun».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "Akun yang masuk di $p1$ tidak ditemukan (sudah keluar?). Tidak ada yang diposting.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "Di $p1$, akun yang masuk ($p2$) bukan akun yang diatur ($p3$). Tidak ada yang diposting.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "Akun dipilih untuk $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "Akun yang masuk: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "Impor Halaman saya"
+  },
+  "readingPages": {
+    "message": "Membaca Halaman Facebook Anda…"
+  },
+  "pagesImported": {
+    "message": "$p1$ Halaman ditemukan, $p2$ ditambahkan.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "Impor Halaman Facebook: $p1$ ditemukan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "Membaca akun yang masuk di $p1$…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeFor": {
+    "message": "Pengaturan untuk"
+  },
+  "scopeDefault": {
+    "message": "Bawaan (semua target)"
+  },
+  "scopeGroup": {
+    "message": "Grup"
+  },
+  "customText": {
+    "message": "Teks khusus untuk target ini"
+  },
+  "customStyle": {
+    "message": "Kartu khusus untuk target ini"
+  },
+  "customize": {
+    "message": "Sesuaikan"
+  },
+  "customized": {
+    "message": "Disesuaikan ★"
+  },
+  "customizeTitle": {
+    "message": "Teks dan kartu khusus target ini (jika tidak, pengaturan bawaan)"
+  },
+  "logCustom": {
+    "message": "khusus"
+  },
+  "secSocial": {
+    "message": "Media sosial"
+  },
+  "allGroupsLabel": {
+    "message": "Semua grup"
+  },
+  "targetHelp_fbgroup": {
+    "message": "Alamat grup Facebook yang Anda ikuti, atau «Impor grup Facebook saya»."
+  },
+  "remoteEdit": {
+    "message": "Ubah di hadithshare.com"
+  },
+  "remoteManaged": {
+    "message": "Pengaturan Anda dikelola dari akun hadithshare.com Anda (versi $p1$). Ekstensi mengambilnya setiap 5 menit dan memposting sesuai pengaturan itu.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "Grup dan Halaman yang diimpor di sini masuk ke akun Anda: hapus di hadithshare.com bila perlu."
+  },
+  "permsNeeded": {
+    "message": "Jaringan ini punya target di akun Anda, tetapi ekstensi belum diizinkan mengaksesnya:"
+  },
+  "allowPlatform": {
+    "message": "Izinkan $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "Pengaturan akun diterapkan (versi $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "Pengaturan ekstensi dikirim ke akun"
+  },
+  "logConfigError": {
+    "message": "Pengaturan akun tidak dapat diambil: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPlanDue": {
+    "message": "Jadwal sendiri: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveToCloud": {
+    "message": "Simpan pengaturan saya ke cloud"
+  },
+  "saveToCloudHelp": {
+    "message": "Mengirim pengaturan ekstensi ini ke akun hadithshare.com Anda sekarang (tanpa akun: masuk atau daftar, lalu kirim). Menggantikan pengaturan akun."
+  },
+  "multiProfileTitle": {
+    "message": "Beberapa akun di jaringan yang sama?"
+  },
+  "multiProfileHelp": {
+    "message": "Ekstensi memposting dengan akun yang terbuka di browser ini dan tidak pernah berganti akun sendiri. Gunakan satu profil browser per akun (menu profil › Tambah): pasang ekstensi di setiap profil, masuk ke akun yang benar (Facebook, X…), lalu tautkan setiap profil ke akun hadithshare.com yang sama. Biarkan satu jendela terbuka per profil (boleh diperkecil): setiap profil memposting ke targetnya sesuai jadwalnya sendiri. Di hadithshare.com Anda memilih profil mana yang memposting setiap tautan."
+  },
+  "scopeHelp": {
+    "message": "Pilih target (grup, profil, Halaman…) untuk memberinya pengaturan kartu, kategori, jadwal, dan konten sendiri. Yang tidak dikustomisasi mengikuti pengaturan bawaan."
+  },
+  "customCats": {
+    "message": "Kategori khusus target ini"
+  },
+  "customPlan": {
+    "message": "Jadwal khusus target ini"
+  },
+  "planPerDay": {
+    "message": "Posting per hari di target ini"
+  },
+  "max10": {
+    "message": "maksimum 10"
+  },
+  "planHelp": {
+    "message": "Posting ini tidak dihitung dalam total harian jadwal bawaan."
+  },
+  "scopeCustomized": {
+    "message": "Dikustomisasi: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "Mengikuti pengaturan bawaan"
+  },
+  "partStyle": {
+    "message": "Kartu"
+  },
+  "partCats": {
+    "message": "Kategori"
+  },
+  "partPlan": {
+    "message": "Jadwal"
+  },
+  "partText": {
+    "message": "Konten"
+  },
+  "allRows": {
+    "message": "Semua"
+  },
+  "allRowsTitle": {
+    "message": "Pilih atau batalkan pilihan baris yang ditampilkan"
+  },
+  "perNetwork": {
+    "message": "Per jaringan"
+  },
+  "colNetPerDay": {
+    "message": "Postingan per hari"
+  },
+  "colNetPerTarget": {
+    "message": "Per target per hari"
+  },
+  "netEmpty": {
+    "message": "Tambahkan grup atau akun di «Jejaring sosial» untuk mengatur jadwalnya."
+  },
+  "perNetworkHelp": {
+    "message": "Setiap jaringan punya slot sendiri: postingan di satu jaringan tidak menunda yang lain. Hari, rentang waktu, dan variasi berlaku bersama."
+  },
+  "netTotal": {
+    "message": "Total: $p1$ per hari.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "maks. $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "Jeda minimum antara dua postingan di jaringan yang sama"
+  },
+  "logNetDue": {
+    "message": "Slot jaringan: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importList_pinterest": {
+    "message": "Impor papan Pinterest saya"
+  },
+  "importList_whatsapp": {
+    "message": "Impor grup WhatsApp saya"
+  },
+  "importList_telegram": {
+    "message": "Impor grup dan saluran Telegram saya"
+  },
+  "readingList": {
+    "message": "Membaca daftar di $p1$… (tab terbuka)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ ditemukan, $p2$ ditambahkan.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "Daftar tidak ditemukan di $p1$. Buka jaringan di browser ini, masuk, lalu coba lagi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "Impor $p1$: $p2$ ditemukan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "allNetworks": {
+    "message": "Semua jaringan"
+  },
+  "allNetworksHelp": {
+    "message": "Pilih jaringan di daftar untuk hanya menampilkan barisnya, dan untuk menambah atau mengimpor target."
+  },
+  "noTargetsNet": {
+    "message": "Belum ada target di jaringan ini."
+  },
+  "remoteSynced": {
+    "message": "Pengaturan disinkronkan dengan akun hadithshare.com Anda (versi $p1$): yang Anda ubah di sini dikirim ke situs, dan yang Anda ubah di situs tiba di sini dalam 5 menit (atau langsung dengan «Muat pengaturan dari situs»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "Pengaturan mana yang dipertahankan?"
+  },
+  "linkChoiceHelp": {
+    "message": "Akun Anda sudah punya pengaturan, begitu juga ekstensi ini. Pilih yang dipertahankan: yang lain akan diganti."
+  },
+  "linkChoiceServer": {
+    "message": "Muat pengaturan akun"
+  },
+  "linkChoiceLocal": {
+    "message": "Kirim pengaturan ekstensi ini"
+  },
+  "linkChoiceServerDone": {
+    "message": "Pengaturan akun dimuat."
+  },
+  "linkChoiceLocalDone": {
+    "message": "Pengaturan ekstensi ini dikirim ke akun."
+  },
+  "logLinkChoice": {
+    "message": "Akun ditautkan: diminta memilih pengaturan"
+  },
+  "logConfigPushed": {
+    "message": "Pengaturan dikirim ke akun (versi $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "Pengaturan dikirim ke akun."
+  },
+  "showArabic": {
+    "message": "Sertakan teks asli pada gambar kartu"
+  },
+  "cardOriginal": {
+    "message": "Teks asli"
+  },
+  "deviceName": {
+    "message": "Nama perangkat ini"
+  },
+  "errImportNotLinked": {
+    "message": "Hubungkan dulu ekstensi ke akun HadithShare Anda."
+  },
+  "errImportBusy": {
+    "message": "Impor sedang berjalan."
+  },
+  "errImportNotSent": {
+    "message": "Daftar terbaca tetapi gagal dikirim ke akun Anda. Coba lagi."
+  },
+  "errImportGrant": {
+    "message": "Izinkan dulu akses ke $p1$ di pengaturan ekstensi, lalu mulai impor lagi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUiLanguage": {
+    "message": "Jaringan ditampilkan dalam «$p1$», bahasa yang belum dikenali ekstensi: ubah antarmukanya ke Bahasa Indonesia, Inggris, atau bahasa lain dari ekstensi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "Hapus pilihan"
+  },
+  "confirmRemoveSelected": {
+    "message": "Konfirmasi: hapus $p1$ baris",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "$p1$ dipilih",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "Baris dihapus: $p1$. Riwayat postingan tetap disimpan.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "retry": {
+    "message": "Coba lagi"
+  },
+  "retrying": {
+    "message": "Sedang memposting…"
+  },
+  "errExtReloaded": {
+    "message": "Ekstensi HadithShare diperbarui atau dimuat ulang: muat ulang halaman ini."
   }
 }

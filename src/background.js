@@ -1,15 +1,24 @@
 // Service worker : planification et publication.
-import { getSettings, saveSettings, getState, saveState, getFbAccount, saveFbAccount, fbAccountLabel } from './lib/settings.js';
+import { getSettings, saveSettings, getState, saveState, getFbAccount, saveFbAccount, fbAccountLabel, getPlatformAccounts, savePlatformAccount, accountLabel } from './lib/settings.js';
 import { t } from './lib/i18n.js';
+import { log, getLogs, clearLogs, formatLogs } from './lib/logs.js';
+import { withCustom } from './lib/custom.js';
+import { getCachedImage, putCachedImage } from './lib/image-cache.js';
+import { getRemote, saveRemote, applyRemoteConfig, orphanedByDevice, toRemoteConfig, deviceReport, getDeviceId } from './lib/remote.js';
 import {
   getAccount, saveAccount, pendingPosts, toApiPost,
   hasDataSharingConsent, prepareLinkedAccount, mergeAccountProfile,
 } from './lib/account.js';
 import { checkForUpdate, markReady, getUpdate, STORE_URL } from './lib/update.js';
 import {
-  isActiveNow, postsToday, pickGroup, pickCard, computeNextAt,
-  nextGroupAvailableAt, renderTemplate, styleQuery, isGroupError,
+  postsToday, pickGroup, pickCard, nextRound, computeNextAt,
+  renderTemplate, styleQuery, isGroupError,
+  planSchedule, planTick, netTick, netSchedule, netPlan, netPostsToday, pickNetTarget,
+  plannedPerDay, nextPostAt,
 } from './lib/scheduler.js';
+import {
+  PLATFORMS, isPlatformUrl, POST_URL_HOSTS, fitText, shortTitle, parseTarget,
+} from './lib/platforms.js';
 import {
   ALLOWED_SITE_HOSTS, FB_URL_HOSTS, isAllowedSiteOrigin, isTrustedSiteSender,
   isValidImageDataUrl, safeHttpsUrl, sanitizeImageName,
@@ -43,10 +52,21 @@ chrome.runtime.onUpdateAvailable.addListener(({ version }) => { markReady(versio
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   await chrome.alarms.create(TICK, { periodInMinutes: 1 });
   checkForUpdate({ force: true });
+  log('info', 'system', t(reason === 'update' ? 'logUpdated' : 'logInstalled', chrome.runtime.getManifest().version));
   if (reason === 'install') chrome.runtime.openOptionsPage();
   if (reason === 'update') await fixFalseFailures();
+  if (reason === 'update' || reason === 'install') reinjectSiteBridge();
   updateBadge();
 });
+
+// Pages hadithshare.com déjà ouvertes : leur ancien pont ne parle plus à l'extension après une
+// mise à jour (« Extension context invalidated ») ; on y remet le pont, sans recharger la page.
+async function reinjectSiteBridge() {
+  const tabs = await chrome.tabs.query({ url: ['https://hadithshare.com/*', 'https://www.hadithshare.com/*'] }).catch(() => []);
+  for (const tab of tabs) {
+    chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['src/content/site-bridge.js'] }).catch(() => {});
+  }
+}
 
 // Versions ≤ 1.1.3 : des publications bien parties étaient notées en échec
 // (« fenêtre toujours ouverte ») et le groupe sauté 24 h ; et la redirection
@@ -69,6 +89,7 @@ async function fixFalseFailures() {
 }
 chrome.runtime.onStartup.addListener(async () => {
   await chrome.alarms.create(TICK, { periodInMinutes: 1 });
+  log('debug', 'system', t('logStartup'));
   updateBadge();
 });
 chrome.alarms.onAlarm.addListener((a) => {
@@ -130,15 +151,17 @@ chrome.tabs.onRemoved.addListener(async (tabId) => {
 
 // ---------- Flux de cartes ----------
 
-let feedCache = null; // { key, at, data }
+const feedCache = new Map(); // « site|langue » → { at, data }
 
 async function fetchFeed(settings, force = false) {
+  // Une entrée par langue : des cibles peuvent publier dans des langues différentes.
   const key = `${settings.siteUrl}|${settings.locale}`;
-  if (!force && feedCache && feedCache.key === key && Date.now() - feedCache.at < 10 * 60000) return feedCache.data;
+  const hit = feedCache.get(key);
+  if (!force && hit && Date.now() - hit.at < 10 * 60000) return hit.data;
   const res = await fetchWithTimeout(`${settings.siteUrl}/api/extension/cards?locale=${encodeURIComponent(settings.locale)}`, { cache: 'no-store' });
   if (!res.ok) throw new Error(t('errSiteUnreachable', res.status));
   const data = await res.json();
-  feedCache = { key, at: Date.now(), data };
+  feedCache.set(key, { at: Date.now(), data });
   return data;
 }
 
@@ -162,11 +185,29 @@ function cardQuery(settings) {
 
 // Image de la carte : le PNG du serveur si le style est celui par défaut et sans traduction
 // sur l'image, sinon rendu de la carte personnalisée dans un onglet de la page de rendu du site.
+// Image d'une carte personnalisée (style, langue, sans arabe…). Dans l'ordre : le cache de
+// l'extension (IndexedDB), puis le serveur HadithShare, qui fabrique ces images avec Chrome et
+// les garde (API publique /api/v1/hadiths/{carte}/image), puis, en secours, un rendu dans un
+// onglet de ce navigateur. Chaque image obtenue est gardée : la même carte n'est plus refaite.
+async function serverCardImage(settings, slug, query) {
+  try {
+    return await toDataUrl(`${settings.siteUrl}/api/v1/hadiths/${encodeURIComponent(slug)}/image${query}`);
+  } catch {
+    return null; // serveur occupé (503) ou injoignable : rendu dans le navigateur
+  }
+}
+
 async function renderCardImage(settings, slug, { active = false } = {}) {
-  const url = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${cardQuery(settings)}`;
+  const query = cardQuery(settings);
+  const url = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${query}`;
+  const cached = await getCachedImage(url);
+  if (cached) return cached;
+  const stored = await serverCardImage(settings, slug, query);
+  if (stored) { await putCachedImage(url, stored); return stored; }
   const { tab, result } = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {}, { active });
   await closeTab(tab.id);
   if (!result?.ok) throw Object.assign(new Error(result?.error || t('errRender')), { step: 'render' });
+  await putCachedImage(url, result.dataUrl);
   return result.dataUrl;
 }
 
@@ -175,7 +216,8 @@ async function cardImage(settings, card) {
   try {
     return await renderCardImage(settings, card.slug);
   } catch (e) {
-    if (!settings.translateImage && card.image_url) return toDataUrl(card.image_url); // repli : design par défaut
+    // Repli : design par défaut (texte arabe seul), sauf si le texte original doit être retiré.
+    if (!(settings.cardStyle?.hide || []).includes('arabic') && card.image_url) return toDataUrl(card.image_url);
     throw e;
   }
 }
@@ -195,7 +237,7 @@ async function waitTabReady(tabId, timeout = 60000) {
     if (!tab) throw new Error(t('errTabClosed'));
     if (tab.status === 'complete') return;
     // Seulement pour Facebook : la page de rendu du site doit être complète (images, polices).
-    if (tab.url && FB_HOST.test(tab.url)) {
+    if (tab.url && isPlatformUrl(tab.url)) {
       const state = await chrome.scripting.executeScript({ target: { tabId }, func: () => document.readyState })
         .then(([r]) => r?.result).catch(() => null);
       if (state === 'interactive' || state === 'complete') return;
@@ -265,8 +307,9 @@ async function focusPostWindow(tab, on) {
 const clickedTabs = new Set();
 const isFrameGone = (e) => /frame|removed|navigat|closed|no tab|receiving end/i.test(e?.message || '');
 
-async function runInTab(url, files, fnName, arg, { active = false, ownWindow = false } = {}) {
+async function runInTab(url, files, fnName, arg, { active = false, ownWindow = false, mainFiles = null } = {}) {
   const isFb = FB_HOST.test(url);
+  const isSocial = isPlatformUrl(url);
   const target = isFb ? await preferredFbUrl(url) : url;
   const tab = ownWindow ? await openInOwnWindow(target, active) : await chrome.tabs.create({ url: target, active });
   await trackTab(tab.id);
@@ -274,8 +317,10 @@ async function runInTab(url, files, fnName, arg, { active = false, ownWindow = f
   try {
     await waitTabReady(tab.id);
     if (isFb) await rememberFbHost(await waitUrlSettled(tab.id));
+    else if (isSocial) await waitUrlSettled(tab.id);
     for (let attempt = 1; ; attempt++) {
       try {
+        if (mainFiles) await chrome.scripting.executeScript({ target: { tabId: tab.id }, world: 'MAIN', files: [].concat(mainFiles) });
         await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: [].concat(files) });
         const [{ result }] = await chrome.scripting.executeScript({
           target: { tabId: tab.id },
@@ -290,7 +335,7 @@ async function runInTab(url, files, fnName, arg, { active = false, ownWindow = f
         // Page remplacée avant d'avoir publié : on attend qu'elle se stabilise et on recommence.
         if (attempt < 3 && isFrameGone(e)) {
           await waitTabReady(tab.id);
-          if (isFb) await waitUrlSettled(tab.id);
+          if (isSocial) await waitUrlSettled(tab.id);
           continue;
         }
         throw e;
@@ -340,31 +385,113 @@ function runPost(opts) {
   });
 }
 
-async function runPostInner({ manual = false, groupId = null } = {}) {
-  const settings = await getSettings();
+/** Prochain créneau d'un réseau, d'après ses publications du jour. */
+const netNextAt = (settings, history, now, platform) =>
+  computeNextAt(now, netSchedule(settings.schedule, platform), netPostsToday(history, now, allTargets(settings), platform));
+
+/** Créneaux de tous les réseaux et des plannings propres recalculés depuis zéro. */
+function replanAll(settings, state, now = Date.now()) {
+  const entries = allTargets(settings);
+  state.nextAt = null;
+  state.netNext = netTick(entries, state.history, now, {}, settings.schedule, tickOpts(state, settings)).netNext;
+  state.planNext = planTick(entries, state.history, now, {}, settings.schedule, tickOpts(state, settings)).planNext;
+}
+
+/** Groupes Facebook et cibles des autres réseaux, dans une seule liste pour le planning. */
+function allTargets(settings) {
+  return [
+    ...settings.groups.map((g) => ({ id: g.id, platform: 'fbgroup', name: g.name, enabled: g.enabled, plan: g.plan, group: g })),
+    ...settings.targets.map((tg) => ({ id: tg.key, platform: tg.platform, name: tg.name, enabled: tg.enabled, plan: tg.plan, target: tg })),
+  ];
+}
+
+const PLATFORM_MAX = Object.fromEntries(Object.entries(PLATFORMS).map(([k, v]) => [k, v.dailyMax]));
+const platformOpts = (state) => ({ pausedPlatforms: state.pausedPlatforms || {}, platformMax: PLATFORM_MAX });
+// Pour le planning : en plus, l'écart minimum s'applique à tout le réseau (cibles à planning propre
+// comprises), pour ne jamais publier sur deux cibles d'un même réseau en même temps.
+const tickOpts = (state, settings) => ({ ...platformOpts(state), minGap: (settings.schedule.minGapMinutes || 0) * 60000 });
+const isFacebookFamily = (platform) => platform === 'fbgroup' || PLATFORMS[platform]?.family === 'facebook';
+// Nom affiché d'un réseau (les noms de marque ne se traduisent pas, sauf « Profil / Page Facebook »).
+const platformName = (platform) => t(`platform_${platform}`);
+
+async function hasHostPermission(platform) {
+  const hosts = PLATFORMS[platform]?.hosts || [];
+  if (!hosts.length) return true;
+  return chrome.permissions.contains({ origins: hosts }).catch(() => false);
+}
+
+// Texte court pour les réseaux limités (X : 280, Bluesky : 300…) : texte du hadith raccourci,
+// mais source, degré, lien et hashtags gardés.
+const SHORT_TAIL = '📚 {source}\n{degre}\n{lien}';
+function platformText(settings, card, platform, { includeLink }) {
+  const opts = { hashtags: settings.hashtags, includeLink, locale: settings.locale,
+    // Langue autre que l'arabe : tout le texte dans cette langue (traduction, intro, référence,
+    // degré, explication), sur tous les réseaux.
+    original: settings.locale === 'ar' };
+  const full = renderTemplate(settings.template, card, opts);
+  if (!PLATFORMS[platform]?.textMax) return full;
+  const fitted = fitText(platform, full);
+  if (fitted === full) return full;
+  const tail = renderTemplate(SHORT_TAIL, card, opts);
+  return fitText(platform, renderTemplate(`{texte}\n\n${SHORT_TAIL}`, card, opts), { keepTail: tail });
+}
+
+// Page Facebook ajoutée par son nom (facebook.com/ma-page) : l'identifiant numérique, nécessaire
+// à Business Suite, est lu sur la page publique.
+async function resolveFbPageId(id) {
+  const { tab, result } = await runInTab(`https://www.facebook.com/${encodeURIComponent(id)}`,
+    ['src/content/poster-kit.js', 'src/content/platforms/fbpage.js'], '__hsFbPageId', {}, { active: false });
+  await closeTab(tab.id);
+  if (!result?.ok) throw Object.assign(new Error(result?.error || t('errPageNotFound')), { step: 'page' });
+  return { id: result.id, name: result.name };
+}
+
+async function runPostInner({ manual = false, groupId = null, planned = false, platform: net = null, cardId = null } = {}) {
+  const base = await getSettings();
+  let settings = base;
   const state = await getState();
   const now = Date.now();
 
   if (state.running && now - state.running.since < LOCK_MS) return { ok: false, error: t('errBusy') };
 
-  const groups = groupId ? settings.groups.filter((g) => g.id === groupId) : settings.groups;
-  const group = groupId ? groups[0] : pickGroup(groups, state.history, now, settings.schedule.perGroupPerDay);
+  const all = allTargets(base);
+  const group = groupId
+    ? all.find((g) => g.id === groupId) || null
+    : net
+      ? pickNetTarget(all, state.history, now, net, settings.schedule, platformOpts(state))
+      : pickGroup(all.filter((g) => !g.plan), state.history, now, (g) => netPlan(settings.schedule, g.platform).perTarget, platformOpts(state));
   if (!group) return { ok: false, error: manual ? t('errNoGroup') : null };
+  const platform = group.platform;
+  // Texte et carte propres à cette cible s'ils sont personnalisés, sinon les réglages par défaut.
+  settings = withCustom(base, group.group || group.target);
+  const custom = !!(group.group || group.target)?.custom;
 
   state.running = { since: now, groupId: group.id };
   await saveState(state);
+  const started = Date.now();
 
-  let entry = { ts: now, groupId: group.id, groupName: group.name, manual };
+  const label = platform === 'fbgroup' ? group.name : `${platformName(platform)} · ${group.name}`;
+  let entry = { ts: now, groupId: group.id, groupName: label, manual, platform };
   try {
+    if (!(await hasHostPermission(platform))) {
+      throw Object.assign(new Error(t('errPermission', platformName(platform))), { step: 'permission' });
+    }
     const feed = await fetchFeed(settings);
-    const mode = settings.mode;
-    let card = pickCard(feed.cards, {
+    const P = PLATFORMS[platform];
+    const mode = P?.needsImage ? 'image' : settings.mode;
+    // Tour des cartes de cette cible (au hasard, sans répéter avant d'avoir tout publié).
+    // « Réessayer » : la même carte que la publication ratée, si elle est toujours dans le flux.
+    // Langue autre que l'arabe : seulement les cartes traduites dans cette langue.
+    const pool = settings.locale === 'ar' ? feed.cards : feed.cards.filter((c) => c.translation);
+    let card = (cardId && feed.cards.find((c) => c.id === cardId)) || pickCard(pool, {
       categories: settings.categories, history: state.history, groupId: group.id, now,
-      avoidRepeatDays: settings.avoidRepeatDays,
+      avoidRepeatDays: settings.avoidRepeatDays, used: state.cardRounds?.[group.id] || null,
     });
     if (!card) throw Object.assign(new Error(t('errNoCard')), { step: 'feed' });
     // Compte Facebook attendu (celui des groupes importés) : vérifié dans l'onglet avant de publier.
-    const expectedFb = await getFbAccount();
+    const expectedFb = isFacebookFamily(platform) ? await getFbAccount() : null;
+    // Autres réseaux : compte détecté à l'ajout du réseau (ou à la première publication).
+    const expectedAcc = isFacebookFamily(platform) ? null : (await getPlatformAccounts())[platform] || null;
 
     entry = { ...entry, cardId: card.id, cardSlug: card.slug, mode };
     if (settings.template.includes('{explication}')) {
@@ -375,57 +502,134 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
         ai_unreviewed: !!(card.ai_unreviewed || exp.ai_unreviewed),
       };
     }
-    const text = renderTemplate(settings.template, card, {
-      hashtags: settings.hashtags,
-      includeLink: mode !== 'text',
-      locale: settings.locale,
-    });
+    // Pinterest : le lien de la carte va dans le champ « lien » de l'épingle, pas dans le texte.
+    const text = platformText(settings, card, platform, { includeLink: mode !== 'text' && platform !== 'pinterest' });
+    log('info', 'post', t('logPostStart', label, card.slug), { platform, details: [
+      `${t('logMode')} : ${mode}${settings.safety.dryRun ? ' · ' + t('dryRun') : ''}${manual ? ' · ' + t('logManual') : ''}${custom ? ' · ' + t('logCustom') : ''}`,
+      `${t('logTextLength')} : ${text.length}`,
+    ] });
     const imageDataUrl = mode === 'image' ? await cardImage(settings, card) : null;
+    const common = { text, imageDataUrl, imageName: `${card.slug}.png`, dryRun: settings.safety.dryRun,
+      needFocus: IS_FIREFOX && settings.safety.ownWindow && !settings.safety.dryRun };
+    const tabOpts = settings.safety.ownWindow
+      ? { ownWindow: true, active: settings.safety.dryRun }
+      : { active: IS_FIREFOX || settings.safety.foreground || settings.safety.dryRun };
 
-    const { tab, result } = await runInTab(group.url, ['src/content/fb-account.js', 'src/content/fb-poster.js'], '__hadithpostPost',
-      { text, imageDataUrl, imageName: `${card.slug}.png`, dryRun: settings.safety.dryRun,
-        needFocus: IS_FIREFOX && settings.safety.ownWindow && !settings.safety.dryRun,
-        checkUser: true, expectedUser: expectedFb?.id || null },
-      settings.safety.ownWindow
-        ? { ownWindow: true, active: settings.safety.dryRun }
-        : { active: IS_FIREFOX || settings.safety.foreground || settings.safety.dryRun });
+    let url;
+    let files;
+    let fn = '__hsPost';
+    let arg = common;
+    if (platform === 'fbgroup' || platform === 'fbprofile') {
+      url = platform === 'fbgroup' ? group.group.url : P.url(group.target);
+      files = ['src/content/fb-account.js', 'src/content/fb-poster.js'];
+      fn = '__hadithpostPost';
+      arg = { ...common, checkUser: true, expectedUser: expectedFb?.id || null, kind: platform === 'fbgroup' ? 'group' : 'profile' };
+    } else {
+      let tg = group.target;
+      if (platform === 'fbpage' && !tg.pageId && !/^\d+$/.test(tg.id)) {
+        const page = await resolveFbPageId(tg.id);
+        tg = { ...tg, pageId: page.id };
+        const s2 = await getSettings();
+        const found = s2.targets.find((x) => x.key === tg.key);
+        if (found) { found.pageId = page.id; await saveSettings(s2); }
+        if (await isRemoteManaged()) reportToAccount({ targets: [{ ...tg, custom: undefined }] }).catch(() => {});
+      }
+      url = P.url(tg, text);
+      files = platform === 'fbpage'
+        ? ['src/content/fb-account.js', 'src/content/poster-kit.js', P.script]
+        : ['src/content/poster-kit.js', 'src/content/platform-account.js', P.script];
+      arg = {
+        ...common,
+        board: platform === 'pinterest' ? tg.id : undefined,
+        chat: platform === 'whatsapp' ? tg.id : undefined,
+        title: platform === 'pinterest' ? shortTitle(card, 100, { original: settings.locale === 'ar' }) : undefined,
+        link: platform === 'pinterest' ? card.url || '' : undefined,
+        expectedUser: platform === 'fbpage' ? expectedFb?.id || null : undefined,
+        platform: platform === 'fbpage' ? undefined : platform,
+        platformName: platformName(platform),
+        expectedAccount: expectedAcc ? { id: expectedAcc.id, name: expectedAcc.name } : null,
+      };
+    }
+
+    // Lien direct vers le post : identifiant ou adresse lus dans la réponse du réseau à la publication.
+    if (['fbgroup', 'fbpage', 'instagram', 'bluesky'].includes(platform)) tabOpts.mainFiles = ['src/content/post-id-hook.js'];
+    const { tab, result } = await runInTab(url, files, fn, arg, tabOpts);
 
     if (settings.safety.dryRun) await releaseTab(tab.id); // l'utilisateur vérifie, puis ferme lui-même
     else await closeTab(tab.id, result?.ok ? 0 : 60000); // en échec : visible 1 min pour comprendre
-    const { fbUser = null, ...outcome } = result || { ok: false, error: t('errNoScriptReply') };
+    const { fbUser = null, account: seen = null, trace = null, ...outcome } = result || { ok: false, error: t('errNoScriptReply') };
+    if (trace?.length) entry.trace = trace;
     entry = { ...entry, ...outcome };
     // Pas encore de compte attendu (groupes importés avant cette vérification) : le compte
     // de cette première publication devient la référence.
-    if (!expectedFb && fbUser && entry.ok) await saveFbAccount(fbUser);
+    if (isFacebookFamily(platform) && !expectedFb && fbUser && entry.ok) await saveFbAccount(fbUser);
+    if (!isFacebookFamily(platform) && !expectedAcc && seen && entry.ok) {
+      const saved = await savePlatformAccount(platform, { ...seen, since: Date.now() });
+      if (saved) log('info', 'account', t('logPlatformAccount', platformName(platform), accountLabel(saved)), { platform });
+    }
     if (entry.step === 'account') {
       entry.error = expectedFb && fbUser
         ? t('errFbWrongAccountNamed', fbAccountLabel(fbUser), fbAccountLabel(expectedFb))
         : entry.error;
     }
-    if (entry.postUrl) entry.postUrl = safeHttpsUrl(entry.postUrl, FB_URL_HOSTS) || null;
+    if (entry.postUrl) entry.postUrl = safeHttpsUrl(entry.postUrl, POST_URL_HOSTS) || null;
     // Post introuvable dans le fil (souvent : en attente de validation par un admin) :
     // on garde au moins le lien vers « Votre contenu » dans ce groupe.
-    if (entry.ok && !entry.dryRun && !entry.postUrl) entry.contentUrl = `https://www.facebook.com/groups/${group.id}/my_posted_content`;
+    if (platform === 'fbgroup' && entry.ok && !entry.dryRun && !entry.postUrl) entry.contentUrl = `https://www.facebook.com/groups/${group.id}/my_posted_content`;
   } catch (e) {
     entry = { ...entry, ok: false, step: e.step || 'extension', error: e.message };
+  }
+
+  const trace = entry.trace || null;
+  delete entry.trace; // les étapes vont dans le journal, pas dans l'historique
+  const secs = ((Date.now() - started) / 1000).toFixed(0);
+  if (entry.ok) {
+    log('info', 'post', t(entry.dryRun ? 'logPostDry' : 'logPostOk', label, secs), { platform, details: [entry.postUrl, ...(trace || [])].filter(Boolean) });
+  } else {
+    log('error', 'post', t('logPostFail', label, entry.step || '?', entry.error || ''), { platform, details: trace });
   }
 
   const fresh = await getState();
   fresh.running = null;
   fresh.history.push(entry);
+  if (entry.ok && !entry.dryRun && entry.cardId != null) {
+    // Tour de cartes : à défaut d'un tour enregistré, il part de l'historique de la cible.
+    const rounds = fresh.cardRounds || {};
+    const prev = rounds[group.id] || fresh.history.filter((h) => h !== entry && h.ok && !h.dryRun && h.groupId === group.id).map((h) => h.cardId);
+    fresh.cardRounds = { ...rounds, [group.id]: nextRound(prev, entry.cardId) };
+  }
+  const ownPause = !isFacebookFamily(entry.platform) && ['session', 'permission', 'ratelimit', 'account'].includes(entry.step);
   if (entry.ok) {
     fresh.consecutiveErrors = 0;
+  } else if (ownPause) {
+    // Autre réseau : session à rouvrir, permission retirée ou limite du réseau. Seul ce réseau
+    // s'arrête (24 h pour une limite, jusqu'au prochain « Démarrer » sinon) ; les autres continuent.
+    const name = platformName(entry.platform);
+    const already = !!fresh.pausedPlatforms?.[entry.platform];
+    fresh.pausedPlatforms = { ...(fresh.pausedPlatforms || {}), [entry.platform]: {
+      reason: entry.error, since: Date.now(), until: entry.step === 'ratelimit' ? Date.now() + 24 * 3600000 : null,
+    } };
+    entry.skipped = true;
+    if (!already) notify(t('notifPlatformPausedTitle', name), entry.error, `paused-${entry.platform}`);
+    log('warn', 'schedule', t('logPausedPlatform', name, entry.error || ''), { platform: entry.platform });
   } else if (isGroupError(entry)) {
     // Refus propre à ce groupe : il est mis de côté 24 h et on passe au suivant
     // (sans compter l'erreur pour la pause automatique).
     entry.skipped = true;
+    log('warn', 'schedule', t('logSkipped', label), { platform });
   } else if (entry.step === 'ratelimit') {
     // Limite anti-spam de Facebook : tout s'arrête et reprend seul plus tard (24 h, 48 h si la
     // précédente date de moins de 3 jours, 72 h au plus). Le groupe n'y est pour rien.
-    const recent = fresh.history.filter((h) => h.step === 'ratelimit' && h !== entry && Date.now() - h.ts < 3 * 86400000).length;
-    fresh.pausedUntil = Date.now() + Math.min(24 * (recent + 1), 72) * 3600000;
-    fresh.pausedReason = t('pausedRateLimit', fmtDateTime(fresh.pausedUntil));
-    notify(t('notifPausedTitle'), fresh.pausedReason);
+    // Déjà en pause pour cette raison (« Tester » pendant la pause…) : ni nouvelle notification, ni pause allongée.
+    if (fresh.pausedUntil > Date.now()) {
+      entry.whilePaused = true;
+    } else {
+      const recent = fresh.history.filter((h) => h.step === 'ratelimit' && !h.whilePaused && h !== entry && Date.now() - h.ts < 3 * 86400000).length;
+      fresh.pausedUntil = Date.now() + Math.min(24 * (recent + 1), 72) * 3600000;
+      fresh.pausedReason = t('pausedRateLimit', fmtDateTime(fresh.pausedUntil));
+      notify(t('notifPausedTitle'), fresh.pausedReason, 'paused');
+      log('error', 'schedule', t('logPausedAll', fresh.pausedReason));
+    }
   } else {
     fresh.consecutiveErrors += 1;
     // Session à vérifier ou mauvais compte Facebook : pause immédiate, rien n'est publié.
@@ -436,15 +640,29 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
         : fatal
           ? t('pausedVerify')
           : t('pausedErrors', fresh.consecutiveErrors, entry.error);
-      notify(t('notifPausedTitle'), fresh.pausedReason);
+      notify(t('notifPausedTitle'), fresh.pausedReason, 'paused');
+      log('error', 'schedule', t('logPausedAll', fresh.pausedReason));
     }
   }
-  fresh.nextAt = computeNextAt(Date.now(), settings.schedule, postsToday(fresh.history, Date.now()));
-  // Groupe sauté : essai du groupe suivant dans 3 à 6 minutes, sans attendre le créneau suivant.
-  if (entry.skipped && !manual && fresh.nextAt) {
-    fresh.nextAt = Math.min(fresh.nextAt, Date.now() + (3 + Math.random() * 3) * 60000);
+  if (planned && group.plan) {
+    // Planning propre à la cible : seul son prochain créneau change.
+    const at = computeNextAt(Date.now(), planSchedule(group.plan, base.schedule), postsToday(fresh.history, Date.now(), group.id));
+    fresh.planNext = { ...(fresh.planNext || {}), [group.id]: at };
+    await saveState(fresh);
+    updateBadge();
+    syncAccount().catch(() => {});
+    return entry;
+  }
+  let at = null;
+  if (!group.plan) {
+    // Planning du réseau : seul son prochain créneau change.
+    at = netNextAt(base, fresh.history, Date.now(), platform);
+    // Cible sautée : essai de la cible suivante dans 3 à 6 minutes, sans attendre le créneau suivant.
+    if (entry.skipped && !manual && at) at = Math.min(at, Date.now() + (3 + Math.random() * 3) * 60000);
+    fresh.netNext = { ...(fresh.netNext || {}), [platform]: at };
   }
   await saveState(fresh);
+  if (at && !manual) log('debug', 'schedule', t('logNextAt', fmtDateTime(at)));
   updateBadge();
   syncAccount().catch(() => {}); // statistiques du compte (si lié), sans bloquer
   return entry;
@@ -452,45 +670,50 @@ async function runPostInner({ manual = false, groupId = null } = {}) {
 
 async function tick() {
   retrySyncIfDue().catch(() => {});
+  await syncConfigIfDue().catch(() => {}); // réglages du compte appliqués avant de publier
   const settings = await getSettings();
   const state = await getState();
   // Pause pour limite Facebook terminée : reprise automatique.
   if (state.pausedUntil && Date.now() >= state.pausedUntil) {
-    Object.assign(state, { pausedUntil: null, pausedReason: null, consecutiveErrors: 0, nextAt: null });
+    Object.assign(state, { pausedUntil: null, pausedReason: null, consecutiveErrors: 0, nextAt: null, netNext: {} });
     await saveState(state);
+    log('info', 'schedule', t('logAutoResume'));
   }
   if (!settings.enabled || state.pausedReason) return updateBadge();
 
   const now = Date.now();
-  if (!state.nextAt) {
-    state.nextAt = computeNextAt(now, settings.schedule, postsToday(state.history, now));
+  const entries = allTargets(settings);
+  // Cibles à planning propre : chacune son créneau.
+  const plans = planTick(entries, state.history, now, state.planNext || {}, settings.schedule, tickOpts(state, settings));
+  if (JSON.stringify(plans.planNext) !== JSON.stringify(state.planNext || {})) {
+    state.planNext = plans.planNext;
     await saveState(state);
-    return updateBadge();
   }
-  if (now < state.nextAt) return;
-
-  if (isActiveNow(now, settings.schedule) && postsToday(state.history, now) < settings.schedule.postsPerDay) {
-    const r = await runPost();
+  if (plans.due) {
+    log('debug', 'schedule', t('logPlanDue', plans.due.name));
+    await runPost({ groupId: plans.due.id, planned: true });
+    return;
+  }
+  // Planning par réseau, pour les autres cibles : chaque réseau a son créneau.
+  const nets = netTick(entries, state.history, now, state.netNext || {}, settings.schedule, tickOpts(state, settings));
+  if (JSON.stringify(nets.netNext) !== JSON.stringify(state.netNext || {}) || state.nextAt) {
+    state.netNext = nets.netNext;
+    state.nextAt = null;
+    await saveState(state);
+  }
+  if (nets.due) {
+    log('debug', 'schedule', t('logNetDue', t(`platform_${nets.due}`)));
+    const r = await runPost({ platform: nets.due });
     if (r && r.error === null) {
-      // Aucun groupe disponible : si des groupes sont simplement en cooldown, on se réveille
-      // dès la fin du premier cooldown ; sinon au prochain créneau du lendemain.
+      // Aucune cible disponible finalement : créneau suivant du réseau.
       const s = await getState();
       s.running = null;
-      const wakeNow = Date.now();
-      const cooldownEnd = nextGroupAvailableAt(settings.groups, s.history, wakeNow, settings.schedule.perGroupPerDay);
-      const nextDayAt = computeNextAt(wakeNow, settings.schedule, settings.schedule.postsPerDay);
-      if (cooldownEnd && cooldownEnd > wakeNow) {
-        const wakeAt = cooldownEnd + 60000;
-        s.nextAt = nextDayAt ? Math.min(wakeAt, nextDayAt) : wakeAt;
-      } else {
-        s.nextAt = nextDayAt;
-      }
+      s.netNext = { ...(s.netNext || {}), [nets.due]: netNextAt(settings, s.history, Date.now(), nets.due) };
       await saveState(s);
     }
-  } else {
-    state.nextAt = computeNextAt(now, settings.schedule, postsToday(state.history, now));
-    await saveState(state);
+    return;
   }
+  return updateBadge();
 }
 
 // ---------- Compte HadithShare ----------
@@ -527,8 +750,10 @@ async function syncAccountInner() {
     if (me.ok) mergeAccountProfile(account, await me.json());
     account.lastSyncAt = Date.now();
     account.lastError = null;
+    if (pending.length) log('info', 'account', t('logSynced', pending.length));
   } catch (e) {
     account.lastError = e.message; // hors ligne ou site indisponible : nouvel essai plus tard
+    log('warn', 'account', t('logSyncError', e.message));
   }
   await saveAccount(account);
   return account;
@@ -537,6 +762,7 @@ async function syncAccountInner() {
 // Jeton révoqué sur le site (« Délier ») : l'extension repasse sans compte.
 async function unlinked(account) {
   await saveAccount(null);
+  await saveRemote(null);
   return { ...account, token: null, revoked: true };
 }
 
@@ -567,6 +793,18 @@ async function linkAccount({ token, name }) {
   }
   await saveAccount(next);
   await syncAccount();
+  // Le compte a déjà des réglages et l'extension aussi : l'utilisateur choisit lesquels garder.
+  const { uploadOnLink } = await chrome.storage.local.get('uploadOnLink');
+  const local = await getSettings();
+  const server = uploadOnLink ? null : await configApi('').catch(() => null);
+  if (server?.data?.config && (local.groups.length || local.targets.length)) {
+    await saveRemote({ ...(await getRemote()), pendingChoice: true });
+    log('info', 'account', t('logLinkChoice'));
+    chrome.runtime.openOptionsPage?.().catch?.(() => {});
+    await reportDevice().catch(() => {});
+    return true;
+  }
+  await syncConfigNow(); // réglages du compte (ou premier envoi de ceux de l'extension)
   return true;
 }
 
@@ -600,12 +838,243 @@ async function revoke(token) {
   }, 15000).catch(() => {});
 }
 
+// ---------- Réglages gérés depuis le compte ----------
+// Le site garde les réglages (page « Réglages de l'extension ») ; l'extension les lit toutes
+// les 5 minutes et les applique dès que leur version augmente.
+
+const CONFIG_EVERY_MS = 5 * 60000;
+const DEVICE_EVERY_MS = 60 * 60000;
+let configSyncing = null;
+let lastSiteSync = 0;
+
+/** Appel authentifié à l'API des réglages ; null si pas de compte lié ou pas de consentement. */
+async function configApi(path, { method = 'GET', body } = {}) {
+  const account = await getAccount();
+  if (!account?.token) return null;
+  if (!(await hasDataSharingConsent(IS_FIREFOX))) return null;
+  const settings = await getSettings();
+  if (!isAllowedSiteOrigin(settings.siteUrl)) return null;
+  const res = await fetchWithTimeout(`${settings.siteUrl}/api/extension/config${path}`, {
+    method, cache: 'no-store', body: body ? JSON.stringify(body) : undefined,
+    headers: { Authorization: `Bearer ${account.token}`, Accept: 'application/json', 'Content-Type': 'application/json', 'X-Extension-Device': await getDeviceId() },
+  });
+  if (res.status === 401) { await unlinked(account); await saveRemote(null); return null; }
+  if (!res.ok && res.status !== 409) throw new Error(`HTTP ${res.status}`);
+  return { status: res.status, data: await res.json() };
+}
+
+/** Applique la réponse du site si sa version est plus récente que celle déjà appliquée. */
+async function applyConfigResponse(data, { force = false } = {}) {
+  if (!data || !data.config) return false;
+  const remote = await getRemote();
+  const rev = Number(data.revision) || 0;
+  const mainDevice = data.mainDevice || null;
+  // Nouvelle version, ou appareil principal connu / changé : les liens de cet appareil changent.
+  if (!force && rev <= (remote.rev || 0) && mainDevice === (remote.mainDevice || null)) return false;
+  const before = await getSettings();
+  const device = { deviceId: await getDeviceId(), mainDevice };
+  // Chargement manuel : si le compte a des liens mais qu'aucun n'est attribué à cet appareil
+  // (extension réinstallée), on les reprend tous plutôt que de ne rien charger.
+  if ((force || remote.claimed) && orphanedByDevice(data.config, device)) device.claimAll = true;
+  const next = applyRemoteConfig(before, data.config, device);
+  next.enabled = before.enabled; // Démarrer / Pause passe par startPosting / pausePosting
+  await saveSettings(next);
+  await saveRemote({ ...remote, rev, mainDevice, claimed: !!device.claimAll, appliedAt: Date.now(), error: null });
+  log('info', 'account', t('logConfigApplied', rev));
+  if (data.config.enabled && !before.enabled) {
+    await startPosting().catch((e) => log('warn', 'schedule', e.message));
+  } else if (!data.config.enabled && before.enabled) {
+    await pausePosting();
+  } else if (before.enabled) {
+    await handlers.reschedule();
+  }
+  return true;
+}
+
+function syncConfig(force = false) {
+  configSyncing ||= syncConfigInner(force).finally(() => { configSyncing = null; });
+  return configSyncing;
+}
+
+/** Synchro qui voit l'état actuel : une synchro déjà en cours a pu partir avant la liaison du compte. */
+async function syncConfigNow(force = false) {
+  if (configSyncing) await configSyncing.catch(() => {});
+  return syncConfig(force);
+}
+
+async function syncConfigInner(force = false) {
+  const remote = await getRemote();
+  if (remote.pendingChoice) return remote; // en attente du choix « compte » ou « extension »
+  try {
+    let r = await configApi('');
+    if (!r) return null;
+    // « Sauvegarder ma config dans le cloud » : les réglages de l'extension remplacent ceux du compte.
+    const { uploadOnLink } = await chrome.storage.local.get('uploadOnLink');
+    if (uploadOnLink) {
+      const up = await configApi('', { method: 'PUT', body: { config: toRemoteConfig(await getSettings()), baseRevision: Number(r.data.revision) || 0, replace: true } });
+      if (up?.status === 200) {
+        await chrome.storage.local.remove('uploadOnLink');
+        await saveRemote({ ...(await getRemote()), rev: up.data.revision, mainDevice: up.data.mainDevice || null, appliedAt: Date.now(), error: null });
+        log('info', 'account', t('logConfigUploaded'));
+        r = null;
+      }
+    }
+    // Compte sans réglages : les réglages actuels de l'extension deviennent ceux du compte.
+    if (r && !r.data.config && !r.data.revision) {
+      r = await configApi('', { method: 'PUT', body: { config: toRemoteConfig(await getSettings()), baseRevision: 0 } });
+      if (r?.status === 200) {
+        await saveRemote({ ...remote, rev: r.data.revision, appliedAt: Date.now(), error: null });
+        log('info', 'account', t('logConfigUploaded'));
+        r = null;
+      }
+    }
+    if (r) await applyConfigResponse(r.data, { force });
+    const now = await getRemote();
+    await saveRemote({ ...now, checkedAt: Date.now(), error: null });
+    await reportDevice();
+    return getRemote();
+  } catch (e) {
+    await saveRemote({ ...(await getRemote()), checkedAt: Date.now(), error: e.message });
+    log('warn', 'account', t('logConfigError', e.message));
+    return null;
+  }
+}
+
+// Réglages modifiés dans l'extension : envoyés au compte (quelques secondes après la dernière
+// modification). Le site garde les liens des autres appareils ; la dernière modification gagne.
+let pushTimer = null;
+function schedulePush(delay = 2000) {
+  clearTimeout(pushTimer);
+  return new Promise((resolve) => { pushTimer = setTimeout(() => pushConfigNow().then(resolve, () => resolve(false)), delay); });
+}
+async function pushConfigNow() {
+  if (configSyncing) await configSyncing.catch(() => {});
+  const remote = await getRemote();
+  if (remote.pendingChoice) return false;
+  const settings = await getSettings();
+  const body = (base) => ({ config: toRemoteConfig(settings), baseRevision: base, replace: true });
+  let r = await configApi('', { method: 'PUT', body: body(remote.rev || 0) });
+  if (r?.status === 409) r = await configApi('', { method: 'PUT', body: body(Number(r.data.revision) || 0) });
+  if (r?.status !== 200) return false;
+  await saveRemote({ ...(await getRemote()), rev: r.data.revision, mainDevice: r.data.mainDevice || null, appliedAt: Date.now(), error: null });
+  log('info', 'account', t('logConfigPushed', r.data.revision));
+  return true;
+}
+
+async function syncConfigIfDue() {
+  const account = await getAccount();
+  if (!account?.token) return;
+  const remote = await getRemote();
+  if (Date.now() - (remote.checkedAt || 0) >= CONFIG_EVERY_MS) await syncConfig();
+}
+
+async function grantedPlatforms() {
+  const out = [];
+  for (const p of Object.keys(PLATFORMS)) if (await hasHostPermission(p)) out.push(p);
+  return out;
+}
+
+// Nom de cet appareil sur le site : Chrome ne donne pas le nom du profil aux extensions,
+// d'où un nom réglable dans les options, « Chrome · Linux » par défaut.
+const OS_NAMES = { linux: 'Linux', win: 'Windows', mac: 'macOS', cros: 'ChromeOS', android: 'Android', openbsd: 'OpenBSD' };
+async function defaultDeviceName() {
+  const os = await chrome.runtime.getPlatformInfo().then((p) => OS_NAMES[p.os] || p.os).catch(() => '');
+  return [IS_FIREFOX ? 'Firefox' : 'Chrome', os].filter(Boolean).join(' · ');
+}
+async function getDeviceName() {
+  const { deviceName } = await chrome.storage.local.get('deviceName');
+  return { name: String(deviceName || '').trim().slice(0, 40), fallback: await defaultDeviceName() };
+}
+
+/** État de l'appareil, envoyé s'il a changé (ou au moins une fois par heure). */
+async function reportDevice({ force = false } = {}) {
+  const device = deviceReport({
+    accounts: { facebook: await getFbAccount(), ...(await getPlatformAccounts()) },
+    granted: await grantedPlatforms(),
+    version: chrome.runtime.getManifest().version,
+    browser: IS_FIREFOX ? 'firefox' : 'chrome',
+    name: await getDeviceName().then((d) => d.name || d.fallback),
+    settings: await getSettings(),
+    state: await getState(),
+  });
+  const sig = JSON.stringify(device);
+  const remote = await getRemote();
+  if (!force && sig === remote.deviceSig && Date.now() - (remote.deviceAt || 0) < DEVICE_EVERY_MS) return;
+  const r = await configApi('/report', { method: 'POST', body: { device } });
+  if (!r) return;
+  await saveRemote({ ...(await getRemote()), deviceSig: sig, deviceAt: Date.now() });
+  await applyConfigResponse(r.data);
+}
+
+/** Envoie au compte ce que l'extension a trouvé (groupes, Pages) ou Démarrer / Pause ; applique la réponse. */
+async function reportToAccount(body) {
+  const r = await configApi('/report', { method: 'POST', body });
+  if (r) await applyConfigResponse(r.data);
+  return !!r;
+}
+
+/** Réglages gérés par le compte : vrai dès qu'une version a été appliquée ou envoyée. */
+async function isRemoteManaged() {
+  const account = await getAccount();
+  return !!account?.token && (await getRemote()).rev > 0;
+}
+
+/**
+ * Bouton « Démarrer / Mettre en pause » du site : état de l'extension de ce navigateur, et
+ * démarrage ou pause directs. Seulement si l'extension est liée à un compte (le site vérifie
+ * ensuite que c'est le même, avec le nom de l'appareil).
+ */
+async function controlFromSite(action) {
+  if (!(await isRemoteManaged())) return { ok: true, linked: false };
+  if (action === 'start') await handlers.start();
+  else if (action === 'pause') await handlers.pause();
+  const settings = await getSettings();
+  const state = await getState();
+  const now = Date.now();
+  return {
+    ok: true, linked: true, deviceId: await getDeviceId(),
+    enabled: !!settings.enabled, pausedReason: state.pausedReason || null,
+    nextAt: settings.enabled && !state.pausedReason ? nextPostAt(state) : null,
+    today: postsToday(state.history, now), perDay: plannedPerDay(allTargets(settings), settings.schedule),
+  };
+}
+
+async function startPosting() {
+  const settings = await getSettings();
+  if (!allTargets(settings).some((g) => g.enabled)) throw new Error(t('errChooseGroup'));
+  settings.enabled = true;
+  await saveSettings(settings);
+  const state = await getState();
+  state.pausedReason = null;
+  state.pausedUntil = null;
+  state.pausedPlatforms = {}; // « Démarrer » relance aussi les réseaux mis en pause
+  state.consecutiveErrors = 0;
+  replanAll(settings, state);
+  await saveState(state);
+  updateBadge();
+  const first = nextPostAt(state);
+  log('info', 'schedule', t('logStarted', first ? fmtDateTime(first) : '–'));
+}
+
+async function pausePosting() {
+  const settings = await getSettings();
+  settings.enabled = false;
+  await saveSettings(settings);
+  const state = await getState();
+  state.nextAt = null;
+  state.netNext = {};
+  await saveState(state);
+  updateBadge();
+  log('info', 'schedule', t('logStopped'));
+}
+
 // ---------- Divers ----------
 
 const fmtDateTime = (ts) => new Date(ts).toLocaleString(chrome.i18n.getUILanguage(), { weekday: 'long', hour: '2-digit', minute: '2-digit' });
 
-function notify(title, message) {
-  chrome.notifications.create({ type: 'basic', iconUrl: chrome.runtime.getURL('icons/icon-128.png'), title, message });
+// Même identifiant = la notification précédente est remplacée au lieu de s'empiler.
+function notify(title, message, id = '') {
+  chrome.notifications.create(id ? `hp-${id}` : '', { type: 'basic', iconUrl: chrome.runtime.getURL('icons/icon-128.png'), title, message });
 }
 
 async function updateBadge() {
@@ -624,13 +1093,114 @@ async function updateBadge() {
 
 // Les groupes importés appartiennent au compte Facebook connecté à ce moment-là :
 // ce compte devient celui avec lequel l'extension a le droit de publier.
+// Page d'accueil où lire le compte connecté sur chaque réseau.
+const ACCOUNT_HOME = {
+  x: 'https://x.com/home', bluesky: 'https://bsky.app/', instagram: 'https://www.instagram.com/',
+  threads: 'https://www.threads.com/', linkedin: 'https://www.linkedin.com/feed/', pinterest: 'https://www.pinterest.com/',
+  whatsapp: 'https://web.whatsapp.com/', telegram: 'https://web.telegram.org/k/',
+};
+
+/**
+ * Lit le compte connecté sur un réseau (onglet en arrière-plan, refermé aussitôt).
+ * replace : l'utilisateur a demandé « Changer de compte » ; sinon le compte n'est retenu que
+ * s'il n'y en a pas encore. Renvoie { account, expected, changed }.
+ */
+async function detectPlatformAccount({ platform, replace = false }) {
+  if (isFacebookFamily(platform)) {
+    const previous = await getFbAccount();
+    if (previous && !replace) return { account: previous, expected: previous, changed: false };
+    const { tab, result } = await runInTab('https://www.facebook.com/', ['src/content/fb-account.js'], '__hadithpostFbUser', { timeout: 15000 }, { active: false });
+    await closeTab(tab.id);
+    const seen = result && result.id ? result : null;
+    if (!seen) throw new Error(t('errAccountNotDetected', platformName(platform)));
+    const saved = await saveFbAccount({ ...seen, since: Date.now() });
+    if (previous?.id !== saved.id) log('info', 'account', t('logPlatformAccount', 'Facebook', fbAccountLabel(saved)));
+    reportDevice().catch(() => {});
+    return { account: saved, expected: saved, changed: !!(previous && previous.id !== saved.id) };
+  }
+  if (!ACCOUNT_HOME[platform]) throw new Error(t('errBadTarget'));
+  if (!(await hasHostPermission(platform))) throw new Error(t('errPermission', platformName(platform)));
+  const { tab, result } = await runInTab(ACCOUNT_HOME[platform], ['src/content/platform-account.js'], '__hsDetectAccount', { platform, timeout: 30000 }, { active: false });
+  await closeTab(tab.id);
+  const previous = (await getPlatformAccounts())[platform] || null;
+  if (!result?.ok || !result.account) throw new Error(t('errAccountNotDetected', platformName(platform)));
+  let expected = previous;
+  if (!previous || replace) {
+    expected = await savePlatformAccount(platform, { ...result.account, since: Date.now() });
+    if (previous?.id !== expected.id) log('info', 'account', t('logPlatformAccount', platformName(platform), accountLabel(expected)), { platform });
+    // Nouveau compte choisi : la pause « mauvais compte » de ce réseau n'a plus lieu d'être.
+    const state = await getState();
+    if (state.pausedPlatforms?.[platform]) { delete state.pausedPlatforms[platform]; await saveState(state); }
+  }
+  reportDevice().catch(() => {}); // compte affiché dans « Réglages de l'extension » du site
+  return { account: result.account, expected, changed: !!(previous && previous.id !== expected.id) };
+}
+
+// « Importer mes Pages » : Pages gérées par le compte Facebook connecté.
+async function importFbPages() {
+  const { tab, result } = await runInTab('https://www.facebook.com/pages/?category=your_pages', ['src/content/fb-account.js', 'src/content/fb-pages.js'], '__hadithpostListPages', {}, { active: true });
+  await closeTab(tab.id);
+  if (!result || !Array.isArray(result.pages)) throw new Error(result?.error || t('errNoScriptReply'));
+  const expected = await getFbAccount();
+  // Pages d'un autre compte que celui des groupes : on refuse, pour ne pas mélanger les comptes.
+  if (expected && result.account && result.account.id !== expected.id) {
+    throw new Error(t('errFbWrongAccountNamed', fbAccountLabel(result.account), fbAccountLabel(expected)));
+  }
+  const account = expected || (result.account ? await saveFbAccount({ ...result.account, since: Date.now() }) : null);
+  const pages = result.pages.map((p) => ({ parsed: parseTarget('fbpage', p.id), name: String(p.name || '').slice(0, 120) }))
+    .filter((p) => p.parsed).map((p) => ({ id: p.parsed.id, name: p.name || p.parsed.id, vanity: !!p.parsed.vanity }));
+  log('info', 'system', t('logImportPages', pages.length), { platform: 'fbpage', details: account ? fbAccountLabel(account) : null });
+  const remote = await isRemoteManaged() && await reportToAccount({
+    targets: pages.map((p) => ({ platform: 'fbpage', id: p.id, name: p.name, ...(p.vanity ? {} : { pageId: p.id }) })),
+  }).catch(() => false);
+  return { pages, account, remote };
+}
+
+// Tableaux Pinterest, groupes WhatsApp, groupes et chaînes Telegram : lus dans la page du réseau,
+// avec la session déjà ouverte. Seuls le nom et l'identifiant sont gardés.
+const LIST_FILE = 'src/content/import-lists.js';
+async function importList({ platform }) {
+  if (!['pinterest', 'whatsapp', 'telegram'].includes(platform)) throw new Error(t('errNoScriptReply'));
+  if (!(await hasHostPermission(platform))) throw new Error(t('permissionDenied', platformName(platform)));
+  let result;
+  if (platform === 'pinterest') {
+    const home = await runInTab('https://www.pinterest.com/', LIST_FILE, '__hsPinterestUser', {}, { active: true });
+    await closeTab(home.tab.id);
+    if (home.result?.error === 'session') throw new Error(t('errSessionPlatform', 'Pinterest'));
+    if (!home.result?.user) throw new Error(home.result?.error && home.result.error !== 'user' ? home.result.error : t('errImportList', 'Pinterest'));
+    const prof = await runInTab(`https://www.pinterest.com/${encodeURIComponent(home.result.user)}/_saved/`, LIST_FILE, '__hsPinterestBoards', { user: home.result.user }, { active: true });
+    await closeTab(prof.tab.id);
+    result = prof.result;
+  } else {
+    const url = platform === 'whatsapp' ? 'https://web.whatsapp.com/' : 'https://web.telegram.org/k/';
+    const run = await runInTab(url, LIST_FILE, platform === 'whatsapp' ? '__hsWhatsAppGroups' : '__hsTelegramChats', {}, { active: true });
+    await closeTab(run.tab.id);
+    result = run.result;
+  }
+  if (result?.error === 'session') throw new Error(t('errSessionPlatform', platformName(platform)));
+  if (!Array.isArray(result?.items)) throw new Error(result?.error || t('errImportList', platformName(platform)));
+  const items = result.items.map((x) => ({ parsed: parseTarget(platform, x.id), name: String(x.name || '').slice(0, 120) }))
+    .filter((x) => x.parsed).map((x) => ({ id: x.parsed.id, name: x.name || x.parsed.id }));
+  // WhatsApp sans filtre « Groupes » : toutes les discussions, à cocher soi-même.
+  const enabled = platform !== 'whatsapp' || result.groupsOnly !== false;
+  log('info', 'system', t('logImportList', platformName(platform), items.length), { platform });
+  const remote = await isRemoteManaged() && await reportToAccount({
+    targets: items.map((x) => ({ platform, id: x.id, name: x.name })),
+  }).catch(() => false);
+  return { items, enabled, remote };
+}
+
 async function importGroups() {
   const { tab, result } = await runInTab('https://www.facebook.com/groups/joins/', ['src/content/fb-account.js', 'src/content/fb-groups.js'], '__hadithpostListGroups', {}, { active: true });
   await closeTab(tab.id);
   if (!Array.isArray(result?.groups)) throw new Error(result?.error || t('errImportGroups'));
   const previous = await getFbAccount();
   const account = result.account ? await saveFbAccount({ ...result.account, since: Date.now() }) : previous;
-  return { groups: result.groups, account, changed: !!(previous && account && previous.id !== account.id) };
+  log('info', 'system', t('logImport', result.groups.length), { details: account ? fbAccountLabel(account) : null });
+  const remote = await isRemoteManaged() && await reportToAccount({
+    groups: result.groups.map((g) => ({ id: String(g?.id || ''), name: String(g?.name || '') })),
+  }).catch(() => false);
+  return { groups: result.groups, account, changed: !!(previous && account && previous.id !== account.id), remote };
 }
 
 // Partage demandé depuis la page d'une carte sur le site (ordinateur) : Facebook s'ouvre
@@ -643,8 +1213,35 @@ async function shareFromSite({ text, imageDataUrl, imageName }) {
   const { tab, result } = await runInTab('https://www.facebook.com/', 'src/content/fb-poster.js', '__hadithpostPost',
     { text: cleanText, imageDataUrl, imageName: cleanName, dryRun: true, fast: true }, { active: true });
   await releaseTab(tab.id); // fenêtre pré-remplie : c'est l'utilisateur qui publie
+  log(result?.ok ? 'info' : 'error', 'share', result?.ok ? t('logShareSite') : t('logShareSiteFail', result?.error || ''));
   if (!result?.ok) throw new Error(result?.error || t('errFbNoReply'));
   return true;
+}
+
+// Import demandé depuis « Réglages de l'extension » du site : mêmes imports que les boutons des options,
+// résultat envoyé au compte (l'extension doit y être liée). Un seul import à la fois.
+const SITE_IMPORTS = ['fbgroup', 'fbpage', 'pinterest', 'whatsapp', 'telegram'];
+let siteImportRunning = false;
+async function importFromSite({ platform }) {
+  if (!SITE_IMPORTS.includes(platform)) throw new Error(t('errNoScriptReply'));
+  if (!(await isRemoteManaged())) throw new Error(t('errImportNotLinked'));
+  if (siteImportRunning) throw new Error(t('errImportBusy'));
+  siteImportRunning = true;
+  try {
+    let count = 0;
+    let reported = false;
+    if (platform === 'fbgroup') { const r = await importGroups(); count = r.groups.length; reported = r.remote; }
+    else if (platform === 'fbpage') { const r = await importFbPages(); count = r.pages.length; reported = r.remote; }
+    else {
+      // L'accès au site du réseau ne peut être demandé que depuis l'extension (clic de l'utilisateur).
+      if (!(await hasHostPermission(platform))) throw new Error(t('errImportGrant', platformName(platform)));
+      const r = await importList({ platform }); count = r.items.length; reported = r.remote;
+    }
+    if (!reported) throw new Error(t('errImportNotSent'));
+    return { count };
+  } finally {
+    siteImportRunning = false;
+  }
 }
 
 function fromSite(sender) {
@@ -671,52 +1268,104 @@ const handlers = {
   async status() {
     const settings = await getSettings();
     const state = await getState();
-    return { settings, state, today: postsToday(state.history, Date.now()) };
+    return { settings, state, today: postsToday(state.history, Date.now()), perDay: plannedPerDay(allTargets(settings), settings.schedule) };
   },
   async reschedule() {
     const settings = await getSettings();
     const state = await getState();
-    if (!settings.enabled || state.pausedReason) return state.nextAt;
-    const now = Date.now();
-    state.nextAt = computeNextAt(now, settings.schedule, postsToday(state.history, now));
+    if (!settings.enabled || state.pausedReason) return nextPostAt(state);
+    replanAll(settings, state);
     await saveState(state);
     updateBadge();
-    return state.nextAt;
+    return nextPostAt(state);
   },
   async start() {
-    const settings = await getSettings();
-    if (!settings.groups.some((g) => g.enabled)) throw new Error(t('errChooseGroup'));
-    settings.enabled = true;
-    await saveSettings(settings);
-    const state = await getState();
-    state.pausedReason = null;
-    state.pausedUntil = null;
-    state.consecutiveErrors = 0;
-    state.nextAt = computeNextAt(Date.now(), settings.schedule, postsToday(state.history, Date.now()));
-    await saveState(state);
-    updateBadge();
+    await startPosting();
+    if (await isRemoteManaged()) reportToAccount({ enabled: true }).catch(() => {});
     return true;
   },
   async pause() {
-    const settings = await getSettings();
-    settings.enabled = false;
-    await saveSettings(settings);
-    const state = await getState();
-    state.nextAt = null;
-    await saveState(state);
-    updateBadge();
+    await pausePosting();
+    if (await isRemoteManaged()) reportToAccount({ enabled: false }).catch(() => {});
     return true;
   },
-  async postNow({ groupId }) { return runPost({ manual: true, groupId }); },
+  async postNow({ groupId, cardId = null, retryOf = null }) {
+    // Limite anti-spam de Facebook en cours : un « Tester » sur Facebook l'aggraverait.
+    const state = await getState();
+    const target = allTargets(await getSettings()).find((g) => g.id === groupId);
+    if (state.pausedUntil > Date.now() && (!target || isFacebookFamily(target.platform))) return { ok: false, error: state.pausedReason };
+    // « Réessayer » : l'échec d'origine est marqué, son bouton ne revient plus.
+    const isFailed = (h) => h.ts === retryOf && h.groupId === groupId && !h.ok;
+    if (retryOf) {
+      const failed = state.history.find(isFailed);
+      if (failed) { failed.retried = true; await saveState(state); }
+    }
+    const r = await runPost({ manual: true, groupId, cardId });
+    if (retryOf) {
+      // Le nouvel essai remplace l'échec dans l'historique ; s'il n'a pas eu lieu (déjà occupé…),
+      // l'échec retrouve son bouton.
+      const fresh = await getState();
+      const i = fresh.history.findIndex(isFailed);
+      if (i >= 0) {
+        if (r?.ts) fresh.history.splice(i, 1); else delete fresh.history[i].retried;
+        await saveState(fresh);
+      }
+    }
+    return r;
+  },
   importGroups,
   async fbAccount() { return getFbAccount(); },
-  async renderTest({ slug }) { return renderCardImage(await getSettings(), slug); },
+  // Comptes attendus, réseau par réseau (Facebook pour le profil et les Pages).
+  async platformAccounts() { return { facebook: await getFbAccount(), ...(await getPlatformAccounts()) }; },
+  detectPlatformAccount,
+  importFbPages,
+  importList,
+  // Page Facebook ajoutée par son nom : identifiant numérique et nom, lus sur la page publique.
+  async resolveFbPage({ input }) {
+    const parsed = parseTarget('fbpage', input);
+    if (!parsed) throw new Error(t('errBadTarget'));
+    if (!parsed.vanity) return { id: parsed.id, pageId: parsed.id };
+    const page = await resolveFbPageId(parsed.id);
+    return { id: parsed.id, pageId: page.id, name: page.name };
+  },
+  async resumePlatform({ platform }) {
+    const state = await getState();
+    if (state.pausedPlatforms?.[platform]) {
+      delete state.pausedPlatforms[platform];
+      await saveState(state);
+      log('info', 'schedule', t('logResumedPlatform', platformName(platform)), { platform });
+    }
+    return true;
+  },
+  async renderTest({ slug, key = null }) {
+    const settings = await getSettings();
+    const entry = key ? allTargets(settings).find((g) => g.id === key) : null;
+    return renderCardImage(withCustom(settings, entry?.group || entry?.target), slug);
+  },
+  // Réglages modifiés dans la page des options : envoyés au compte.
+  async pushConfig({ now = false } = {}) { return now ? pushConfigNow() : schedulePush(); },
+  // Après la connexion : garder les réglages du compte, ou envoyer ceux de cette extension.
+  async resolveLinkChoice({ choice }) {
+    const remote = await getRemote();
+    if (choice === 'local') {
+      await saveRemote({ ...remote, pendingChoice: false });
+      await chrome.storage.local.set({ uploadOnLink: true });
+    } else {
+      await saveRemote({ ...remote, pendingChoice: false, rev: 0, mainDevice: null }); // rev 0 : celle du compte s'applique
+    }
+    await syncConfigNow();
+    return true;
+  },
   async accountStatus() {
     const account = await getAccount();
     if (!account) return null;
     const state = await getState();
     const { token, ...rest } = account; // le jeton ne sort pas du service worker
-    return { ...rest, pending: pendingPosts(state.history, account.syncedTs || 0).length };
+    const remote = await getRemote();
+    return {
+      ...rest, pending: pendingPosts(state.history, account.syncedTs || 0).length,
+      remote: { managed: (remote.rev || 0) > 0, rev: remote.rev || 0, checkedAt: remote.checkedAt || null, error: remote.error || null, pendingChoice: !!remote.pendingChoice },
+    };
   },
   // Ouvre « Mon compte » sur le site : connexion ou inscription, puis liaison automatique.
   async accountConnect() {
@@ -726,16 +1375,33 @@ const handlers = {
     await chrome.tabs.create({ url, active: true });
     return true;
   },
-  async accountSync() { const a = await syncAccount(); return a ? { lastError: a.lastError || null, revoked: !!a.revoked } : null; },
+  async accountSync() {
+    const a = await syncAccount();
+    if (a && !a.revoked) await syncConfigNow(true); // clic sur « Charger la config » : on réapplique même à version égale
+    return a ? { lastError: a.lastError || null, revoked: !!a.revoked } : null;
+  },
+  // Réseaux autorisés : renvoyé au compte juste après un clic « Autoriser » dans la fenêtre.
+  async permissionsChanged() { await reportDevice(); return true; },
+  deviceName: () => getDeviceName(),
+  async setDeviceName({ name = '' } = {}) {
+    await chrome.storage.local.set({ deviceName: String(name).trim().slice(0, 40) });
+    if (await getAccount()) await reportDevice({ force: true }).catch(() => {});
+    return getDeviceName();
+  },
   async accountLogout() {
     const account = await getAccount();
     if (account?.token) await revoke(account.token);
     await saveAccount(null);
+    await saveRemote(null); // les derniers réglages appliqués restent, modifiables ici
     return true;
   },
+  async logs() { return getLogs(); },
+  async clearLogs() { await clearLogs(); return true; },
+  async logsText() { return formatLogs(await getLogs(), (ts) => new Date(ts).toLocaleString(chrome.i18n.getUILanguage())); },
   async clearHistory() {
     const state = await getState();
     state.history = [];
+    state.cardRounds = {};
     await saveState(state);
     updateBadge();
     return true;
@@ -743,20 +1409,35 @@ const handlers = {
 };
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  // Le site ne peut demander qu'un partage ou une liaison ; les autres actions viennent des pages de l'extension.
+  // Le site ne peut demander qu'un partage, une liaison ou un import ; les autres actions viennent des pages de l'extension.
   const viaSite = !!sender?.tab && !sender.url?.startsWith(chrome.runtime.getURL(''));
-  if (viaSite && msg?.type === 'publishClicked' && sender.frameId === 0 && FB_HOST.test(sender.url || '')) {
+  if (viaSite && msg?.type === 'publishClicked' && sender.frameId === 0 && isPlatformUrl(sender.url || '')) {
     clickedTabs.add(sender.tab.id);
     sendResponse({ ok: true });
     return false;
   }
-  if (viaSite && msg?.type === 'postWindowFocus' && sender.frameId === 0 && FB_HOST.test(sender.url || '')) {
+  if (viaSite && msg?.type === 'postWindowFocus' && sender.frameId === 0 && isPlatformUrl(sender.url || '')) {
     focusPostWindow(sender.tab, !!msg.on).then(() => sendResponse({ ok: true }));
     return true;
   }
   if (viaSite && fromSite(sender) && msg?.type === 'linkAccount') {
     linkAccount(msg).then(() => sendResponse({ ok: true })).catch((e) => sendResponse({ ok: false, error: e.message }));
     return true;
+  }
+  if (viaSite && fromSite(sender) && msg?.type === 'importFromSite') {
+    importFromSite(msg).then((data) => sendResponse({ ok: true, ...data })).catch((e) => sendResponse({ ok: false, error: e.message }));
+    return true;
+  }
+  if (viaSite && fromSite(sender) && msg?.type === 'controlFromSite') {
+    controlFromSite(msg.action).then(sendResponse).catch((e) => sendResponse({ ok: false, error: e.message }));
+    return true;
+  }
+  if (viaSite && fromSite(sender) && msg?.type === 'syncFromSite') {
+    // Au plus une relecture toutes les 5 s, quoi que demande la page.
+    const now = Date.now();
+    if (now - lastSiteSync >= 5000) { lastSiteSync = now; syncConfigNow().catch(() => {}); }
+    sendResponse({ ok: true });
+    return false;
   }
   if (viaSite && fromSite(sender) && msg?.type === 'unlinkAccount') {
     unlinkFromSite().then((ok) => sendResponse({ ok })).catch((e) => sendResponse({ ok: false, error: e.message }));

@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "HadithShare hadis kartlarını seçtiğiniz Facebook gruplarında, kendi hesabınızdan, planınıza göre paylaşır.",
+    "message": "HadithShare kartlarını Facebook gruplarınızda ve ağlarınızda (Pinterest, X, WhatsApp…) kendi hesabınızdan paylaşır.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – Ayarlar"
   },
   "optionsIntro": {
-    "message": "Kartların Facebook gruplarınızda planlı paylaşımı. Ayarlar otomatik olarak kaydedilir."
+    "message": "Kartların Facebook gruplarınızda ve diğer ağlarınızda planlı paylaşımı. Ayarlar otomatik kaydedilir."
   },
   "noticeWhatLabel": {
     "message": "Uzantının yaptığı:"
   },
   "noticeWhat": {
-    "message": "planlanan saatlerde gruplarınızdan birini bir sekmede açar, paylaşım kutusunu siteden bir kartla doldurur ve hesabınızdan “Paylaş”a tıklar; tıpkı sizin elle yapacağınız gibi. Mesajlarınızı veya kişilerinizi okumaz, Facebook dışında hiçbir yere bir şey göndermez (HadithShare sitesi yalnızca kartları almak için okunur)."
+    "message": "planlanan saatlerde, seçtiğiniz gruplardan veya ağlardan birini bir sekmede açar, gönderiyi sitedeki bir kartla doldurur ve elle yapacağınız gibi hesabınızdan paylaşır. Mesajlarınızı da kişilerinizi de okumaz (WhatsApp ve Telegram'da yalnızca adını verdiğiniz sohbeti açar) ve bu ağlar dışında hiçbir yere bir şey göndermez (HadithShare sitesi yalnızca kartları almak için okunur)."
   },
   "noticeWarnLabel": {
     "message": "Dikkat:"
   },
   "noticeWarn": {
-    "message": "Facebook otomatik paylaşımı yasaklar ve çok fazla ya da çok sayıda grupta paylaşım yapan bir hesabı kısıtlayabilir. Ölçülü bir tempo tutun, yalnızca bu içeriği kabul eden gruplarda paylaşın ve deneme moduyla başlayın."
+    "message": "Facebook ve diğer ağlar çoğu zaman otomatik paylaşımı yasaklar ve çok paylaşım yapan bir hesabı kısıtlayabilir. Ölçülü bir tempo koruyun, yalnızca bu içeriğin hoş karşılandığı yerlerde paylaşın ve deneme moduyla başlayın."
   },
   "secSite": {
     "message": "Site ve dil"
@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "facebook.com/groups/joins sayfasını açar ve gruplarınızın listesini okur"
   },
-  "removeAll": {
-    "message": "Tümünü kaldır"
-  },
   "removeAllTitle": {
-    "message": "Tüm grupları listeden kaldırır (onaylamak için iki kez tıklayın)"
+    "message": "Seçili satırları kaldır (paylaşım geçmişi korunur)"
   },
   "groupNamePh": {
     "message": "Ad (isteğe bağlı)"
@@ -162,7 +159,7 @@
     "message": "Son paylaşım"
   },
   "groupsHelp": {
-    "message": "Paylaşım yapılacak grupları işaretleyin. “Dene” o gruba hemen bir kart paylaşır (deneme moduna uyar)."
+    "message": "Listedeki her hedefe paylaşım yapılır; durdurmak için kaldırın. Kutular, satırları seçip birlikte kaldırmak içindir. «Dene», bu hedefe hemen bir kart paylaşır (deneme moduna uyar)."
   },
   "secCats": {
     "message": "Kart kategorileri"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "Grup yok. Gruplarınızı içe aktarın veya bir grup adresi yapıştırın."
   },
-  "groupsChecked": {
-    "message": "($p1$/$p2$ işaretli)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "Onayla: $p1$ grubu kaldır",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "Kaldırılan gruplar: $p1$. Paylaşım geçmişi korunur.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "“$p1$” grubunda deneme paylaşımı…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "Facebook'taki gruplarınız okunuyor… (birkaç saniyeliğine bir sekme açılır)"
   },
   "groupsImported": {
-    "message": "$p1$ grup bulundu, $p2$ eklendi (işaretsiz: paylaşım yapılacakları işaretleyin).",
+    "message": "$p1$ grup bulundu, $p2$ eklendi.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -506,7 +476,7 @@
     "message": "Henüz bir şey yok."
   },
   "errTabClosed": {
-    "message": "Facebook sekmesi kapatıldı."
+    "message": "Sekme bitmeden kapatıldı."
   },
   "errPageNotLoading": {
     "message": "Facebook sayfası yüklenmiyor."
@@ -566,7 +536,7 @@
     "message": "Facebook yanıt vermiyor."
   },
   "errChooseGroup": {
-    "message": "Ayarlarda en az bir grup seçin."
+    "message": "Ayarlarda en az bir grup veya hedef seçin."
   },
   "errShareInvalid": {
     "message": "Geçersiz paylaşım isteği."
@@ -655,7 +625,7 @@
     }
   },
   "accountSync": {
-    "message": "Eşitle"
+    "message": "Ayarları siteden yükle"
   },
   "accountSynced": {
     "message": "İstatistikler gönderildi"
@@ -738,12 +708,6 @@
       }
     }
   },
-  "cardTranslate": {
-    "message": "Görselde çeviri"
-  },
-  "cardTranslateHelp": {
-    "message": "Kart görseline çeviriyi dahil et"
-  },
   "errConfirmBlocked": {
     "message": "Facebook gönderiyi engelleyen bir uyarı veya onay penceresi gösterdi."
   },
@@ -791,5 +755,992 @@
   },
   "fbAccountChanged": {
     "message": "Facebook hesabı değişti: paylaşımlar artık bu hesapla yapılacak."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Facebook grubu"
+  },
+  "platform_fbprofile": {
+    "message": "Facebook profili"
+  },
+  "platform_fbpage": {
+    "message": "Facebook Sayfası"
+  },
+  "targetHelp_fbprofile": {
+    "message": "Profilinizde, Facebook'taki varsayılan hedef kitlenizle paylaşır. Gruplarla aynı Facebook hesabı."
+  },
+  "targetHelp_fbpage": {
+    "message": "Yönettiğiniz bir Sayfanın adresi veya kimliği (virgülle ayrılmış birden fazla olabilir) ya da «Sayfalarımı içe aktar». Meta Business Suite ile Sayfa adına paylaşım (beta)."
+  },
+  "targetHelp_pinterest": {
+    "message": "Panolarınızdan birinin tam adı. Pin; görseli, bir başlığı, metni ve kartın bağlantısını içerir."
+  },
+  "targetHelp_instagram": {
+    "message": "Kart görselini metinle birlikte açıklama olarak, instagram.com'da açık hesapta paylaşır (beta)."
+  },
+  "targetHelp_x": {
+    "message": "Metin 280 karaktere kısaltılır (kaynak, derece ve bağlantı korunur), x.com'da açık hesapta."
+  },
+  "targetHelp_threads": {
+    "message": "Gerekirse metin 500 karaktere kısaltılır, threads.com'da açık hesapta."
+  },
+  "targetHelp_bluesky": {
+    "message": "Metin 300 karaktere kısaltılır (kaynak, derece ve bağlantı korunur), bsky.app'te açık hesapta."
+  },
+  "targetHelp_linkedin": {
+    "message": "linkedin.com'da açık hesapla profilinizde paylaşır. Günde en fazla 2 gönderi."
+  },
+  "targetHelp_whatsapp": {
+    "message": "Bir grubun, sohbetin veya kanalın WhatsApp Web'de göründüğü tam adı (web.whatsapp.com'da oturum açık). Bu ad tam olarak bulunamazsa hiçbir şey gönderilmez."
+  },
+  "targetHelp_telegram": {
+    "message": "Yazabildiğiniz bir grup veya kanalın @adı ya da t.me bağlantısı; Telegram Web web.telegram.org'da açık olmalı."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/sayfam"
+  },
+  "targetPh_pinterest": {
+    "message": "Pano adı"
+  },
+  "targetPh_whatsapp": {
+    "message": "Grup veya sohbet adı"
+  },
+  "targetPh_telegram": {
+    "message": "@ad veya https://t.me/ad"
+  },
+  "secTargets": {
+    "message": "Diğer ağlar"
+  },
+  "targetsIntro": {
+    "message": "Facebook gruplarınızda, profilinizde veya Sayfalarınızda, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp ve Telegram'da bu tarayıcıda açık hesaplarla paylaşın. Bir siteye erişim yalnızca ilk hedefi eklenirken istenir. Her ağın günlük sınırı vardır; deneme moduyla başlayın."
+  },
+  "colNetwork": {
+    "message": "Ağ"
+  },
+  "colTarget": {
+    "message": "Hedef"
+  },
+  "noTargets": {
+    "message": "Henüz hedef yok."
+  },
+  "targetExists": {
+    "message": "Bu hedef zaten listede."
+  },
+  "errBadTarget": {
+    "message": "Geçersiz hedef: adresi veya adı kontrol edin."
+  },
+  "permissionDenied": {
+    "message": "$p1$ erişimi reddedildi: hedef eklenmedi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "Facebook Sayfası okunuyor…"
+  },
+  "targetAdded": {
+    "message": "Eklendi ($p1$). Deneme modunda «Dene» ile kontrol edin.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ duraklatıldı: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "Sürdür"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ duraklatıldı",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "Hesabım"
+  },
+  "errSessionPlatform": {
+    "message": "Bu tarayıcıda $p1$ oturumunuz açık değil veya doğrulama isteniyor.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ gönderilerinizi geçici olarak sınırlıyor.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "Bu ağ kart görselini gerektirir."
+  },
+  "errBoardNotFound": {
+    "message": "«$p1$» panosu bulunamadı.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "«$p1$» sohbeti bulunamadı (ad tam olarak aynı olmalı).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "«$p1$» adında birden fazla sohbet var: hiçbir şey gönderilmedi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "«$p1$» içine yazılamıyor (yalnızca yöneticiler mi paylaşabiliyor?).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "Facebook Sayfası bulunamadı."
+  },
+  "errPermission": {
+    "message": "$p1$ erişimi kaldırıldı: izin vermek için hedefi yeniden ekleyin.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabSettings": {
+    "message": "Ayarlar"
+  },
+  "tabLogs": {
+    "message": "Günlük"
+  },
+  "logsTitle": {
+    "message": "Eklenti günlüğü"
+  },
+  "logsFilterAll": {
+    "message": "Tümü"
+  },
+  "logsFilterPosts": {
+    "message": "Gönderiler"
+  },
+  "logsFilterErrors": {
+    "message": "Hatalar ve uyarılar"
+  },
+  "logsShowDebug": {
+    "message": "Teknik ayrıntılar"
+  },
+  "logsIntro": {
+    "message": "Eklentinin yaptığı her şey: başarılı veya başarısız gönderiler (ağ, hedef, adım, hata), planlama, duraklamalar, hesap ve güncellemeler. Son 1000 satır bu bilgisayarda tutulur; hiçbir yere gönderilmez. Adımlarını görmek için bir satıra tıklayın."
+  },
+  "logsCopy": {
+    "message": "Kopyala"
+  },
+  "logsExport": {
+    "message": "Dışa aktar"
+  },
+  "logsClear": {
+    "message": "Temizle"
+  },
+  "logsClearConfirm": {
+    "message": "Onayla: tümünü temizle"
+  },
+  "logsCopied": {
+    "message": "Günlük kopyalandı"
+  },
+  "logsEmpty": {
+    "message": "Satır yok."
+  },
+  "logsCount": {
+    "message": "$p2$ satırdan $p1$ tanesi gösteriliyor",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "Tüm ağlar"
+  },
+  "colLevel": {
+    "message": "Düzey"
+  },
+  "colCategory": {
+    "message": "Tür"
+  },
+  "colMessage": {
+    "message": "İleti"
+  },
+  "logLevel_info": {
+    "message": "bilgi"
+  },
+  "logLevel_warn": {
+    "message": "uyarı"
+  },
+  "logLevel_error": {
+    "message": "hata"
+  },
+  "logLevel_debug": {
+    "message": "ayrıntı"
+  },
+  "logCat_post": {
+    "message": "gönderi"
+  },
+  "logCat_schedule": {
+    "message": "planlama"
+  },
+  "logCat_account": {
+    "message": "hesap"
+  },
+  "logCat_system": {
+    "message": "sistem"
+  },
+  "logCat_share": {
+    "message": "paylaşım"
+  },
+  "logInstalled": {
+    "message": "Eklenti yüklendi (sürüm $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "Eklenti güncellendi (sürüm $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "Tarayıcı başlatıldı"
+  },
+  "logPostStart": {
+    "message": "Paylaşılıyor: $p1$, kart «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "Biçim"
+  },
+  "logManual": {
+    "message": "elle paylaşım"
+  },
+  "logTextLength": {
+    "message": "Metin uzunluğu"
+  },
+  "logPostOk": {
+    "message": "Paylaşıldı: $p1$ ($p2$ sn)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "Deneme dolduruldu, paylaşılmadı: $p1$ ($p2$ sn)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "Başarısız: $p1$, adım «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ duraklatıldı: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ 24 saat kenara alındı, sonraki hedef deneniyor",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "Paylaşımlar duraklatıldı: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "Sonraki gönderi: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "Duraklama bitti, otomatik devam"
+  },
+  "logSyncError": {
+    "message": "Hesap eşitlenemedi: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ gönderi HadithShare hesabına gönderildi",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "$p1$ Facebook grubu içe aktarıldı",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "Siteden paylaşım: Facebook penceresi dolduruldu"
+  },
+  "logShareSiteFail": {
+    "message": "Siteden paylaşım başarısız: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "Başlatıldı, sonraki gönderi: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "Durduruldu"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ yeniden başlatıldı",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "metin düzenleyiciye kondu ($p1$ karakter)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "metin satır satır yazıldı ($p1$ karakter)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "görsel eklendi ($p1$ bayt)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "paylaş düğmesine tıklandı"
+  },
+  "tracePage": {
+    "message": "sayfa açıldı: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "deneme modu: dolduruldu, paylaşılmadı"
+  },
+  "traceDone": {
+    "message": "paylaşım onaylandı"
+  },
+  "traceStop": {
+    "message": "«$p1$» adımında durdu: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "Hesap"
+  },
+  "accountNotDetected": {
+    "message": "algılanmadı"
+  },
+  "changeAccount": {
+    "message": "Hesap değiştir"
+  },
+  "changeAccountTitle": {
+    "message": "Bu ağda oturum açmış hesabı yeniden oku ve bundan sonra yalnızca onunla paylaş"
+  },
+  "accountDetected": {
+    "message": "$p1$ üzerinde algılanan hesap: $p2$. Eklenti yalnızca bu hesapla paylaşacak.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "Dikkat: $p1$ üzerinde oturum açmış hesap $p2$, ancak ayarlanan hesap $p3$. Doğru hesapla oturum açılana kadar hiçbir şey paylaşılmayacak (ya da «Hesap değiştir»e tıklayın).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "$p1$ üzerinde oturum açmış hesap okunamadı. Bu tarayıcıda bu ağa giriş yapın, ardından «Hesap değiştir»e tıklayın.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "$p1$ üzerinde oturum açmış hesap bulunamadı (çıkış yapıldı mı?). Hiçbir şey paylaşılmadı.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "$p1$ üzerinde oturum açmış hesap ($p2$) ayarlanan hesap ($p3$) değil. Hiçbir şey paylaşılmadı.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "$p1$ için seçilen hesap: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "Oturum açmış hesap: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "Sayfalarımı içe aktar"
+  },
+  "readingPages": {
+    "message": "Facebook Sayfalarınız okunuyor…"
+  },
+  "pagesImported": {
+    "message": "$p1$ sayfa bulundu, $p2$ eklendi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "Facebook Sayfaları içe aktarımı: $p1$ bulundu",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "$p1$ üzerinde oturum açmış hesap okunuyor…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeFor": {
+    "message": "Ayarlar:"
+  },
+  "scopeDefault": {
+    "message": "Varsayılan (tüm hedefler)"
+  },
+  "scopeGroup": {
+    "message": "Grup"
+  },
+  "customText": {
+    "message": "Bu hedef için özel metin"
+  },
+  "customStyle": {
+    "message": "Bu hedef için özel kart"
+  },
+  "customize": {
+    "message": "Özelleştir"
+  },
+  "customized": {
+    "message": "Özelleştirildi ★"
+  },
+  "customizeTitle": {
+    "message": "Yalnızca bu hedefe ait metin ve kart (aksi halde varsayılan ayarlar)"
+  },
+  "logCustom": {
+    "message": "özel"
+  },
+  "secSocial": {
+    "message": "Sosyal ağlar"
+  },
+  "allGroupsLabel": {
+    "message": "Tüm gruplar"
+  },
+  "targetHelp_fbgroup": {
+    "message": "Üyesi olduğunuz bir Facebook grubunun adresi ya da «Facebook gruplarımı içe aktar»."
+  },
+  "remoteEdit": {
+    "message": "hadithshare.com'da düzenle"
+  },
+  "remoteManaged": {
+    "message": "Ayarlarınız hadithshare.com hesabınızdan yönetiliyor (sürüm $p1$). Uzantı bunları 5 dakikada bir alır ve bunlara göre paylaşır.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "Burada içe aktarılan gruplar ve sayfalar hesabınıza gider: gerekirse hadithshare.com'da kaldırın."
+  },
+  "permsNeeded": {
+    "message": "Bu ağların hesabınızda hedefleri var, ancak eklentinin henüz erişim izni yok:"
+  },
+  "allowPlatform": {
+    "message": "$p1$ için izin ver",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "Hesap ayarları uygulandı (sürüm $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "Uzantı ayarları hesaba gönderildi"
+  },
+  "logConfigError": {
+    "message": "Hesap ayarları alınamadı: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPlanDue": {
+    "message": "Özel plan: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveToCloud": {
+    "message": "Ayarlarımı buluta kaydet"
+  },
+  "saveToCloudHelp": {
+    "message": "Bu eklentinin ayarlarını hemen hadithshare.com hesabınıza gönderir (hesap yoksa: giriş ya da kayıt, ardından gönderim). Hesabın ayarlarının yerini alır."
+  },
+  "multiProfileTitle": {
+    "message": "Aynı ağda birden fazla hesap mı?"
+  },
+  "multiProfileHelp": {
+    "message": "Eklenti bu tarayıcıda açık olan hesapla paylaşır ve hesabı asla kendiliğinden değiştirmez. Her hesap için bir tarayıcı profili kullanın (profil menüsü › Ekle): eklentiyi her profile kurun, doğru hesaba (Facebook, X…) giriş yapın, ardından her profili aynı hadithshare.com hesabına bağlayın. Her profil için bir pencere açık tutun (simge durumuna küçültülebilir): her profil kendi planına göre kendi hedeflerine paylaşır. hadithshare.com'da her bağlantıyı hangi profilin paylaşacağını siz seçersiniz."
+  },
+  "scopeHelp": {
+    "message": "Bir hedef (grup, profil, sayfa…) seçerek ona kendi kart, kategori, plan ve içerik ayarlarını verin. Özelleştirilmeyenler varsayılan ayarları izler."
+  },
+  "customCats": {
+    "message": "Bu hedefe özel kategoriler"
+  },
+  "customPlan": {
+    "message": "Bu hedefe özel plan"
+  },
+  "planPerDay": {
+    "message": "Bu hedefte günlük paylaşım"
+  },
+  "max10": {
+    "message": "en fazla 10"
+  },
+  "planHelp": {
+    "message": "Bu paylaşımlar varsayılan planın günlük toplamına sayılmaz."
+  },
+  "scopeCustomized": {
+    "message": "Özelleştirildi: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "Varsayılan ayarları izler"
+  },
+  "partStyle": {
+    "message": "Kart"
+  },
+  "partCats": {
+    "message": "Kategoriler"
+  },
+  "partPlan": {
+    "message": "Plan"
+  },
+  "partText": {
+    "message": "İçerik"
+  },
+  "allRows": {
+    "message": "Tümü"
+  },
+  "allRowsTitle": {
+    "message": "Gösterilen satırları seç veya seçimi kaldır"
+  },
+  "perNetwork": {
+    "message": "Ağa göre"
+  },
+  "colNetPerDay": {
+    "message": "Günlük gönderi"
+  },
+  "colNetPerTarget": {
+    "message": "Hedef başına günlük"
+  },
+  "netEmpty": {
+    "message": "Planlamasını ayarlamak için «Sosyal ağlar» bölümüne grup veya hesap ekleyin."
+  },
+  "perNetworkHelp": {
+    "message": "Her ağın kendi zamanları var: bir ağdaki gönderiler diğerlerini geciktirmez. Günler, saat aralığı ve değişkenlik ortaktır."
+  },
+  "netTotal": {
+    "message": "Toplam: günde $p1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "en fazla $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "Aynı ağda iki gönderi arasındaki en kısa süre"
+  },
+  "logNetDue": {
+    "message": "Ağ zamanı: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importList_pinterest": {
+    "message": "Pinterest panolarımı içe aktar"
+  },
+  "importList_whatsapp": {
+    "message": "WhatsApp gruplarımı içe aktar"
+  },
+  "importList_telegram": {
+    "message": "Telegram grup ve kanallarımı içe aktar"
+  },
+  "readingList": {
+    "message": "$p1$ üzerinde liste okunuyor… (bir sekme açılır)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ bulundu, $p2$ eklendi.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "$p1$ üzerinde liste bulunamadı. Ağı bu tarayıcıda açın, giriş yapın ve tekrar deneyin.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "$p1$ içe aktarma: $p2$ bulundu",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "allNetworks": {
+    "message": "Tüm ağlar"
+  },
+  "allNetworksHelp": {
+    "message": "Yalnızca o ağın satırlarını görmek ve hedef eklemek ya da içe aktarmak için listeden bir ağ seçin."
+  },
+  "noTargetsNet": {
+    "message": "Bu ağda henüz hedef yok."
+  },
+  "remoteSynced": {
+    "message": "Ayarlar hadithshare.com hesabınızla eşitlendi (sürüm $p1$): burada değiştirdikleriniz siteye gönderilir, sitede değiştirdikleriniz 5 dakika içinde buraya gelir (ya da «Ayarları siteden yükle» ile hemen).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "Hangi ayarlar kalsın?"
+  },
+  "linkChoiceHelp": {
+    "message": "Hesabınızın ayarları var, bu eklentinin de. Hangilerinin kalacağını seçin: diğerleri değiştirilecek."
+  },
+  "linkChoiceServer": {
+    "message": "Hesabın ayarlarını yükle"
+  },
+  "linkChoiceLocal": {
+    "message": "Bu eklentinin ayarlarını gönder"
+  },
+  "linkChoiceServerDone": {
+    "message": "Hesap ayarları yüklendi."
+  },
+  "linkChoiceLocalDone": {
+    "message": "Bu eklentinin ayarları hesaba gönderildi."
+  },
+  "logLinkChoice": {
+    "message": "Hesap bağlandı: ayar seçimi istendi"
+  },
+  "logConfigPushed": {
+    "message": "Ayarlar hesaba gönderildi (sürüm $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "Ayarlar hesaba gönderildi."
+  },
+  "showArabic": {
+    "message": "Kart görselinde orijinal metni göster"
+  },
+  "cardOriginal": {
+    "message": "Orijinal metin"
+  },
+  "deviceName": {
+    "message": "Bu cihazın adı"
+  },
+  "errImportNotLinked": {
+    "message": "Önce eklentiyi HadithShare hesabınıza bağlayın."
+  },
+  "errImportBusy": {
+    "message": "Zaten bir içe aktarma sürüyor."
+  },
+  "errImportNotSent": {
+    "message": "Liste okundu ancak hesabınıza gönderilemedi. Tekrar deneyin."
+  },
+  "errImportGrant": {
+    "message": "Önce eklenti ayarlarından $p1$ erişimine izin verin, ardından içe aktarmayı yeniden başlatın.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUiLanguage": {
+    "message": "Ağ, eklentinin henüz tanımadığı «$p1$» dilinde görüntüleniyor: arayüzünü Türkçe, İngilizce veya eklentinin başka bir diline geçirin.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "Seçimi kaldır"
+  },
+  "confirmRemoveSelected": {
+    "message": "Onayla: $p1$ satırı kaldır",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "$p1$ seçili",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "Kaldırılan satırlar: $p1$. Paylaşım geçmişi korunur.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "retry": {
+    "message": "Tekrar dene"
+  },
+  "retrying": {
+    "message": "Yayınlanıyor…"
+  },
+  "errExtReloaded": {
+    "message": "HadithShare eklentisi güncellendi veya yeniden yüklendi: bu sayfayı yenileyin."
   }
 }

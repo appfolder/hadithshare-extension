@@ -18,6 +18,7 @@ const posted = [];
 await ctx.route('https://www.facebook.com/**', async (route) => {
   const req = route.request();
   if (req.url().endsWith('/__test/posted')) { posted.push(JSON.parse(req.postData())); return route.fulfill({ status: 200, body: '{}' }); }
+  if (req.url().endsWith('/api/graphql/')) return route.fulfill({ status: 200, contentType: 'application/json', body: '{"data":{"story_create":{"story":null,"post_id":"555666777888"}}}\n{"extensions":{"is_final":true}}' });
   if (req.url().includes('nocomposer')) return route.fulfill({ status: 200, contentType: 'text/html', body: '<html><body><div role="main">Vide</div></body></html>' });
   return route.fulfill({ status: 200, contentType: 'text/html', body: fake });
 });
@@ -66,6 +67,18 @@ let r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text });
 check('publication texte', r.ok && posted[0]?.text === text && !posted[0].image, JSON.stringify(r));
 check('lien du post retrouvé', r.postUrl === 'https://www.facebook.com/groups/111/posts/987654321/', r.postUrl);
 if (posted[0]) console.log('---- texte reçu ----\n' + posted[0].text + '\n----');
+
+{
+  // Post en attente d'approbation : lien direct grâce à l'identifiant lu dans la réponse de Facebook.
+  const p = await ctx.newPage();
+  await p.goto('https://www.facebook.com/groups/111/?pending&graphql');
+  await p.addScriptTag({ path: path.join(root, 'src/content/post-id-hook.js') });
+  await p.addScriptTag({ path: path.join(root, 'src/content/fb-poster.js') });
+  const g = await p.evaluate((a) => globalThis.__hadithpostPost(a), { text });
+  check('post en attente : lien direct par l\'identifiant', g.ok && g.postUrl === 'https://www.facebook.com/groups/111/posts/555666777888/', String(g.postUrl));
+  posted.pop();
+  await p.close();
+}
 
 page = await open('https://www.facebook.com/groups/111/?pending', 'src/content/fb-poster.js');
 r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text, imageDataUrl, imageName: 'carte.png' });
@@ -132,6 +145,18 @@ const dims = buf ? [buf.readUInt32BE(16), buf.readUInt32BE(20)] : null;
 check('rendu de la carte personnalisée (1080×1080)', r.ok && dims[0] === 1080 && dims[1] === 1080, r.ok ? JSON.stringify(dims) : r.error);
 check('card-render.js : whitelist de hide respectée', hpHide === 'title pattern', JSON.stringify(hpHide));
 if (buf && process.env.RENDER_OUT) fs.writeFileSync(process.env.RENDER_OUT, buf);
+
+// Onglet en arrière-plan : requestAnimationFrame ne se déclenche jamais, le rendu doit aboutir.
+page = await ctx.newPage();
+await page.addInitScript(() => {
+  Object.defineProperty(document, 'hidden', { get: () => true });
+  globalThis.requestAnimationFrame = () => 0;
+});
+await page.goto('https://hadithshare.com/render/card/hidden-tab');
+await page.addScriptTag({ path: path.join(root, 'vendor/html-to-image.js') });
+await page.addScriptTag({ path: path.join(root, 'src/content/card-render.js') });
+r = await Promise.race([page.evaluate(() => globalThis.__hadithpostRenderCard()), new Promise((res) => setTimeout(() => res({ ok: false, error: 'bloqué' }), 20000))]);
+check('rendu dans un onglet en arrière-plan (sans requestAnimationFrame)', r.ok, r.ok ? '' : r.error);
 
 page = await ctx.newPage();
 await page.goto('https://hadithshare.com/render/card/zero-width');

@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "按照您的计划，从您自己的账户将 HadithShare 圣训卡片发布到您选择的 Facebook 群组。",
+    "message": "从你自己的帐户将 HadithShare 卡片发布到你的 Facebook 小组和其他平台（Pinterest、X、WhatsApp…）。",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – 设置"
   },
   "optionsIntro": {
-    "message": "按计划在您的 Facebook 群组中发布卡片。设置会自动保存。"
+    "message": "按计划将卡片发布到你的 Facebook 小组和其他平台。设置会自动保存。"
   },
   "noticeWhatLabel": {
     "message": "扩展的作用："
   },
   "noticeWhat": {
-    "message": "在设定的时间，它会在标签页中打开您的某个群组，用网站上的一张卡片填写发帖框，并以您的账号点击“发布”，就像您手动操作一样。它不会读取您的消息或联系人，除了 Facebook 之外不向任何地方发送内容（只读取 HadithShare 网站来获取卡片）。"
+    "message": "在计划的时间，它会在标签页中打开你选择的某个小组或平台，用网站上的一张卡片填写帖子，并从你的帐户发布，就像你手动操作一样。它不读取你的消息和联系人（在 WhatsApp 和 Telegram 中只打开你指定的聊天），也不向这些平台以外的地方发送任何内容（仅为获取卡片而读取 HadithShare 网站）。"
   },
   "noticeWarnLabel": {
     "message": "注意："
   },
   "noticeWarn": {
-    "message": "Facebook 禁止自动发布，可能会限制发帖过多或在过多群组发帖的账号。请保持适度的频率，只在接受此类内容的群组发布，并先从试运行模式开始。"
+    "message": "Facebook 和其他平台通常禁止自动发布，并可能限制发帖过多的帐户。请保持适度频率，只在欢迎此类内容的地方发布，并先使用测试模式。"
   },
   "secSite": {
     "message": "网站和语言"
@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "打开 facebook.com/groups/joins 并读取您的群组列表"
   },
-  "removeAll": {
-    "message": "全部移除"
-  },
   "removeAllTitle": {
-    "message": "从列表中移除所有群组（点击两次确认）"
+    "message": "移除所选行（发布历史会保留）"
   },
   "groupNamePh": {
     "message": "名称（可选）"
@@ -162,7 +159,7 @@
     "message": "最近发布"
   },
   "groupsHelp": {
-    "message": "勾选要发布的群组。“测试”会立即在该群组发布一张卡片（遵循试运行模式）。"
+    "message": "列表中的每个目标都会收到发布；要停止请移除它。复选框用于选择多行并一起移除。“测试”会立即向该目标发布一张卡片（遵守测试模式）。"
   },
   "secCats": {
     "message": "卡片分类"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "没有群组。请导入您的群组或粘贴群组地址。"
   },
-  "groupsChecked": {
-    "message": "（已勾选 $p1$/$p2$）",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "确认：移除 $p1$ 个群组",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "已移除 $p1$ 个群组。发布历史仍保留。",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "正在“$p1$”中测试发布…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "正在读取您在 Facebook 的群组…（将打开一个标签页几秒钟）"
   },
   "groupsImported": {
-    "message": "找到 $p1$ 个群组，添加了 $p2$ 个（未勾选：请勾选要发布的群组）。",
+    "message": "找到 $p1$ 个群组，已添加 $p2$ 个。",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -506,7 +476,7 @@
     "message": "暂无记录。"
   },
   "errTabClosed": {
-    "message": "Facebook 标签页已关闭。"
+    "message": "标签页在完成前被关闭了。"
   },
   "errPageNotLoading": {
     "message": "Facebook 页面无法加载。"
@@ -566,7 +536,7 @@
     "message": "Facebook 没有响应。"
   },
   "errChooseGroup": {
-    "message": "请在设置中至少选择一个群组。"
+    "message": "请在设置中至少选择一个小组或目标。"
   },
   "errShareInvalid": {
     "message": "分享请求无效。"
@@ -655,7 +625,7 @@
     }
   },
   "accountSync": {
-    "message": "同步"
+    "message": "从网站加载设置"
   },
   "accountSynced": {
     "message": "统计已发送"
@@ -738,12 +708,6 @@
       }
     }
   },
-  "cardTranslate": {
-    "message": "图片上的翻译"
-  },
-  "cardTranslateHelp": {
-    "message": "在卡片图片中包含翻译"
-  },
   "errConfirmBlocked": {
     "message": "Facebook 显示了阻止发布的警告或确认提示。"
   },
@@ -791,5 +755,992 @@
   },
   "fbAccountChanged": {
     "message": "Facebook 账号已更改：今后将使用此账号发布。"
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Facebook 小组"
+  },
+  "platform_fbprofile": {
+    "message": "Facebook 个人主页"
+  },
+  "platform_fbpage": {
+    "message": "Facebook 公共主页"
+  },
+  "targetHelp_fbprofile": {
+    "message": "发布到你的个人主页，使用 Facebook 上的默认受众。与小组使用同一个 Facebook 帐户。"
+  },
+  "targetHelp_fbpage": {
+    "message": "你管理的主页的地址或 ID（可填多个，用逗号分隔），或点击“导入我的主页”。通过 Meta Business Suite 以主页身份发布（测试版）。"
+  },
+  "targetHelp_pinterest": {
+    "message": "你的某个图板的准确名称。图钉包含图片、标题、文字和卡片链接。"
+  },
+  "targetHelp_instagram": {
+    "message": "以卡片图片发布，文字作为说明，使用 instagram.com 上已登录的帐户（测试版）。"
+  },
+  "targetHelp_x": {
+    "message": "文字缩短至 280 个字符（保留出处、等级和链接），使用 x.com 上已登录的帐户。"
+  },
+  "targetHelp_threads": {
+    "message": "必要时文字缩短至 500 个字符，使用 threads.com 上已登录的帐户。"
+  },
+  "targetHelp_bluesky": {
+    "message": "文字缩短至 300 个字符（保留出处、等级和链接），使用 bsky.app 上已登录的帐户。"
+  },
+  "targetHelp_linkedin": {
+    "message": "使用 linkedin.com 上已登录的帐户发布到你的个人主页。每天最多 2 条。"
+  },
+  "targetHelp_whatsapp": {
+    "message": "群组、聊天或频道在 WhatsApp Web 中显示的准确名称（已在 web.whatsapp.com 登录）。找不到完全相同的名称时不会发送任何内容。"
+  },
+  "targetHelp_telegram": {
+    "message": "你可以发言的群组或频道的 @名称或 t.me 链接，需在 web.telegram.org 登录 Telegram Web。"
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/my-page"
+  },
+  "targetPh_pinterest": {
+    "message": "图板名称"
+  },
+  "targetPh_whatsapp": {
+    "message": "群组或聊天名称"
+  },
+  "targetPh_telegram": {
+    "message": "@name 或 https://t.me/name"
+  },
+  "secTargets": {
+    "message": "其他平台"
+  },
+  "targetsIntro": {
+    "message": "使用此浏览器中已登录的账号，发布到你的 Facebook 群组、个人主页或主页、Pinterest、Instagram、X、Threads、Bluesky、LinkedIn、WhatsApp 和 Telegram。只有在添加某个网站的第一个目标时才会请求访问权限。每个网络都有每日上限；请先使用测试模式。"
+  },
+  "colNetwork": {
+    "message": "网络"
+  },
+  "colTarget": {
+    "message": "目标"
+  },
+  "noTargets": {
+    "message": "暂无目标。"
+  },
+  "targetExists": {
+    "message": "该目标已在列表中。"
+  },
+  "errBadTarget": {
+    "message": "目标无效：请检查地址或名称。"
+  },
+  "permissionDenied": {
+    "message": "已拒绝访问 $p1$：未添加目标。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "正在读取 Facebook 公共主页…"
+  },
+  "targetAdded": {
+    "message": "已添加（$p1$）。请在测试模式下用“测试”检查。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ 已暂停：$p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "恢复"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare：$p1$ 已暂停",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "我的帐户"
+  },
+  "errSessionPlatform": {
+    "message": "你未在此浏览器中登录 $p1$，或需要验证。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ 暂时限制了你的发布。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "该平台需要卡片图片。"
+  },
+  "errBoardNotFound": {
+    "message": "找不到图板“$p1$”。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "找不到聊天“$p1$”（名称必须完全一致）。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "有多个聊天名为“$p1$”：未发送任何内容。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "无法在“$p1$”中发言（仅管理员可发布？）。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "找不到 Facebook 公共主页。"
+  },
+  "errPermission": {
+    "message": "对 $p1$ 的访问已被撤销：请重新添加目标以授予访问。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabSettings": {
+    "message": "设置"
+  },
+  "tabLogs": {
+    "message": "日志"
+  },
+  "logsTitle": {
+    "message": "扩展日志"
+  },
+  "logsFilterAll": {
+    "message": "全部"
+  },
+  "logsFilterPosts": {
+    "message": "发布"
+  },
+  "logsFilterErrors": {
+    "message": "错误和警告"
+  },
+  "logsShowDebug": {
+    "message": "技术细节"
+  },
+  "logsIntro": {
+    "message": "扩展所做的一切：成功或失败的发布（平台、目标、步骤、错误）、计划、暂停、帐户和更新。最近 1000 行保存在本电脑上，不会发送到任何地方。点击某一行可查看其步骤。"
+  },
+  "logsCopy": {
+    "message": "复制"
+  },
+  "logsExport": {
+    "message": "导出"
+  },
+  "logsClear": {
+    "message": "清空"
+  },
+  "logsClearConfirm": {
+    "message": "确认：全部清空"
+  },
+  "logsCopied": {
+    "message": "日志已复制"
+  },
+  "logsEmpty": {
+    "message": "没有记录。"
+  },
+  "logsCount": {
+    "message": "显示 $p1$ 行，共 $p2$ 行",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "所有平台"
+  },
+  "colLevel": {
+    "message": "级别"
+  },
+  "colCategory": {
+    "message": "类型"
+  },
+  "colMessage": {
+    "message": "消息"
+  },
+  "logLevel_info": {
+    "message": "信息"
+  },
+  "logLevel_warn": {
+    "message": "警告"
+  },
+  "logLevel_error": {
+    "message": "错误"
+  },
+  "logLevel_debug": {
+    "message": "细节"
+  },
+  "logCat_post": {
+    "message": "发布"
+  },
+  "logCat_schedule": {
+    "message": "计划"
+  },
+  "logCat_account": {
+    "message": "帐户"
+  },
+  "logCat_system": {
+    "message": "系统"
+  },
+  "logCat_share": {
+    "message": "分享"
+  },
+  "logInstalled": {
+    "message": "扩展已安装（版本 $p1$）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "扩展已更新（版本 $p1$）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "浏览器已启动"
+  },
+  "logPostStart": {
+    "message": "正在发布：$p1$，卡片“$p2$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "格式"
+  },
+  "logManual": {
+    "message": "手动发布"
+  },
+  "logTextLength": {
+    "message": "文字长度"
+  },
+  "logPostOk": {
+    "message": "已发布：$p1$（$p2$ 秒）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "测试已填写，未发布：$p1$（$p2$ 秒）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "失败：$p1$，步骤“$p2$”：$p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ 已暂停：$p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ 暂搁 24 小时，尝试下一个目标",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "发布已暂停：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "下一次发布：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "暂停结束，自动恢复"
+  },
+  "logSyncError": {
+    "message": "帐户同步失败：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "已向 HadithShare 帐户发送 $p1$ 条发布",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "已导入 $p1$ 个 Facebook 小组",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "从网站分享：Facebook 窗口已填写"
+  },
+  "logShareSiteFail": {
+    "message": "从网站分享失败：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "已启动，下一次发布：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "已停止"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ 已恢复",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "文字已放入编辑器（$p1$ 个字符）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "文字逐行输入（$p1$ 个字符）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "图片已附加（$p1$ 字节）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "点击了发布按钮"
+  },
+  "tracePage": {
+    "message": "已打开页面：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "测试模式：已填写，未发布"
+  },
+  "traceDone": {
+    "message": "发布已确认"
+  },
+  "traceStop": {
+    "message": "在步骤“$p1$”停止：$p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "账号"
+  },
+  "accountNotDetected": {
+    "message": "未检测到"
+  },
+  "changeAccount": {
+    "message": "更换账号"
+  },
+  "changeAccountTitle": {
+    "message": "重新读取在此网络登录的账号，今后只用它发布"
+  },
+  "accountDetected": {
+    "message": "在 $p1$ 检测到的账号：$p2$。扩展只会用此账号发布。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "注意：$p1$ 上登录的账号是 $p2$，但设置的账号是 $p3$。在登录正确账号之前不会发布任何内容（或点击“更换账号”）。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "无法读取 $p1$ 上登录的账号。请在此浏览器中登录该网络，然后点击“更换账号”。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "未找到 $p1$ 上登录的账号（已退出？）。未发布任何内容。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "$p1$ 上登录的账号（$p2$）不是设置的账号（$p3$）。未发布任何内容。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "$p1$ 使用的账号：$p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "登录的账号：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "导入我的主页"
+  },
+  "readingPages": {
+    "message": "正在读取你的 Facebook 主页…"
+  },
+  "pagesImported": {
+    "message": "找到 $p1$ 个主页，已添加 $p2$ 个。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "导入 Facebook 主页：找到 $p1$ 个",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "正在读取 $p1$ 上登录的账号…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeFor": {
+    "message": "设置对象"
+  },
+  "scopeDefault": {
+    "message": "默认（所有目标）"
+  },
+  "scopeGroup": {
+    "message": "群组"
+  },
+  "customText": {
+    "message": "此目标使用自定义文字"
+  },
+  "customStyle": {
+    "message": "此目标使用自定义卡片"
+  },
+  "customize": {
+    "message": "自定义"
+  },
+  "customized": {
+    "message": "已自定义 ★"
+  },
+  "customizeTitle": {
+    "message": "此目标专用的文字和卡片（否则使用默认设置）"
+  },
+  "logCustom": {
+    "message": "自定义"
+  },
+  "secSocial": {
+    "message": "社交网络"
+  },
+  "allGroupsLabel": {
+    "message": "所有群组"
+  },
+  "targetHelp_fbgroup": {
+    "message": "你所在的 Facebook 群组的地址，或点击“导入我的 Facebook 群组”。"
+  },
+  "remoteEdit": {
+    "message": "在 hadithshare.com 上修改"
+  },
+  "remoteManaged": {
+    "message": "你的设置由 hadithshare.com 账户管理（版本 $p1$）。扩展每 5 分钟获取一次，并按设置发布。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "在这里导入的群组和主页会进入您的账户：如有需要，请在 hadithshare.com 上移除。"
+  },
+  "permsNeeded": {
+    "message": "这些网络在您的账户中有目标，但扩展尚未获得访问权限："
+  },
+  "allowPlatform": {
+    "message": "允许 $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "已应用账户设置（版本 $p1$）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "扩展设置已发送到账户"
+  },
+  "logConfigError": {
+    "message": "无法获取账户设置：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPlanDue": {
+    "message": "专属计划：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveToCloud": {
+    "message": "将我的设置保存到云端"
+  },
+  "saveToCloudHelp": {
+    "message": "立即将此扩展的设置发送到您的 hadithshare.com 账号（没有账号：先登录或注册，再发送）。它们会替换账号的设置。"
+  },
+  "multiProfileTitle": {
+    "message": "同一网络有多个账号？"
+  },
+  "multiProfileHelp": {
+    "message": "扩展使用此浏览器中已登录的账号发布，不会自行切换账号。请为每个账号使用一个浏览器个人资料（个人资料菜单 › 添加）：在每个个人资料中安装扩展，登录对应的账号（Facebook、X…），然后把每个个人资料关联到同一个 hadithshare.com 账号。每个个人资料保持一个窗口打开（可以最小化）：每个个人资料按自己的计划发布到自己的目标。在 hadithshare.com 上您可以选择由哪个个人资料发布每个链接。"
+  },
+  "scopeHelp": {
+    "message": "选择一个目标（群组、个人主页、公共主页…），为它单独设置卡片、分类、计划和内容。未单独设置的部分沿用默认设置。"
+  },
+  "customCats": {
+    "message": "此目标专属分类"
+  },
+  "customPlan": {
+    "message": "此目标专属计划"
+  },
+  "planPerDay": {
+    "message": "此目标每天发布数"
+  },
+  "max10": {
+    "message": "最多 10"
+  },
+  "planHelp": {
+    "message": "这些发布不计入默认计划的每日总数。"
+  },
+  "scopeCustomized": {
+    "message": "已单独设置：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "沿用默认设置"
+  },
+  "partStyle": {
+    "message": "卡片"
+  },
+  "partCats": {
+    "message": "分类"
+  },
+  "partPlan": {
+    "message": "计划"
+  },
+  "partText": {
+    "message": "内容"
+  },
+  "allRows": {
+    "message": "全部"
+  },
+  "allRowsTitle": {
+    "message": "选择或取消选择显示的行"
+  },
+  "perNetwork": {
+    "message": "按网络"
+  },
+  "colNetPerDay": {
+    "message": "每天发布数"
+  },
+  "colNetPerTarget": {
+    "message": "每个目标每天"
+  },
+  "netEmpty": {
+    "message": "在“社交网络”中添加群组或账号以设置其计划。"
+  },
+  "perNetworkHelp": {
+    "message": "每个网络有自己的时段：一个网络的发布不会推迟其他网络。日期、时间范围和随机浮动是共用的。"
+  },
+  "netTotal": {
+    "message": "合计：每天 $p1$ 条。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "最多 $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "同一网络两次发布之间的最短间隔"
+  },
+  "logNetDue": {
+    "message": "网络时段：$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importList_pinterest": {
+    "message": "导入我的 Pinterest 图板"
+  },
+  "importList_whatsapp": {
+    "message": "导入我的 WhatsApp 群组"
+  },
+  "importList_telegram": {
+    "message": "导入我的 Telegram 群组和频道"
+  },
+  "readingList": {
+    "message": "正在读取 $p1$ 上的列表……（将打开一个标签页）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "找到 $p1$ 个，已添加 $p2$ 个。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "在 $p1$ 上找不到列表。请在此浏览器中打开该网络并登录，然后重试。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "$p1$ 导入：找到 $p2$ 个",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "allNetworks": {
+    "message": "所有网络"
+  },
+  "allNetworksHelp": {
+    "message": "在列表中选择一个网络，只显示它的行，并可添加或导入目标。"
+  },
+  "noTargetsNet": {
+    "message": "此网络上还没有目标。"
+  },
+  "remoteSynced": {
+    "message": "设置已与您的 hadithshare.com 账号同步（版本 $p1$）：在此处的更改会发送到网站，在网站上的更改会在 5 分钟内到达这里（或点“从网站加载设置”立即到达）。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "保留哪些设置？"
+  },
+  "linkChoiceHelp": {
+    "message": "您的账号已有设置，此扩展也有。请选择保留哪一方：另一方将被替换。"
+  },
+  "linkChoiceServer": {
+    "message": "加载账号的设置"
+  },
+  "linkChoiceLocal": {
+    "message": "发送此扩展的设置"
+  },
+  "linkChoiceServerDone": {
+    "message": "已加载账号设置。"
+  },
+  "linkChoiceLocalDone": {
+    "message": "已将此扩展的设置发送到账号。"
+  },
+  "logLinkChoice": {
+    "message": "账号已关联：已请求选择要保留的设置"
+  },
+  "logConfigPushed": {
+    "message": "设置已发送到账号（版本 $p1$）",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "设置已发送到账号。"
+  },
+  "showArabic": {
+    "message": "在卡片图片上包含原文"
+  },
+  "cardOriginal": {
+    "message": "原文"
+  },
+  "deviceName": {
+    "message": "此设备的名称"
+  },
+  "errImportNotLinked": {
+    "message": "请先将扩展连接到您的 HadithShare 账户。"
+  },
+  "errImportBusy": {
+    "message": "已有导入正在进行。"
+  },
+  "errImportNotSent": {
+    "message": "已读取列表，但无法发送到您的账户。请重试。"
+  },
+  "errImportGrant": {
+    "message": "请先在扩展设置中允许访问 $p1$，然后重新开始导入。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUiLanguage": {
+    "message": "该网络以“$p1$”显示，扩展暂时无法识别这种语言：请将其界面切换为中文、英文或扩展支持的其他语言。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "移除所选"
+  },
+  "confirmRemoveSelected": {
+    "message": "确认：移除 $p1$ 行",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "已选 $p1$ 行",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "已移除 $p1$ 行。发布历史会保留。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "retry": {
+    "message": "重试"
+  },
+  "retrying": {
+    "message": "正在发布…"
+  },
+  "errExtReloaded": {
+    "message": "HadithShare 扩展已更新或重新加载：请刷新此页面。"
   }
 }

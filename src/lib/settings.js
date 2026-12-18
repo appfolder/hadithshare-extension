@@ -3,6 +3,9 @@
 // (voire restreint) les comptes qui publient trop souvent ou à intervalles réguliers.
 
 import { DEFAULT_SITE_URL, isValidGroupId, sanitizeSiteUrl } from './security.js';
+import { sanitizeTarget } from './platforms.js';
+import { sanitizeCustom, sanitizePlan } from './custom.js';
+import { sanitizeNetworks } from './scheduler.js';
 
 export const LIMITS = {
   postsPerDayMax: 20, // plafond dur, quel que soit le réglage
@@ -45,17 +48,19 @@ export const DEFAULT_SETTINGS = {
   locale: defaultLocale(),
   categories: [], // vide = toutes les catégories
   groups: [], // [{ id, name, url, enabled }]
+  targets: [], // autres réseaux : [{ platform, id, key, name, enabled, pageId? }] (voir platforms.js)
   schedule: {
     days: [0, 1, 2, 3, 4, 5, 6], // 0 = dimanche
-    start: '09:00',
+    start: '00:00',
     end: '22:00',
-    postsPerDay: 3,
+    postsPerDay: 3, // groupes Facebook, par défaut (voir networks)
     perGroupPerDay: 1,
+    networks: {}, // par réseau : { fbgroup: { perDay, perTarget }, x: {…} } ; absent = valeurs par défaut
     minGapMinutes: 60,
     jitterPct: 30,
   },
   mode: 'image', // image | link | text
-  translateImage: false, // ajoute ?lang=<locale> au rendu de la carte lorsque locale !== 'ar'
+  translateImage: false, // ancien réglage, plus utilisé : la traduction est toujours sur la carte hors arabe
   cardStyle: { font: 'amiri', size: 100, color: '', bg: 'cream', hide: [] }, // mêmes réglages que « Personnaliser » sur le site
   template: DEFAULT_TEMPLATE[defaultLocale()],
   hashtags: '',
@@ -70,11 +75,15 @@ export const DEFAULT_SETTINGS = {
 
 export const DEFAULT_STATE = {
   history: [], // [{ ts, groupId, groupName, cardId, cardSlug, ok, dryRun, error }]
-  nextAt: null,
+  nextAt: null, // ancien planning général (plus utilisé)
+  netNext: {}, // prochain créneau de chaque réseau
+  cardRounds: {}, // { [cible]: [ids des cartes] } : cartes déjà publiées dans le tour en cours
   consecutiveErrors: 0,
   pausedReason: null,
   pausedUntil: null, // limite Facebook : reprise automatique à cette heure
+  pausedPlatforms: {}, // { x: { reason, until|null } } : un réseau en pause, les autres continuent
   running: null, // { since, groupId } pendant une publication
+  planNext: {}, // { [cible]: horodatage } : prochain créneau des cibles à planning propre
 };
 
 function merge(defaults, value) {
@@ -95,6 +104,9 @@ export function clampSettings(s) {
   sc.perGroupPerDay = Math.max(1, Math.round(+sc.perGroupPerDay || 1));
   sc.minGapMinutes = Math.max(LIMITS.minGapMinutesMin, Math.round(+sc.minGapMinutes || LIMITS.minGapMinutesMin));
   sc.jitterPct = Math.min(80, Math.max(0, Math.round(+sc.jitterPct || 0)));
+  sc.networks = sanitizeNetworks(sc.networks, sc);
+  // postsPerDay / perGroupPerDay restent ceux des groupes Facebook (anciens réglages, site).
+  if (sc.networks.fbgroup) Object.assign(sc, { postsPerDay: sc.networks.fbgroup.perDay, perGroupPerDay: sc.networks.fbgroup.perTarget });
   s.safety.maxConsecutiveErrors = Math.max(1, Math.round(+s.safety.maxConsecutiveErrors || 3));
   // Restreint strictement siteUrl à https://hadithshare.com ou https://www.hadithshare.com
   // afin d'empêcher tout envoi du jeton Bearer vers un domaine arbitraire.
@@ -104,12 +116,25 @@ export function clampSettings(s) {
   if (Array.isArray(s.groups)) {
     s.groups = s.groups
       .filter((g) => g && isValidGroupId(String(g.id || '')))
-      .map((g) => ({
-        id: String(g.id),
-        name: String(g.name || g.id).slice(0, 120),
-        url: `https://www.facebook.com/groups/${String(g.id)}/`,
-        enabled: !!g.enabled,
-      }));
+      .map((g) => {
+        const out = {
+          id: String(g.id),
+          name: String(g.name || g.id).slice(0, 120),
+          url: `https://www.facebook.com/groups/${String(g.id)}/`,
+          enabled: true, // tout groupe de la liste publie ; on le retire pour l'arrêter
+        };
+        const custom = sanitizeCustom(g.custom); // texte et carte propres à ce groupe
+        if (custom) out.custom = custom;
+        const plan = sanitizePlan(g.plan); // planning propre à ce groupe
+        if (plan) out.plan = plan;
+        return out;
+      });
+  }
+  if (Array.isArray(s.targets)) {
+    const seen = new Set();
+    s.targets = s.targets.map(sanitizeTarget).filter((t) => t && !seen.has(t.key) && seen.add(t.key)).slice(0, 200);
+  } else {
+    s.targets = [];
   }
   if (OLD_TEMPLATES.has(s.template)) s.template = TEMPLATE;
   return s;
@@ -156,3 +181,34 @@ export async function saveFbAccount(account) {
 
 /** Nom lisible d'un compte Facebook : « Nom (id) », ou l'id seul. */
 export const fbAccountLabel = (a) => (a ? (a.name ? `${a.name} (${a.id})` : a.id) : '');
+
+// Compte attendu sur chacun des autres réseaux (X, Bluesky, WhatsApp…) : celui détecté à l'ajout
+// du réseau (ou, à défaut, lors de la première publication). Même principe que pour Facebook :
+// si un autre compte est connecté au moment de publier, rien n'est publié sur ce réseau.
+export function sanitizePlatformAccount(a) {
+  const id = String(a?.id || '').trim().slice(0, 120);
+  if (!id || /[<>]/.test(id)) return null;
+  return { id, name: String(a?.name || '').replace(/[<>]/g, '').trim().slice(0, 80), since: Number(a?.since) || Date.now() };
+}
+
+export async function getPlatformAccounts() {
+  const raw = (await chrome.storage.local.get('platformAccounts')).platformAccounts || {};
+  const out = {};
+  for (const [p, a] of Object.entries(raw)) {
+    const clean = sanitizePlatformAccount(a);
+    if (clean && /^[a-z]{1,20}$/.test(p)) out[p] = clean;
+  }
+  return out;
+}
+
+export async function savePlatformAccount(platform, account) {
+  const all = await getPlatformAccounts();
+  const clean = sanitizePlatformAccount(account);
+  if (clean) all[platform] = clean;
+  else delete all[platform];
+  await chrome.storage.local.set({ platformAccounts: all });
+  return clean;
+}
+
+/** Nom lisible d'un compte : « Nom (identifiant) », ou l'identifiant seul. */
+export const accountLabel = (a) => (a ? (a.name && a.name !== a.id ? `${a.name} (${a.id})` : a.id) : '');

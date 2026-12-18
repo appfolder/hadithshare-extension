@@ -78,6 +78,10 @@ export function mergeAccountProfile(account, payload) {
   if (safeUrl) {
     account.accountUrl = safeUrl;
   }
+  const configUrl = safeHttpsUrl(payload.configUrl, ALLOWED_SITE_HOSTS);
+  if (configUrl) {
+    account.configUrl = configUrl;
+  }
   if (payload.stats && typeof payload.stats === 'object' && !Array.isArray(payload.stats)) {
     const cleanCount = (v) => (Number.isFinite(Number(v)) && Number(v) >= 0 ? Math.floor(Number(v)) : 0);
     account.stats = {
@@ -105,6 +109,7 @@ export function toApiPost(h, locale) {
     ok: !!h.ok,
     manual: !!h.manual,
     postUrl: safeHttpsUrl(h.postUrl, FB_URL_HOSTS) || null,
+    platform: h.platform || 'fbgroup',
     error: h.ok ? null : (h.error ? String(h.error).slice(0, 300) : null),
     locale: locale || null,
   };

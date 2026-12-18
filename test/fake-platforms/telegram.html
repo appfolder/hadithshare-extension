@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Telegram</title><script src="/__fake/fake-lib.js"></script></head><body>
+<script>
+const { q } = fake;
+if (q.has('loggedout')) document.body.innerHTML = '<div id="auth-pages"><div class="page-sign">Sign in to Telegram</div></div>';
+else if (!location.hash) document.body.innerHTML = '<div id="chatlist-container"><div class="scrollable" style="height:300px;overflow:auto"><ul class="chatlist">'
+  + '<a class="chatlist-chat" data-peer-id="-1001234567"><span class="peer-title">Chaîne Hadith</span></a>'
+  + '<a class="chatlist-chat" data-peer-id="-4455667"><span class="peer-title">Groupe Sunna</span></a>'
+  + '<a class="chatlist-chat" data-peer-id="777777"><span class="peer-title">Un ami</span></a></ul></div></div>';
+else if (location.hash === '#@chaine_lecture') document.body.innerHTML = '<div class="chat-input"><button class="btn-primary chat-join">Join</button></div>';
+else {
+  document.body.innerHTML = '<div class="bubbles"></div><div class="chat-input"><div class="input-message-input" contenteditable="true"></div><button class="btn-send">Send</button></div>';
+  const box = document.querySelector('.input-message-input');
+  const out = (text, file) => {
+    // Comme Telegram Web K : numéro provisoire (décimal) puis numéro du message une fois reçu.
+    const b = fake.el('<div class="bubble is-out" data-mid="4566.0001"></div>'); b.innerText = text; document.querySelector('.bubbles').append(b);
+    setTimeout(() => b.setAttribute('data-mid', '4567'), 700);
+    fake.report({ chat: location.hash, text, file });
+  };
+  fake.editor(box, { onFile: (file) => {
+    const p = fake.el('<div class="popup popup-send-photo active"><img><div class="popup-input-container"><div class="input-message-input" contenteditable="true"></div></div><div class="popup-footer"><button class="btn-primary">Send</button></div></div>');
+    document.body.append(p);
+    const cap = fake.editor(p.querySelector('[contenteditable]'));
+    p.querySelector('.btn-primary').addEventListener('click', () => { const tx = cap.innerText; p.remove(); setTimeout(() => out(tx, file), 300); });
+  } });
+  document.querySelector('.btn-send').addEventListener('click', () => { const tx = box.innerText; box.innerText = ''; setTimeout(() => out(tx, null), 300); });
+}
+</script></body></html>

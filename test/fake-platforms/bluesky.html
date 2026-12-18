@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Bluesky</title><script src="/__fake/fake-lib.js"></script></head><body>
+<div id="app"></div>
+<script>
+const { q } = fake;
+if (q.has('loggedout')) document.body.innerHTML = '<button data-testid="signInButton">Sign in</button>';
+else {
+  const app = document.getElementById('app');
+  app.innerHTML = `<div data-testid="composePostView"><div class="ProseMirror" contenteditable="true"></div><div class="media"></div>
+    <button data-testid="composerPublishBtn" aria-label="Publish post">Post</button></div>`;
+  const box = app.querySelector('.ProseMirror'), btn = app.querySelector('button'); let file = null;
+  box.innerText = q.get('text') || '';
+  fake.editor(box, { onFile: (f) => { file = f; fake.preview(app.querySelector('.media'), f); } });
+  btn.addEventListener('click', async () => {
+    if (!box.innerText.trim()) return;
+    await fake.report({ text: box.innerText, file });
+    // Comme bsky.app : création du post par l'API, qui renvoie son adresse at://
+    fetch('/xrpc/com.atproto.repo.createRecord', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"collection":"app.bsky.feed.post"}' });
+    setTimeout(() => { app.innerHTML = ''; }, 500);
+  });
+}
+</script></body></html>

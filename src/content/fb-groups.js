@@ -9,12 +9,19 @@
     const validId = /^[A-Za-z0-9._-]+$/;
     const found = new Map();
 
+    // Seulement la liste de la page : pas les notifications, menus ou fenêtres ouvertes par-dessus
+    // (leurs liens mènent aussi à des groupes, avec « Unread… a aimé votre photo » comme texte).
+    const outside = (a) => a.closest('[role="dialog"], [role="banner"], [role="navigation"], [role="complementary"], [aria-label*="otification" i]');
+    const scope = () => document.querySelector('[role="main"]') || document;
+
     const collect = () => {
-      for (const a of document.querySelectorAll('a[href*="/groups/"]')) {
+      for (const a of scope().querySelectorAll('a[href*="/groups/"]')) {
+        if (outside(a)) continue;
         let u;
         try { u = new URL(a.href); } catch { continue; }
         if (u.protocol !== 'https:' || !allowedHosts.has(u.hostname.toLowerCase())) continue;
-        const m = u.pathname.match(/^\/groups\/([^/?#]+)(?:\/|$)/);
+        // Lien vers le groupe lui-même (/groups/<id>/), pas vers une publication ou une photo du groupe.
+        const m = u.pathname.match(/^\/groups\/([^/?#]+)\/?$/);
         if (!m) continue;
         const id = m[1];
         if (!validId.test(id) || id === '.' || id === '..' || skip.has(id.toLowerCase())) continue;

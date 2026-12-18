@@ -1,21 +1,22 @@
-import { send, fmtTime, el, historyLabelEl, postLinkEl, connectAccount, accountTotals } from './common.js';
+import { send, fmtTime, el, historyLabelEl, postLinkEl, retryButtonEl, connectAccount, accountTotals, renderPermissionButtons } from './common.js';
 import { t, applyI18n } from '../lib/i18n.js';
 import { ALLOWED_SITE_HOSTS, safeHttpsUrl } from '../lib/security.js';
+import { nextPostAt } from '../lib/scheduler.js';
 
 applyI18n();
 
 const $ = (id) => document.getElementById(id);
 
 async function render() {
-  const { settings, state, today } = await send('status');
+  const { settings, state, today, perDay } = await send('status');
   const paused = !!state.pausedReason;
   $('status').textContent = t(paused ? 'statusPaused' : settings.enabled ? 'statusActive' : 'statusStopped');
   $('status').className = 'pill' + (paused ? ' err' : settings.enabled ? '' : ' off');
   $('paused').hidden = !paused;
   $('paused').textContent = paused ? (state.pausedUntil ? state.pausedReason : t('pausedNotice', state.pausedReason)) : '';
   $('today').textContent = today;
-  $('perDay').textContent = settings.schedule.postsPerDay;
-  $('next').textContent = state.running ? t('runningNow') : settings.enabled && !paused ? fmtTime(state.nextAt) : '–';
+  $('perDay').textContent = perDay;
+  $('next').textContent = state.running ? t('runningNow') : settings.enabled && !paused ? fmtTime(nextPostAt(state)) : '–';
   $('toggle').textContent = t(settings.enabled && !paused ? 'pause' : 'start');
   $('toggle').dataset.action = settings.enabled && !paused ? 'pause' : 'start';
 
@@ -23,13 +24,16 @@ async function render() {
   const account = await send('accountStatus');
   if (account) {
     $('accountLine').replaceChildren(
-      el('b', { textContent: String(account.name || '') }),
+      el('b', { textContent: String(account.email || account.name || '') }),
       ' · ',
       el('span', { className: 'muted', textContent: accountTotals(account) }),
     );
   } else {
     $('accountLine').replaceChildren(el('span', { className: 'muted', textContent: t('popupAccountCta') }));
   }
+  // Réglages du compte : réseaux cochés sur le site mais pas encore autorisés ici.
+  if (account) renderPermissionButtons($('perms'), settings, render);
+  else $('perms').hidden = true;
   $('accountAction').textContent = account ? t('accountViewStatsShort') : t('accountConnectShort');
   const safeAccountUrl = account
     ? (safeHttpsUrl(account.accountUrl, ALLOWED_SITE_HOSTS) || `${settings.siteUrl}/${settings.locale}/account`)
@@ -51,7 +55,14 @@ async function render() {
     );
     const link = postLinkEl(h);
     if (link) li.append(' ', link);
-    if (!h.ok) li.append(el('div', { className: 'error', textContent: String(h.error || '') }));
+    if (!h.ok) {
+      li.append(el('div', { className: 'error', textContent: String(h.error || '') }));
+      const retry = retryButtonEl(h, (r) => {
+        say(r.ok ? (r.dryRun ? t('dryRunDone') : t('postedIn', r.groupName || h.groupName)) : r.error, !r.ok);
+        render();
+      });
+      if (retry) li.append(retry);
+    }
     return li;
   });
   $('history').replaceChildren(...lis);
@@ -103,6 +114,7 @@ $('updateBtn').addEventListener('click', async () => {
 });
 
 $('options').addEventListener('click', (e) => { e.preventDefault(); chrome.runtime.openOptionsPage(); });
+$('logsLink').addEventListener('click', (e) => { e.preventDefault(); chrome.tabs.create({ url: chrome.runtime.getURL('src/ui/options.html#logs') }); });
 
 render();
 renderUpdate();

@@ -1,6 +1,6 @@
 # Extension Chrome HadithShare
 
-Publie les cartes du site [HadithShare](https://hadithshare.com) dans les groupes Facebook choisis par l'utilisateur, depuis son propre compte, selon un planning.
+Publie les cartes du site [HadithShare](https://hadithshare.com) dans les groupes Facebook choisis par l'utilisateur, et depuis la 1.3.0 sur son profil et ses Pages Facebook, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp Web et Telegram Web, depuis ses propres comptes, selon un planning.
 
 Éditeur : Potiza LLC · [Politique de confidentialité](https://hadithshare.com/fr/privacy)
 
@@ -20,6 +20,7 @@ Pour la boutique Chrome : `npm run zip` produit `hadithpost-extension.zip`.
 4. **Planning** : jours, plage horaire, publications par jour (20 max), par groupe et par jour, écart minimum (10 min minimum), variation aléatoire.
 5. **Contenu** : image de la carte + texte, texte + lien (aperçu Facebook) ou texte seul ; modèle de texte avec `{intro} {texte} {traduction} {source} {degre} {lien}` ; hashtags.
 6. **Personnalisation des cartes** : police, taille (75–130 %), couleur (#A34728 par défaut), fond, éléments affichés ; mêmes paramètres GET que le site (`font`, `size`, `color`, `bg`, `hide`). On peut coller le « Lien de mes réglages » du site. Aperçu en direct et bouton « Tester le rendu de l'image ».
+7. **Réglages par cible** : le sélecteur « Réglages pour » (en haut des réglages) choisit « Par défaut » ou une cible (groupe, profil, Page…). Chaque cible peut remplacer, section par section, la carte (`custom.style`), les catégories (`custom.categories`, `[]` = toutes), le planning (`plan` : jours, plage, publications par jour, hors total du planning par défaut) et le contenu (`custom.text`). Ce qui n'est pas personnalisé suit les réglages par défaut.
 7. **Sécurité** : mode essai (remplit sans publier), onglet au premier plan, pause automatique après N erreurs.
 8. Icône de l'extension → **Démarrer**. Le badge indique le nombre de publications du jour ; « ! » = mis en pause.
 
@@ -32,6 +33,19 @@ Pour la boutique Chrome : `npm run zip` produit `hadithpost-extension.zip`.
 - Groupe qui refuse la publication (zone de publication absente, bouton désactivé, publication non confirmée, onglet qui ne charge pas) : le groupe est mis de côté 24 h et l'extension essaie le groupe suivant 3 à 6 minutes plus tard. Ces refus ne comptent pas pour la pause automatique.
 - Pause automatique : après N erreurs générales de suite (site injoignable, rendu de l'image…), ou tout de suite si Facebook demande une connexion / vérification (`/login`, `/checkpoint`). Notification Chrome.
 
+## Autres réseaux (1.3.0)
+
+Section **Autres réseaux** des réglages : on choisit le réseau, la cible (nom exact du tableau Pinterest ou du groupe WhatsApp, @nom Telegram, adresse de la Page Facebook ; rien pour les comptes uniques), puis **Ajouter**. L'accès au site du réseau est demandé à ce moment-là (`optional_host_permissions`) : l'extension n'a accès qu'aux réseaux choisis, et la mise à jour depuis la 1.2.x ne demande aucune nouvelle permission à l'installation.
+
+- Tout part du navigateur de l'utilisateur, avec ses sessions ouvertes. Aucun serveur ne publie, aucun cookie ne sort du navigateur.
+- `src/lib/platforms.js` : registre des réseaux (adresse ouverte, script, limites de texte, plafond par jour), lecture des cibles, raccourcissement du texte (X 280, Bluesky 300, Threads 500 ; source, degré et lien gardés).
+- `src/content/poster-kit.js` : outils communs (attente, collage du texte et de l'image, Firefox). `src/content/platforms/<réseau>.js` : un script par réseau. Le profil Facebook réutilise `fb-poster.js` ; les Pages passent par l'éditeur de Meta Business Suite pour publier au nom de la Page.
+- X, Threads et Bluesky s'ouvrent sur leur page « intent » officielle, texte déjà rempli ; LinkedIn sur `?shareActive=true` ; Pinterest sur l'outil de création d'épingle.
+- WhatsApp : la discussion est cherchée par son nom ; si le nom ne correspond pas exactement à une seule discussion, rien n'est envoyé. Telegram : `web.telegram.org/k/#@nom`.
+- Plafonds durs par jour et par réseau (toutes cibles) : profil Facebook, Instagram, X, Threads, Bluesky 3 ; LinkedIn 2 ; WhatsApp 5 ; Pages, Pinterest, Telegram 10. Ils s'ajoutent au total par jour et à l'écart minimum du planning.
+- Session fermée, accès retiré ou limite d'un réseau : seul ce réseau est mis en pause (24 h pour une limite ; sinon jusqu'à **Reprendre** ou **Démarrer**), avec une notification. Les erreurs Facebook gardent le comportement des groupes.
+- `npm run test:platforms` : chaque script sur une fausse page du réseau (`test/fake-platforms/`). La vérification sur les vrais sites se fait à la main, voir [TESTS-RESEAUX.md](TESTS-RESEAUX.md).
+
 ## Partage depuis le site (ordinateur)
 
 Sur hadithshare.com, `src/content/site-bridge.js` (script de contenu, seulement sur ce domaine) pose l'attribut `data-hadithshare-ext` sur `<html>`. Le bouton Facebook de la page d'une carte envoie alors l'image rendue et l'explication par `window.postMessage` ; l'extension ouvre Facebook au premier plan et remplit la fenêtre de publication (texte + image) sans cliquer sur « Publier » : l'utilisateur vérifie et publie. Le site ne peut demander que cette action (le service worker refuse tout autre message venant d'un onglet). Sans l'extension, le site partage le lien de la page.
@@ -42,11 +56,28 @@ L'extension lit `GET {site}/api/extension/cards?locale=fr` (Laravel : `routes/ap
 
 Image publiée : si le style est celui par défaut et que le PNG du serveur existe (`php artisan cards:render`), il est utilisé ; sinon l'extension ouvre un instant `{site}/render/card/{slug}?font=…&size=…&color=…&bg=…&hide=…` dans un onglet, y injecte `vendor/html-to-image.js` (MIT) et `src/content/card-render.js`, et récupère le PNG 1080 × 1080. La page de rendu applique les paramètres GET sans rien enregistrer dans le navigateur.
 
+## Réglages gérés depuis le compte
+
+Sans compte, l'extension garde ses réglages locaux (page d'options complète). Une fois liée à un compte, c'est le site qui décide : la page d'options ne sert plus qu'à la liaison, aux imports de groupes et de Pages, à la détection des comptes et aux autorisations. À la première liaison, les réglages locaux sont envoyés au compte s'il n'en a pas encore. Les réglages se modifient sur le site (Mon compte → « Réglages de l'extension », `/account/extension/settings`). `src/lib/remote.js` et `background.js` :
+
+- toutes les 5 minutes (et à la liaison, à « Synchroniser »), `GET {site}/api/extension/config` ; si la version (`revision`) dépasse celle déjà appliquée, les réglages locaux sont remplacés (l'adresse du site reste locale) et Démarrer / Pause suit le site ;
+- compte sans réglages : premier envoi des réglages actuels de l'extension (`PUT`, refusé en 409 si le compte en a déjà) ;
+- `POST {site}/api/extension/config/report` : groupes et Pages importés (ajoutés décochés), identifiant numérique d'une Page, Démarrer / Pause cliqué dans l'extension, et état de l'appareil (comptes détectés par réseau, réseaux autorisés, version, pauses), envoyé s'il a changé ou au moins une fois par heure ;
+- page d'options en lecture seule (lien « Modifier sur hadithshare.com »), avec les boutons d'import et « Autoriser X » pour les réseaux cochés sur le site : une permission ne peut être demandée que d'un clic dans une page de l'extension.
+
+Chaque lien peut avoir son planning propre (`plan: { days, start, end, perDay }` sur un groupe ou une cible) : il a son propre créneau (`state.planNext`, `planTick` dans `scheduler.js`) et ne compte pas dans le total par jour du planning général. L'écart minimum et la variation aléatoire restent communs.
+
+Plusieurs comptes sur un même réseau : un profil Chrome par compte, chacun avec l'extension liée au même compte HadithShare. Chaque installation a un identifiant (`deviceId`, en-tête `X-Extension-Device`) ; le site garde la liste des appareils (le premier est le principal) et chaque lien peut être attribué à un appareil (`device`). L'extension n'applique que ses liens (`isMine` dans `remote.js`) ; ce qu'elle importe lui est attribué d'office, sauf sur l'appareil principal.
+
+Déconnectée, l'extension garde les derniers réglages reçus et redevient modifiable ici. Les publications partent toujours du navigateur.
+
 ## Tests
 
 - `npm test` : logique de planification (Node, sans navigateur).
 - `npm run test:content` : teste les scripts injectés (publication texte, image, mode essai, erreur, liste des groupes) sur `test/fake-facebook.html` avec Chrome (Playwright). Vérifié le 06/12/2026.
 - `npm run e2e` : charge l'extension dans Chromium (Playwright), remplace facebook.com par `test/fake-facebook.html` et vérifie import des groupes, publication texte + lien, publication avec image, catégorie respectée, mode essai et groupe en échec sauté sans pause. Facebook est servi par un faux serveur HTTPS local (`--host-resolver-rules`), car les onglets ouverts par l'extension échappent à `ctx.route`. Le site doit répondre sur `http://hadithpost.local`. Ne touche jamais au vrai Facebook. Nécessite un Chromium qui accepte `--load-extension` (pas Google Chrome stable) : `CHROME_PATH=... npm run e2e`.
+
+- `npm run e2e:remote` : réglages gérés depuis le compte, contre le site Laravel local (`SITE_DIR`, `SITE_URL`, `php artisan serve` lancé) : premier envoi, réglages du site appliqués, options en lecture seule, Pause renvoyée, déconnexion.
 
 - `npm run test:site` : partage depuis le site, de bout en bout (extension chargée dans Chromium, faux site, faux Facebook en HTTPS local) : détection de l'extension, fenêtre pré-remplie, rien de publié, demande invalide refusée. `CHROME_PATH=... npm run test:site`.
 
@@ -62,7 +93,8 @@ Facebook interdit l'automatisation des publications et l'API Groups ne permet pl
 | `alarms` | planning |
 | `tabs`, `scripting` | ouvrir l'onglet du groupe et y remplir la publication |
 | `notifications` | prévenir en cas de pause automatique |
-| facebook.com | publier dans les groupes, lire la liste de vos groupes |
+| facebook.com | publier dans les groupes et sur le profil, lire la liste de vos groupes |
+| autres réseaux (facultatif) | demandé réseau par réseau, à l'ajout de la première cible : publier sur ce réseau |
 | hadithshare.com | lire les cartes ; signaler l'extension au site et recevoir ses demandes de partage |
 
 ## Licence

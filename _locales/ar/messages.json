@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "ينشر بطاقات الأحاديث من HadithShare في مجموعات فيسبوك التي تختارها، من حسابك، وفق جدولك.",
+    "message": "ينشر بطاقات HadithShare في مجموعاتك على فيسبوك وفي شبكاتك (Pinterest وX وواتساب…) من حسابك.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – الإعدادات"
   },
   "optionsIntro": {
-    "message": "نشر مجدول للبطاقات في مجموعاتك على فيسبوك. تُحفظ الإعدادات تلقائيًا."
+    "message": "نشر مجدول للبطاقات في مجموعاتك على فيسبوك وفي شبكاتك الأخرى. تُحفظ الإعدادات تلقائيًا."
   },
   "noticeWhatLabel": {
     "message": "ما تفعله الإضافة:"
   },
   "noticeWhat": {
-    "message": "في الأوقات المحددة تفتح إحدى مجموعاتك في تبويب، وتملأ خانة النشر ببطاقة من الموقع وتضغط «نشر»، من حسابك، كما تفعل أنت يدويًا. لا تقرأ رسائلك ولا جهات اتصالك، ولا ترسل شيئًا إلا إلى فيسبوك (لا يُقرأ موقع HadithShare إلا لجلب البطاقات)."
+    "message": "في الأوقات المحددة، تفتح في تبويب إحدى المجموعات أو الشبكات التي اخترتها، وتملأ المنشور ببطاقة من الموقع وتنشرها من حسابك كما تفعل يدويًا. لا تقرأ رسائلك ولا جهات اتصالك (في واتساب وتيليجرام تفتح فقط المحادثة التي سمّيتها)، ولا ترسل شيئًا إلى غير هذه الشبكات (لا يُقرأ موقع HadithShare إلا لجلب البطاقات)."
   },
   "noticeWarnLabel": {
     "message": "تنبيه:"
   },
   "noticeWarn": {
-    "message": "يمنع فيسبوك النشر الآلي وقد يقيّد حسابًا ينشر كثيرًا أو في مجموعات كثيرة. حافظ على وتيرة معتدلة، ولا تنشر إلا في مجموعات تقبل هذا المحتوى، وابدأ بوضع التجربة."
+    "message": "كثيرًا ما تمنع فيسبوك والشبكات الأخرى النشر الآلي وقد تقيّد حسابًا ينشر أكثر من اللازم. حافظ على وتيرة معتدلة، وانشر فقط حيث يُرحَّب بهذا المحتوى، وابدأ بوضع التجربة."
   },
   "secSite": {
     "message": "الموقع واللغة"
@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "يفتح facebook.com/groups/joins ويقرأ قائمة مجموعاتك"
   },
-  "removeAll": {
-    "message": "إزالة الكل"
-  },
   "removeAllTitle": {
-    "message": "يزيل كل المجموعات من القائمة (اضغط مرتين للتأكيد)"
+    "message": "حذف الصفوف المحددة (يُحتفظ بسجل المنشورات)"
   },
   "groupNamePh": {
     "message": "الاسم (اختياري)"
@@ -162,7 +159,7 @@
     "message": "آخر منشور"
   },
   "groupsHelp": {
-    "message": "حدّد المجموعات التي تريد النشر فيها. «اختبار» ينشر بطاقة فورًا في تلك المجموعة (مع احترام وضع التجربة)."
+    "message": "كل هدف في القائمة يتلقى منشورات؛ احذفه لإيقافه. تُستخدم المربعات لتحديد صفوف وحذفها معًا. «اختبار» ينشر بطاقة فورًا في هذا الهدف (يحترم وضع التجربة)."
   },
   "secCats": {
     "message": "تصنيفات البطاقات"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "لا توجد مجموعات. استورد مجموعاتك أو الصق عنوان مجموعة."
   },
-  "groupsChecked": {
-    "message": "($p1$/$p2$ محددة)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "تأكيد: إزالة المجموعات الـ $p1$",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "المجموعات المُزالة: $p1$. يبقى سجل المنشورات محفوظًا.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "منشور تجريبي في «$p1$»…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "جارٍ قراءة مجموعاتك على فيسبوك… (يُفتح تبويب لبضع ثوانٍ)"
   },
   "groupsImported": {
-    "message": "عُثر على $p1$ مجموعة، وأضيفت $p2$ (غير محددة: حدّد ما تريد النشر فيه).",
+    "message": "تم العثور على $p1$ مجموعة، وأضيفت $p2$.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -506,7 +476,7 @@
     "message": "لا شيء حتى الآن."
   },
   "errTabClosed": {
-    "message": "أُغلق تبويب فيسبوك."
+    "message": "أُغلق التبويب قبل الانتهاء."
   },
   "errPageNotLoading": {
     "message": "صفحة فيسبوك لا تُحمَّل."
@@ -566,7 +536,7 @@
     "message": "فيسبوك لا يستجيب."
   },
   "errChooseGroup": {
-    "message": "اختر مجموعة واحدة على الأقل في الإعدادات."
+    "message": "اختر مجموعة أو هدفًا واحدًا على الأقل في الإعدادات."
   },
   "errShareInvalid": {
     "message": "طلب مشاركة غير صالح."
@@ -655,7 +625,7 @@
     }
   },
   "accountSync": {
-    "message": "مزامنة"
+    "message": "تحميل الإعدادات من الموقع"
   },
   "accountSynced": {
     "message": "أُرسلت الإحصائيات"
@@ -738,12 +708,6 @@
       }
     }
   },
-  "cardTranslate": {
-    "message": "الترجمة على الصورة"
-  },
-  "cardTranslateHelp": {
-    "message": "إدراج الترجمة على صورة البطاقة"
-  },
   "errConfirmBlocked": {
     "message": "عرض فيسبوك تنبيهاً أو نافذة تأكيد تمنع النشر."
   },
@@ -791,5 +755,992 @@
   },
   "fbAccountChanged": {
     "message": "تغيّر حساب فيسبوك: ستتم المنشورات من الآن بهذا الحساب."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "مجموعة فيسبوك"
+  },
+  "platform_fbprofile": {
+    "message": "ملف فيسبوك الشخصي"
+  },
+  "platform_fbpage": {
+    "message": "صفحة فيسبوك"
+  },
+  "targetHelp_fbprofile": {
+    "message": "ينشر في ملفك الشخصي بالجمهور الافتراضي على فيسبوك. نفس حساب فيسبوك المستخدم للمجموعات."
+  },
+  "targetHelp_fbpage": {
+    "message": "رابط أو معرّف صفحة تديرها (يمكن عدة صفحات مفصولة بفواصل)، أو «استيراد صفحاتي». النشر باسم الصفحة عبر Meta Business Suite (تجريبي)."
+  },
+  "targetHelp_pinterest": {
+    "message": "الاسم الدقيق لإحدى لوحاتك. يتضمن الدبوس الصورة وعنوانًا والنص ورابط البطاقة."
+  },
+  "targetHelp_instagram": {
+    "message": "ينشر صورة البطاقة مع النص كتعليق، على الحساب المفتوح في instagram.com (تجريبي)."
+  },
+  "targetHelp_x": {
+    "message": "يُختصر النص إلى 280 حرفًا (مع الإبقاء على المصدر والدرجة والرابط)، على الحساب المفتوح في x.com."
+  },
+  "targetHelp_threads": {
+    "message": "يُختصر النص إلى 500 حرف عند الحاجة، على الحساب المفتوح في threads.com."
+  },
+  "targetHelp_bluesky": {
+    "message": "يُختصر النص إلى 300 حرف (مع الإبقاء على المصدر والدرجة والرابط)، على الحساب المفتوح في bsky.app."
+  },
+  "targetHelp_linkedin": {
+    "message": "ينشر في ملفك الشخصي بالحساب المفتوح في linkedin.com. منشوران في اليوم كحد أقصى."
+  },
+  "targetHelp_whatsapp": {
+    "message": "الاسم الدقيق لمجموعة أو محادثة أو قناة كما يظهر في واتساب ويب (متصل في web.whatsapp.com). لا يُرسل شيء إذا لم يوجد هذا الاسم بالضبط."
+  },
+  "targetHelp_telegram": {
+    "message": "‎@الاسم أو رابط t.me لمجموعة أو قناة يمكنك الكتابة فيها، مع تيليجرام ويب متصل في web.telegram.org."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/my-page"
+  },
+  "targetPh_pinterest": {
+    "message": "اسم اللوحة"
+  },
+  "targetPh_whatsapp": {
+    "message": "اسم المجموعة أو المحادثة"
+  },
+  "targetPh_telegram": {
+    "message": "@name أو https://t.me/name"
+  },
+  "secTargets": {
+    "message": "شبكات أخرى"
+  },
+  "targetsIntro": {
+    "message": "انشر في مجموعاتك على فيسبوك، وعلى ملفك الشخصي أو صفحاتك، وبينترست وإنستغرام وX وثريدز وبلوسكاي ولينكدإن وواتساب وتيليغرام، بالحسابات المفتوحة في هذا المتصفح. لا يُطلب الوصول إلى موقع إلا عند إضافة أول وجهة له. لكل شبكة حدّ يومي؛ ابدأ بوضع التجربة."
+  },
+  "colNetwork": {
+    "message": "الشبكة"
+  },
+  "colTarget": {
+    "message": "الهدف"
+  },
+  "noTargets": {
+    "message": "لا توجد أهداف بعد."
+  },
+  "targetExists": {
+    "message": "هذا الهدف موجود في القائمة."
+  },
+  "errBadTarget": {
+    "message": "هدف غير صالح: تحقق من العنوان أو الاسم."
+  },
+  "permissionDenied": {
+    "message": "رُفض الوصول إلى $p1$: لم يُضف الهدف.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "جارٍ قراءة صفحة فيسبوك…"
+  },
+  "targetAdded": {
+    "message": "أُضيف ($p1$). تحقق منه بزر «اختبار» في وضع التجربة.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ متوقف مؤقتًا: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "استئناف"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ متوقف مؤقتًا",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "حسابي"
+  },
+  "errSessionPlatform": {
+    "message": "لست متصلًا بـ $p1$ في هذا المتصفح، أو هناك تحقق مطلوب.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ يحدّ مؤقتًا من منشوراتك.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "هذه الشبكة تتطلب صورة البطاقة."
+  },
+  "errBoardNotFound": {
+    "message": "لم يُعثر على اللوحة «$p1$».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "لم يُعثر على المحادثة «$p1$» (يجب أن يكون الاسم مطابقًا).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "عدة محادثات باسم «$p1$»: لم يُرسل شيء.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "تعذّرت الكتابة في «$p1$» (النشر للمشرفين فقط؟).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "لم يُعثر على صفحة فيسبوك."
+  },
+  "errPermission": {
+    "message": "سُحب الوصول إلى $p1$: أضف الهدف من جديد للسماح به.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabSettings": {
+    "message": "الإعدادات"
+  },
+  "tabLogs": {
+    "message": "السجل"
+  },
+  "logsTitle": {
+    "message": "سجل الإضافة"
+  },
+  "logsFilterAll": {
+    "message": "الكل"
+  },
+  "logsFilterPosts": {
+    "message": "المنشورات"
+  },
+  "logsFilterErrors": {
+    "message": "الأخطاء والتنبيهات"
+  },
+  "logsShowDebug": {
+    "message": "تفاصيل تقنية"
+  },
+  "logsIntro": {
+    "message": "كل ما تفعله الإضافة: المنشورات الناجحة أو الفاشلة (الشبكة، الهدف، المرحلة، الخطأ)، الجدولة، الإيقاف المؤقت، الحساب والتحديثات. تُحفظ آخر 1000 سطر على هذا الحاسوب ولا يُرسل شيء إلى أي مكان. انقر على سطر لرؤية مراحله."
+  },
+  "logsCopy": {
+    "message": "نسخ"
+  },
+  "logsExport": {
+    "message": "تصدير"
+  },
+  "logsClear": {
+    "message": "مسح"
+  },
+  "logsClearConfirm": {
+    "message": "تأكيد: مسح الكل"
+  },
+  "logsCopied": {
+    "message": "تم نسخ السجل"
+  },
+  "logsEmpty": {
+    "message": "لا توجد أسطر."
+  },
+  "logsCount": {
+    "message": "$p1$ سطر معروض من $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "كل الشبكات"
+  },
+  "colLevel": {
+    "message": "المستوى"
+  },
+  "colCategory": {
+    "message": "النوع"
+  },
+  "colMessage": {
+    "message": "الرسالة"
+  },
+  "logLevel_info": {
+    "message": "معلومة"
+  },
+  "logLevel_warn": {
+    "message": "تنبيه"
+  },
+  "logLevel_error": {
+    "message": "خطأ"
+  },
+  "logLevel_debug": {
+    "message": "تفصيل"
+  },
+  "logCat_post": {
+    "message": "نشر"
+  },
+  "logCat_schedule": {
+    "message": "جدولة"
+  },
+  "logCat_account": {
+    "message": "حساب"
+  },
+  "logCat_system": {
+    "message": "نظام"
+  },
+  "logCat_share": {
+    "message": "مشاركة"
+  },
+  "logInstalled": {
+    "message": "تم تثبيت الإضافة (الإصدار $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "تم تحديث الإضافة (الإصدار $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "بدأ تشغيل المتصفح"
+  },
+  "logPostStart": {
+    "message": "نشر: $p1$، البطاقة «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "الصيغة"
+  },
+  "logManual": {
+    "message": "نشر يدوي"
+  },
+  "logTextLength": {
+    "message": "طول النص"
+  },
+  "logPostOk": {
+    "message": "تم النشر: $p1$ ($p2$ ث)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "تجربة مُعبّأة دون نشر: $p1$ ($p2$ ث)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "فشل: $p1$، المرحلة «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "إيقاف $p1$ مؤقتًا: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "تنحية $p1$ لمدة 24 ساعة وتجربة الهدف التالي",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "النشر متوقف مؤقتًا: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "المنشور التالي: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "انتهى الإيقاف، استئناف تلقائي"
+  },
+  "logSyncError": {
+    "message": "تعذّرت مزامنة الحساب: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "أُرسل $p1$ منشور إلى حساب HadithShare",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "تم استيراد $p1$ مجموعة فيسبوك",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "مشاركة من الموقع: نافذة فيسبوك مُعبّأة"
+  },
+  "logShareSiteFail": {
+    "message": "تعذّرت المشاركة من الموقع: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "بدأ التشغيل، المنشور التالي: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "متوقف"
+  },
+  "logResumedPlatform": {
+    "message": "استؤنف $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "وُضع النص في المحرر ($p1$ حرفًا)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "كُتب النص سطرًا سطرًا ($p1$ حرفًا)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "أُرفقت الصورة ($p1$ بايت)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "نقر على زر النشر"
+  },
+  "tracePage": {
+    "message": "فُتحت الصفحة: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "وضع التجربة: مُعبّأ دون نشر"
+  },
+  "traceDone": {
+    "message": "تأكّد النشر"
+  },
+  "traceStop": {
+    "message": "توقف عند المرحلة «$p1$»: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "الحساب"
+  },
+  "accountNotDetected": {
+    "message": "لم يُكتشف"
+  },
+  "changeAccount": {
+    "message": "تغيير الحساب"
+  },
+  "changeAccountTitle": {
+    "message": "إعادة قراءة الحساب المسجَّل على هذه الشبكة والنشر به فقط من الآن"
+  },
+  "accountDetected": {
+    "message": "الحساب المكتشف على $p1$: $p2$. لن تنشر الإضافة إلا بهذا الحساب.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "تنبيه: على $p1$، الحساب المسجَّل هو $p2$ بينما الحساب المضبوط هو $p3$. لن يُنشر شيء حتى يُسجَّل الدخول بالحساب الصحيح (أو انقر «تغيير الحساب»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "تعذّرت قراءة الحساب المسجَّل على $p1$. سجّل الدخول إلى هذه الشبكة في هذا المتصفح ثم انقر «تغيير الحساب».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "لم يُعثر على الحساب المسجَّل على $p1$ (تم تسجيل الخروج؟). لم يُنشر شيء.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "على $p1$، الحساب المسجَّل ($p2$) ليس الحساب المضبوط ($p3$). لم يُنشر شيء.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "الحساب المعتمد لـ $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "الحساب المسجَّل: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "استيراد صفحاتي"
+  },
+  "readingPages": {
+    "message": "جارٍ قراءة صفحاتك على فيسبوك…"
+  },
+  "pagesImported": {
+    "message": "تم العثور على $p1$ صفحة، وأضيفت $p2$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "استيراد صفحات فيسبوك: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "جارٍ قراءة الحساب المسجَّل على $p1$…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeFor": {
+    "message": "الإعدادات لـ"
+  },
+  "scopeDefault": {
+    "message": "الافتراضي (كل الوجهات)"
+  },
+  "scopeGroup": {
+    "message": "مجموعة"
+  },
+  "customText": {
+    "message": "نص مخصّص لهذه الوجهة"
+  },
+  "customStyle": {
+    "message": "بطاقة مخصّصة لهذه الوجهة"
+  },
+  "customize": {
+    "message": "تخصيص"
+  },
+  "customized": {
+    "message": "مخصّص ★"
+  },
+  "customizeTitle": {
+    "message": "نص وبطاقة خاصّان بهذه الوجهة (وإلا فالإعدادات الافتراضية)"
+  },
+  "logCustom": {
+    "message": "مخصّص"
+  },
+  "secSocial": {
+    "message": "الشبكات الاجتماعية"
+  },
+  "allGroupsLabel": {
+    "message": "كل المجموعات"
+  },
+  "targetHelp_fbgroup": {
+    "message": "رابط مجموعة فيسبوك أنت عضو فيها، أو «استيراد مجموعاتي على فيسبوك»."
+  },
+  "remoteEdit": {
+    "message": "التعديل على hadithshare.com"
+  },
+  "remoteManaged": {
+    "message": "تُدار إعداداتك من حسابك على hadithshare.com (الإصدار $p1$). تجلبها الإضافة كل 5 دقائق وتنشر وفقًا لها.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "المجموعات والصفحات المستوردة هنا تصل إلى حسابك: احذفها من hadithshare.com عند الحاجة."
+  },
+  "permsNeeded": {
+    "message": "لهذه الشبكات أهداف في حسابك، لكن الإضافة لا تملك بعد إذن الوصول إليها:"
+  },
+  "allowPlatform": {
+    "message": "السماح لـ $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "طُبّقت إعدادات الحساب (الإصدار $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "أُرسلت إعدادات الإضافة إلى الحساب"
+  },
+  "logConfigError": {
+    "message": "تعذّر جلب إعدادات الحساب: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPlanDue": {
+    "message": "جدول خاص: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveToCloud": {
+    "message": "حفظ إعداداتي في السحابة"
+  },
+  "saveToCloudHelp": {
+    "message": "يرسل إعدادات هذه الإضافة إلى حسابك على hadithshare.com فورًا (بدون حساب: تسجيل الدخول أو الإنشاء ثم الإرسال). تحل محل إعدادات الحساب."
+  },
+  "multiProfileTitle": {
+    "message": "عدة حسابات على الشبكة نفسها؟"
+  },
+  "multiProfileHelp": {
+    "message": "تنشر الإضافة بالحساب المفتوح في هذا المتصفح ولا تبدّل الحساب من تلقاء نفسها. استخدم ملفًا شخصيًا للمتصفح لكل حساب (قائمة الملف الشخصي › إضافة): ثبّت الإضافة في كل ملف، وسجّل الدخول إلى الحساب الصحيح (فيسبوك، X…)، ثم اربط كل ملف بحساب hadithshare.com نفسه. أبقِ نافذة مفتوحة لكل ملف (يمكن تصغيرها): ينشر كل ملف على أهدافه حسب جدوله. على hadithshare.com تختار الملف الذي ينشر كل رابط."
+  },
+  "scopeHelp": {
+    "message": "اختر هدفًا (مجموعة، ملف شخصي، صفحة…) لتمنحه إعداداته الخاصة للبطاقة والتصنيفات والجدول والمحتوى. ما لم يُخصَّص يتبع الإعدادات الافتراضية."
+  },
+  "customCats": {
+    "message": "تصنيفات خاصة بهذا الهدف"
+  },
+  "customPlan": {
+    "message": "جدول خاص بهذا الهدف"
+  },
+  "planPerDay": {
+    "message": "منشورات يوميًا على هذا الهدف"
+  },
+  "max10": {
+    "message": "10 كحد أقصى"
+  },
+  "planHelp": {
+    "message": "لا تُحتسب هذه المنشورات ضمن المجموع اليومي للجدول الافتراضي."
+  },
+  "scopeCustomized": {
+    "message": "مخصَّص: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "يتبع الإعدادات الافتراضية"
+  },
+  "partStyle": {
+    "message": "البطاقة"
+  },
+  "partCats": {
+    "message": "التصنيفات"
+  },
+  "partPlan": {
+    "message": "الجدول"
+  },
+  "partText": {
+    "message": "المحتوى"
+  },
+  "allRows": {
+    "message": "الكل"
+  },
+  "allRowsTitle": {
+    "message": "تحديد الصفوف المعروضة أو إلغاء تحديدها"
+  },
+  "perNetwork": {
+    "message": "حسب الشبكة"
+  },
+  "colNetPerDay": {
+    "message": "منشورات في اليوم"
+  },
+  "colNetPerTarget": {
+    "message": "لكل هدف في اليوم"
+  },
+  "netEmpty": {
+    "message": "أضف مجموعات أو حسابات في «الشبكات الاجتماعية» لضبط جدولها."
+  },
+  "perNetworkHelp": {
+    "message": "لكل شبكة مواعيدها الخاصة: منشورات شبكة لا تؤخر منشورات الشبكات الأخرى. الأيام والفترة الزمنية والتفاوت مشتركة."
+  },
+  "netTotal": {
+    "message": "المجموع: $p1$ في اليوم.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "الحد $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "أدنى فاصل بين منشورين على نفس الشبكة"
+  },
+  "logNetDue": {
+    "message": "موعد الشبكة: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importList_pinterest": {
+    "message": "استيراد لوحاتي في Pinterest"
+  },
+  "importList_whatsapp": {
+    "message": "استيراد مجموعاتي في WhatsApp"
+  },
+  "importList_telegram": {
+    "message": "استيراد مجموعاتي وقنواتي في Telegram"
+  },
+  "readingList": {
+    "message": "قراءة القائمة على $p1$… (يُفتح تبويب)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "تم العثور على $p1$، وأضيف $p2$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "لم يتم العثور على القائمة في $p1$. افتح الشبكة في هذا المتصفح وسجّل الدخول ثم أعد المحاولة.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "استيراد $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "allNetworks": {
+    "message": "كل الشبكات"
+  },
+  "allNetworksHelp": {
+    "message": "اختر شبكة من القائمة لعرض صفوفها فقط، ولإضافة الأهداف أو استيرادها."
+  },
+  "noTargetsNet": {
+    "message": "لا توجد أهداف على هذه الشبكة بعد."
+  },
+  "remoteSynced": {
+    "message": "الإعدادات متزامنة مع حسابك على hadithshare.com (الإصدار $p1$): ما تغيّره هنا يُرسل إلى الموقع، وما تغيّره في الموقع يصل هنا خلال 5 دقائق (أو فورًا عبر «تحميل الإعدادات من الموقع»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "أي الإعدادات تحتفظ بها؟"
+  },
+  "linkChoiceHelp": {
+    "message": "لحسابك إعدادات، ولهذه الإضافة أيضًا. اختر ما تحتفظ به: سيُستبدل الآخر."
+  },
+  "linkChoiceServer": {
+    "message": "تحميل إعدادات الحساب"
+  },
+  "linkChoiceLocal": {
+    "message": "إرسال إعدادات هذه الإضافة"
+  },
+  "linkChoiceServerDone": {
+    "message": "تم تحميل إعدادات الحساب."
+  },
+  "linkChoiceLocalDone": {
+    "message": "أُرسلت إعدادات هذه الإضافة إلى الحساب."
+  },
+  "logLinkChoice": {
+    "message": "تم ربط الحساب: طُلب اختيار الإعدادات"
+  },
+  "logConfigPushed": {
+    "message": "أُرسلت الإعدادات إلى الحساب (الإصدار $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "أُرسلت الإعدادات إلى الحساب."
+  },
+  "showArabic": {
+    "message": "تضمين النص الأصلي في صورة البطاقة"
+  },
+  "cardOriginal": {
+    "message": "النص الأصلي"
+  },
+  "deviceName": {
+    "message": "اسم هذا الجهاز"
+  },
+  "errImportNotLinked": {
+    "message": "اربط الإضافة بحسابك في HadithShare أولًا."
+  },
+  "errImportBusy": {
+    "message": "هناك استيراد جارٍ بالفعل."
+  },
+  "errImportNotSent": {
+    "message": "تمت قراءة القائمة لكن تعذّر إرسالها إلى حسابك. أعد المحاولة."
+  },
+  "errImportGrant": {
+    "message": "اسمح أولًا بالوصول إلى $p1$ من إعدادات الإضافة، ثم أعد الاستيراد.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUiLanguage": {
+    "message": "الشبكة معروضة بلغة «$p1$» التي لا تتعرف عليها الإضافة بعد: غيّر لغة واجهتها إلى العربية أو الفرنسية أو الإنجليزية أو لغة أخرى من لغات الإضافة.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "حذف المحدد"
+  },
+  "confirmRemoveSelected": {
+    "message": "تأكيد: حذف $p1$ صف",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "$p1$ محدد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "تم حذف الصفوف: $p1$. يُحتفظ بسجل المنشورات.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "retry": {
+    "message": "إعادة المحاولة"
+  },
+  "retrying": {
+    "message": "جارٍ النشر…"
+  },
+  "errExtReloaded": {
+    "message": "تم تحديث إضافة HadithShare أو إعادة تحميلها: أعد تحميل هذه الصفحة."
   }
 }

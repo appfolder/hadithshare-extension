@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "short_name": "__MSG_extShortName__",
-  "version": "1.2.5",
+  "version": "1.3.3",
   "description": "__MSG_extDescription__",
   "default_locale": "fr",
   "icons": {
@@ -37,6 +37,18 @@
     "https://web.facebook.com/*",
     "https://hadithshare.com/*",
     "https://www.hadithshare.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://business.facebook.com/*",
+    "https://*.pinterest.com/*",
+    "https://www.instagram.com/*",
+    "https://x.com/*",
+    "https://www.threads.com/*",
+    "https://www.threads.net/*",
+    "https://bsky.app/*",
+    "https://www.linkedin.com/*",
+    "https://web.whatsapp.com/*",
+    "https://web.telegram.org/*"
   ],
   "content_scripts": [
     {

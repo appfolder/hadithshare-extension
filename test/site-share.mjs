@@ -51,6 +51,8 @@ const check = (name, cond, info = '') => { console.log(`${cond ? 'OK  ' : 'FAIL'
 
 let [sw] = ctx.serviceWorkers();
 sw ??= await ctx.waitForEvent('serviceworker');
+// Pas de notifications sur le bureau pendant les tests.
+await sw.evaluate(() => { chrome.notifications.create = () => {}; });
 if (process.env.DEBUG) { sw.on('console', (m) => console.log('[sw]', m.text())); ctx.on('page', (p) => { p.on('console', (m) => console.log('[page]', p.url().slice(0, 40), m.text())); p.on('framenavigated', (f) => f === p.mainFrame() && console.log('[nav]', f.url().slice(0, 60))); }); }
 
 // 1. Le site voit l'extension ; un autre site ou un sous-domaine arbitraire non.

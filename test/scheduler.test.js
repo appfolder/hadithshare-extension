@@ -135,11 +135,12 @@ test('personnalisation : paramètres GET et traduction sur image (?lang=)', () =
   assert.equal(styleQuery(s), '?font=kufi&size=120&color=a34728&bg=night&hide=title,intro');
 
   // Option traduction sur l'image (?lang=) : active hors arabe uniquement
-  assert.equal(styleQuery({}, { translate: true, locale: 'fr' }), '?lang=fr');
-  assert.equal(styleQuery({}, { translate: true, locale: 'ur' }), '?lang=ur');
+  assert.equal(styleQuery({}, { translate: true, locale: 'fr' }), '?lang=fr&labels=fr');
+  assert.equal(styleQuery({}, { translate: true, locale: 'ur' }), '?lang=ur&labels=ur');
   assert.equal(styleQuery({}, { translate: true, locale: 'ar' }), '');
-  assert.equal(styleQuery({}, { translate: false, locale: 'fr' }), '');
-  assert.equal(styleQuery({ bg: 'night' }, { translate: true, locale: 'en' }), '?bg=night&lang=en');
+  assert.equal(styleQuery({}, { translate: false, locale: 'fr' }), '?lang=fr&labels=fr'); // traduction toujours sur la carte hors arabe
+  assert.equal(styleQuery({ hide: ['arabic'] }, { translate: true, locale: 'fr' }), '?hide=arabic&lang=fr&labels=fr');
+  assert.equal(styleQuery({ bg: 'night' }, { translate: true, locale: 'en' }), '?bg=night&lang=en&labels=en');
 });
 
 test('groupe refusé : cooldown 24 h et réveil à la fin du cooldown', () => {
@@ -163,4 +164,153 @@ test('groupe refusé : cooldown 24 h et réveil à la fin du cooldown', () => {
   assert.equal(groupCoolingDown(session, 'a', at(12)), false);
   // Une réussite après l'échec efface la mise de côté.
   assert.equal(groupCoolingDown([...refused, { ts: at(11), groupId: 'a', ok: true }], 'a', at(12)), false);
+});
+
+// ---------- Planning propre à une cible ----------
+import { planTick, generalHistory, nextPostAt } from '../src/lib/scheduler.js';
+import { sanitizePlan } from '../src/lib/custom.js';
+
+test('planning propre : nettoyé et borné', () => {
+  assert.equal(sanitizePlan(null), undefined);
+  assert.deepEqual(sanitizePlan({ days: [1, 9, '3', 1], start: '6:00', end: '07:30', perDay: 50 }), { days: [1, 3], start: '00:00', end: '07:30', perDay: 10 });
+});
+
+test('planning propre : créneau donné, puis la cible part à son heure, une seule à la fois', () => {
+  const sched = { minGapMinutes: 10, jitterPct: 0 };
+  const plan = { days: [0, 1, 2, 3, 4, 5, 6], start: '06:00', end: '08:00', perDay: 2 };
+  const entries = [
+    { id: 'x:me', platform: 'x', enabled: true, plan },
+    { id: 'bluesky:me', platform: 'bluesky', enabled: true, plan },
+    { id: '111', platform: 'fbgroup', enabled: true },
+  ];
+  const six = new Date(2026, 11, 15, 6, 0).getTime();
+  const first = planTick(entries, [], six, {}, sched, {}, () => 0.5);
+  assert.equal(first.due, null, 'premier passage : on planifie seulement');
+  assert.deepEqual(Object.keys(first.planNext).sort(), ['bluesky:me', 'x:me']);
+  assert.ok(first.planNext['x:me'] >= six && first.planNext['x:me'] < new Date(2026, 11, 15, 8, 0).getTime());
+  const later = Math.max(...Object.values(first.planNext)) + 1000;
+  const second = planTick(entries, [], later, first.planNext, sched, {}, () => 0.5);
+  assert.equal(second.due.id, 'x:me');
+  assert.equal(second.planNext['bluesky:me'], first.planNext['bluesky:me'], 'l\'autre attend le passage suivant');
+  // Quota atteint : replanifié au lendemain.
+  const history = [1, 2].map((i) => ({ ts: six + i * 60000, groupId: 'x:me', ok: true }));
+  const third = planTick(entries, history, later, first.planNext, sched, {}, () => 0.5);
+  assert.notEqual(third.due?.id, 'x:me');
+  assert.ok(third.planNext['x:me'] > new Date(2026, 11, 16, 0, 0).getTime());
+});
+
+test('planning propre : hors du total du planning général', () => {
+  const entries = [{ id: 'x:me', plan: { days: [1], start: '06:00', end: '08:00', perDay: 1 } }, { id: '111' }];
+  const h = [{ groupId: 'x:me' }, { groupId: '111' }];
+  assert.deepEqual(generalHistory(h, entries), [{ groupId: '111' }]);
+  assert.equal(nextPostAt({ nextAt: 50, planNext: { a: 20, b: null } }), 20);
+  assert.equal(nextPostAt({ nextAt: null, planNext: {} }), null);
+});
+
+// ---------- Planning par réseau ----------
+import { netPlan, netTick, sanitizeNetworks, plannedPerDay, pickNetTarget } from '../src/lib/scheduler.js';
+
+test('planning par réseau : valeurs par défaut, bornes et anciens réglages', () => {
+  const sc = { postsPerDay: 4, perGroupPerDay: 2 };
+  assert.deepEqual(netPlan(sc, 'fbgroup'), { perDay: 4, perTarget: 2, max: 20 }, 'groupes : anciens réglages');
+  assert.deepEqual(netPlan(sc, 'x'), { perDay: 3, perTarget: 3, max: 3 });
+  assert.deepEqual(netPlan(sc, 'linkedin'), { perDay: 2, perTarget: 2, max: 2 }, 'plafond du réseau');
+  assert.deepEqual(netPlan({ ...sc, networks: { telegram: { perDay: 50, perTarget: 0 } } }, 'telegram'), { perDay: 10, perTarget: 10, max: 10 });
+  assert.deepEqual(netPlan({ ...sc, networks: { telegram: { perDay: 6, perTarget: 9 } } }, 'telegram').perTarget, 6, 'par cible ≤ par jour');
+  assert.deepEqual(sanitizeNetworks({ x: { perDay: 2 }, nope: { perDay: 2 }, threads: 'a' }, sc), { x: { perDay: 2, perTarget: 2 } });
+});
+
+test('planning par réseau : un créneau par réseau, les réseaux ne se retardent pas', () => {
+  const sched = { days: [0, 1, 2, 3, 4, 5, 6], start: '09:00', end: '21:00', postsPerDay: 2, perGroupPerDay: 1, minGapMinutes: 60, jitterPct: 0 };
+  const entries = [
+    { id: '111', platform: 'fbgroup', enabled: true },
+    { id: '222', platform: 'fbgroup', enabled: true },
+    { id: 'x:me', platform: 'x', enabled: true },
+    { id: 'tg:a', platform: 'telegram', enabled: false },
+    { id: 'bluesky:me', platform: 'bluesky', enabled: true, plan: { days: [1], start: '06:00', end: '08:00', perDay: 1 } },
+  ];
+  const first = netTick(entries, [], at(9), {}, sched, {}, () => 0.5);
+  assert.equal(first.due, null);
+  assert.deepEqual(Object.keys(first.netNext).sort(), ['fbgroup', 'x'], 'réseaux utilisés, sans planning propre ni cible désactivée');
+  const later = Math.max(...Object.values(first.netNext)) + 1000;
+  const second = netTick(entries, [], later, first.netNext, sched, {}, () => 0.5);
+  assert.equal(second.due, 'fbgroup');
+  // Les groupes ont fait leur quota du jour (2) : seul X peut encore partir.
+  const history = [{ ts: at(9, 30), groupId: '111', ok: true }, { ts: at(10), groupId: '222', ok: true }];
+  const third = netTick(entries, history, later, first.netNext, sched, {}, () => 0.5);
+  assert.equal(third.due, 'x');
+  assert.ok(third.netNext.fbgroup > at(23), 'groupes replanifiés au lendemain');
+  // Total prévu : 2 (groupes) + 3 (X) + 1 (Bluesky, planning propre).
+  assert.equal(plannedPerDay(entries, sched), 6);
+  // Par cible : un groupe déjà servi aujourd'hui n'est pas repris.
+  assert.equal(pickNetTarget(entries, history.slice(0, 1), at(12), 'fbgroup', sched).id, '222');
+});
+
+// ---------- Tour des cartes ----------
+import { nextRound } from '../src/lib/scheduler.js';
+
+test('cartes : au hasard, mais tout le tour avant de répéter dans un même groupe', () => {
+  const cards = [1, 2, 3, 4, 5].map((id) => ({ id, category_ids: [1] }));
+  let used = [];
+  let history = [];
+  const seen = [];
+  let i = 0;
+  const rnd = () => [0.7, 0.1, 0.9, 0.4, 0.2, 0.5][i++ % 6];
+  for (let n = 0; n < 5; n++) {
+    const c = pickCard(cards, { groupId: 'g', now: at(12, n), history, used, random: rnd, avoidRepeatDays: 0 });
+    seen.push(c.id);
+    history = [...history, { ts: at(12, n), groupId: 'g', cardId: c.id, ok: true }];
+    used = nextRound(used, c.id);
+  }
+  assert.deepEqual([...seen].sort(), [1, 2, 3, 4, 5], 'les 5 cartes passent une fois chacune');
+  assert.notDeepEqual(seen, [1, 2, 3, 4, 5], 'dans un ordre aléatoire');
+  // Nouveau tour : pas la dernière carte publiée, et le tour repart de zéro.
+  const c = pickCard(cards, { groupId: 'g', now: at(13), history, used, random: () => 0.99, avoidRepeatDays: 0 });
+  assert.notEqual(c.id, seen[4]);
+  assert.deepEqual(nextRound(used, c.id), [c.id]);
+  // Un autre groupe a son propre tour.
+  assert.ok(pickCard(cards, { groupId: 'h', now: at(13), history, used: null, random: () => 0 }));
+});
+
+// ---------- Plusieurs cibles d'un même réseau ----------
+import { platformAvailable } from '../src/lib/scheduler.js';
+
+test('Pinterest : 3 cartes par tableau sur 19 tableaux, jamais deux tableaux coup sur coup', () => {
+  const sc = { networks: { pinterest: { perDay: 57, perTarget: 3 } } };
+  assert.deepEqual(netPlan(sc, 'pinterest'), { perDay: 57, perTarget: 3, max: 60 }, 'plafond Pinterest à 60');
+  assert.equal(netPlan(sc, 'fbgroup').max, 20, 'groupes inchangés');
+  const history = [{ ts: at(12), platform: 'pinterest', groupId: 'pinterest:a', ok: true }];
+  const gap = 15 * 60000;
+  assert.equal(platformAvailable('pinterest', history, at(12, 10), { minGap: gap }), false, 'un autre tableau attend l’écart minimum');
+  assert.equal(platformAvailable('pinterest', history, at(12, 16), { minGap: gap }), true);
+  assert.equal(platformAvailable('x', history, at(12, 1), { minGap: gap }), true, 'les autres réseaux ne sont pas gênés');
+  // Une cible à planning propre ne publie pas juste après un autre tableau.
+  const entries = [{ id: 'pinterest:b', platform: 'pinterest', enabled: true, plan: { days: [0, 1, 2, 3, 4, 5, 6], start: '09:00', end: '22:00', perDay: 3 } }];
+  const r = planTick(entries, history, at(12, 5), { 'pinterest:b': at(12, 4) }, { minGapMinutes: 15, jitterPct: 0 }, { minGap: gap }, () => 0.5);
+  assert.equal(r.due, null);
+  assert.ok(r.planNext['pinterest:b'] >= at(12, 5) + gap, 'replanifié après l’écart');
+});
+
+test('total par jour : même calcul que le site (cibles × par cible, plage et écart)', () => {
+  const boards = Array.from({ length: 15 }, (_, i) => ({ id: `pinterest:${i}`, platform: 'pinterest', enabled: true }));
+  const sc = { days: [0, 1, 2, 3, 4, 5, 6], start: '09:00', end: '22:00', minGapMinutes: 15, networks: { pinterest: { perDay: 60, perTarget: 3 } } };
+  assert.equal(plannedPerDay(boards, sc), 45, '15 tableaux × 3');
+  assert.equal(plannedPerDay(boards, { ...sc, minGapMinutes: 60 }), 13, 'limité par la plage : 13 h / 60 min');
+  assert.equal(plannedPerDay([...boards, { id: 'x:me', platform: 'x', enabled: true }], sc), 48);
+});
+
+// ---------- Cache des images générées ----------
+import { evictions } from '../src/lib/image-cache.js';
+
+test('cache des images : trop anciennes, puis les moins récemment utilisées', () => {
+  const now = 1e12;
+  const day = 86400000;
+  const e = [
+    { key: 'vieille', createdAt: now - 40 * day, usedAt: now },
+    { key: 'a', createdAt: now - day, usedAt: now - 3 },
+    { key: 'b', createdAt: now - day, usedAt: now - 1 },
+    { key: 'c', createdAt: now - day, usedAt: now - 2 },
+  ];
+  assert.deepEqual(evictions(e, now, { max: 2 }), ['vieille', 'a']);
+  assert.deepEqual(evictions(e.slice(1), now), []);
 });

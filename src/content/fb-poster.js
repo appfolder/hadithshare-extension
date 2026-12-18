@@ -78,6 +78,15 @@
     '我们限制了你', '我們限制了你', '暂时被屏蔽', '暫時遭到封鎖', '暂时无法使用', '暫時無法使用',
   ];
 
+  // Boutons trouvés par leur libellé : langues reconnues = celles de l'extension (+ italien).
+  // Réseau affiché dans une autre langue : on le dit, plutôt qu'un « bouton introuvable » sans explication.
+  const UI_LANGS = ['fr', 'en', 'ar', 'es', 'pt', 'de', 'it', 'tr', 'id', 'ru', 'fa', 'ur', 'bn', 'hi', 'zh'];
+  const LABEL_STEPS = ['composer', 'dialog', 'publish', 'button', 'next', 'share', 'media', 'confirm'];
+  const withLangHint = (stepName, message) => {
+    const lang = String(document.documentElement.lang || '').slice(0, 2).toLowerCase();
+    return lang && !UI_LANGS.includes(lang) && LABEL_STEPS.includes(stepName) ? `${message} ${t('errUiLanguage', lang)}` : message;
+  };
+
   // Exposé pour vérification par les tests automatisés (aucun effet fonctionnel).
   globalThis.__hadithpostLabels = { COMPOSER_LABELS, POST_LABELS, RATE_LIMIT_TEXTS };
 
@@ -329,6 +338,16 @@
     return null;
   }
 
+  /** Lien direct à partir de l'identifiant lu dans la réponse de Facebook (post-id-hook.js). */
+  async function capturedPostUrl() {
+    const id = await waitFor(() => {
+      const v = document.documentElement.getAttribute('data-hs-post-id');
+      return v && /^\d{5,25}$/.test(v) ? v : null;
+    }, 5000, 250);
+    const group = location.pathname.match(/^\/groups\/([^/?#]+)/)?.[1];
+    return id && group ? `https://www.facebook.com/groups/${group}/posts/${id}/` : null;
+  }
+
   async function findPostUrl(text) {
     const snip = snippetOf(text);
     if (!snip) return null;
@@ -340,7 +359,7 @@
   }
 
   let needFocus = false;
-  globalThis.__hadithpostPost = async function post({ text, imageDataUrl, imageName = 'hadithpost.png', dryRun = false, fast = false, needFocus: nf = false, expectedUser = null, checkUser = false }) {
+  globalThis.__hadithpostPost = async function post({ text, imageDataUrl, imageName = 'hadithpost.png', dryRun = false, fast = false, needFocus: nf = false, expectedUser = null, checkUser = false, kind = 'group' }) {
     needFocus = nf;
     // Partage lancé par l'utilisateur depuis le site : pas de pauses « humaines » longues.
     // Focus emprunté (Firefox) : pauses raccourcies pour le rendre au plus vite.
@@ -407,6 +426,7 @@
       if (!button) throw new StepError('publish', t('errPublishButton'));
       await pause(500, 1500);
       try { await chrome.runtime.sendMessage({ type: 'publishClicked' }); } catch {}
+      document.documentElement.removeAttribute('data-hs-post-id');
       button.click(); // un simple clic : c'est ce qui publiait déjà correctement
 
       // Facebook ne retire pas toujours la fenêtre du DOM : elle peut rester, vidée, masquée
@@ -440,10 +460,11 @@
       }
       await returnFocus();
       await pause(1500, 2500);
-      const postUrl = await findPostUrl(text).catch(() => null);
+      // Profil : Facebook ne donne pas de lien simple vers le post ; seulement pour les groupes.
+      const postUrl = kind === 'group' ? (await capturedPostUrl()) || (await findPostUrl(text).catch(() => null)) : null;
       return { ok: true, postUrl, fbUser };
     } catch (e) {
-      return { ok: false, step: e.step || 'script', error: e.message || String(e), fbUser: e.fbUser || null };
+      return { ok: false, step: e.step || 'script', error: withLangHint(e.step, e.message || String(e)), fbUser: e.fbUser || null };
     } finally {
       await returnFocus();
     }

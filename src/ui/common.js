@@ -1,5 +1,7 @@
 import { t, uiLang } from '../lib/i18n.js';
 import { FB_URL_HOSTS, safeHttpsUrl } from '../lib/security.js';
+import { POST_URL_HOSTS, PLATFORMS } from '../lib/platforms.js';
+import { missingPermissions } from '../lib/remote.js';
 
 export async function send(type, payload = {}) {
   const res = await chrome.runtime.sendMessage({ type, ...payload });
@@ -42,9 +44,30 @@ export function historyLabelEl(h) {
   return el('span', { className: 'pill err', textContent: t('pillFailed') });
 }
 
+/**
+ * Bouton « Réessayer » d'une publication ratée : relance tout de suite la même cible avec la
+ * même carte (sans attendre la fin de la mise de côté de 24 h). onDone(résultat) après l'essai.
+ */
+export function retryButtonEl(h, onDone) {
+  if (h.ok || !h.groupId) return null;
+  // Nouvel essai en cours (l'échec sera remplacé par son résultat).
+  if (h.retried) return el('span', { className: 'small muted retrying', textContent: t('retrying') });
+  const btn = el('button', { type: 'button', className: 'secondary small retry', textContent: t('retry') });
+  btn.addEventListener('click', async () => {
+    // Un seul essai par échec : le bouton disparaît au clic.
+    const status = el('span', { className: 'small muted retrying', textContent: t('retrying') });
+    btn.replaceWith(status);
+    let r;
+    try { r = await send('postNow', { groupId: h.groupId, cardId: h.cardId || null, retryOf: h.ts }); } catch (err) { r = { ok: false, error: err.message }; }
+    status.remove();
+    onDone?.(r);
+  });
+  return btn;
+}
+
 /** Lien sûr (https://facebook.com uniquement) vers le post publié ou « Votre contenu ». */
 export function postLinkEl(h) {
-  const postHref = safeHttpsUrl(h.postUrl, FB_URL_HOSTS);
+  const postHref = safeHttpsUrl(h.postUrl, POST_URL_HOSTS);
   if (postHref) {
     return el('a', { href: postHref, target: '_blank', rel: 'noopener noreferrer', textContent: t('viewPost') });
   }
@@ -76,4 +99,29 @@ export async function connectAccount() {
 /** Ligne de résumé : « 12 publications, 1 échec ». */
 export function accountTotals(a) {
   return t('accountTotals', a?.stats?.posts ?? 0, a?.stats?.failed ?? 0);
+}
+
+/**
+ * Boutons « Autoriser X » pour les réseaux cochés sur le site dont l'accès n'est pas encore
+ * autorisé : la demande de permission exige un clic dans une page de l'extension.
+ */
+export async function renderPermissionButtons(container, settings, onDone = () => {}) {
+  const granted = [];
+  for (const [p, P] of Object.entries(PLATFORMS)) {
+    if (!P.hosts.length || (await chrome.permissions.contains({ origins: P.hosts }).catch(() => false))) granted.push(p);
+  }
+  const missing = missingPermissions(settings, granted);
+  container.hidden = !missing.length;
+  container.replaceChildren(...(missing.length ? [
+    el('div', { className: 'small', textContent: t('permsNeeded') }),
+    el('div', { className: 'row', style: 'margin-top:6px;flex-wrap:wrap' }, ...missing.map((p) => {
+      const b = el('button', { className: 'primary', textContent: t('allowPlatform', t(`platform_${p}`)) });
+      b.addEventListener('click', async () => {
+        const ok = await chrome.permissions.request({ origins: PLATFORMS[p].hosts }).catch(() => false);
+        if (ok) await send('permissionsChanged').catch(() => {});
+        onDone();
+      });
+      return b;
+    })),
+  ] : []));
 }

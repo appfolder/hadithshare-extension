@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><title>LinkedIn</title><script src="/__fake/fake-lib.js"></script></head><body>
+<button id="start">Start a post</button>
+<script>
+const { q } = fake;
+function openShare() {
+  const d = fake.el(`<div role="dialog"><div class="ql-editor" contenteditable="true" role="textbox"></div><div class="media"></div>
+    <button aria-label="Add media">+</button><button class="share-actions__primary-action" disabled>Post</button></div>`);
+  document.body.append(d);
+  const box = d.querySelector('.ql-editor'), btn = d.querySelector('.share-actions__primary-action'); let file = null;
+  fake.editor(box);
+  box.addEventListener('input', () => { btn.disabled = !box.innerText.trim(); });
+  d.querySelector('[aria-label="Add media"]').addEventListener('click', () => {
+    // Éditeur d'image : champ fichier puis « Next ».
+    const ed = fake.el('<div class="media-editor"><input type="file" accept="image/*" id="media-editor-file-selector__file-input"><button disabled>Next</button></div>');
+    document.body.append(ed);
+    const input = ed.querySelector('input'), next = ed.querySelector('button');
+    input.addEventListener('change', () => { file = input.files[0]; setTimeout(() => { next.disabled = false; }, 300); });
+    next.addEventListener('click', () => { ed.remove(); fake.preview(d.querySelector('.media'), file, 200); });
+  });
+  btn.addEventListener('click', async () => {
+    await fake.report({ text: box.innerText, file });
+    setTimeout(() => { d.remove(); document.body.append(fake.el('<div role="alert">Post successful. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7/">View post</a></div>')); }, 500);
+  });
+}
+document.getElementById('start').addEventListener('click', () => setTimeout(openShare, 300));
+if (q.has('shareActive') && !q.has('noauto')) setTimeout(openShare, 500);
+</script></body></html>

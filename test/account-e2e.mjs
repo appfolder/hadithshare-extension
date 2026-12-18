@@ -23,6 +23,8 @@ let failures = 0;
 const check = (name, cond, info = '') => { console.log(`${cond ? 'OK  ' : 'FAIL'} ${name} ${info}`); if (!cond) failures++; };
 let [sw] = ctx.serviceWorkers();
 sw ??= await ctx.waitForEvent('serviceworker');
+// Pas de notifications sur le bureau pendant les tests.
+await sw.evaluate(() => { chrome.notifications.create = () => {}; });
 const extId = new URL(sw.url()).host;
 
 // Une publication réelle dans l'historique (avant la liaison : elle doit partir aussi).

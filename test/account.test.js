@@ -27,7 +27,7 @@ test('seules les vraies publications après le curseur sont en attente', () => {
 test('format envoyé au site (et filtrage de postUrl)', () => {
   assert.deepEqual(toApiPost(history[0], 'fr'), {
     ts: 1000, cardSlug: 'c1', groupId: '1', groupName: 'A', ok: true, manual: false,
-    postUrl: 'https://www.facebook.com/groups/1/posts/2', error: null, locale: 'fr',
+    postUrl: 'https://www.facebook.com/groups/1/posts/2', error: null, locale: 'fr', platform: 'fbgroup',
   });
   const failed = toApiPost(history[2], 'ar');
   assert.equal(failed.ok, false);

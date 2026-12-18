@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "آپ کے منتخب فیس بک گروپس میں، آپ کے اپنے اکاؤنٹ اور شیڈول کے مطابق HadithShare حدیث کارڈز شائع کرتا ہے۔",
+    "message": "HadithShare کارڈز آپ کے فیس بک گروپس اور نیٹ ورکس (Pinterest، X، WhatsApp…) پر آپ کے اپنے اکاؤنٹ سے شائع کرتا ہے۔",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – ترتیبات"
   },
   "optionsIntro": {
-    "message": "آپ کے فیس بک گروپس میں کارڈز کی شیڈول پوسٹنگ۔ ترتیبات خودکار طور پر محفوظ ہو جاتی ہیں۔"
+    "message": "آپ کے فیس بک گروپس اور دیگر نیٹ ورکس میں کارڈز کی شیڈول شدہ اشاعت۔ ترتیبات خودکار طور پر محفوظ ہوتی ہیں۔"
   },
   "noticeWhatLabel": {
     "message": "ایکسٹینشن کیا کرتی ہے:"
   },
   "noticeWhat": {
-    "message": "مقررہ اوقات میں یہ آپ کا کوئی گروپ ایک ٹیب میں کھولتی ہے، ویب سائٹ سے ایک کارڈ پوسٹ باکس میں بھرتی ہے اور آپ کے اکاؤنٹ سے «پوسٹ کریں» پر کلک کرتی ہے، بالکل ویسے جیسے آپ خود کرتے ہیں۔ یہ آپ کے پیغامات یا روابط نہیں پڑھتی اور فیس بک کے علاوہ کہیں کچھ نہیں بھیجتی (HadithShare سائٹ صرف کارڈز حاصل کرنے کے لیے پڑھی جاتی ہے)۔"
+    "message": "مقررہ اوقات پر یہ آپ کے منتخب کردہ گروپس یا نیٹ ورکس میں سے ایک کو ٹیب میں کھولتی ہے، سائٹ کے ایک کارڈ سے پوسٹ بھرتی ہے اور آپ کے اکاؤنٹ سے شائع کرتی ہے، بالکل ویسے جیسے آپ خود کرتے۔ یہ نہ آپ کے پیغامات پڑھتی ہے نہ رابطے (WhatsApp اور Telegram میں صرف وہی چیٹ کھولتی ہے جس کا آپ نے نام دیا) اور ان نیٹ ورکس کے سوا کہیں کچھ نہیں بھیجتی (HadithShare سائٹ صرف کارڈز لانے کے لیے پڑھی جاتی ہے)۔"
   },
   "noticeWarnLabel": {
     "message": "تنبیہ:"
   },
   "noticeWarn": {
-    "message": "فیس بک خودکار پوسٹنگ کی ممانعت کرتا ہے اور بہت زیادہ یا بہت سے گروپس میں پوسٹ کرنے والے اکاؤنٹ کو محدود کر سکتا ہے۔ معتدل رفتار رکھیں، صرف ان گروپس میں پوسٹ کریں جو اس مواد کو قبول کرتے ہوں، اور آزمائشی موڈ سے شروع کریں۔"
+    "message": "فیس بک اور دیگر نیٹ ورکس اکثر خودکار اشاعت سے منع کرتے ہیں اور زیادہ پوسٹ کرنے والے اکاؤنٹ کو محدود کر سکتے ہیں۔ رفتار معتدل رکھیں، صرف وہاں شائع کریں جہاں یہ مواد خوش آئند ہو، اور آزمائشی موڈ سے شروع کریں۔"
   },
   "secSite": {
     "message": "ویب سائٹ اور زبان"
@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "facebook.com/groups/joins کھولتا ہے اور آپ کے گروپس کی فہرست پڑھتا ہے"
   },
-  "removeAll": {
-    "message": "سب ہٹائیں"
-  },
   "removeAllTitle": {
-    "message": "فہرست سے تمام گروپس ہٹاتا ہے (تصدیق کے لیے دو بار کلک کریں)"
+    "message": "چنی گئی قطاریں ہٹائیں (پوسٹ کی تاریخ محفوظ رہتی ہے)"
   },
   "groupNamePh": {
     "message": "نام (اختیاری)"
@@ -162,7 +159,7 @@
     "message": "آخری پوسٹ"
   },
   "groupsHelp": {
-    "message": "وہ گروپس منتخب کریں جن میں پوسٹ کرنا ہے۔ «آزمائیں» فوراً اس گروپ میں ایک کارڈ پوسٹ کرتا ہے (آزمائشی موڈ لاگو ہوتا ہے)۔"
+    "message": "فہرست کے ہر ہدف پر پوسٹ ہوتی ہے؛ روکنے کے لیے اسے ہٹائیں۔ خانے قطاریں چن کر ایک ساتھ ہٹانے کے لیے ہیں۔ «آزمائیں» ابھی اس ہدف پر ایک کارڈ پوسٹ کرتا ہے (آزمائشی موڈ کا خیال رکھتا ہے)۔"
   },
   "secCats": {
     "message": "کارڈز کے زمرے"
@@ -323,12 +320,6 @@
   "showFrame": {
     "message": "فریم"
   },
-  "cardTranslate": {
-    "message": "تصویر پر ترجمہ"
-  },
-  "cardTranslateHelp": {
-    "message": "کارڈ کی تصویر پر ترجمہ شامل کریں"
-  },
   "styleLink": {
     "message": "سائٹ کی ترتیبات کا لنک"
   },
@@ -404,33 +395,6 @@
   "noGroups": {
     "message": "کوئی گروپ نہیں۔ اپنے گروپس درآمد کریں یا کسی گروپ کا پتہ چسپاں کریں۔"
   },
-  "groupsChecked": {
-    "message": "($p1$/$p2$ منتخب)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "تصدیق کریں: تمام $p1$ گروپس ہٹائیں",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "ہٹائے گئے گروپس: $p1$۔ پوسٹس کا تاریخچہ محفوظ ہے۔",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "«$p1$» میں آزمائشی پوسٹ…",
     "placeholders": {
@@ -466,7 +430,7 @@
     "message": "فیس بک پر آپ کے گروپس پڑھے جا رہے ہیں… (چند سیکنڈ کے لیے ایک ٹیب کھلتا ہے)"
   },
   "groupsImported": {
-    "message": "$p1$ گروپس ملے، $p2$ شامل کیے گئے (غیر منتخب: جن میں پوسٹ کرنا ہو انہیں منتخب کریں)۔",
+    "message": "$p1$ گروپ ملے، $p2$ شامل ہوئے۔",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -512,7 +476,7 @@
     "message": "ابھی تک کچھ نہیں۔"
   },
   "errTabClosed": {
-    "message": "فیس بک کا ٹیب بند کر دیا گیا۔"
+    "message": "ٹیب مکمل ہونے سے پہلے بند کر دیا گیا۔"
   },
   "errPageNotLoading": {
     "message": "فیس بک کا صفحہ لوڈ نہیں ہو رہا۔"
@@ -572,7 +536,7 @@
     "message": "فیس بک جواب نہیں دے رہا۔"
   },
   "errChooseGroup": {
-    "message": "ترتیبات میں کم از کم ایک گروپ منتخب کریں۔"
+    "message": "ترتیبات میں کم از کم ایک گروپ یا ہدف منتخب کریں۔"
   },
   "errShareInvalid": {
     "message": "شیئر کی درخواست غلط ہے۔"
@@ -664,7 +628,7 @@
     }
   },
   "accountSync": {
-    "message": "ہم آہنگ کریں"
+    "message": "سائٹ سے ترتیبات لوڈ کریں"
   },
   "accountSynced": {
     "message": "اعداد و شمار بھیج دیے گئے"
@@ -791,5 +755,992 @@
   },
   "fbAccountChanged": {
     "message": "فیس بک اکاؤنٹ بدل گیا ہے: اب اشاعتیں اسی اکاؤنٹ سے ہوں گی۔"
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "فیس بک گروپ"
+  },
+  "platform_fbprofile": {
+    "message": "فیس بک پروفائل"
+  },
+  "platform_fbpage": {
+    "message": "فیس بک پیج"
+  },
+  "targetHelp_fbprofile": {
+    "message": "آپ کی پروفائل پر، فیس بک کی ڈیفالٹ آڈینس کے ساتھ شائع کرتا ہے۔ وہی فیس بک اکاؤنٹ جو گروپس کے لیے ہے۔"
+  },
+  "targetHelp_fbpage": {
+    "message": "آپ کے زیرِ انتظام پیج کا پتہ یا شناخت (کئی ممکن، کاموں سے الگ کریں)، یا «میرے پیجز درآمد کریں»۔ Meta Business Suite کے ذریعے پیج کے نام سے اشاعت (بیٹا)۔"
+  },
+  "targetHelp_pinterest": {
+    "message": "آپ کے کسی بورڈ کا بالکل درست نام۔ پن میں تصویر، عنوان، متن اور کارڈ کا لنک شامل ہوتا ہے۔"
+  },
+  "targetHelp_instagram": {
+    "message": "کارڈ کی تصویر اور متن بطور کیپشن، instagram.com پر کھلے اکاؤنٹ پر شائع کرتا ہے (بیٹا)۔"
+  },
+  "targetHelp_x": {
+    "message": "متن 280 حروف تک مختصر (ماخذ، درجہ اور لنک برقرار)، x.com پر کھلے اکاؤنٹ پر۔"
+  },
+  "targetHelp_threads": {
+    "message": "ضرورت ہو تو متن 500 حروف تک مختصر، threads.com پر کھلے اکاؤنٹ پر۔"
+  },
+  "targetHelp_bluesky": {
+    "message": "متن 300 حروف تک مختصر (ماخذ، درجہ اور لنک برقرار)، bsky.app پر کھلے اکاؤنٹ پر۔"
+  },
+  "targetHelp_linkedin": {
+    "message": "linkedin.com پر کھلے اکاؤنٹ کے ساتھ آپ کی پروفائل پر۔ روزانہ زیادہ سے زیادہ 2 پوسٹس۔"
+  },
+  "targetHelp_whatsapp": {
+    "message": "کسی گروپ، چیٹ یا چینل کا بالکل درست نام جیسا WhatsApp Web میں نظر آتا ہے (web.whatsapp.com پر لاگ اِن)۔ اگر یہی نام نہ ملے تو کچھ نہیں بھیجا جاتا۔"
+  },
+  "targetHelp_telegram": {
+    "message": "کسی گروپ یا چینل کا ‎@نام یا t.me لنک جہاں آپ لکھ سکتے ہوں، Telegram Web کے ساتھ (web.telegram.org پر لاگ اِن)۔"
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/my-page"
+  },
+  "targetPh_pinterest": {
+    "message": "بورڈ کا نام"
+  },
+  "targetPh_whatsapp": {
+    "message": "گروپ یا چیٹ کا نام"
+  },
+  "targetPh_telegram": {
+    "message": "@name یا https://t.me/name"
+  },
+  "secTargets": {
+    "message": "دیگر نیٹ ورکس"
+  },
+  "targetsIntro": {
+    "message": "اپنے فیس بک گروپس، پروفائل یا پیجز، پنٹرسٹ، انسٹاگرام، X، تھریڈز، بلو اسکائی، لنکڈ اِن، واٹس ایپ اور ٹیلیگرام پر اس براؤزر میں کھلے اکاؤنٹس سے شائع کریں۔ کسی سائٹ تک رسائی صرف اس کا پہلا ہدف شامل کرتے وقت مانگی جاتی ہے۔ ہر نیٹ ورک کی روزانہ حد ہے؛ آزمائشی موڈ سے شروع کریں۔"
+  },
+  "colNetwork": {
+    "message": "نیٹ ورک"
+  },
+  "colTarget": {
+    "message": "ہدف"
+  },
+  "noTargets": {
+    "message": "ابھی کوئی ہدف نہیں۔"
+  },
+  "targetExists": {
+    "message": "یہ ہدف پہلے سے فہرست میں ہے۔"
+  },
+  "errBadTarget": {
+    "message": "غلط ہدف: پتہ یا نام چیک کریں۔"
+  },
+  "permissionDenied": {
+    "message": "$p1$ تک رسائی مسترد: ہدف شامل نہیں کیا گیا۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "فیس بک پیج پڑھا جا رہا ہے…"
+  },
+  "targetAdded": {
+    "message": "شامل کر دیا گیا ($p1$)۔ آزمائشی موڈ میں «ٹیسٹ» سے جانچ لیں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ موقوف: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "دوبارہ شروع کریں"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ موقوف",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "میرا اکاؤنٹ"
+  },
+  "errSessionPlatform": {
+    "message": "آپ اس براؤزر میں $p1$ پر لاگ اِن نہیں ہیں، یا تصدیق درکار ہے۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ عارضی طور پر آپ کی پوسٹس محدود کر رہا ہے۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "اس نیٹ ورک کے لیے کارڈ کی تصویر ضروری ہے۔"
+  },
+  "errBoardNotFound": {
+    "message": "بورڈ «$p1$» نہیں ملا۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "چیٹ «$p1$» نہیں ملی (نام بالکل درست ہونا چاہیے)۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "«$p1$» نام کی کئی چیٹس ہیں: کچھ نہیں بھیجا گیا۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "«$p1$» میں لکھنا ممکن نہیں (صرف منتظمین پوسٹ کر سکتے ہیں؟)۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "فیس بک پیج نہیں ملا۔"
+  },
+  "errPermission": {
+    "message": "$p1$ تک رسائی واپس لے لی گئی: اجازت دینے کے لیے ہدف دوبارہ شامل کریں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabSettings": {
+    "message": "ترتیبات"
+  },
+  "tabLogs": {
+    "message": "لاگز"
+  },
+  "logsTitle": {
+    "message": "ایکسٹینشن کا لاگ"
+  },
+  "logsFilterAll": {
+    "message": "سب"
+  },
+  "logsFilterPosts": {
+    "message": "پوسٹس"
+  },
+  "logsFilterErrors": {
+    "message": "غلطیاں اور انتباہات"
+  },
+  "logsShowDebug": {
+    "message": "تکنیکی تفصیلات"
+  },
+  "logsIntro": {
+    "message": "ایکسٹینشن جو کچھ کرتی ہے: کامیاب یا ناکام پوسٹس (نیٹ ورک، ہدف، مرحلہ، غلطی)، شیڈول، وقفے، اکاؤنٹ اور اپ ڈیٹس۔ آخری 1000 سطریں اسی کمپیوٹر پر رکھی جاتی ہیں؛ کہیں کچھ نہیں بھیجا جاتا۔ مراحل دیکھنے کے لیے کسی سطر پر کلک کریں۔"
+  },
+  "logsCopy": {
+    "message": "کاپی کریں"
+  },
+  "logsExport": {
+    "message": "ایکسپورٹ کریں"
+  },
+  "logsClear": {
+    "message": "صاف کریں"
+  },
+  "logsClearConfirm": {
+    "message": "تصدیق: سب صاف کریں"
+  },
+  "logsCopied": {
+    "message": "لاگز کاپی ہو گئے"
+  },
+  "logsEmpty": {
+    "message": "کوئی سطر نہیں۔"
+  },
+  "logsCount": {
+    "message": "$p2$ میں سے $p1$ سطریں دکھائی گئیں",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "تمام نیٹ ورکس"
+  },
+  "colLevel": {
+    "message": "سطح"
+  },
+  "colCategory": {
+    "message": "قسم"
+  },
+  "colMessage": {
+    "message": "پیغام"
+  },
+  "logLevel_info": {
+    "message": "معلومات"
+  },
+  "logLevel_warn": {
+    "message": "انتباہ"
+  },
+  "logLevel_error": {
+    "message": "غلطی"
+  },
+  "logLevel_debug": {
+    "message": "تفصیل"
+  },
+  "logCat_post": {
+    "message": "پوسٹ"
+  },
+  "logCat_schedule": {
+    "message": "شیڈول"
+  },
+  "logCat_account": {
+    "message": "اکاؤنٹ"
+  },
+  "logCat_system": {
+    "message": "سسٹم"
+  },
+  "logCat_share": {
+    "message": "شیئر"
+  },
+  "logInstalled": {
+    "message": "ایکسٹینشن انسٹال ہوئی (ورژن $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "ایکسٹینشن اپ ڈیٹ ہوئی (ورژن $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "براؤزر شروع ہوا"
+  },
+  "logPostStart": {
+    "message": "اشاعت: $p1$، کارڈ «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "فارمیٹ"
+  },
+  "logManual": {
+    "message": "دستی پوسٹ"
+  },
+  "logTextLength": {
+    "message": "متن کی لمبائی"
+  },
+  "logPostOk": {
+    "message": "شائع ہوا: $p1$ ($p2$ سیکنڈ)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "آزمائش بھری گئی، شائع نہیں ہوئی: $p1$ ($p2$ سیکنڈ)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "ناکام: $p1$، مرحلہ «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ موقوف: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ کو 24 گھنٹے کے لیے الگ رکھا گیا، اگلا ہدف آزمایا جا رہا ہے",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "اشاعت موقوف: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "اگلی پوسٹ: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "وقفہ ختم، خودکار دوبارہ آغاز"
+  },
+  "logSyncError": {
+    "message": "اکاؤنٹ ہم آہنگی ناکام: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ پوسٹس HadithShare اکاؤنٹ کو بھیجی گئیں",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "$p1$ فیس بک گروپس درآمد ہوئے",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "سائٹ سے شیئر: فیس بک ونڈو پہلے سے بھری گئی"
+  },
+  "logShareSiteFail": {
+    "message": "سائٹ سے شیئر ناکام: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "شروع ہوا، اگلی پوسٹ: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "روک دیا گیا"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ دوبارہ شروع",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "متن ایڈیٹر میں ڈالا گیا ($p1$ حروف)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "متن سطر بہ سطر ٹائپ ہوا ($p1$ حروف)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "تصویر منسلک ہوئی ($p1$ بائٹس)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "اشاعت کے بٹن پر کلک"
+  },
+  "tracePage": {
+    "message": "صفحہ کھلا: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "آزمائشی موڈ: بھرا گیا، شائع نہیں ہوا"
+  },
+  "traceDone": {
+    "message": "اشاعت کی تصدیق"
+  },
+  "traceStop": {
+    "message": "مرحلہ «$p1$» پر رک گیا: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "اکاؤنٹ"
+  },
+  "accountNotDetected": {
+    "message": "شناخت نہیں ہوا"
+  },
+  "changeAccount": {
+    "message": "اکاؤنٹ بدلیں"
+  },
+  "changeAccountTitle": {
+    "message": "اس نیٹ ورک پر لاگ اِن اکاؤنٹ دوبارہ پڑھیں اور اب سے صرف اسی سے شائع کریں"
+  },
+  "accountDetected": {
+    "message": "$p1$ پر شناخت شدہ اکاؤنٹ: $p2$۔ ایکسٹینشن صرف اسی اکاؤنٹ سے شائع کرے گی۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "توجہ: $p1$ پر لاگ اِن اکاؤنٹ $p2$ ہے جبکہ مقررہ اکاؤنٹ $p3$ ہے۔ درست اکاؤنٹ لاگ اِن ہونے تک کچھ شائع نہیں ہوگا (یا «اکاؤنٹ بدلیں» پر کلک کریں)۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "$p1$ پر لاگ اِن اکاؤنٹ نہیں پڑھا جا سکا۔ اس براؤزر میں اس نیٹ ورک پر لاگ اِن کریں، پھر «اکاؤنٹ بدلیں» پر کلک کریں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "$p1$ پر لاگ اِن اکاؤنٹ نہیں ملا (لاگ آؤٹ؟)۔ کچھ شائع نہیں ہوا۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "$p1$ پر لاگ اِن اکاؤنٹ ($p2$) مقررہ اکاؤنٹ ($p3$) نہیں ہے۔ کچھ شائع نہیں ہوا۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "$p1$ کے لیے منتخب اکاؤنٹ: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "لاگ اِن اکاؤنٹ: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "میرے پیجز درآمد کریں"
+  },
+  "readingPages": {
+    "message": "آپ کے فیس بک پیجز پڑھے جا رہے ہیں…"
+  },
+  "pagesImported": {
+    "message": "$p1$ پیج ملے، $p2$ شامل ہوئے۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "فیس بک پیجز کی درآمد: $p1$ ملے",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "$p1$ پر لاگ اِن اکاؤنٹ پڑھا جا رہا ہے…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeFor": {
+    "message": "ترتیبات برائے"
+  },
+  "scopeDefault": {
+    "message": "طے شدہ (تمام اہداف)"
+  },
+  "scopeGroup": {
+    "message": "گروپ"
+  },
+  "customText": {
+    "message": "اس ہدف کے لیے مخصوص متن"
+  },
+  "customStyle": {
+    "message": "اس ہدف کے لیے مخصوص کارڈ"
+  },
+  "customize": {
+    "message": "حسبِ ضرورت بنائیں"
+  },
+  "customized": {
+    "message": "مخصوص ★"
+  },
+  "customizeTitle": {
+    "message": "صرف اس ہدف کا متن اور کارڈ (ورنہ طے شدہ ترتیبات)"
+  },
+  "logCustom": {
+    "message": "مخصوص"
+  },
+  "secSocial": {
+    "message": "سوشل نیٹ ورکس"
+  },
+  "allGroupsLabel": {
+    "message": "تمام گروپ"
+  },
+  "targetHelp_fbgroup": {
+    "message": "کسی فیس بک گروپ کا پتہ جس کے آپ رکن ہیں، یا «میرے فیس بک گروپ درآمد کریں»۔"
+  },
+  "remoteEdit": {
+    "message": "hadithshare.com پر تبدیل کریں"
+  },
+  "remoteManaged": {
+    "message": "آپ کی ترتیبات آپ کے hadithshare.com اکاؤنٹ سے چلتی ہیں (ورژن $p1$)۔ ایکسٹینشن انہیں ہر 5 منٹ میں حاصل کرتی ہے اور انہی کے مطابق شائع کرتی ہے۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "یہاں لائے گئے گروپ اور پیج آپ کے اکاؤنٹ میں جاتے ہیں: ضرورت ہو تو hadithshare.com پر ہٹائیں۔"
+  },
+  "permsNeeded": {
+    "message": "ان نیٹ ورکس کے اہداف آپ کے اکاؤنٹ میں ہیں، لیکن ایکسٹینشن کو ابھی ان تک رسائی کی اجازت نہیں:"
+  },
+  "allowPlatform": {
+    "message": "$p1$ کی اجازت دیں",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "اکاؤنٹ کی ترتیبات لاگو ہو گئیں (ورژن $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "ایکسٹینشن کی ترتیبات اکاؤنٹ کو بھیج دی گئیں"
+  },
+  "logConfigError": {
+    "message": "اکاؤنٹ کی ترتیبات حاصل نہ ہو سکیں: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPlanDue": {
+    "message": "اپنا شیڈول: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveToCloud": {
+    "message": "میری ترتیبات کلاؤڈ میں محفوظ کریں"
+  },
+  "saveToCloudHelp": {
+    "message": "اس ایکسٹینشن کی ترتیبات فوراً آپ کے hadithshare.com اکاؤنٹ میں بھیجتا ہے (اکاؤنٹ نہ ہو تو: لاگ ان یا نیا اکاؤنٹ، پھر بھیجنا)۔ یہ اکاؤنٹ کی ترتیبات کی جگہ لیتی ہیں۔"
+  },
+  "multiProfileTitle": {
+    "message": "ایک ہی نیٹ ورک پر کئی اکاؤنٹس؟"
+  },
+  "multiProfileHelp": {
+    "message": "ایکسٹینشن اس براؤزر میں کھلے اکاؤنٹ سے پوسٹ کرتی ہے اور خود سے اکاؤنٹ نہیں بدلتی۔ ہر اکاؤنٹ کے لیے براؤزر کا ایک پروفائل استعمال کریں (پروفائل مینو › شامل کریں): ہر پروفائل میں ایکسٹینشن انسٹال کریں، درست اکاؤنٹ (Facebook، X…) میں سائن ان کریں، پھر ہر پروفائل کو اسی hadithshare.com اکاؤنٹ سے جوڑیں۔ ہر پروفائل کی ایک ونڈو کھلی رکھیں (چھوٹی کی جا سکتی ہے): ہر پروفائل اپنے شیڈول کے مطابق اپنے اہداف پر پوسٹ کرتا ہے۔ hadithshare.com پر آپ چنتے ہیں کہ کون سا پروفائل کون سا لنک پوسٹ کرے۔"
+  },
+  "scopeHelp": {
+    "message": "کوئی ہدف (گروپ، پروفائل، پیج…) منتخب کریں تاکہ اس کی کارڈ، زمروں، شیڈول اور مواد کی اپنی ترتیبات ہوں۔ جو حسبِ ضرورت نہیں، وہ پہلے سے طے شدہ ترتیبات پر چلتا ہے۔"
+  },
+  "customCats": {
+    "message": "صرف اس ہدف کے زمرے"
+  },
+  "customPlan": {
+    "message": "صرف اس ہدف کا شیڈول"
+  },
+  "planPerDay": {
+    "message": "اس ہدف پر روزانہ پوسٹس"
+  },
+  "max10": {
+    "message": "زیادہ سے زیادہ 10"
+  },
+  "planHelp": {
+    "message": "یہ پوسٹس پہلے سے طے شدہ شیڈول کے روزانہ مجموعے میں شمار نہیں ہوتیں۔"
+  },
+  "scopeCustomized": {
+    "message": "حسبِ ضرورت: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "پہلے سے طے شدہ ترتیبات پر چلتا ہے"
+  },
+  "partStyle": {
+    "message": "کارڈ"
+  },
+  "partCats": {
+    "message": "زمرے"
+  },
+  "partPlan": {
+    "message": "شیڈول"
+  },
+  "partText": {
+    "message": "مواد"
+  },
+  "allRows": {
+    "message": "سب"
+  },
+  "allRowsTitle": {
+    "message": "دکھائی گئی قطاریں چنیں یا ہٹائیں"
+  },
+  "perNetwork": {
+    "message": "نیٹ ورک کے لحاظ سے"
+  },
+  "colNetPerDay": {
+    "message": "روزانہ پوسٹس"
+  },
+  "colNetPerTarget": {
+    "message": "ہر ہدف پر روزانہ"
+  },
+  "netEmpty": {
+    "message": "شیڈول ترتیب دینے کے لیے «سوشل نیٹ ورکس» میں گروپ یا اکاؤنٹ شامل کریں۔"
+  },
+  "perNetworkHelp": {
+    "message": "ہر نیٹ ورک کے اپنے اوقات ہیں: ایک نیٹ ورک کی پوسٹس دوسروں کو مؤخر نہیں کرتیں۔ دن، وقت کی حد اور فرق مشترک ہیں۔"
+  },
+  "netTotal": {
+    "message": "کل: روزانہ $p1$۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "زیادہ سے زیادہ $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "ایک ہی نیٹ ورک پر دو پوسٹس کے درمیان کم از کم وقفہ"
+  },
+  "logNetDue": {
+    "message": "نیٹ ورک کا وقت: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importList_pinterest": {
+    "message": "میرے Pinterest بورڈ درآمد کریں"
+  },
+  "importList_whatsapp": {
+    "message": "میرے WhatsApp گروپس درآمد کریں"
+  },
+  "importList_telegram": {
+    "message": "میرے Telegram گروپس اور چینلز درآمد کریں"
+  },
+  "readingList": {
+    "message": "$p1$ پر فہرست پڑھی جا رہی ہے… (ایک ٹیب کھلے گا)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ ملے، $p2$ شامل ہوئے۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "$p1$ پر فہرست نہیں ملی۔ اس براؤزر میں نیٹ ورک کھولیں، لاگ ان کریں اور دوبارہ کوشش کریں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "$p1$ درآمد: $p2$ ملے",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "allNetworks": {
+    "message": "تمام نیٹ ورکس"
+  },
+  "allNetworksHelp": {
+    "message": "صرف اس کی قطاریں دکھانے اور اہداف شامل یا درآمد کرنے کے لیے فہرست سے نیٹ ورک چنیں۔"
+  },
+  "noTargetsNet": {
+    "message": "اس نیٹ ورک پر ابھی کوئی ہدف نہیں۔"
+  },
+  "remoteSynced": {
+    "message": "ترتیبات آپ کے hadithshare.com اکاؤنٹ سے ہم آہنگ ہیں (ورژن $p1$): یہاں کی تبدیلیاں سائٹ پر جاتی ہیں، اور سائٹ کی تبدیلیاں 5 منٹ میں یہاں آتی ہیں (یا «سائٹ سے ترتیبات لوڈ کریں» سے فوراً)۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "کون سی ترتیبات رکھیں؟"
+  },
+  "linkChoiceHelp": {
+    "message": "آپ کے اکاؤنٹ میں ترتیبات ہیں، اور اس ایکسٹینشن میں بھی۔ منتخب کریں کون سی رکھیں: باقی بدل دی جائیں گی۔"
+  },
+  "linkChoiceServer": {
+    "message": "اکاؤنٹ کی ترتیبات لوڈ کریں"
+  },
+  "linkChoiceLocal": {
+    "message": "اس ایکسٹینشن کی ترتیبات بھیجیں"
+  },
+  "linkChoiceServerDone": {
+    "message": "اکاؤنٹ کی ترتیبات لوڈ ہو گئیں۔"
+  },
+  "linkChoiceLocalDone": {
+    "message": "اس ایکسٹینشن کی ترتیبات اکاؤنٹ میں بھیج دی گئیں۔"
+  },
+  "logLinkChoice": {
+    "message": "اکاؤنٹ منسلک: ترتیبات کا انتخاب پوچھا گیا"
+  },
+  "logConfigPushed": {
+    "message": "ترتیبات اکاؤنٹ میں بھیجی گئیں (ورژن $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "ترتیبات اکاؤنٹ میں بھیجی گئیں۔"
+  },
+  "showArabic": {
+    "message": "کارڈ کی تصویر پر اصل متن شامل کریں"
+  },
+  "cardOriginal": {
+    "message": "اصل متن"
+  },
+  "deviceName": {
+    "message": "اس ڈیوائس کا نام"
+  },
+  "errImportNotLinked": {
+    "message": "پہلے ایکسٹینشن کو اپنے HadithShare اکاؤنٹ سے جوڑیں۔"
+  },
+  "errImportBusy": {
+    "message": "ایک امپورٹ پہلے سے جاری ہے۔"
+  },
+  "errImportNotSent": {
+    "message": "فہرست پڑھ لی گئی لیکن آپ کے اکاؤنٹ میں نہیں بھیجی جا سکی۔ دوبارہ کوشش کریں۔"
+  },
+  "errImportGrant": {
+    "message": "پہلے ایکسٹینشن کی ترتیبات میں $p1$ تک رسائی کی اجازت دیں، پھر دوبارہ امپورٹ کریں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUiLanguage": {
+    "message": "نیٹ ورک «$p1$» زبان میں دکھایا جا رہا ہے جسے ایکسٹینشن ابھی نہیں پہچانتی: اس کا انٹرفیس اردو، انگریزی یا ایکسٹینشن کی کسی اور زبان میں کریں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "انتخاب ہٹائیں"
+  },
+  "confirmRemoveSelected": {
+    "message": "تصدیق کریں: $p1$ قطار ہٹائیں",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "$p1$ منتخب",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "ہٹائی گئی قطاریں: $p1$۔ پوسٹ کی تاریخ محفوظ رہتی ہے۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "retry": {
+    "message": "دوبارہ کوشش کریں"
+  },
+  "retrying": {
+    "message": "پوسٹ ہو رہی ہے…"
+  },
+  "errExtReloaded": {
+    "message": "HadithShare ایکسٹینشن اپ ڈیٹ یا دوبارہ لوڈ ہوئی ہے: یہ صفحہ دوبارہ لوڈ کریں۔"
   }
 }

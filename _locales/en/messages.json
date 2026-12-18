@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Posts HadithShare hadith cards to the Facebook groups you choose, from your own account, on your schedule.",
+    "message": "Posts HadithShare cards to your Facebook groups and your networks (Pinterest, X, WhatsApp…), from your own account.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – Settings"
   },
   "optionsIntro": {
-    "message": "Scheduled posting of cards in your Facebook groups. Settings are saved automatically."
+    "message": "Scheduled posting of cards to your Facebook groups and other networks. Settings are saved automatically."
   },
   "noticeWhatLabel": {
     "message": "What the extension does:"
   },
   "noticeWhat": {
-    "message": "at the scheduled times, it opens one of your groups in a tab, fills the post box with a card from the site and clicks “Post”, from your account, just as you would by hand. It does not read your messages or contacts, and sends nothing anywhere except Facebook (the HadithShare site is only read to fetch the cards)."
+    "message": "at the scheduled times, it opens one of the groups or networks you chose in a tab, fills in the post with a card from the site and publishes it, from your account, just as you would by hand. It reads neither your messages nor your contacts (on WhatsApp and Telegram it only opens the chat you named) and sends nothing anywhere other than these networks (the HadithShare site is only read to fetch the cards)."
   },
   "noticeWarnLabel": {
     "message": "Warning:"
   },
   "noticeWarn": {
-    "message": "Facebook forbids automated posting and may restrict an account that posts too much or in too many groups. Keep a moderate pace, only post in groups that welcome this content, and start with test mode."
+    "message": "Facebook and other networks often forbid automated posting and may restrict an account that posts too much. Keep a moderate pace, only post where this content is welcome, and start with test mode."
   },
   "secSite": {
     "message": "Site and language"
@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "Opens facebook.com/groups/joins and reads the list of your groups"
   },
-  "removeAll": {
-    "message": "Remove all"
-  },
   "removeAllTitle": {
-    "message": "Removes all groups from the list (click twice to confirm)"
+    "message": "Remove the selected rows (post history is kept)"
   },
   "groupNamePh": {
     "message": "Name (optional)"
@@ -162,7 +159,7 @@
     "message": "Last post"
   },
   "groupsHelp": {
-    "message": "Check the groups to post in. “Test” posts a card right away in that group (test mode applies)."
+    "message": "Every target in the list receives posts; remove it to stop. The boxes select rows to remove them together. “Test” posts a card right away to this target (follows test mode)."
   },
   "secCats": {
     "message": "Card categories"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "No groups. Import your groups or paste a group's address."
   },
-  "groupsChecked": {
-    "message": "($p1$/$p2$ checked)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "Confirm: remove the $p1$ groups",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "Groups removed: $p1$. The post history is kept.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "Test post in “$p1$”…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "Reading your groups on Facebook… (a tab opens for a few seconds)"
   },
   "groupsImported": {
-    "message": "$p1$ groups found, $p2$ added (unchecked: check the ones to post in).",
+    "message": "$p1$ groups found, $p2$ added.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -506,7 +476,7 @@
     "message": "Nothing yet."
   },
   "errTabClosed": {
-    "message": "The Facebook tab was closed."
+    "message": "The tab was closed before the end."
   },
   "errPageNotLoading": {
     "message": "The Facebook page does not load."
@@ -566,7 +536,7 @@
     "message": "Facebook is not responding."
   },
   "errChooseGroup": {
-    "message": "Choose at least one group in the settings."
+    "message": "Choose at least one group or target in the settings."
   },
   "errShareInvalid": {
     "message": "Invalid share request."
@@ -655,7 +625,7 @@
     }
   },
   "accountSync": {
-    "message": "Sync"
+    "message": "Load settings from the site"
   },
   "accountSynced": {
     "message": "Statistics sent"
@@ -738,12 +708,6 @@
       }
     }
   },
-  "cardTranslate": {
-    "message": "Translation on image"
-  },
-  "cardTranslateHelp": {
-    "message": "Include the translation on the card image"
-  },
   "errConfirmBlocked": {
     "message": "Facebook displayed an alert or confirmation blocking the post."
   },
@@ -791,5 +755,992 @@
   },
   "fbAccountChanged": {
     "message": "The Facebook account has changed: posts will now be made with this account."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Facebook group"
+  },
+  "platform_fbprofile": {
+    "message": "Facebook profile"
+  },
+  "platform_fbpage": {
+    "message": "Facebook Page"
+  },
+  "targetHelp_fbprofile": {
+    "message": "Posts to your profile, with your default Facebook audience. Same Facebook account as for groups."
+  },
+  "targetHelp_fbpage": {
+    "message": "Address or ID of a Page you manage (several allowed, separated by commas), or “Import my Pages”. Posted as the Page through Meta Business Suite (beta)."
+  },
+  "targetHelp_pinterest": {
+    "message": "Exact name of one of your boards. The Pin gets the image, a title, the text and the link to the card."
+  },
+  "targetHelp_instagram": {
+    "message": "Posts the card image with the text as caption, on the account signed in on instagram.com (beta)."
+  },
+  "targetHelp_x": {
+    "message": "Text shortened to 280 characters (source, grade and link kept), on the account signed in on x.com."
+  },
+  "targetHelp_threads": {
+    "message": "Text shortened to 500 characters if needed, on the account signed in on threads.com."
+  },
+  "targetHelp_bluesky": {
+    "message": "Text shortened to 300 characters (source, grade and link kept), on the account signed in on bsky.app."
+  },
+  "targetHelp_linkedin": {
+    "message": "Posts to your profile, with the account signed in on linkedin.com. At most 2 posts a day."
+  },
+  "targetHelp_whatsapp": {
+    "message": "Exact name of a group, chat or channel, as shown in WhatsApp Web (signed in on web.whatsapp.com). Nothing is sent unless this exact name is found."
+  },
+  "targetHelp_telegram": {
+    "message": "@name or t.me link of a group or channel you can write in, with Telegram Web signed in on web.telegram.org."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/my-page"
+  },
+  "targetPh_pinterest": {
+    "message": "Board name"
+  },
+  "targetPh_whatsapp": {
+    "message": "Group or chat name"
+  },
+  "targetPh_telegram": {
+    "message": "@name or https://t.me/name"
+  },
+  "secTargets": {
+    "message": "Other networks"
+  },
+  "targetsIntro": {
+    "message": "Post to your Facebook groups, your profile or Pages, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp and Telegram, with the accounts already open in this browser. Access to a site is only requested when you add its first target. Each network has its own daily limit; start with test mode."
+  },
+  "colNetwork": {
+    "message": "Network"
+  },
+  "colTarget": {
+    "message": "Target"
+  },
+  "noTargets": {
+    "message": "No targets yet."
+  },
+  "targetExists": {
+    "message": "This target is already in the list."
+  },
+  "errBadTarget": {
+    "message": "Invalid target: check the address or name."
+  },
+  "permissionDenied": {
+    "message": "Access to $p1$ was refused: the target was not added.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "Reading the Facebook Page…"
+  },
+  "targetAdded": {
+    "message": "Added ($p1$). Check it with “Test” in test mode.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ paused: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "Resume"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ paused",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "My account"
+  },
+  "errSessionPlatform": {
+    "message": "You are not signed in to $p1$ in this browser, or a verification is required.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ is temporarily limiting your posts.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "This network requires the card image."
+  },
+  "errBoardNotFound": {
+    "message": "Board “$p1$” not found.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "Chat “$p1$” not found (the name must be exact).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "Several chats are named “$p1$”: nothing was sent.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "Cannot write in “$p1$” (only admins can post?).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "Facebook Page not found."
+  },
+  "errPermission": {
+    "message": "Access to $p1$ was removed: add the target again to allow it.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabSettings": {
+    "message": "Settings"
+  },
+  "tabLogs": {
+    "message": "Logs"
+  },
+  "logsTitle": {
+    "message": "Extension log"
+  },
+  "logsFilterAll": {
+    "message": "All"
+  },
+  "logsFilterPosts": {
+    "message": "Posts"
+  },
+  "logsFilterErrors": {
+    "message": "Errors and warnings"
+  },
+  "logsShowDebug": {
+    "message": "Technical details"
+  },
+  "logsIntro": {
+    "message": "Everything the extension does: successful or failed posts (network, target, step, error), schedule, pauses, account and updates. The last 1,000 lines are kept on this computer; nothing is sent anywhere. Click a line to see its steps."
+  },
+  "logsCopy": {
+    "message": "Copy"
+  },
+  "logsExport": {
+    "message": "Export"
+  },
+  "logsClear": {
+    "message": "Clear"
+  },
+  "logsClearConfirm": {
+    "message": "Confirm: clear all"
+  },
+  "logsCopied": {
+    "message": "Logs copied"
+  },
+  "logsEmpty": {
+    "message": "No lines."
+  },
+  "logsCount": {
+    "message": "$p1$ lines shown out of $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "All networks"
+  },
+  "colLevel": {
+    "message": "Level"
+  },
+  "colCategory": {
+    "message": "Type"
+  },
+  "colMessage": {
+    "message": "Message"
+  },
+  "logLevel_info": {
+    "message": "info"
+  },
+  "logLevel_warn": {
+    "message": "warning"
+  },
+  "logLevel_error": {
+    "message": "error"
+  },
+  "logLevel_debug": {
+    "message": "detail"
+  },
+  "logCat_post": {
+    "message": "post"
+  },
+  "logCat_schedule": {
+    "message": "schedule"
+  },
+  "logCat_account": {
+    "message": "account"
+  },
+  "logCat_system": {
+    "message": "system"
+  },
+  "logCat_share": {
+    "message": "share"
+  },
+  "logInstalled": {
+    "message": "Extension installed (version $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "Extension updated (version $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "Browser started"
+  },
+  "logPostStart": {
+    "message": "Posting: $p1$, card “$p2$”",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "Format"
+  },
+  "logManual": {
+    "message": "manual post"
+  },
+  "logTextLength": {
+    "message": "Text length"
+  },
+  "logPostOk": {
+    "message": "Posted: $p1$ ($p2$ s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "Test filled, not posted: $p1$ ($p2$ s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "Failed: $p1$, step “$p2$”: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ paused: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ set aside for 24 h, trying the next target",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "Posting paused: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "Next post: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "Pause over, resuming automatically"
+  },
+  "logSyncError": {
+    "message": "Account sync failed: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ posts sent to the HadithShare account",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "$p1$ Facebook groups imported",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "Share from the site: Facebook window pre-filled"
+  },
+  "logShareSiteFail": {
+    "message": "Share from the site failed: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "Started, next post: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "Stopped"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ resumed",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "text put in the editor ($p1$ characters)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "text typed line by line ($p1$ characters)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "image attached ($p1$ bytes)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "clicked the post button"
+  },
+  "tracePage": {
+    "message": "page opened: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "test mode: filled, not posted"
+  },
+  "traceDone": {
+    "message": "post confirmed"
+  },
+  "traceStop": {
+    "message": "stopped at step “$p1$”: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "Account"
+  },
+  "accountNotDetected": {
+    "message": "not detected"
+  },
+  "changeAccount": {
+    "message": "Change account"
+  },
+  "changeAccountTitle": {
+    "message": "Read the account signed in on this network again and only post with it from now on"
+  },
+  "accountDetected": {
+    "message": "Account detected on $p1$: $p2$. The extension will only post with this account.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "Warning: on $p1$, the signed-in account is $p2$ but the configured account is $p3$. Nothing will be posted until the right account is signed in (or click “Change account”).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "Could not read the account signed in on $p1$. Sign in to this network in this browser, then click “Change account”.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "Signed-in account on $p1$ not found (signed out?). Nothing was posted.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "On $p1$, the signed-in account ($p2$) is not the configured account ($p3$). Nothing was posted.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "Account kept for $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "Signed-in account: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "Import my Pages"
+  },
+  "readingPages": {
+    "message": "Reading your Facebook Pages…"
+  },
+  "pagesImported": {
+    "message": "$p1$ Page(s) found, $p2$ added.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "Facebook Pages import: $p1$ found",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "Reading the account signed in on $p1$…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeFor": {
+    "message": "Settings for"
+  },
+  "scopeDefault": {
+    "message": "Default (all targets)"
+  },
+  "scopeGroup": {
+    "message": "Group"
+  },
+  "customText": {
+    "message": "Custom text for this target"
+  },
+  "customStyle": {
+    "message": "Custom card for this target"
+  },
+  "customize": {
+    "message": "Customize"
+  },
+  "customized": {
+    "message": "Customized ★"
+  },
+  "customizeTitle": {
+    "message": "Text and card for this target only (otherwise the default settings)"
+  },
+  "logCustom": {
+    "message": "customized"
+  },
+  "secSocial": {
+    "message": "Social networks"
+  },
+  "allGroupsLabel": {
+    "message": "All groups"
+  },
+  "targetHelp_fbgroup": {
+    "message": "Address of a Facebook group you belong to, or “Import my Facebook groups”."
+  },
+  "remoteEdit": {
+    "message": "Edit on hadithshare.com"
+  },
+  "remoteManaged": {
+    "message": "Your settings are managed from your hadithshare.com account (version $p1$). The extension fetches them every 5 minutes and posts accordingly.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "Groups and Pages imported here go to your account: remove them on hadithshare.com if needed."
+  },
+  "permsNeeded": {
+    "message": "These networks have targets in your account, but the extension isn't allowed to access them yet:"
+  },
+  "allowPlatform": {
+    "message": "Allow $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "Account settings applied (version $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "Extension settings sent to the account"
+  },
+  "logConfigError": {
+    "message": "Could not fetch account settings: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPlanDue": {
+    "message": "Own schedule: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveToCloud": {
+    "message": "Save my settings to the cloud"
+  },
+  "saveToCloudHelp": {
+    "message": "Sends this extension's settings to your hadithshare.com account right away (no account: sign in or sign up, then send). They replace the account's settings."
+  },
+  "multiProfileTitle": {
+    "message": "Several accounts on the same network?"
+  },
+  "multiProfileHelp": {
+    "message": "The extension posts with the account signed in to this browser and never switches accounts by itself. Use one browser profile per account (profile menu › Add): install the extension in each profile, sign in to the right account (Facebook, X…), then link every profile to the same hadithshare.com account. Keep one window open per profile (it can be minimized): each profile posts to its own targets on its own schedule. On hadithshare.com you choose which profile posts each link."
+  },
+  "scopeHelp": {
+    "message": "Choose a target (group, profile, Page…) to give it its own card, categories, schedule and content settings. Whatever is not customized follows the default settings."
+  },
+  "customCats": {
+    "message": "Categories for this target only"
+  },
+  "customPlan": {
+    "message": "Schedule for this target only"
+  },
+  "planPerDay": {
+    "message": "Posts per day on this target"
+  },
+  "max10": {
+    "message": "maximum 10"
+  },
+  "planHelp": {
+    "message": "These posts don't count toward the daily total of the default schedule."
+  },
+  "scopeCustomized": {
+    "message": "Customized: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "Follows the default settings"
+  },
+  "partStyle": {
+    "message": "Card"
+  },
+  "partCats": {
+    "message": "Categories"
+  },
+  "partPlan": {
+    "message": "Schedule"
+  },
+  "partText": {
+    "message": "Content"
+  },
+  "allRows": {
+    "message": "All"
+  },
+  "allRowsTitle": {
+    "message": "Select or unselect the rows shown"
+  },
+  "perNetwork": {
+    "message": "Per network"
+  },
+  "colNetPerDay": {
+    "message": "Posts per day"
+  },
+  "colNetPerTarget": {
+    "message": "Per target per day"
+  },
+  "netEmpty": {
+    "message": "Add groups or accounts under “Social networks” to set their schedule."
+  },
+  "perNetworkHelp": {
+    "message": "Each network has its own slots: posts on one network don't delay the others. Days, time range and variation are shared."
+  },
+  "netTotal": {
+    "message": "Total: $p1$ per day.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "max $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "Minimum gap between two posts on the same network"
+  },
+  "logNetDue": {
+    "message": "Network slot: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importList_pinterest": {
+    "message": "Import my Pinterest boards"
+  },
+  "importList_whatsapp": {
+    "message": "Import my WhatsApp groups"
+  },
+  "importList_telegram": {
+    "message": "Import my Telegram groups and channels"
+  },
+  "readingList": {
+    "message": "Reading the list on $p1$… (a tab opens)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ found, $p2$ added.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "List not found on $p1$. Open the network in this browser, sign in, then try again.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "$p1$ import: $p2$ found",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "allNetworks": {
+    "message": "All networks"
+  },
+  "allNetworksHelp": {
+    "message": "Pick a network in the list to show only its rows, and to add or import targets."
+  },
+  "noTargetsNet": {
+    "message": "No targets on this network yet."
+  },
+  "remoteSynced": {
+    "message": "Settings synced with your hadithshare.com account (version $p1$): what you change here is sent to the site, and what you change on the site arrives here within 5 minutes (or right away with “Load settings from the site”).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "Which settings to keep?"
+  },
+  "linkChoiceHelp": {
+    "message": "Your account already has settings, and so does this extension. Choose which to keep: the others will be replaced."
+  },
+  "linkChoiceServer": {
+    "message": "Load the account's settings"
+  },
+  "linkChoiceLocal": {
+    "message": "Send this extension's settings"
+  },
+  "linkChoiceServerDone": {
+    "message": "Account settings loaded."
+  },
+  "linkChoiceLocalDone": {
+    "message": "This extension's settings sent to the account."
+  },
+  "logLinkChoice": {
+    "message": "Account linked: asked which settings to keep"
+  },
+  "logConfigPushed": {
+    "message": "Settings sent to the account (version $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "Settings sent to the account."
+  },
+  "showArabic": {
+    "message": "Include the original text on the card image"
+  },
+  "cardOriginal": {
+    "message": "Original text"
+  },
+  "deviceName": {
+    "message": "Name of this device"
+  },
+  "errImportNotLinked": {
+    "message": "First connect the extension to your HadithShare account."
+  },
+  "errImportBusy": {
+    "message": "An import is already running."
+  },
+  "errImportNotSent": {
+    "message": "The list was read but could not be sent to your account. Try again."
+  },
+  "errImportGrant": {
+    "message": "First allow access to $p1$ in the extension settings, then start the import again.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUiLanguage": {
+    "message": "The network is shown in “$p1$”, a language the extension doesn't recognize yet: switch its interface to English, French, Arabic or another language of the extension.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "Remove selection"
+  },
+  "confirmRemoveSelected": {
+    "message": "Confirm: remove $p1$ row(s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "$p1$ selected",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "Rows removed: $p1$. Post history is kept.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "retry": {
+    "message": "Retry"
+  },
+  "retrying": {
+    "message": "Posting…"
+  },
+  "errExtReloaded": {
+    "message": "The HadithShare extension was updated or reloaded: reload this page."
   }
 }

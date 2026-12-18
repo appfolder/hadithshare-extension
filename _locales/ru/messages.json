@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Публикует карточки хадисов HadithShare в выбранных вами группах Facebook, с вашего аккаунта, по вашему расписанию.",
+    "message": "Публикует карточки HadithShare в ваших группах Facebook и сетях (Pinterest, X, WhatsApp…) с вашего аккаунта.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – Настройки"
   },
   "optionsIntro": {
-    "message": "Публикация карточек в ваших группах Facebook по расписанию. Настройки сохраняются автоматически."
+    "message": "Публикация карточек по расписанию в ваших группах Facebook и других сетях. Настройки сохраняются автоматически."
   },
   "noticeWhatLabel": {
     "message": "Что делает расширение:"
   },
   "noticeWhat": {
-    "message": "в назначенное время оно открывает одну из ваших групп во вкладке, заполняет поле публикации карточкой с сайта и нажимает «Опубликовать» от вашего имени, как вы сделали бы это вручную. Оно не читает ваши сообщения и контакты и ничего не отправляет никуда, кроме Facebook (сайт HadithShare читается только для получения карточек)."
+    "message": "в запланированное время оно открывает во вкладке одну из выбранных вами групп или сетей, заполняет публикацию карточкой с сайта и публикует её с вашего аккаунта — так же, как вы сделали бы вручную. Оно не читает ни ваши сообщения, ни контакты (в WhatsApp и Telegram открывает только указанный вами чат) и ничего не отправляет за пределы этих сетей (сайт HadithShare читается только для получения карточек)."
   },
   "noticeWarnLabel": {
     "message": "Внимание:"
   },
   "noticeWarn": {
-    "message": "Facebook запрещает автоматические публикации и может ограничить аккаунт, который публикует слишком много или в слишком многих группах. Соблюдайте умеренный темп, публикуйте только в группах, где такой контент приветствуется, и начните с режима проверки."
+    "message": "Facebook и другие сети часто запрещают автоматические публикации и могут ограничить аккаунт, который публикует слишком много. Держите умеренный темп, публикуйте только там, где такой контент уместен, и начните с тестового режима."
   },
   "secSite": {
     "message": "Сайт и язык"
@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "Открывает facebook.com/groups/joins и читает список ваших групп"
   },
-  "removeAll": {
-    "message": "Удалить все"
-  },
   "removeAllTitle": {
-    "message": "Удаляет все группы из списка (нажмите дважды для подтверждения)"
+    "message": "Удалить выбранные строки (история публикаций сохраняется)"
   },
   "groupNamePh": {
     "message": "Название (необязательно)"
@@ -162,7 +159,7 @@
     "message": "Последняя публикация"
   },
   "groupsHelp": {
-    "message": "Отметьте группы для публикации. «Проверить» сразу публикует карточку в этой группе (с учётом режима проверки)."
+    "message": "Каждая цель в списке получает публикации; удалите её, чтобы остановить. Флажки нужны, чтобы выбрать строки и удалить их вместе. «Проверить» сразу публикует карточку в эту цель (учитывает тестовый режим)."
   },
   "secCats": {
     "message": "Категории карточек"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "Групп нет. Импортируйте свои группы или вставьте адрес группы."
   },
-  "groupsChecked": {
-    "message": "(отмечено $p1$/$p2$)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "Подтвердить: удалить группы ($p1$)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "Удалено групп: $p1$. История публикаций сохранена.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "Пробная публикация в «$p1$»…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "Чтение ваших групп на Facebook… (вкладка откроется на несколько секунд)"
   },
   "groupsImported": {
-    "message": "Найдено групп: $p1$, добавлено: $p2$ (без отметки: отметьте те, где публиковать).",
+    "message": "Найдено групп: $p1$, добавлено: $p2$.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -506,7 +476,7 @@
     "message": "Пока ничего."
   },
   "errTabClosed": {
-    "message": "Вкладка Facebook была закрыта."
+    "message": "Вкладка была закрыта до завершения."
   },
   "errPageNotLoading": {
     "message": "Страница Facebook не загружается."
@@ -566,7 +536,7 @@
     "message": "Facebook не отвечает."
   },
   "errChooseGroup": {
-    "message": "Выберите хотя бы одну группу в настройках."
+    "message": "Выберите в настройках хотя бы одну группу или цель."
   },
   "errShareInvalid": {
     "message": "Неверный запрос на публикацию."
@@ -655,7 +625,7 @@
     }
   },
   "accountSync": {
-    "message": "Синхронизировать"
+    "message": "Загрузить настройки с сайта"
   },
   "accountSynced": {
     "message": "Статистика отправлена"
@@ -738,12 +708,6 @@
       }
     }
   },
-  "cardTranslate": {
-    "message": "Перевод на изображении"
-  },
-  "cardTranslateHelp": {
-    "message": "Включить перевод на изображении карточки"
-  },
   "errConfirmBlocked": {
     "message": "Facebook показал предупреждение или запрос подтверждения, заблокировавший публикацию."
   },
@@ -791,5 +755,992 @@
   },
   "fbAccountChanged": {
     "message": "Аккаунт Facebook изменился: теперь публикации будут идти с этого аккаунта."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Группа Facebook"
+  },
+  "platform_fbprofile": {
+    "message": "Профиль Facebook"
+  },
+  "platform_fbpage": {
+    "message": "Страница Facebook"
+  },
+  "targetHelp_fbprofile": {
+    "message": "Публикует в вашем профиле с аудиторией Facebook по умолчанию. Тот же аккаунт Facebook, что и для групп."
+  },
+  "targetHelp_fbpage": {
+    "message": "Адрес или ID Страницы, которой вы управляете (можно несколько через запятую), или «Импортировать мои Страницы». Публикация от имени Страницы через Meta Business Suite (бета)."
+  },
+  "targetHelp_pinterest": {
+    "message": "Точное название одной из ваших досок. Пин получает изображение, заголовок, текст и ссылку на карточку."
+  },
+  "targetHelp_instagram": {
+    "message": "Публикует изображение карточки с текстом в подписи, в аккаунте, открытом на instagram.com (бета)."
+  },
+  "targetHelp_x": {
+    "message": "Текст сокращается до 280 символов (источник, степень и ссылка сохраняются), в аккаунте, открытом на x.com."
+  },
+  "targetHelp_threads": {
+    "message": "При необходимости текст сокращается до 500 символов, в аккаунте, открытом на threads.com."
+  },
+  "targetHelp_bluesky": {
+    "message": "Текст сокращается до 300 символов (источник, степень и ссылка сохраняются), в аккаунте, открытом на bsky.app."
+  },
+  "targetHelp_linkedin": {
+    "message": "Публикует в вашем профиле с аккаунтом, открытым на linkedin.com. Не более 2 публикаций в день."
+  },
+  "targetHelp_whatsapp": {
+    "message": "Точное название группы, чата или канала, как в WhatsApp Web (вход выполнен на web.whatsapp.com). Ничего не отправляется, если именно это название не найдено."
+  },
+  "targetHelp_telegram": {
+    "message": "@имя или ссылка t.me группы или канала, где вы можете писать; Telegram Web должен быть открыт на web.telegram.org."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/my-page"
+  },
+  "targetPh_pinterest": {
+    "message": "Название доски"
+  },
+  "targetPh_whatsapp": {
+    "message": "Название группы или чата"
+  },
+  "targetPh_telegram": {
+    "message": "@имя или https://t.me/имя"
+  },
+  "secTargets": {
+    "message": "Другие сети"
+  },
+  "targetsIntro": {
+    "message": "Публикуйте в своих группах Facebook, профиле или на Страницах, в Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp и Telegram с аккаунтов, уже открытых в этом браузере. Доступ к сайту запрашивается только при добавлении его первой цели. У каждой сети свой дневной лимит; начните с тестового режима."
+  },
+  "colNetwork": {
+    "message": "Сеть"
+  },
+  "colTarget": {
+    "message": "Цель"
+  },
+  "noTargets": {
+    "message": "Целей пока нет."
+  },
+  "targetExists": {
+    "message": "Эта цель уже в списке."
+  },
+  "errBadTarget": {
+    "message": "Неверная цель: проверьте адрес или название."
+  },
+  "permissionDenied": {
+    "message": "Доступ к $p1$ отклонён: цель не добавлена.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "Чтение страницы Facebook…"
+  },
+  "targetAdded": {
+    "message": "Добавлено ($p1$). Проверьте кнопкой «Тест» в тестовом режиме.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ приостановлен: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "Возобновить"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ приостановлен",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "Мой аккаунт"
+  },
+  "errSessionPlatform": {
+    "message": "Вы не вошли в $p1$ в этом браузере, или требуется проверка.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ временно ограничивает ваши публикации.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "Этой сети нужно изображение карточки."
+  },
+  "errBoardNotFound": {
+    "message": "Доска «$p1$» не найдена.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "Чат «$p1$» не найден (название должно быть точным).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "Несколько чатов называются «$p1$»: ничего не отправлено.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "Нельзя писать в «$p1$» (публикуют только администраторы?).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "Страница Facebook не найдена."
+  },
+  "errPermission": {
+    "message": "Доступ к $p1$ отозван: добавьте цель снова, чтобы разрешить его.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabSettings": {
+    "message": "Настройки"
+  },
+  "tabLogs": {
+    "message": "Журнал"
+  },
+  "logsTitle": {
+    "message": "Журнал расширения"
+  },
+  "logsFilterAll": {
+    "message": "Все"
+  },
+  "logsFilterPosts": {
+    "message": "Публикации"
+  },
+  "logsFilterErrors": {
+    "message": "Ошибки и предупреждения"
+  },
+  "logsShowDebug": {
+    "message": "Технические детали"
+  },
+  "logsIntro": {
+    "message": "Всё, что делает расширение: успешные и неудачные публикации (сеть, цель, этап, ошибка), расписание, паузы, аккаунт и обновления. Последние 1000 строк хранятся на этом компьютере и никуда не отправляются. Нажмите на строку, чтобы увидеть её этапы."
+  },
+  "logsCopy": {
+    "message": "Копировать"
+  },
+  "logsExport": {
+    "message": "Экспорт"
+  },
+  "logsClear": {
+    "message": "Очистить"
+  },
+  "logsClearConfirm": {
+    "message": "Подтвердить: очистить всё"
+  },
+  "logsCopied": {
+    "message": "Журнал скопирован"
+  },
+  "logsEmpty": {
+    "message": "Строк нет."
+  },
+  "logsCount": {
+    "message": "Показано $p1$ строк из $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "Все сети"
+  },
+  "colLevel": {
+    "message": "Уровень"
+  },
+  "colCategory": {
+    "message": "Тип"
+  },
+  "colMessage": {
+    "message": "Сообщение"
+  },
+  "logLevel_info": {
+    "message": "инфо"
+  },
+  "logLevel_warn": {
+    "message": "предупреждение"
+  },
+  "logLevel_error": {
+    "message": "ошибка"
+  },
+  "logLevel_debug": {
+    "message": "деталь"
+  },
+  "logCat_post": {
+    "message": "публикация"
+  },
+  "logCat_schedule": {
+    "message": "расписание"
+  },
+  "logCat_account": {
+    "message": "аккаунт"
+  },
+  "logCat_system": {
+    "message": "система"
+  },
+  "logCat_share": {
+    "message": "поделиться"
+  },
+  "logInstalled": {
+    "message": "Расширение установлено (версия $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "Расширение обновлено (версия $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "Браузер запущен"
+  },
+  "logPostStart": {
+    "message": "Публикация: $p1$, карточка «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "Формат"
+  },
+  "logManual": {
+    "message": "ручная публикация"
+  },
+  "logTextLength": {
+    "message": "Длина текста"
+  },
+  "logPostOk": {
+    "message": "Опубликовано: $p1$ ($p2$ с)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "Тест заполнен, не опубликован: $p1$ ($p2$ с)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "Ошибка: $p1$, этап «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ приостановлен: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ отложен на 24 ч, пробуем следующую цель",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "Публикации приостановлены: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "Следующая публикация: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "Пауза окончена, автоматическое продолжение"
+  },
+  "logSyncError": {
+    "message": "Не удалось синхронизировать аккаунт: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ публикаций отправлено в аккаунт HadithShare",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "Импортировано групп Facebook: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "Публикация с сайта: окно Facebook заполнено"
+  },
+  "logShareSiteFail": {
+    "message": "Не удалось поделиться с сайта: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "Запущено, следующая публикация: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "Остановлено"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ возобновлён",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "текст вставлен в редактор ($p1$ символов)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "текст набран построчно ($p1$ символов)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "изображение прикреплено ($p1$ байт)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "нажата кнопка публикации"
+  },
+  "tracePage": {
+    "message": "открыта страница: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "тестовый режим: заполнено, не опубликовано"
+  },
+  "traceDone": {
+    "message": "публикация подтверждена"
+  },
+  "traceStop": {
+    "message": "остановлено на этапе «$p1$»: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "Аккаунт"
+  },
+  "accountNotDetected": {
+    "message": "не определён"
+  },
+  "changeAccount": {
+    "message": "Сменить аккаунт"
+  },
+  "changeAccountTitle": {
+    "message": "Заново прочитать аккаунт, в который выполнен вход в этой сети, и публиковать только с ним"
+  },
+  "accountDetected": {
+    "message": "Аккаунт в $p1$: $p2$. Расширение будет публиковать только с этого аккаунта.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "Внимание: в $p1$ выполнен вход в аккаунт $p2$, а настроен аккаунт $p3$. Ничего не будет опубликовано, пока не войдёте в нужный аккаунт (или нажмите «Сменить аккаунт»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "Не удалось прочитать аккаунт в $p1$. Войдите в эту сеть в этом браузере и нажмите «Сменить аккаунт».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "Аккаунт в $p1$ не найден (выполнен выход?). Ничего не опубликовано.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "В $p1$ выполнен вход в аккаунт $p2$, а не в настроенный $p3$. Ничего не опубликовано.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "Выбранный аккаунт для $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "Аккаунт: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "Импортировать мои Страницы"
+  },
+  "readingPages": {
+    "message": "Чтение ваших Страниц Facebook…"
+  },
+  "pagesImported": {
+    "message": "Найдено страниц: $p1$, добавлено: $p2$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "Импорт Страниц Facebook: найдено $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "Чтение аккаунта в $p1$…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeFor": {
+    "message": "Настройки для"
+  },
+  "scopeDefault": {
+    "message": "По умолчанию (все цели)"
+  },
+  "scopeGroup": {
+    "message": "Группа"
+  },
+  "customText": {
+    "message": "Свой текст для этой цели"
+  },
+  "customStyle": {
+    "message": "Своя карточка для этой цели"
+  },
+  "customize": {
+    "message": "Настроить"
+  },
+  "customized": {
+    "message": "Настроено ★"
+  },
+  "customizeTitle": {
+    "message": "Текст и карточка только для этой цели (иначе настройки по умолчанию)"
+  },
+  "logCustom": {
+    "message": "свои настройки"
+  },
+  "secSocial": {
+    "message": "Социальные сети"
+  },
+  "allGroupsLabel": {
+    "message": "Все группы"
+  },
+  "targetHelp_fbgroup": {
+    "message": "Адрес группы Facebook, в которой вы состоите, или «Импортировать мои группы Facebook»."
+  },
+  "remoteEdit": {
+    "message": "Изменить на hadithshare.com"
+  },
+  "remoteManaged": {
+    "message": "Ваши настройки управляются из аккаунта hadithshare.com (версия $p1$). Расширение получает их каждые 5 минут и публикует по ним.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "Импортированные здесь группы и страницы попадают в ваш аккаунт: при необходимости удалите их на hadithshare.com."
+  },
+  "permsNeeded": {
+    "message": "У этих сетей есть цели в вашем аккаунте, но у расширения ещё нет доступа к ним:"
+  },
+  "allowPlatform": {
+    "message": "Разрешить $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "Настройки аккаунта применены (версия $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "Настройки расширения отправлены в аккаунт"
+  },
+  "logConfigError": {
+    "message": "Не удалось получить настройки аккаунта: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPlanDue": {
+    "message": "Своё расписание: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveToCloud": {
+    "message": "Сохранить мои настройки в облаке"
+  },
+  "saveToCloudHelp": {
+    "message": "Сразу отправляет настройки этого расширения в ваш аккаунт hadithshare.com (без аккаунта: вход или регистрация, затем отправка). Они заменяют настройки аккаунта."
+  },
+  "multiProfileTitle": {
+    "message": "Несколько аккаунтов в одной сети?"
+  },
+  "multiProfileHelp": {
+    "message": "Расширение публикует от аккаунта, открытого в этом браузере, и никогда не переключает аккаунт само. Используйте отдельный профиль браузера для каждого аккаунта (меню профиля › Добавить): установите расширение в каждый профиль, войдите в нужный аккаунт (Facebook, X…) и привяжите каждый профиль к одному и тому же аккаунту hadithshare.com. Держите по одному окну на профиль (его можно свернуть): каждый профиль публикует в свои цели по своему расписанию. На hadithshare.com вы выбираете, какой профиль публикует каждую ссылку."
+  },
+  "scopeHelp": {
+    "message": "Выберите цель (группу, профиль, страницу…), чтобы задать ей свои настройки карточки, категорий, расписания и содержания. Всё, что не настроено отдельно, следует настройкам по умолчанию."
+  },
+  "customCats": {
+    "message": "Свои категории для этой цели"
+  },
+  "customPlan": {
+    "message": "Своё расписание для этой цели"
+  },
+  "planPerDay": {
+    "message": "Публикаций в день для этой цели"
+  },
+  "max10": {
+    "message": "не более 10"
+  },
+  "planHelp": {
+    "message": "Эти публикации не входят в дневной итог расписания по умолчанию."
+  },
+  "scopeCustomized": {
+    "message": "Настроено: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "Следует настройкам по умолчанию"
+  },
+  "partStyle": {
+    "message": "Карточка"
+  },
+  "partCats": {
+    "message": "Категории"
+  },
+  "partPlan": {
+    "message": "Расписание"
+  },
+  "partText": {
+    "message": "Содержание"
+  },
+  "allRows": {
+    "message": "Все"
+  },
+  "allRowsTitle": {
+    "message": "Выбрать или снять выбор с показанных строк"
+  },
+  "perNetwork": {
+    "message": "По сетям"
+  },
+  "colNetPerDay": {
+    "message": "Публикаций в день"
+  },
+  "colNetPerTarget": {
+    "message": "На цель в день"
+  },
+  "netEmpty": {
+    "message": "Добавьте группы или аккаунты в «Соцсетях», чтобы настроить расписание."
+  },
+  "perNetworkHelp": {
+    "message": "У каждой сети свои слоты: публикации одной сети не задерживают другие. Дни, интервал времени и разброс общие."
+  },
+  "netTotal": {
+    "message": "Всего: $p1$ в день.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "макс. $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "Минимальный интервал между двумя публикациями в одной сети"
+  },
+  "logNetDue": {
+    "message": "Слот сети: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importList_pinterest": {
+    "message": "Импортировать мои доски Pinterest"
+  },
+  "importList_whatsapp": {
+    "message": "Импортировать мои группы WhatsApp"
+  },
+  "importList_telegram": {
+    "message": "Импортировать мои группы и каналы Telegram"
+  },
+  "readingList": {
+    "message": "Чтение списка в $p1$… (откроется вкладка)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "Найдено: $p1$, добавлено: $p2$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "Список в $p1$ не найден. Откройте сеть в этом браузере, войдите и повторите.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "Импорт $p1$: найдено $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "allNetworks": {
+    "message": "Все сети"
+  },
+  "allNetworksHelp": {
+    "message": "Выберите сеть в списке, чтобы видеть только её строки и добавлять или импортировать цели."
+  },
+  "noTargetsNet": {
+    "message": "В этой сети пока нет целей."
+  },
+  "remoteSynced": {
+    "message": "Настройки синхронизированы с вашим аккаунтом hadithshare.com (версия $p1$): изменения здесь отправляются на сайт, а изменения на сайте приходят сюда в течение 5 минут (или сразу по кнопке «Загрузить настройки с сайта»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "Какие настройки оставить?"
+  },
+  "linkChoiceHelp": {
+    "message": "У вашего аккаунта уже есть настройки, и у этого расширения тоже. Выберите, какие оставить: другие будут заменены."
+  },
+  "linkChoiceServer": {
+    "message": "Загрузить настройки аккаунта"
+  },
+  "linkChoiceLocal": {
+    "message": "Отправить настройки этого расширения"
+  },
+  "linkChoiceServerDone": {
+    "message": "Настройки аккаунта загружены."
+  },
+  "linkChoiceLocalDone": {
+    "message": "Настройки этого расширения отправлены в аккаунт."
+  },
+  "logLinkChoice": {
+    "message": "Аккаунт привязан: запрошен выбор настроек"
+  },
+  "logConfigPushed": {
+    "message": "Настройки отправлены в аккаунт (версия $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "Настройки отправлены в аккаунт."
+  },
+  "showArabic": {
+    "message": "Показывать оригинальный текст на изображении карточки"
+  },
+  "cardOriginal": {
+    "message": "Оригинальный текст"
+  },
+  "deviceName": {
+    "message": "Название этого устройства"
+  },
+  "errImportNotLinked": {
+    "message": "Сначала подключите расширение к своему аккаунту HadithShare."
+  },
+  "errImportBusy": {
+    "message": "Импорт уже выполняется."
+  },
+  "errImportNotSent": {
+    "message": "Список прочитан, но не отправлен в аккаунт. Попробуйте ещё раз."
+  },
+  "errImportGrant": {
+    "message": "Сначала разрешите доступ к $p1$ в настройках расширения, затем снова запустите импорт.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUiLanguage": {
+    "message": "Сеть отображается на языке «$p1$», который расширение пока не распознаёт: переключите её интерфейс на русский, английский или другой язык расширения.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "Удалить выбранное"
+  },
+  "confirmRemoveSelected": {
+    "message": "Подтвердите: удалить строк: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "Выбрано: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "Удалено строк: $p1$. История публикаций сохраняется.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "retry": {
+    "message": "Повторить"
+  },
+  "retrying": {
+    "message": "Публикация…"
+  },
+  "errExtReloaded": {
+    "message": "Расширение HadithShare обновлено или перезагружено: перезагрузите эту страницу."
   }
 }

@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Instagram</title><script src="/__fake/fake-lib.js"></script></head><body>
+<nav><a href="#" role="link" id="create"><svg aria-label="New post" width="10" height="10"><rect width="10" height="10"/></svg><span>Create</span></a></nav>
+<script>
+const { q } = fake;
+if (q.has('loggedout')) document.body.innerHTML = '<form><input name="username" type="text"></form>';
+document.getElementById('create')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  // Interface récente : un menu « Post / Live video » s'ouvre d'abord.
+  const menu = fake.el('<div role="menu"><div role="menuitem" tabindex="0">Post</div><div role="menuitem">Live video</div></div>');
+  document.body.append(menu);
+  menu.firstElementChild.addEventListener('click', () => {
+    menu.remove();
+    const d = fake.el('<div role="dialog"><h1>Create new post</h1><input type="file" accept="image/jpeg,image/png,image/heic,video/mp4"><div class="stage"></div></div>');
+    document.body.append(d);
+    let file = null, step = 0;
+    d.querySelector('input').addEventListener('change', (ev) => {
+      file = ev.target.files[0];
+      const stage = d.querySelector('.stage');
+      const next = fake.el('<div role="button" tabindex="0">Next</div>');
+      stage.append(next);
+      next.addEventListener('click', () => {
+        step++;
+        if (step === 2) {
+          next.remove();
+          const box = fake.editor(fake.el('<div contenteditable="true" role="textbox" aria-label="Write a caption..."></div>'));
+          const share = fake.el('<div role="button" tabindex="0">Share</div>');
+          stage.append(box, share);
+          share.addEventListener('click', async () => {
+            await fake.report({ text: box.innerText, file });
+            fetch('/api/v1/media/configure/', { method: 'POST', body: 'caption=x&upload_id=1' });
+            setTimeout(() => { stage.innerHTML = '<h2>Post shared</h2><div>Your post has been shared.</div>'; }, 700);
+          });
+        }
+      });
+    });
+  });
+});
+</script></body></html>

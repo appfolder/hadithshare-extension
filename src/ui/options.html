@@ -9,6 +9,20 @@
     main > * + * { margin-top: 16px; }
     .field { display: grid; grid-template-columns: 220px 1fr; gap: 8px 14px; align-items: center; }
     .field + .field { margin-top: 10px; }
+    #targetsCard[data-p="fbgroup"] .oth, #targetsCard:not([data-p="fbgroup"]) .fbg { display: none !important; }
+    #targetsCard[data-p="all"] .oth { display: none !important; }
+    #targetsCard td.row { flex-wrap: nowrap; white-space: nowrap; }
+    #targetsCard .t-acct { padding: 2px 8px; font-size: 12px; margin-top: 4px; }
+    fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }
+    fieldset.plain + .field, fieldset.plain > .field + .field { margin-top: 10px; }
+    fieldset.plain:disabled { opacity: .55; }
+    .scope { background: var(--soft, rgba(0,0,0,.04)); border-radius: 8px; padding: 8px 10px; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+    .scope select { max-width: 340px; }
+    /* « Réglages pour » : une ligne choisie → seules ses sections personnalisables restent, avec leur case. */
+    #scopeBar { position: sticky; top: 0; z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    #scopeBar .row { gap: 10px; flex-wrap: wrap; }
+    body:not([data-scope]) .scoped-only, body[data-scope] .general-only { display: none !important; }
+    .parts { display: block; margin-top: 2px; }
     .field[hidden] { display: none; }
     @media (max-width: 640px) { .field { grid-template-columns: 1fr; } }
     .cats { columns: 2; column-gap: 24px; }
@@ -16,6 +30,7 @@
     .cats .child { padding-inline-start: 22px; }
     .days label { margin-inline-end: 10px; }
     .groups td:first-child { width: 28px; }
+    .groups th:first-child { width: 28px; text-align: start; }
     .style-grid { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
     .style-grid .field { grid-template-columns: 130px 1fr; }
     @media (max-width: 720px) { .style-grid { grid-template-columns: 1fr; } }
@@ -23,17 +38,57 @@
     .preview-box iframe { width: 1080px; height: 1080px; border: 0; transform: scale(.2778); transform-origin: 0 0; }
     #st-rendered { width: 300px; margin-top: 8px; border-radius: 10px; border: 1px solid var(--line); }
     code { background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+    .tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 8px 14px; }
+    .tabs button[aria-selected="true"] { border-bottom-color: var(--brand); color: var(--brand); font-weight: 600; }
+    body[data-tab="logs"] main > :not(.head):not(.tabs):not(#logsView) { display: none; }
+    body:not([data-tab="logs"]) #logsView { display: none; }
+    #logs td { font-size: 13px; }
+    #netTable input { width: 70px; }
+    #netTable td, #netTable th { padding: 4px 8px 4px 0; vertical-align: middle; }
+    #logs td:first-child { white-space: nowrap; }
+    #logs details summary { cursor: pointer; }
+    #logs pre { white-space: pre-wrap; margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+    /* Extension liée à un compte : les réglages se font sur hadithshare.com ; ici, la liaison, les imports et les autorisations. */
+    body:not([data-remote]) .remote-only { display: none !important; }
+    .pill.warn { background: #fff3d6; color: #8a5a00; }
+    .pill.debug { background: var(--line); color: var(--muted); }
   </style>
 </head>
 <body>
 <main>
-  <div class="row">
+  <div class="row head">
     <img src="../../icons/icon-48.png" width="40" height="40" alt="">
     <div class="grow">
       <h1 data-i18n="optionsTitle">HadithShare – Réglages</h1>
       <div class="muted" data-i18n="optionsIntro">Publication planifiée des cartes dans vos groupes Facebook. Les réglages sont enregistrés automatiquement.</div>
     </div>
   </div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tabSettings" aria-selected="true" data-i18n="tabSettings">Réglages</button>
+    <button role="tab" id="tabLogs" aria-selected="false" data-i18n="tabLogs">Logs</button>
+  </nav>
+
+  <section class="card" id="logsView" role="tabpanel">
+    <div class="row"><h2 class="grow" data-i18n="logsTitle">Journal de l'extension</h2>
+      <select id="logsFilter">
+        <option value="all" data-i18n="logsFilterAll">Tout</option>
+        <option value="post" data-i18n="logsFilterPosts">Publications</option>
+        <option value="errors" data-i18n="logsFilterErrors">Erreurs et alertes</option>
+      </select>
+      <select id="logsPlatform"></select>
+      <label class="small"><input type="checkbox" id="logsDebug"> <span data-i18n="logsShowDebug">Détails techniques</span></label>
+    </div>
+    <p class="small muted" data-i18n="logsIntro"></p>
+    <div class="row" style="margin-bottom:8px">
+      <span id="logsCount" class="small muted grow"></span>
+      <button id="logsCopy" data-i18n="logsCopy">Copier</button>
+      <button id="logsExport" data-i18n="logsExport">Exporter</button>
+      <button id="logsClear" class="danger" data-i18n="logsClear">Vider</button>
+    </div>
+    <table><thead><tr><th data-i18n="colDate">Date</th><th data-i18n="colLevel">Niveau</th><th data-i18n="colCategory">Type</th><th data-i18n="colMessage">Message</th></tr></thead><tbody id="logs"></tbody></table>
+  </section>
 
   <div class="notice">
     <b data-i18n="noticeWhatLabel">Ce que fait l'extension :</b> <span data-i18n="noticeWhat"></span><br>
@@ -49,95 +104,77 @@
     <div id="accountIn" hidden>
       <p><b id="accountName"></b> · <span id="accountTotals" class="muted"></span></p>
       <p class="small muted" id="accountSyncInfo"></p>
+      <div class="row small" style="margin-bottom:8px"><label for="deviceName" data-i18n="deviceName">Nom de cet appareil</label><input id="deviceName" class="grow" maxlength="40" dir="auto"></div>
+      <div class="notice remote-only" style="margin-bottom:8px">
+        <span id="remoteInfo"></span>
+        <div class="row" style="margin-top:6px"><a id="remoteEdit" class="btn primary" style="background:var(--brand);color:var(--on-brand);text-decoration:none" target="_blank" rel="noopener noreferrer" href="#" data-i18n="remoteEdit">Modifier sur hadithshare.com</a></div>
+      </div>
+      <div id="linkChoice" class="notice" style="margin-bottom:8px" hidden>
+        <b data-i18n="linkChoiceTitle">Quels réglages garder ?</b> <span data-i18n="linkChoiceHelp"></span>
+        <div class="row" style="margin-top:6px"><button id="linkChoiceServer" class="primary" data-i18n="linkChoiceServer">Charger les réglages du compte</button><button id="linkChoiceLocal" data-i18n="linkChoiceLocal">Envoyer les réglages de cette extension</button></div>
+      </div>
+      <div id="optPerms" class="notice remote-only" hidden></div>
       <div class="row">
         <a id="accountStats" class="small" target="_blank" rel="noopener" href="#" data-i18n="accountViewStats">Voir toutes mes statistiques</a>
         <span class="grow"></span>
-        <button id="accountSync" data-i18n="accountSync">Synchroniser</button>
+        <button id="accountSync" data-i18n="accountSync">Charger la config depuis le site</button>
         <button id="accountLogout" class="danger" data-i18n="accountLogout">Se déconnecter</button>
       </div>
     </div>
   </section>
 
-  <section class="card">
-    <h2 data-i18n="secSite">Site et langue</h2>
-    <div class="field">
-      <label for="sitePreset" data-i18n="siteUrl">Adresse du site</label>
-      <div class="row">
-        <select id="sitePreset">
-          <option value="https://hadithshare.com">hadithshare.com</option>
-        </select>
-        <button id="reloadFeed" data-i18n="reloadCards">Recharger les cartes</button>
-        <span id="feedInfo" class="small muted"></span>
-      </div>
+  <section class="card" id="targetsCard">
+    <h2 data-i18n="secSocial">Réseaux sociaux</h2>
+    <p class="small muted" style="margin-top:-6px" data-i18n="targetsIntro"></p>
+    <div class="notice small" id="multiProfile" style="margin-bottom:10px"><b data-i18n="multiProfileTitle">Plusieurs comptes sur un même réseau ?</b> <span data-i18n="multiProfileHelp"></span></div>
+    <div class="row" style="margin-bottom:6px">
+      <select id="tPlatform"></select>
+      <!-- Groupe Facebook -->
+      <input type="url" dir="ltr" id="groupUrl" class="grow fbg" placeholder="https://www.facebook.com/groups/123456789/">
+      <input type="text" id="groupName" class="fbg" data-i18n-placeholder="groupNamePh" placeholder="Nom (facultatif)">
+      <button id="addGroup" class="fbg" data-i18n="add">Ajouter</button>
+      <!-- Autres réseaux -->
+      <input type="text" id="tValue" class="grow oth" dir="auto">
+      <button id="tAdd" class="oth" data-i18n="add">Ajouter</button>
+      <button id="tImportPages" data-i18n="importPages" hidden>Importer mes Pages</button>
+      <button id="tImportList" hidden></button>
     </div>
-    <div class="field">
-      <label for="locale" data-i18n="postLang">Langue des publications</label>
-      <select id="locale"></select>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="row"><h2 class="grow" data-i18n="secGroups">Groupes</h2>
+    <div class="row fbg" style="margin-bottom:6px">
       <button id="importGroups" data-i18n-title="importGroupsTitle" data-i18n="importGroups">Importer mes groupes Facebook</button>
-      <button id="removeAllGroups" class="danger" data-i18n-title="removeAllTitle" data-i18n="removeAll">Tout retirer</button>
+      <span id="groupCount" class="small muted"></span>
+      <span class="grow"></span>
+      <button id="removeAllGroups" class="danger" data-i18n-title="removeAllTitle" data-i18n="removeSelected">Retirer la sélection</button>
     </div>
-    <div class="row" style="margin-bottom:10px">
-      <input type="url" dir="ltr" id="groupUrl" class="grow" placeholder="https://www.facebook.com/groups/123456789/">
-      <input type="text" id="groupName" data-i18n-placeholder="groupNamePh" placeholder="Nom (facultatif)">
-      <button id="addGroup" data-i18n="add">Ajouter</button>
-    </div>
-    <div id="fbAccount" class="small muted" style="margin-bottom:6px"></div>
+    <div id="tHelp" class="small muted" style="margin-bottom:6px"></div>
+    <div id="fbAccount" class="small muted fbg" style="margin-bottom:6px"></div>
     <div id="groupMsg" class="small"></div>
+    <div id="tMsg" class="small"></div>
+    <div id="tPaused"></div>
     <table class="groups">
-      <thead><tr><th><input type="checkbox" id="allGroups" data-i18n-title="allGroupsTitle"></th><th><span data-i18n="colGroup">Groupe</span> <span id="groupCount" class="small muted"></span></th><th data-i18n="colLastPost">Dernière publication</th><th></th></tr></thead>
+      <thead><tr><th><label class="small" style="white-space:nowrap" data-i18n-title="allRowsTitle"><input type="checkbox" id="allGroups"> <span data-i18n="allRows">Tous</span></label></th><th data-i18n="colNetwork">Réseau</th><th data-i18n="colTarget">Cible</th><th data-i18n="colAccount">Compte</th><th data-i18n="colLastPost">Dernière publication</th><th></th></tr></thead>
       <tbody id="groups"></tbody>
+      <tbody id="targets"></tbody>
     </table>
     <p class="small muted" data-i18n="groupsHelp">Cochez les groupes où publier. « Tester » publie une carte tout de suite dans ce groupe (respecte le mode essai).</p>
   </section>
 
-  <section class="card">
-    <div class="row"><h2 class="grow" data-i18n="secCats">Catégories de cartes</h2>
-      <label><input type="checkbox" id="allCats"> <span data-i18n="allCats">Toutes</span></label>
-    </div>
-    <div id="cats" class="cats"><span class="muted" data-i18n="loading">Chargement…</span></div>
+  <section class="card local" id="scopeBar">
+    <div class="row"><label for="scope"><b data-i18n="scopeFor">Réglages pour</b></label><select id="scope" class="scope-select"></select>
+      <span id="scopeSummary" class="small muted"></span></div>
+    <p class="small muted" style="margin:6px 0 0" data-i18n="scopeHelp"></p>
   </section>
 
-  <section class="card">
-    <h2 data-i18n="secSchedule">Planning</h2>
-    <div class="field"><span data-i18n="days">Jours</span><div class="days" id="days"></div></div>
-    <div class="field"><span data-i18n="timeRange">Plage horaire</span><div class="row"><span data-i18n="timeFrom">de</span> <input type="time" id="start"> <span data-i18n="timeTo">à</span> <input type="time" id="end"></div></div>
-    <div class="field"><label for="postsPerDay" data-i18n="postsPerDay">Publications par jour (total)</label><div class="row"><input type="number" id="postsPerDay" min="1" max="20"> <span class="small muted" data-i18n="max20">maximum 20</span></div></div>
-    <div class="field"><label for="perGroupPerDay" data-i18n="perGroupPerDay">Par groupe et par jour</label><input type="number" id="perGroupPerDay" min="1" max="10"></div>
-    <div class="field"><label for="minGapMinutes" data-i18n="minGap">Écart minimum entre deux publications</label><div class="row"><input type="number" id="minGapMinutes" min="10"> <span data-i18n="minutes">minutes</span> <span class="small muted" data-i18n="min10">(10 minimum)</span></div></div>
-    <div class="field"><label for="jitterPct" data-i18n="jitter">Variation aléatoire de l'horaire</label><div class="row">± <input type="number" id="jitterPct" min="0" max="80"> %</div></div>
-    <p class="small muted" data-i18n="scheduleHelp">Les publications sont réparties sur la plage horaire, avec un décalage aléatoire pour ne pas tomber à heures fixes.</p>
-  </section>
-
-  <section class="card">
-    <h2 data-i18n="secContent">Contenu de la publication</h2>
-    <div class="field"><span data-i18n="format">Format</span>
-      <div class="row">
-        <label><input type="radio" name="mode" value="image"> <span data-i18n="modeImage">Image de la carte + texte</span></label>
-        <label><input type="radio" name="mode" value="link"> <span data-i18n="modeLink">Texte + lien (aperçu Facebook)</span></label>
-        <label><input type="radio" name="mode" value="text"> <span data-i18n="modeText">Texte seul</span></label>
-      </div>
-    </div>
-    <div class="field" style="align-items:start"><label for="template" data-i18n="template">Modèle du texte</label>
-      <div>
-        <textarea id="template" dir="auto"></textarea>
-        <div class="small muted"><span data-i18n="variables">Variables :</span> <code>{intro}</code> <code>{texte}</code> <code>{traduction}</code> <code>{source}</code> <code>{degre}</code> <code>{explication}</code> <code>{lien}</code>. <span data-i18n="templateHelp">Une ligne dont les variables sont vides est retirée.</span> <a href="#" id="resetTemplate" data-i18n="defaultTemplate">Modèle par défaut</a></div>
-      </div>
-    </div>
-    <div class="field"><label for="hashtags" data-i18n="hashtags">Hashtags (fin du texte)</label><input type="text" id="hashtags" placeholder="#hadith #islam"></div>
-    <div class="field"><label for="avoidRepeatDays" data-i18n="avoidRepeat">Ne pas reposter une carte dans le même groupe avant</label><div class="row"><input type="number" id="avoidRepeatDays" min="1"> <span data-i18n="daysUnit">jours</span></div></div>
-    <div class="field" style="align-items:start"><span><span data-i18n="preview">Aperçu</span> <a href="#" id="shuffle" class="small" data-i18n="otherCard">(autre carte)</a></span><pre id="preview" class="preview muted" dir="auto">…</pre></div>
-  </section>
-
-  <section class="card">
+  <section class="card local">
     <h2 data-i18n="secStyle">Personnalisation des cartes</h2>
     <p class="small muted" style="margin-top:-6px" data-i18n="styleHelp">Les mêmes réglages que le bouton « Personnaliser » du site. L'image publiée est rendue avec ce style (format « Image de la carte »).</p>
+    <div class="row scope scoped-only"><label><input type="checkbox" id="customStyle"> <span data-i18n="customStyle">Carte personnalisée pour cette cible</span></label></div>
+    <div class="field" style="grid-template-columns:130px 1fr;margin-bottom:12px">
+      <label for="locale" data-i18n="postLang">Langue des publications</label>
+      <div class="row"><select id="locale"></select> <span id="feedInfo" class="small muted general-only"></span></div>
+    </div>
     <div class="style-grid">
       <div>
+        <fieldset id="styleFields" class="plain">
         <div class="field"><span data-i18n="font">Police</span>
           <select id="st-font">
             <option value="amiri" data-i18n="fontAmiriBold">Amiri (gras)</option><option value="amiri-regular" data-i18n="fontAmiriRegular">Amiri (normal)</option>
@@ -160,12 +197,13 @@
           </div>
         </div>
         <div class="field" id="st-translate-field">
-          <label for="st-translate" data-i18n="cardTranslate">Traduction sur l'image</label>
-          <label><input type="checkbox" id="st-translate"> <span data-i18n="cardTranslateHelp">Inclure la traduction sur l'image de la carte</span></label>
+          <label for="st-arabic" data-i18n="cardOriginal">Texte original</label>
+          <label><input type="checkbox" id="st-arabic"> <span data-i18n="showArabic">Inclure le texte original sur l'image de la carte</span></label>
         </div>
         <div class="field"><label for="st-import" data-i18n="styleLink">Lien de réglages du site</label>
           <div class="row"><input type="url" dir="ltr" id="st-import" class="grow" data-i18n-placeholder="styleLinkPh" placeholder="Coller le « Lien de mes réglages »"><button id="st-import-btn" data-i18n="apply">Appliquer</button></div>
         </div>
+        </fieldset>
         <div class="row small" style="margin-top:10px"><a href="#" id="st-reset" data-i18n="styleReset">Style par défaut</a> · <a href="#" id="st-open" target="_blank" rel="noopener noreferrer" data-i18n="viewOnSite">Voir sur le site</a> · <a href="#" id="st-test" data-i18n="testRender">Tester le rendu de l'image</a></div>
         <div id="st-msg" class="small muted"></div>
       </div>
@@ -177,7 +215,60 @@
     </div>
   </section>
 
-  <section class="card">
+
+  <section class="card local">
+    <div class="row"><h2 class="grow" data-i18n="secCats">Catégories de cartes</h2>
+      <label><input type="checkbox" id="allCats"> <span data-i18n="allCats">Toutes</span></label>
+    </div>
+    <div class="row scope scoped-only"><label><input type="checkbox" id="customCats"> <span data-i18n="customCats">Catégories propres à cette cible</span></label></div>
+    <div id="cats" class="cats"><span class="muted" data-i18n="loading">Chargement…</span></div>
+  </section>
+
+  <section class="card local">
+    <h2 data-i18n="secSchedule">Planning</h2>
+    <div class="row scope scoped-only"><label><input type="checkbox" id="customPlan"> <span data-i18n="customPlan">Planning propre à cette cible</span></label></div>
+    <fieldset id="planFields" class="plain">
+    <div class="field"><span data-i18n="days">Jours</span><div class="days" id="days"></div></div>
+    <div class="field"><span data-i18n="timeRange">Plage horaire</span><div class="row"><span data-i18n="timeFrom">de</span> <input type="time" id="start"> <span data-i18n="timeTo">à</span> <input type="time" id="end"></div></div>
+    <div class="field scoped-only"><label for="planPerDay" data-i18n="planPerDay">Publications par jour sur cette cible</label><div class="row"><input type="number" id="planPerDay" min="1" max="10"> <span class="small muted" data-i18n="max10">maximum 10</span></div></div>
+    </fieldset>
+    <div class="field general-only" style="align-items:start"><span data-i18n="perNetwork">Par réseau</span>
+      <div>
+        <table id="netTable"><thead><tr><th data-i18n="colNetwork">Réseau</th><th data-i18n="colNetPerDay">Publications par jour</th><th data-i18n="colNetPerTarget">Par cible et par jour</th></tr></thead><tbody id="nets"></tbody></table>
+        <p class="small muted" id="netEmpty" data-i18n="netEmpty" hidden>Ajoutez des groupes ou des comptes dans « Réseaux sociaux » pour régler leur planning.</p>
+        <p class="small muted"><span data-i18n="perNetworkHelp">Chaque réseau a ses propres créneaux : les publications d'un réseau ne retardent pas celles des autres.</span> <b id="netTotal"></b></p>
+      </div>
+    </div>
+    <div class="field general-only"><label for="minGapMinutes" data-i18n="minGapNet">Écart minimum entre deux publications d'un même réseau</label><div class="row"><input type="number" id="minGapMinutes" min="10"> <span data-i18n="minutes">minutes</span> <span class="small muted" data-i18n="min10">(10 minimum)</span></div></div>
+    <div class="field general-only"><label for="jitterPct" data-i18n="jitter">Variation aléatoire de l'horaire</label><div class="row">± <input type="number" id="jitterPct" min="0" max="80"> %</div></div>
+    <p class="small muted scoped-only" data-i18n="planHelp"></p>
+    <p class="small muted general-only" data-i18n="scheduleHelp">Les publications sont réparties sur la plage horaire, avec un décalage aléatoire pour ne pas tomber à heures fixes.</p>
+  </section>
+
+  <section class="card local">
+    <h2 data-i18n="secContent">Contenu de la publication</h2>
+    <div class="row scope scoped-only"><label><input type="checkbox" id="customText"> <span data-i18n="customText">Texte personnalisé pour cette cible</span></label></div>
+    <fieldset id="textFields" class="plain">
+    <div class="field"><span data-i18n="format">Format</span>
+      <div class="row">
+        <label><input type="radio" name="mode" value="image"> <span data-i18n="modeImage">Image de la carte + texte</span></label>
+        <label><input type="radio" name="mode" value="link"> <span data-i18n="modeLink">Texte + lien (aperçu Facebook)</span></label>
+        <label><input type="radio" name="mode" value="text"> <span data-i18n="modeText">Texte seul</span></label>
+      </div>
+    </div>
+    <div class="field" style="align-items:start"><label for="template" data-i18n="template">Modèle du texte</label>
+      <div>
+        <textarea id="template" dir="auto"></textarea>
+        <div class="small muted"><span data-i18n="variables">Variables :</span> <code>{intro}</code> <code>{texte}</code> <code>{traduction}</code> <code>{source}</code> <code>{degre}</code> <code>{explication}</code> <code>{lien}</code>. <span data-i18n="templateHelp">Une ligne dont les variables sont vides est retirée.</span> <a href="#" id="resetTemplate" data-i18n="defaultTemplate">Modèle par défaut</a></div>
+      </div>
+    </div>
+    <div class="field"><label for="hashtags" data-i18n="hashtags">Hashtags (fin du texte)</label><input type="text" id="hashtags" placeholder="#hadith #islam"></div>
+    </fieldset>
+    <div class="field general-only"><label for="avoidRepeatDays" data-i18n="avoidRepeat">Ne pas reposter une carte dans le même groupe avant</label><div class="row"><input type="number" id="avoidRepeatDays" min="1"> <span data-i18n="daysUnit">jours</span></div></div>
+    <div class="field" style="align-items:start"><span><span data-i18n="preview">Aperçu</span> <a href="#" id="shuffle" class="small" data-i18n="otherCard">(autre carte)</a></span><pre id="preview" class="preview muted" dir="auto">…</pre></div>
+  </section>
+
+  <section class="card local">
     <h2 data-i18n="secSafety">Sécurité</h2>
     <div class="field"><label for="dryRun" data-i18n="dryRun">Mode essai</label><label><input type="checkbox" id="dryRun"> <span data-i18n="dryRunHelp"></span></label></div>
     <div class="field"><label for="ownWindow" data-i18n="ownWindow">Fenêtre séparée</label><label><input type="checkbox" id="ownWindow"> <span data-i18n="ownWindowHelp"></span></label></div>
@@ -185,8 +276,13 @@
     <div class="field"><label for="maxConsecutiveErrors" data-i18n="autoPause">Pause automatique après</label><div class="row"><input type="number" id="maxConsecutiveErrors" min="1"> <span data-i18n="errorsInRow">erreurs de suite</span></div></div>
   </section>
 
-  <section class="card">
+  <section class="card local" id="cloudCard">
+    <div class="row"><button id="accountSaveCloud" class="primary" data-i18n="saveToCloud">Sauvegarder ma config dans le cloud</button><span class="small muted" data-i18n="saveToCloudHelp"></span></div>
+  </section>
+
+  <section class="card" id="historyCard">
     <div class="row"><h2 class="grow" data-i18n="secHistory">Historique</h2><button id="clearHistory" class="danger" data-i18n="clearHistory">Vider</button></div>
+    <p id="histMsg" class="small" aria-live="polite"></p>
     <table><thead><tr><th data-i18n="colDate">Date</th><th data-i18n="colGroup">Groupe</th><th data-i18n="colCard">Carte</th><th data-i18n="colResult">Résultat</th></tr></thead><tbody id="history"></tbody></table>
   </section>
 </main>

@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "کارت‌های حدیث HadithShare را از حساب خودتان و طبق برنامهٔ شما در گروه‌های فیسبوک دلخواهتان منتشر می‌کند.",
+    "message": "کارت‌های HadithShare را در گروه‌های فیس‌بوک و شبکه‌های شما (Pinterest، X، واتس‌اپ…) از حساب خودتان منتشر می‌کند.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – تنظیمات"
   },
   "optionsIntro": {
-    "message": "انتشار زمان‌بندی‌شده کارت‌ها در گروه‌های فیسبوک شما. تنظیمات به‌طور خودکار ذخیره می‌شوند."
+    "message": "انتشار زمان‌بندی‌شده کارت‌ها در گروه‌های فیس‌بوک و شبکه‌های دیگر شما. تنظیمات خودکار ذخیره می‌شوند."
   },
   "noticeWhatLabel": {
     "message": "کاری که افزونه انجام می‌دهد:"
   },
   "noticeWhat": {
-    "message": "در ساعت‌های تعیین‌شده یکی از گروه‌های شما را در یک زبانه باز می‌کند، کادر انتشار را با کارتی از سایت پر می‌کند و از حساب شما «انتشار» را می‌زند، همان‌طور که خودتان دستی انجام می‌دادید. پیام‌ها و مخاطبان شما را نمی‌خواند و جز به فیسبوک چیزی به جایی نمی‌فرستد (سایت HadithShare فقط برای دریافت کارت‌ها خوانده می‌شود)."
+    "message": "در زمان‌های تعیین‌شده، یکی از گروه‌ها یا شبکه‌هایی را که برگزیده‌اید در یک زبانه باز می‌کند، پست را با کارتی از سایت پر می‌کند و از حساب شما منتشر می‌کند، درست مثل وقتی خودتان این کار را می‌کنید. نه پیام‌هایتان را می‌خواند نه مخاطبانتان را (در واتس‌اپ و تلگرام فقط گفتگویی را که نام برده‌اید باز می‌کند) و جز به این شبکه‌ها چیزی جایی نمی‌فرستد (سایت HadithShare فقط برای گرفتن کارت‌ها خوانده می‌شود)."
   },
   "noticeWarnLabel": {
     "message": "هشدار:"
   },
   "noticeWarn": {
-    "message": "فیسبوک انتشار خودکار را ممنوع کرده و ممکن است حسابی را که زیاد یا در گروه‌های زیادی منتشر می‌کند محدود کند. ریتم معتدلی داشته باشید، فقط در گروه‌هایی منتشر کنید که این محتوا را می‌پذیرند و با حالت آزمایشی شروع کنید."
+    "message": "فیس‌بوک و شبکه‌های دیگر اغلب انتشار خودکار را ممنوع می‌کنند و ممکن است حسابی را که زیاد پست می‌کند محدود کنند. آهنگی معتدل نگه دارید، فقط جایی منتشر کنید که این محتوا پذیرفته است، و با حالت آزمایشی شروع کنید."
   },
   "secSite": {
     "message": "سایت و زبان"
@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "facebook.com/groups/joins را باز می‌کند و فهرست گروه‌های شما را می‌خواند"
   },
-  "removeAll": {
-    "message": "حذف همه"
-  },
   "removeAllTitle": {
-    "message": "همه گروه‌ها را از فهرست حذف می‌کند (برای تأیید دو بار کلیک کنید)"
+    "message": "حذف ردیف‌های انتخاب‌شده (تاریخچهٔ انتشار حفظ می‌شود)"
   },
   "groupNamePh": {
     "message": "نام (اختیاری)"
@@ -162,7 +159,7 @@
     "message": "آخرین انتشار"
   },
   "groupsHelp": {
-    "message": "گروه‌هایی را که می‌خواهید در آن‌ها منتشر شود علامت بزنید. «آزمایش» همین حالا یک کارت در آن گروه منتشر می‌کند (با رعایت حالت آزمایشی)."
+    "message": "هر هدف در فهرست پست دریافت می‌کند؛ برای توقف آن را حذف کنید. کادرها برای انتخاب ردیف‌ها و حذف گروهی آن‌هاست. «آزمایش» همین حالا یک کارت در این هدف منتشر می‌کند (حالت آزمایشی رعایت می‌شود)."
   },
   "secCats": {
     "message": "دسته‌بندی کارت‌ها"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "گروهی نیست. گروه‌های خود را وارد کنید یا نشانی یک گروه را جای‌گذاری کنید."
   },
-  "groupsChecked": {
-    "message": "($p1$/$p2$ انتخاب‌شده)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "تأیید: حذف $p1$ گروه",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "گروه‌های حذف‌شده: $p1$. تاریخچه انتشارها حفظ می‌شود.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "انتشار آزمایشی در «$p1$»…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "در حال خواندن گروه‌های شما در فیسبوک… (یک زبانه چند ثانیه باز می‌شود)"
   },
   "groupsImported": {
-    "message": "$p1$ گروه پیدا شد، $p2$ افزوده شد (بدون علامت: گروه‌های مورد نظر برای انتشار را علامت بزنید).",
+    "message": "$p1$ گروه پیدا شد، $p2$ اضافه شد.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -506,7 +476,7 @@
     "message": "هنوز چیزی نیست."
   },
   "errTabClosed": {
-    "message": "زبانه فیسبوک بسته شد."
+    "message": "زبانه پیش از پایان بسته شد."
   },
   "errPageNotLoading": {
     "message": "صفحه فیسبوک بارگذاری نمی‌شود."
@@ -566,7 +536,7 @@
     "message": "فیسبوک پاسخ نمی‌دهد."
   },
   "errChooseGroup": {
-    "message": "در تنظیمات دست‌کم یک گروه انتخاب کنید."
+    "message": "دست‌کم یک گروه یا هدف را در تنظیمات انتخاب کنید."
   },
   "errShareInvalid": {
     "message": "درخواست اشتراک‌گذاری نامعتبر است."
@@ -655,7 +625,7 @@
     }
   },
   "accountSync": {
-    "message": "همگام‌سازی"
+    "message": "بارگیری تنظیمات از سایت"
   },
   "accountSynced": {
     "message": "آمار فرستاده شد"
@@ -738,12 +708,6 @@
       }
     }
   },
-  "cardTranslate": {
-    "message": "ترجمه روی تصویر"
-  },
-  "cardTranslateHelp": {
-    "message": "درج ترجمه روی تصویر کارت"
-  },
   "errConfirmBlocked": {
     "message": "فیسبوک هشدار یا پنجرهٔ تأییدی نمایش داد که مانع انتشار شد."
   },
@@ -791,5 +755,992 @@
   },
   "fbAccountChanged": {
     "message": "حساب فیس‌بوک تغییر کرد: از این پس انتشارها با این حساب انجام می‌شود."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "گروه فیس‌بوک"
+  },
+  "platform_fbprofile": {
+    "message": "نمایه فیس‌بوک"
+  },
+  "platform_fbpage": {
+    "message": "صفحه فیس‌بوک"
+  },
+  "targetHelp_fbprofile": {
+    "message": "در نمایه شما با مخاطبان پیش‌فرض فیس‌بوک منتشر می‌کند. همان حساب فیس‌بوکِ گروه‌ها."
+  },
+  "targetHelp_fbpage": {
+    "message": "نشانی یا شناسهٔ صفحه‌ای که مدیریت می‌کنید (چند مورد با ویرگول)، یا «وارد کردن صفحه‌هایم». انتشار به نام صفحه از طریق Meta Business Suite (آزمایشی)."
+  },
+  "targetHelp_pinterest": {
+    "message": "نام دقیق یکی از بردهای شما. پین شامل تصویر، عنوان، متن و پیوند کارت است."
+  },
+  "targetHelp_instagram": {
+    "message": "تصویر کارت را با متن به‌عنوان کپشن، در حساب باز در instagram.com منتشر می‌کند (آزمایشی)."
+  },
+  "targetHelp_x": {
+    "message": "متن تا ۲۸۰ نویسه کوتاه می‌شود (منبع، درجه و پیوند حفظ می‌شوند)، در حساب باز در x.com."
+  },
+  "targetHelp_threads": {
+    "message": "در صورت نیاز متن تا ۵۰۰ نویسه کوتاه می‌شود، در حساب باز در threads.com."
+  },
+  "targetHelp_bluesky": {
+    "message": "متن تا ۳۰۰ نویسه کوتاه می‌شود (منبع، درجه و پیوند حفظ می‌شوند)، در حساب باز در bsky.app."
+  },
+  "targetHelp_linkedin": {
+    "message": "در نمایه شما با حساب باز در linkedin.com منتشر می‌کند. حداکثر ۲ پست در روز."
+  },
+  "targetHelp_whatsapp": {
+    "message": "نام دقیق یک گروه، گفتگو یا کانال، همان‌طور که در واتس‌اپ وب دیده می‌شود (وارد شده در web.whatsapp.com). اگر دقیقاً همین نام پیدا نشود، چیزی فرستاده نمی‌شود."
+  },
+  "targetHelp_telegram": {
+    "message": "‎@نام یا پیوند t.me یک گروه یا کانال که می‌توانید در آن بنویسید، با تلگرام وب (وارد شده در web.telegram.org)."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/my-page"
+  },
+  "targetPh_pinterest": {
+    "message": "نام برد"
+  },
+  "targetPh_whatsapp": {
+    "message": "نام گروه یا گفتگو"
+  },
+  "targetPh_telegram": {
+    "message": "@name یا https://t.me/name"
+  },
+  "secTargets": {
+    "message": "شبکه‌های دیگر"
+  },
+  "targetsIntro": {
+    "message": "در گروه‌های فیسبوک، نمایه یا صفحه‌هایتان، پینترست، اینستاگرام، X، تردز، بلواسکای، لینکدین، واتس‌اپ و تلگرام با حساب‌های باز در همین مرورگر منتشر کنید. دسترسی به هر سایت فقط هنگام افزودن نخستین مقصد آن خواسته می‌شود. هر شبکه سقف روزانه دارد؛ با حالت آزمایشی شروع کنید."
+  },
+  "colNetwork": {
+    "message": "شبکه"
+  },
+  "colTarget": {
+    "message": "هدف"
+  },
+  "noTargets": {
+    "message": "هنوز هدفی نیست."
+  },
+  "targetExists": {
+    "message": "این هدف از قبل در فهرست است."
+  },
+  "errBadTarget": {
+    "message": "هدف نامعتبر: نشانی یا نام را بررسی کنید."
+  },
+  "permissionDenied": {
+    "message": "دسترسی به $p1$ رد شد: هدف افزوده نشد.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "در حال خواندن صفحه فیس‌بوک…"
+  },
+  "targetAdded": {
+    "message": "افزوده شد ($p1$). با «آزمایش» در حالت آزمایشی بررسی کنید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ متوقف است: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "ادامه"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ متوقف شد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "حساب من"
+  },
+  "errSessionPlatform": {
+    "message": "در این مرورگر وارد $p1$ نشده‌اید، یا تأیید لازم است.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ موقتاً پست‌های شما را محدود کرده است.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "این شبکه به تصویر کارت نیاز دارد."
+  },
+  "errBoardNotFound": {
+    "message": "برد «$p1$» پیدا نشد.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "گفتگوی «$p1$» پیدا نشد (نام باید دقیق باشد).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "چند گفتگو با نام «$p1$» هست: چیزی فرستاده نشد.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "نوشتن در «$p1$» ممکن نیست (فقط مدیران می‌توانند پست کنند؟).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "صفحه فیس‌بوک پیدا نشد."
+  },
+  "errPermission": {
+    "message": "دسترسی به $p1$ برداشته شد: برای اجازه دادن، هدف را دوباره بیفزایید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabSettings": {
+    "message": "تنظیمات"
+  },
+  "tabLogs": {
+    "message": "گزارش‌ها"
+  },
+  "logsTitle": {
+    "message": "گزارش افزونه"
+  },
+  "logsFilterAll": {
+    "message": "همه"
+  },
+  "logsFilterPosts": {
+    "message": "پست‌ها"
+  },
+  "logsFilterErrors": {
+    "message": "خطاها و هشدارها"
+  },
+  "logsShowDebug": {
+    "message": "جزئیات فنی"
+  },
+  "logsIntro": {
+    "message": "هر کاری که افزونه انجام می‌دهد: پست‌های موفق یا ناموفق (شبکه، هدف، مرحله، خطا)، زمان‌بندی، توقف‌ها، حساب و به‌روزرسانی‌ها. ۱۰۰۰ خط آخر روی همین رایانه نگه داشته می‌شود و به جایی فرستاده نمی‌شود. برای دیدن مراحل روی یک خط کلیک کنید."
+  },
+  "logsCopy": {
+    "message": "رونوشت"
+  },
+  "logsExport": {
+    "message": "خروجی گرفتن"
+  },
+  "logsClear": {
+    "message": "پاک کردن"
+  },
+  "logsClearConfirm": {
+    "message": "تأیید: پاک کردن همه"
+  },
+  "logsCopied": {
+    "message": "گزارش‌ها رونوشت شد"
+  },
+  "logsEmpty": {
+    "message": "خطی نیست."
+  },
+  "logsCount": {
+    "message": "$p1$ خط از $p2$ نمایش داده شد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "همه شبکه‌ها"
+  },
+  "colLevel": {
+    "message": "سطح"
+  },
+  "colCategory": {
+    "message": "نوع"
+  },
+  "colMessage": {
+    "message": "پیام"
+  },
+  "logLevel_info": {
+    "message": "اطلاعات"
+  },
+  "logLevel_warn": {
+    "message": "هشدار"
+  },
+  "logLevel_error": {
+    "message": "خطا"
+  },
+  "logLevel_debug": {
+    "message": "جزئیات"
+  },
+  "logCat_post": {
+    "message": "پست"
+  },
+  "logCat_schedule": {
+    "message": "زمان‌بندی"
+  },
+  "logCat_account": {
+    "message": "حساب"
+  },
+  "logCat_system": {
+    "message": "سامانه"
+  },
+  "logCat_share": {
+    "message": "اشتراک"
+  },
+  "logInstalled": {
+    "message": "افزونه نصب شد (نسخه $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "افزونه به‌روز شد (نسخه $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "مرورگر آغاز شد"
+  },
+  "logPostStart": {
+    "message": "انتشار: $p1$، کارت «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "قالب"
+  },
+  "logManual": {
+    "message": "انتشار دستی"
+  },
+  "logTextLength": {
+    "message": "طول متن"
+  },
+  "logPostOk": {
+    "message": "منتشر شد: $p1$ ($p2$ ثانیه)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "آزمایش پر شد، منتشر نشد: $p1$ ($p2$ ثانیه)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "ناموفق: $p1$، مرحله «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ متوقف شد: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ به مدت ۲۴ ساعت کنار گذاشته شد، هدف بعدی امتحان می‌شود",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "انتشار متوقف است: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "پست بعدی: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "توقف تمام شد، ادامه خودکار"
+  },
+  "logSyncError": {
+    "message": "همگام‌سازی حساب ناموفق: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ پست به حساب HadithShare فرستاده شد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "$p1$ گروه فیس‌بوک وارد شد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "اشتراک از سایت: پنجره فیس‌بوک پر شد"
+  },
+  "logShareSiteFail": {
+    "message": "اشتراک از سایت ناموفق: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "آغاز شد، پست بعدی: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "متوقف شد"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ از سر گرفته شد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "متن در ویرایشگر گذاشته شد ($p1$ نویسه)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "متن خط به خط تایپ شد ($p1$ نویسه)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "تصویر پیوست شد ($p1$ بایت)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "کلیک روی دکمه انتشار"
+  },
+  "tracePage": {
+    "message": "صفحه باز شد: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "حالت آزمایشی: پر شد، منتشر نشد"
+  },
+  "traceDone": {
+    "message": "انتشار تأیید شد"
+  },
+  "traceStop": {
+    "message": "توقف در مرحله «$p1$»: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "حساب"
+  },
+  "accountNotDetected": {
+    "message": "شناسایی نشد"
+  },
+  "changeAccount": {
+    "message": "تغییر حساب"
+  },
+  "changeAccountTitle": {
+    "message": "حساب واردشده در این شبکه را دوباره بخوان و از این پس فقط با آن منتشر کن"
+  },
+  "accountDetected": {
+    "message": "حساب شناسایی‌شده در $p1$: $p2$. افزونه فقط با این حساب منتشر می‌کند.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "هشدار: در $p1$، حساب واردشده $p2$ است اما حساب تنظیم‌شده $p3$. تا وقتی حساب درست وارد نشود چیزی منتشر نمی‌شود (یا «تغییر حساب» را بزنید).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "خواندن حساب واردشده در $p1$ ممکن نشد. در این مرورگر وارد این شبکه شوید و سپس «تغییر حساب» را بزنید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "حساب واردشده در $p1$ پیدا نشد (خارج شده‌اید؟). چیزی منتشر نشد.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "در $p1$، حساب واردشده ($p2$) حساب تنظیم‌شده ($p3$) نیست. چیزی منتشر نشد.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "حساب انتخاب‌شده برای $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "حساب واردشده: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "وارد کردن صفحه‌هایم"
+  },
+  "readingPages": {
+    "message": "در حال خواندن صفحه‌های فیسبوک شما…"
+  },
+  "pagesImported": {
+    "message": "$p1$ صفحه پیدا شد، $p2$ اضافه شد.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "وارد کردن صفحه‌های فیسبوک: $p1$ مورد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "در حال خواندن حساب واردشده در $p1$…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeFor": {
+    "message": "تنظیمات برای"
+  },
+  "scopeDefault": {
+    "message": "پیش‌فرض (همهٔ مقصدها)"
+  },
+  "scopeGroup": {
+    "message": "گروه"
+  },
+  "customText": {
+    "message": "متن سفارشی برای این مقصد"
+  },
+  "customStyle": {
+    "message": "کارت سفارشی برای این مقصد"
+  },
+  "customize": {
+    "message": "سفارشی‌سازی"
+  },
+  "customized": {
+    "message": "سفارشی ★"
+  },
+  "customizeTitle": {
+    "message": "متن و کارت ویژهٔ این مقصد (در غیر این صورت تنظیمات پیش‌فرض)"
+  },
+  "logCustom": {
+    "message": "سفارشی"
+  },
+  "secSocial": {
+    "message": "شبکه‌های اجتماعی"
+  },
+  "allGroupsLabel": {
+    "message": "همهٔ گروه‌ها"
+  },
+  "targetHelp_fbgroup": {
+    "message": "نشانی گروه فیسبوکی که عضو آن هستید، یا «وارد کردن گروه‌های فیسبوکم»."
+  },
+  "remoteEdit": {
+    "message": "ویرایش در hadithshare.com"
+  },
+  "remoteManaged": {
+    "message": "تنظیمات شما از حساب hadithshare.com مدیریت می‌شود (نسخهٔ $p1$). افزونه هر ۵ دقیقه آن‌ها را دریافت می‌کند و بر اساس آن‌ها منتشر می‌کند.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "گروه‌ها و صفحه‌هایی که اینجا وارد می‌شوند به حساب شما می‌روند: در صورت نیاز آن‌ها را در hadithshare.com حذف کنید."
+  },
+  "permsNeeded": {
+    "message": "این شبکه‌ها در حساب شما هدف دارند، اما افزونه هنوز اجازهٔ دسترسی به آن‌ها را ندارد:"
+  },
+  "allowPlatform": {
+    "message": "اجازه به $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "تنظیمات حساب اعمال شد (نسخهٔ $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "تنظیمات افزونه به حساب فرستاده شد"
+  },
+  "logConfigError": {
+    "message": "تنظیمات حساب دریافت نشد: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPlanDue": {
+    "message": "برنامهٔ ویژه: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveToCloud": {
+    "message": "ذخیرهٔ تنظیماتم در فضای ابری"
+  },
+  "saveToCloudHelp": {
+    "message": "تنظیمات این افزونه را فوراً به حساب hadithshare.com شما می‌فرستد (بدون حساب: ورود یا ثبت‌نام، سپس ارسال). جایگزین تنظیمات حساب می‌شود."
+  },
+  "multiProfileTitle": {
+    "message": "چند حساب در یک شبکه؟"
+  },
+  "multiProfileHelp": {
+    "message": "افزونه با حسابی که در این مرورگر باز است منتشر می‌کند و خودش حساب را عوض نمی‌کند. برای هر حساب یک نمایهٔ مرورگر به کار ببرید (منوی نمایه › افزودن): افزونه را در هر نمایه نصب کنید، با حساب درست (فیسبوک، X…) وارد شوید و هر نمایه را به همان حساب hadithshare.com پیوند دهید. برای هر نمایه یک پنجره باز نگه دارید (می‌تواند کوچک‌شده باشد): هر نمایه طبق برنامهٔ خودش در مقصدهای خودش منتشر می‌کند. در hadithshare.com انتخاب می‌کنید کدام نمایه هر پیوند را منتشر کند."
+  },
+  "scopeHelp": {
+    "message": "یک مقصد (گروه، نمایه، صفحه…) را انتخاب کنید تا تنظیمات خودش را برای کارت، دسته‌ها، برنامه و محتوا داشته باشد. هر چه سفارشی نشده باشد از تنظیمات پیش‌فرض پیروی می‌کند."
+  },
+  "customCats": {
+    "message": "دسته‌های ویژهٔ این مقصد"
+  },
+  "customPlan": {
+    "message": "برنامهٔ ویژهٔ این مقصد"
+  },
+  "planPerDay": {
+    "message": "انتشار در روز در این مقصد"
+  },
+  "max10": {
+    "message": "حداکثر ۱۰"
+  },
+  "planHelp": {
+    "message": "این انتشارها در مجموع روزانهٔ برنامهٔ پیش‌فرض شمرده نمی‌شوند."
+  },
+  "scopeCustomized": {
+    "message": "سفارشی: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "از تنظیمات پیش‌فرض پیروی می‌کند"
+  },
+  "partStyle": {
+    "message": "کارت"
+  },
+  "partCats": {
+    "message": "دسته‌ها"
+  },
+  "partPlan": {
+    "message": "برنامه"
+  },
+  "partText": {
+    "message": "محتوا"
+  },
+  "allRows": {
+    "message": "همه"
+  },
+  "allRowsTitle": {
+    "message": "انتخاب یا لغو انتخاب ردیف‌های نمایش‌داده‌شده"
+  },
+  "perNetwork": {
+    "message": "بر اساس شبکه"
+  },
+  "colNetPerDay": {
+    "message": "پست در روز"
+  },
+  "colNetPerTarget": {
+    "message": "برای هر مقصد در روز"
+  },
+  "netEmpty": {
+    "message": "برای تنظیم برنامه، در «شبکه‌های اجتماعی» گروه یا حساب اضافه کنید."
+  },
+  "perNetworkHelp": {
+    "message": "هر شبکه زمان‌های خودش را دارد: پست‌های یک شبکه پست‌های دیگر را عقب نمی‌اندازد. روزها، بازهٔ زمانی و تغییر تصادفی مشترک‌اند."
+  },
+  "netTotal": {
+    "message": "مجموع: $p1$ در روز.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "حداکثر $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "حداقل فاصله بین دو پست در یک شبکه"
+  },
+  "logNetDue": {
+    "message": "زمان شبکه: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importList_pinterest": {
+    "message": "وارد کردن بردهای Pinterest من"
+  },
+  "importList_whatsapp": {
+    "message": "وارد کردن گروه‌های WhatsApp من"
+  },
+  "importList_telegram": {
+    "message": "وارد کردن گروه‌ها و کانال‌های Telegram من"
+  },
+  "readingList": {
+    "message": "در حال خواندن فهرست در $p1$… (یک زبانه باز می‌شود)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ مورد پیدا شد، $p2$ اضافه شد.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "فهرست در $p1$ پیدا نشد. شبکه را در این مرورگر باز کنید، وارد شوید و دوباره امتحان کنید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "وارد کردن $p1$: $p2$ مورد",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "allNetworks": {
+    "message": "همه شبکه‌ها"
+  },
+  "allNetworksHelp": {
+    "message": "یک شبکه را از فهرست انتخاب کنید تا فقط ردیف‌های آن نمایش داده شود و بتوانید مقصد اضافه یا وارد کنید."
+  },
+  "noTargetsNet": {
+    "message": "هنوز مقصدی در این شبکه نیست."
+  },
+  "remoteSynced": {
+    "message": "تنظیمات با حساب hadithshare.com شما همگام است (نسخه $p1$): تغییرات اینجا به سایت فرستاده می‌شود و تغییرات سایت ظرف ۵ دقیقه اینجا می‌رسد (یا فوراً با «بارگیری تنظیمات از سایت»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "کدام تنظیمات حفظ شود؟"
+  },
+  "linkChoiceHelp": {
+    "message": "حساب شما تنظیمات دارد و این افزونه هم. انتخاب کنید کدام بماند: دیگری جایگزین می‌شود."
+  },
+  "linkChoiceServer": {
+    "message": "بارگیری تنظیمات حساب"
+  },
+  "linkChoiceLocal": {
+    "message": "ارسال تنظیمات این افزونه"
+  },
+  "linkChoiceServerDone": {
+    "message": "تنظیمات حساب بارگیری شد."
+  },
+  "linkChoiceLocalDone": {
+    "message": "تنظیمات این افزونه به حساب ارسال شد."
+  },
+  "logLinkChoice": {
+    "message": "حساب متصل شد: انتخاب تنظیمات درخواست شد"
+  },
+  "logConfigPushed": {
+    "message": "تنظیمات به حساب ارسال شد (نسخه $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "تنظیمات به حساب ارسال شد."
+  },
+  "showArabic": {
+    "message": "متن اصلی روی تصویر کارت باشد"
+  },
+  "cardOriginal": {
+    "message": "متن اصلی"
+  },
+  "deviceName": {
+    "message": "نام این دستگاه"
+  },
+  "errImportNotLinked": {
+    "message": "ابتدا افزونه را به حساب HadithShare خود وصل کنید."
+  },
+  "errImportBusy": {
+    "message": "یک وارد کردن در حال انجام است."
+  },
+  "errImportNotSent": {
+    "message": "فهرست خوانده شد اما به حساب شما ارسال نشد. دوباره تلاش کنید."
+  },
+  "errImportGrant": {
+    "message": "ابتدا در تنظیمات افزونه دسترسی به $p1$ را مجاز کنید، سپس دوباره وارد کنید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUiLanguage": {
+    "message": "شبکه به زبان «$p1$» نمایش داده می‌شود که افزونه هنوز آن را نمی‌شناسد: زبان رابط آن را به فارسی، انگلیسی یا زبان دیگری از افزونه تغییر دهید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "حذف انتخاب‌شده‌ها"
+  },
+  "confirmRemoveSelected": {
+    "message": "تأیید: حذف $p1$ ردیف",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "$p1$ انتخاب‌شده",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "ردیف‌های حذف‌شده: $p1$. تاریخچهٔ انتشار حفظ می‌شود.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "retry": {
+    "message": "تلاش دوباره"
+  },
+  "retrying": {
+    "message": "در حال انتشار…"
+  },
+  "errExtReloaded": {
+    "message": "افزونه HadithShare به‌روز یا دوباره بارگیری شد: این صفحه را دوباره بارگیری کنید."
   }
 }

@@ -10,7 +10,7 @@
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Publica os cartões de hadiths do HadithShare nos grupos do Facebook que você escolher, pela sua conta, no seu horário.",
+    "message": "Publica os cartões do HadithShare nos seus grupos do Facebook e nas suas redes (Pinterest, X, WhatsApp…), pela sua conta.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -105,19 +105,19 @@
     "message": "HadithShare – Configurações"
   },
   "optionsIntro": {
-    "message": "Publicação programada de cartões nos seus grupos do Facebook. As configurações são salvas automaticamente."
+    "message": "Publicação programada dos cartões nos seus grupos do Facebook e nas suas outras redes. As configurações são salvas automaticamente."
   },
   "noticeWhatLabel": {
     "message": "O que a extensão faz:"
   },
   "noticeWhat": {
-    "message": "nos horários previstos, ela abre um dos seus grupos em uma aba, preenche a caixa de publicação com um cartão do site e clica em “Publicar”, a partir da sua conta, como você faria manualmente. Ela não lê suas mensagens nem seus contatos, e não envia nada para nenhum lugar além do Facebook (o site HadithShare é lido apenas para obter os cartões)."
+    "message": "nos horários previstos, abre numa aba um dos grupos ou redes que você escolheu, preenche a publicação com um cartão do site e publica pela sua conta, como você faria à mão. Não lê suas mensagens nem seus contatos (no WhatsApp e no Telegram abre apenas a conversa que você indicou) e não envia nada para fora dessas redes (o site HadithShare só é lido para obter os cartões)."
   },
   "noticeWarnLabel": {
     "message": "Atenção:"
   },
   "noticeWarn": {
-    "message": "O Facebook proíbe publicações automatizadas e pode restringir uma conta que publica demais ou em grupos demais. Mantenha um ritmo moderado, publique apenas em grupos que aceitam esse conteúdo e comece pelo modo de teste."
+    "message": "O Facebook e outras redes costumam proibir a publicação automatizada e podem restringir uma conta que publica demais. Mantenha um ritmo moderado, publique só onde esse conteúdo é bem-vindo e comece pelo modo de teste."
   },
   "secSite": {
     "message": "Site e idioma"
@@ -140,11 +140,8 @@
   "importGroupsTitle": {
     "message": "Abre facebook.com/groups/joins e lê a lista dos seus grupos"
   },
-  "removeAll": {
-    "message": "Remover todos"
-  },
   "removeAllTitle": {
-    "message": "Remove todos os grupos da lista (clique duas vezes para confirmar)"
+    "message": "Remover as linhas selecionadas (o histórico é mantido)"
   },
   "groupNamePh": {
     "message": "Nome (opcional)"
@@ -162,7 +159,7 @@
     "message": "Última publicação"
   },
   "groupsHelp": {
-    "message": "Marque os grupos onde publicar. “Testar” publica um cartão agora mesmo nesse grupo (respeita o modo de teste)."
+    "message": "Cada destino da lista recebe publicações; remova-o para parar. As caixas servem para selecionar linhas e removê-las juntas. «Testar» publica um cartão agora neste destino (respeita o modo de teste)."
   },
   "secCats": {
     "message": "Categorias de cartões"
@@ -398,33 +395,6 @@
   "noGroups": {
     "message": "Nenhum grupo. Importe seus grupos ou cole o endereço de um grupo."
   },
-  "groupsChecked": {
-    "message": "($p1$/$p2$ marcados)",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "confirmRemoveAll": {
-    "message": "Confirmar: remover os $p1$ grupos",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "groupsRemoved": {
-    "message": "Grupos removidos: $p1$. O histórico de publicações é mantido.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "testPosting": {
     "message": "Publicação de teste em “$p1$”…",
     "placeholders": {
@@ -460,7 +430,7 @@
     "message": "Lendo seus grupos no Facebook… (uma aba abre por alguns segundos)"
   },
   "groupsImported": {
-    "message": "$p1$ grupos encontrados, $p2$ adicionados (desmarcados: marque aqueles onde publicar).",
+    "message": "$p1$ grupos encontrados, $p2$ adicionados.",
     "placeholders": {
       "p1": {
         "content": "$1"
@@ -506,7 +476,7 @@
     "message": "Nada por enquanto."
   },
   "errTabClosed": {
-    "message": "A aba do Facebook foi fechada."
+    "message": "A aba foi fechada antes do fim."
   },
   "errPageNotLoading": {
     "message": "A página do Facebook não carrega."
@@ -566,7 +536,7 @@
     "message": "O Facebook não responde."
   },
   "errChooseGroup": {
-    "message": "Escolha pelo menos um grupo nas configurações."
+    "message": "Escolha pelo menos um grupo ou destino nas configurações."
   },
   "errShareInvalid": {
     "message": "Pedido de compartilhamento inválido."
@@ -655,7 +625,7 @@
     }
   },
   "accountSync": {
-    "message": "Sincronizar"
+    "message": "Carregar a configuração do site"
   },
   "accountSynced": {
     "message": "Estatísticas enviadas"
@@ -738,12 +708,6 @@
       }
     }
   },
-  "cardTranslate": {
-    "message": "Tradução na imagem"
-  },
-  "cardTranslateHelp": {
-    "message": "Incluir a tradução na imagem do cartão"
-  },
   "errConfirmBlocked": {
     "message": "O Facebook exibiu um alerta ou confirmação que impediu a publicação."
   },
@@ -791,5 +755,992 @@
   },
   "fbAccountChanged": {
     "message": "A conta do Facebook mudou: as publicações agora serão feitas com esta conta."
+  },
+  "platform_pinterest": {
+    "message": "Pinterest"
+  },
+  "platform_instagram": {
+    "message": "Instagram"
+  },
+  "platform_x": {
+    "message": "X"
+  },
+  "platform_threads": {
+    "message": "Threads"
+  },
+  "platform_bluesky": {
+    "message": "Bluesky"
+  },
+  "platform_linkedin": {
+    "message": "LinkedIn"
+  },
+  "platform_whatsapp": {
+    "message": "WhatsApp"
+  },
+  "platform_telegram": {
+    "message": "Telegram"
+  },
+  "platform_fbgroup": {
+    "message": "Grupo do Facebook"
+  },
+  "platform_fbprofile": {
+    "message": "Perfil do Facebook"
+  },
+  "platform_fbpage": {
+    "message": "Página do Facebook"
+  },
+  "targetHelp_fbprofile": {
+    "message": "Publica no seu perfil, com o público padrão do Facebook. A mesma conta do Facebook usada nos grupos."
+  },
+  "targetHelp_fbpage": {
+    "message": "Endereço ou ID de uma Página que você gerencia (várias possíveis, separadas por vírgulas), ou “Importar minhas Páginas”. Publicação em nome da Página pelo Meta Business Suite (beta)."
+  },
+  "targetHelp_pinterest": {
+    "message": "Nome exato de uma das suas pastas. O pin recebe a imagem, um título, o texto e o link para o cartão."
+  },
+  "targetHelp_instagram": {
+    "message": "Publica a imagem do cartão com o texto como legenda, na conta aberta em instagram.com (beta)."
+  },
+  "targetHelp_x": {
+    "message": "Texto reduzido a 280 caracteres (fonte, grau e link mantidos), na conta aberta em x.com."
+  },
+  "targetHelp_threads": {
+    "message": "Texto reduzido a 500 caracteres se necessário, na conta aberta em threads.com."
+  },
+  "targetHelp_bluesky": {
+    "message": "Texto reduzido a 300 caracteres (fonte, grau e link mantidos), na conta aberta em bsky.app."
+  },
+  "targetHelp_linkedin": {
+    "message": "Publica no seu perfil, com a conta aberta em linkedin.com. No máximo 2 publicações por dia."
+  },
+  "targetHelp_whatsapp": {
+    "message": "Nome exato de um grupo, conversa ou canal, como aparece no WhatsApp Web (conectado em web.whatsapp.com). Nada é enviado se esse nome exato não for encontrado."
+  },
+  "targetHelp_telegram": {
+    "message": "@nome ou link t.me de um grupo ou canal onde você pode escrever, com o Telegram Web conectado em web.telegram.org."
+  },
+  "targetPh_fbpage": {
+    "message": "https://www.facebook.com/minha-pagina"
+  },
+  "targetPh_pinterest": {
+    "message": "Nome da pasta"
+  },
+  "targetPh_whatsapp": {
+    "message": "Nome do grupo ou conversa"
+  },
+  "targetPh_telegram": {
+    "message": "@nome ou https://t.me/nome"
+  },
+  "secTargets": {
+    "message": "Outras redes"
+  },
+  "targetsIntro": {
+    "message": "Publique nos seus grupos do Facebook, no seu perfil ou Páginas, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp e Telegram, com as contas já abertas neste navegador. O acesso a um site só é pedido quando você adiciona o primeiro destino dele. Cada rede tem seu limite diário; comece pelo modo de teste."
+  },
+  "colNetwork": {
+    "message": "Rede"
+  },
+  "colTarget": {
+    "message": "Destino"
+  },
+  "noTargets": {
+    "message": "Nenhum destino ainda."
+  },
+  "targetExists": {
+    "message": "Este destino já está na lista."
+  },
+  "errBadTarget": {
+    "message": "Destino inválido: verifique o endereço ou o nome."
+  },
+  "permissionDenied": {
+    "message": "Acesso a $p1$ recusado: o destino não foi adicionado.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "readingPage": {
+    "message": "Lendo a página do Facebook…"
+  },
+  "targetAdded": {
+    "message": "Adicionado ($p1$). Confira com «Testar» no modo de teste.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "platformPausedLine": {
+    "message": "$p1$ em pausa: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "resumePlatform": {
+    "message": "Retomar"
+  },
+  "notifPlatformPausedTitle": {
+    "message": "HadithShare: $p1$ em pausa",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "myAccount": {
+    "message": "Minha conta"
+  },
+  "errSessionPlatform": {
+    "message": "Você não está conectado ao $p1$ neste navegador, ou uma verificação é exigida.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRateLimitedPlatform": {
+    "message": "$p1$ está limitando temporariamente suas publicações.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errImageRequired": {
+    "message": "Esta rede exige a imagem do cartão."
+  },
+  "errBoardNotFound": {
+    "message": "Pasta «$p1$» não encontrada.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatNotFound": {
+    "message": "Conversa «$p1$» não encontrada (o nome deve ser exato).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errChatAmbiguous": {
+    "message": "Várias conversas se chamam «$p1$»: nada foi enviado.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errCannotWrite": {
+    "message": "Não é possível escrever em «$p1$» (só administradores publicam?).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPageNotFound": {
+    "message": "Página do Facebook não encontrada."
+  },
+  "errPermission": {
+    "message": "O acesso a $p1$ foi removido: adicione o destino de novo para permiti-lo.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabSettings": {
+    "message": "Configurações"
+  },
+  "tabLogs": {
+    "message": "Logs"
+  },
+  "logsTitle": {
+    "message": "Registro da extensão"
+  },
+  "logsFilterAll": {
+    "message": "Tudo"
+  },
+  "logsFilterPosts": {
+    "message": "Publicações"
+  },
+  "logsFilterErrors": {
+    "message": "Erros e alertas"
+  },
+  "logsShowDebug": {
+    "message": "Detalhes técnicos"
+  },
+  "logsIntro": {
+    "message": "Tudo o que a extensão faz: publicações bem-sucedidas ou com falha (rede, destino, etapa, erro), programação, pausas, conta e atualizações. As últimas 1000 linhas ficam neste computador; nada é enviado. Clique numa linha para ver as etapas."
+  },
+  "logsCopy": {
+    "message": "Copiar"
+  },
+  "logsExport": {
+    "message": "Exportar"
+  },
+  "logsClear": {
+    "message": "Limpar"
+  },
+  "logsClearConfirm": {
+    "message": "Confirmar: limpar tudo"
+  },
+  "logsCopied": {
+    "message": "Logs copiados"
+  },
+  "logsEmpty": {
+    "message": "Nenhuma linha."
+  },
+  "logsCount": {
+    "message": "$p1$ linhas exibidas de $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logsAllNetworks": {
+    "message": "Todas as redes"
+  },
+  "colLevel": {
+    "message": "Nível"
+  },
+  "colCategory": {
+    "message": "Tipo"
+  },
+  "colMessage": {
+    "message": "Mensagem"
+  },
+  "logLevel_info": {
+    "message": "info"
+  },
+  "logLevel_warn": {
+    "message": "alerta"
+  },
+  "logLevel_error": {
+    "message": "erro"
+  },
+  "logLevel_debug": {
+    "message": "detalhe"
+  },
+  "logCat_post": {
+    "message": "publicação"
+  },
+  "logCat_schedule": {
+    "message": "programação"
+  },
+  "logCat_account": {
+    "message": "conta"
+  },
+  "logCat_system": {
+    "message": "sistema"
+  },
+  "logCat_share": {
+    "message": "compartilhar"
+  },
+  "logInstalled": {
+    "message": "Extensão instalada (versão $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logUpdated": {
+    "message": "Extensão atualizada (versão $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStartup": {
+    "message": "Navegador iniciado"
+  },
+  "logPostStart": {
+    "message": "Publicando: $p1$, cartão «$p2$»",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logMode": {
+    "message": "Formato"
+  },
+  "logManual": {
+    "message": "publicação manual"
+  },
+  "logTextLength": {
+    "message": "Tamanho do texto"
+  },
+  "logPostOk": {
+    "message": "Publicado: $p1$ ($p2$ s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostDry": {
+    "message": "Teste preenchido, não publicado: $p1$ ($p2$ s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logPostFail": {
+    "message": "Falha: $p1$, etapa «$p2$»: $p3$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPausedPlatform": {
+    "message": "$p1$ em pausa: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logSkipped": {
+    "message": "$p1$ deixado de lado por 24 h, tentando o próximo destino",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPausedAll": {
+    "message": "Publicações em pausa: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logNextAt": {
+    "message": "Próxima publicação: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logAutoResume": {
+    "message": "Fim da pausa, retomada automática"
+  },
+  "logSyncError": {
+    "message": "Falha ao sincronizar a conta: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSynced": {
+    "message": "$p1$ publicações enviadas à conta HadithShare",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImport": {
+    "message": "$p1$ grupos do Facebook importados",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShareSite": {
+    "message": "Compartilhar pelo site: janela do Facebook preenchida"
+  },
+  "logShareSiteFail": {
+    "message": "Falha ao compartilhar pelo site: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStarted": {
+    "message": "Iniciado, próxima publicação: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logStopped": {
+    "message": "Parado"
+  },
+  "logResumedPlatform": {
+    "message": "$p1$ retomado",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceText": {
+    "message": "texto colocado no editor ($p1$ caracteres)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceTextTyped": {
+    "message": "texto digitado linha a linha ($p1$ caracteres)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceImage": {
+    "message": "imagem anexada ($p1$ bytes)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tracePublishClick": {
+    "message": "clique no botão de publicar"
+  },
+  "tracePage": {
+    "message": "página aberta: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "traceDry": {
+    "message": "modo de teste: preenchido, não publicado"
+  },
+  "traceDone": {
+    "message": "publicação confirmada"
+  },
+  "traceStop": {
+    "message": "parado na etapa «$p1$»: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "colAccount": {
+    "message": "Conta"
+  },
+  "accountNotDetected": {
+    "message": "não detectada"
+  },
+  "changeAccount": {
+    "message": "Trocar de conta"
+  },
+  "changeAccountTitle": {
+    "message": "Ler novamente a conta conectada nesta rede e publicar só com ela daqui em diante"
+  },
+  "accountDetected": {
+    "message": "Conta detectada no $p1$: $p2$. A extensão só vai publicar com esta conta.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "accountMismatch": {
+    "message": "Atenção: no $p1$, a conta conectada é $p2$, mas a conta configurada é $p3$. Nada será publicado até a conta certa estar conectada (ou clique em “Trocar de conta”).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "errAccountNotDetected": {
+    "message": "Não foi possível ler a conta conectada no $p1$. Entre nesta rede neste navegador e clique em “Trocar de conta”.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errAccountUnknown": {
+    "message": "Conta conectada no $p1$ não encontrada (sessão encerrada?). Nada foi publicado.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errWrongAccountPlatform": {
+    "message": "No $p1$, a conta conectada ($p2$) não é a configurada ($p3$). Nada foi publicado.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPlatformAccount": {
+    "message": "Conta escolhida para $p1$: $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "traceAccount": {
+    "message": "Conta conectada: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPages": {
+    "message": "Importar minhas Páginas"
+  },
+  "readingPages": {
+    "message": "Lendo suas Páginas do Facebook…"
+  },
+  "pagesImported": {
+    "message": "$p1$ página(s) encontrada(s), $p2$ adicionada(s).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "logImportPages": {
+    "message": "Importação de Páginas do Facebook: $p1$ encontrada(s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "detectingAccount": {
+    "message": "Lendo a conta conectada no $p1$…",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeFor": {
+    "message": "Configurações para"
+  },
+  "scopeDefault": {
+    "message": "Padrão (todos os destinos)"
+  },
+  "scopeGroup": {
+    "message": "Grupo"
+  },
+  "customText": {
+    "message": "Texto personalizado para este destino"
+  },
+  "customStyle": {
+    "message": "Cartão personalizado para este destino"
+  },
+  "customize": {
+    "message": "Personalizar"
+  },
+  "customized": {
+    "message": "Personalizado ★"
+  },
+  "customizeTitle": {
+    "message": "Texto e cartão próprios deste destino (senão, as configurações padrão)"
+  },
+  "logCustom": {
+    "message": "personalizado"
+  },
+  "secSocial": {
+    "message": "Redes sociais"
+  },
+  "allGroupsLabel": {
+    "message": "Todos os grupos"
+  },
+  "targetHelp_fbgroup": {
+    "message": "Endereço de um grupo do Facebook do qual você participa, ou “Importar meus grupos do Facebook”."
+  },
+  "remoteEdit": {
+    "message": "Editar em hadithshare.com"
+  },
+  "remoteManaged": {
+    "message": "Suas configurações são gerenciadas pela sua conta hadithshare.com (versão $p1$). A extensão as busca a cada 5 minutos e publica de acordo com elas.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "remoteTargetsHelp": {
+    "message": "Os grupos e páginas importados aqui vão para sua conta: remova-os em hadithshare.com se precisar."
+  },
+  "permsNeeded": {
+    "message": "Estas redes têm destinos na sua conta, mas a extensão ainda não pode acessá-las:"
+  },
+  "allowPlatform": {
+    "message": "Permitir $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigApplied": {
+    "message": "Configurações da conta aplicadas (versão $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logConfigUploaded": {
+    "message": "Configurações da extensão enviadas para a conta"
+  },
+  "logConfigError": {
+    "message": "Não foi possível obter as configurações da conta: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logPlanDue": {
+    "message": "Planejamento próprio: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveToCloud": {
+    "message": "Salvar minhas configurações na nuvem"
+  },
+  "saveToCloudHelp": {
+    "message": "Envia na hora as configurações desta extensão para sua conta hadithshare.com (sem conta: entre ou crie uma, depois envia). Elas substituem as da conta."
+  },
+  "multiProfileTitle": {
+    "message": "Várias contas na mesma rede?"
+  },
+  "multiProfileHelp": {
+    "message": "A extensão publica com a conta aberta neste navegador e nunca troca de conta sozinha. Use um perfil do navegador por conta (menu do perfil › Adicionar): instale a extensão em cada perfil, entre na conta certa (Facebook, X…) e vincule cada perfil à mesma conta hadithshare.com. Mantenha uma janela aberta por perfil (pode ficar minimizada): cada perfil publica nos seus destinos conforme a sua programação. No hadithshare.com você escolhe qual perfil publica cada link."
+  },
+  "scopeHelp": {
+    "message": "Escolha um destino (grupo, perfil, página…) para dar a ele suas próprias configurações de cartão, categorias, programação e conteúdo. O que não for personalizado segue as configurações padrão."
+  },
+  "customCats": {
+    "message": "Categorias próprias deste destino"
+  },
+  "customPlan": {
+    "message": "Programação própria deste destino"
+  },
+  "planPerDay": {
+    "message": "Publicações por dia neste destino"
+  },
+  "max10": {
+    "message": "máximo 10"
+  },
+  "planHelp": {
+    "message": "Estas publicações não contam no total diário da programação padrão."
+  },
+  "scopeCustomized": {
+    "message": "Personalizado: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "scopeInherits": {
+    "message": "Segue as configurações padrão"
+  },
+  "partStyle": {
+    "message": "Cartão"
+  },
+  "partCats": {
+    "message": "Categorias"
+  },
+  "partPlan": {
+    "message": "Programação"
+  },
+  "partText": {
+    "message": "Conteúdo"
+  },
+  "allRows": {
+    "message": "Todos"
+  },
+  "allRowsTitle": {
+    "message": "Selecionar ou desmarcar as linhas exibidas"
+  },
+  "perNetwork": {
+    "message": "Por rede"
+  },
+  "colNetPerDay": {
+    "message": "Publicações por dia"
+  },
+  "colNetPerTarget": {
+    "message": "Por destino e dia"
+  },
+  "netEmpty": {
+    "message": "Adicione grupos ou contas em «Redes sociais» para ajustar a programação."
+  },
+  "perNetworkHelp": {
+    "message": "Cada rede tem seus próprios horários: as publicações de uma rede não atrasam as outras. Dias, faixa de horário e variação são comuns."
+  },
+  "netTotal": {
+    "message": "Total: $p1$ por dia.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxN": {
+    "message": "máx. $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "minGapNet": {
+    "message": "Intervalo mínimo entre duas publicações na mesma rede"
+  },
+  "logNetDue": {
+    "message": "Horário da rede: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importList_pinterest": {
+    "message": "Importar minhas pastas do Pinterest"
+  },
+  "importList_whatsapp": {
+    "message": "Importar meus grupos do WhatsApp"
+  },
+  "importList_telegram": {
+    "message": "Importar meus grupos e canais do Telegram"
+  },
+  "readingList": {
+    "message": "Lendo a lista no $p1$… (uma aba se abre)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "listImported": {
+    "message": "$p1$ encontrados, $p2$ adicionados.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errImportList": {
+    "message": "Lista não encontrada no $p1$. Abra a rede neste navegador, entre e tente de novo.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImportList": {
+    "message": "Importação $p1$: $p2$ encontrados",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "allNetworks": {
+    "message": "Todas as redes"
+  },
+  "allNetworksHelp": {
+    "message": "Escolha uma rede na lista para ver só as linhas dela e para adicionar ou importar destinos."
+  },
+  "noTargetsNet": {
+    "message": "Ainda não há destinos nesta rede."
+  },
+  "remoteSynced": {
+    "message": "Configurações sincronizadas com sua conta hadithshare.com (versão $p1$): o que você muda aqui é enviado ao site, e o que muda no site chega aqui em 5 minutos (ou na hora com «Carregar a configuração do site»).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "linkChoiceTitle": {
+    "message": "Quais configurações manter?"
+  },
+  "linkChoiceHelp": {
+    "message": "Sua conta já tem configurações, e esta extensão também. Escolha quais manter: as outras serão substituídas."
+  },
+  "linkChoiceServer": {
+    "message": "Carregar as configurações da conta"
+  },
+  "linkChoiceLocal": {
+    "message": "Enviar as configurações desta extensão"
+  },
+  "linkChoiceServerDone": {
+    "message": "Configurações da conta carregadas."
+  },
+  "linkChoiceLocalDone": {
+    "message": "Configurações desta extensão enviadas à conta."
+  },
+  "logLinkChoice": {
+    "message": "Conta vinculada: pedido para escolher as configurações"
+  },
+  "logConfigPushed": {
+    "message": "Configurações enviadas à conta (versão $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "configPushedToast": {
+    "message": "Configurações enviadas à conta."
+  },
+  "showArabic": {
+    "message": "Incluir o texto original na imagem do cartão"
+  },
+  "cardOriginal": {
+    "message": "Texto original"
+  },
+  "deviceName": {
+    "message": "Nome deste dispositivo"
+  },
+  "errImportNotLinked": {
+    "message": "Primeiro conecte a extensão à sua conta HadithShare."
+  },
+  "errImportBusy": {
+    "message": "Uma importação já está em andamento."
+  },
+  "errImportNotSent": {
+    "message": "A lista foi lida, mas não pôde ser enviada para sua conta. Tente novamente."
+  },
+  "errImportGrant": {
+    "message": "Primeiro permita o acesso a $p1$ nas configurações da extensão e inicie a importação novamente.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUiLanguage": {
+    "message": "A rede está em «$p1$», um idioma que a extensão ainda não reconhece: mude a interface dela para português, inglês ou outro idioma da extensão.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeSelected": {
+    "message": "Remover seleção"
+  },
+  "confirmRemoveSelected": {
+    "message": "Confirmar: remover $p1$ linha(s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsSelected": {
+    "message": "$p1$ selecionada(s)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rowsRemoved": {
+    "message": "Linhas removidas: $p1$. O histórico é mantido.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "retry": {
+    "message": "Tentar novamente"
+  },
+  "retrying": {
+    "message": "Publicando…"
+  },
+  "errExtReloaded": {
+    "message": "A extensão HadithShare foi atualizada ou recarregada: recarregue esta página."
   }
 }

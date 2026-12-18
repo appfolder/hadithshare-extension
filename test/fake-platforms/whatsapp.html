@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><title>WhatsApp</title><script src="/__fake/fake-lib.js"></script></head><body>
+<script>
+const { q } = fake;
+const CHATS = q.has('dup') ? ['Famille Hadith', 'Famille Hadith', 'Amis'] : ['Famille Hadith', 'Famille Hadith (archive)', 'Amis', 'Annonces'];
+if (q.has('loggedout')) document.body.innerHTML = '<div data-ref="2@abc"><canvas aria-label="Scan this QR code to link a device!"></canvas></div>';
+else {
+  const side = fake.el('<div id="side"><div contenteditable="true" role="textbox" aria-label="Search input textbox"></div><button id="fGroups">Groups</button><div id="pane-side"></div></div>');
+  const main = fake.el('<div id="main"></div>');
+  document.body.append(side, main);
+  const search = side.querySelector('[role=textbox]'), pane = side.querySelector('#pane-side');
+  fake.editor(search);
+  const render = () => {
+    const f = search.innerText.trim().toLowerCase();
+    pane.innerHTML = '';
+    CHATS.filter((c) => !f || c.toLowerCase().includes(f)).filter((c) => !groupsOnly || c !== 'Amis').forEach((c) => {
+      const row = fake.el(`<div role="listitem" tabindex="-1"><span title="${c}">${c}</span></div>`);
+      row.addEventListener('click', () => openChat(c));
+      pane.append(row);
+    });
+  };
+  let groupsOnly = false;
+  side.querySelector('#fGroups').addEventListener('click', () => { groupsOnly = true; render(); });
+  search.addEventListener('input', render); render();
+  function openChat(name) {
+    const readOnly = name === 'Annonces';
+    main.innerHTML = `<header><span title="${name}">${name}</span></header><div class="msgs"></div>` +
+      (readOnly ? '<footer>Only admins can send messages</footer>' : '<footer><div contenteditable="true" role="textbox" aria-label="Type a message"></div><button aria-label="Send"><span data-icon="send"></span></button></footer>');
+    if (readOnly) return;
+    const box = main.querySelector('footer [role=textbox]');
+    const addOut = (text, file) => { const m = fake.el('<div class="message-out"></div>'); m.innerText = text; main.querySelector('.msgs').append(m); fake.report({ chat: name, text, file }); };
+    fake.editor(box, { onFile: (file) => {
+      const pv = fake.el('<div class="media-preview"><img><div contenteditable="true" role="textbox" aria-label="Add a caption"></div><div role="button" aria-label="Send 1 selected item"><span data-icon="wds-ic-send-filled-new"></span></div></div>');
+      pv.querySelector('img').src = URL.createObjectURL(file);
+      document.body.append(pv);
+      const cap = fake.editor(pv.querySelector('[role=textbox]'));
+      pv.querySelector('[role=button]').addEventListener('click', () => { const tx = cap.innerText; pv.remove(); setTimeout(() => addOut(tx, file), 400); });
+    } });
+    main.querySelector('footer button').addEventListener('click', () => { const tx = box.innerText; box.innerText = ''; setTimeout(() => addOut(tx, null), 300); });
+  }
+}
+</script></body></html>
