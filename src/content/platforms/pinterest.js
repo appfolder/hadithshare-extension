@@ -66,6 +66,15 @@
       linkBox.blur();
       btn = await waitFor(() => (enabled(publishBtn()) ? publishBtn() : null), 25000);
     }
+    if (!btn && linkBox && link && !K.pageSays(K.RATE_LIMIT)) {
+      // Dernier recours : Pinterest refuse ou n'arrive pas à vérifier le lien. Mieux vaut une épingle
+      // sans lien que pas d'épingle du tout.
+      K.setValue(linkBox, '');
+      linkBox.focus();
+      linkBox.blur();
+      await pause(800, 1500);
+      btn = await waitFor(() => (enabled(publishBtn()) ? publishBtn() : null), 12000);
+    }
     if (!btn) {
       // Raison affichée par Pinterest (champ trop long, lien refusé, limite…), pour le journal.
       if (K.pageSays(K.RATE_LIMIT)) throw new StepError('ratelimit', t('errRateLimitedPlatform', 'Pinterest'));
