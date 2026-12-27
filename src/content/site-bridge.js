@@ -22,7 +22,7 @@
   const t = (k, ...s) => { try { return globalThis.chrome?.i18n?.getMessage?.(k, s.map(String)) || k; } catch { return k; } }; // textes traduits (_locales)
   const version = chrome.runtime.getManifest().version;
   document.documentElement.setAttribute('data-hadithshare-ext', version);
-  document.documentElement.setAttribute('data-hadithshare-ext-features', 'import sync control profiles'); // ce que le site peut demander en plus du partage
+  document.documentElement.setAttribute('data-hadithshare-ext-features', 'import sync control profiles fonts'); // ce que le site peut demander en plus du partage
 
   // Extension rechargée ou mise à jour : ce script reste dans la page mais ne peut plus lui parler
   // (« Extension context invalidated », y compris pour chrome.i18n). Textes lus dès le chargement,

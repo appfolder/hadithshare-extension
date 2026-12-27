@@ -21,7 +21,7 @@
       const r = document.documentElement;
       const color = (q.get('color') || '').replace(/^#/, '');
       const size = parseInt(q.get('size') || '100', 10);
-      if (['amiri-regular', 'kufi', 'modern'].includes(q.get('font'))) r.dataset.hpFont = q.get('font');
+      if (['amiri-regular', 'kufi', 'modern', 'scheherazade', 'naskh', 'lateef', 'ruqaa', 'tajawal', 'vazirmatn', 'mada', 'marhey'].includes(q.get('font'))) r.dataset.hpFont = q.get('font');
       if (['white', 'sand', 'night', 'green'].includes(q.get('bg'))) r.dataset.hpBg = q.get('bg');
       if (/^[0-9a-fA-F]{6}$/.test(color)) { r.dataset.hpAccent = '1'; r.style.setProperty('--hp-accent', '#' + color); }
       if (!isNaN(size) && size !== 100) r.style.setProperty('--hp-scale', Math.min(1.3, Math.max(0.75, size / 100)));
