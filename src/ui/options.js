@@ -593,7 +593,7 @@ function bindFields() {
   $('ownWindow').checked = settings.safety.ownWindow;
   $('foregroundField').hidden = settings.safety.ownWindow;
   // Firefox : toujours au premier plan (voir IS_FIREFOX dans background.js).
-  if (chrome.runtime.getURL('').startsWith('moz-extension:')) { $('foreground').checked = true; $('foreground').disabled = true; }
+  if (chrome.runtime.getURL('').startsWith('moz-extension:')) { $('foreground').checked = true; $('foreground').disabled = true; $('postWindowHelp').hidden = true; }
   $('maxConsecutiveErrors').value = settings.safety.maxConsecutiveErrors;
   syncTranslateImageField();
 }

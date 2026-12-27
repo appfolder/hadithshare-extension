@@ -347,6 +347,12 @@
   "ownWindowHelp": {
     "message": "Publicar em uma janela separada, atrás da sua, para você continuar navegando durante a publicação"
   },
+  "postWindowTitle": {
+    "message": "Janela de publicação"
+  },
+  "postWindowHelp": {
+    "message": "O HadithShare publica aqui sem interromper você. Coloque esta janela uma vez em outra área de trabalho ou outra tela. Não a minimize: as redes parariam de responder."
+  },
   "foreground": {
     "message": "Aba em primeiro plano"
   },

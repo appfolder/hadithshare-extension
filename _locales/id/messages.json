@@ -347,6 +347,12 @@
   "ownWindowHelp": {
     "message": "Memposting di jendela terpisah di belakang jendela Anda, agar Anda tetap bisa menjelajah selama posting"
   },
+  "postWindowTitle": {
+    "message": "Jendela posting"
+  },
+  "postWindowHelp": {
+    "message": "HadithShare memposting di sini tanpa mengganggu Anda. Pindahkan jendela ini sekali ke desktop atau layar lain. Jangan diminimalkan, karena jaringan akan berhenti merespons."
+  },
   "foreground": {
     "message": "Tab di latar depan"
   },

@@ -204,13 +204,15 @@ async function renderCardImage(settings, slug, { active = false } = {}) {
   if (cached) return cached;
   const stored = await serverCardImage(settings, slug, query);
   if (stored) { await putCachedImage(url, stored); return stored; }
-  // Onglet de rendu fermé avant la fin (Chrome peut le jeter en arrière-plan) : un second essai, au premier plan.
+  // Onglet de rendu fermé avant la fin (Chrome peut le jeter en arrière-plan) : un second essai, affiché
+  // (dans la fenêtre de publication s'il y en a une, sinon au premier plan).
   let run;
   try {
     run = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {}, { active });
   } catch (e) {
     if (e.message !== t('errTabClosed')) throw e;
-    run = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {}, { active: true });
+    run = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {},
+      usesPostWindow(settings) ? { quietWindow: true } : { active: true });
   }
   const { tab, result } = run;
   await closeTab(tab.id);
@@ -285,7 +287,54 @@ async function rememberFbHost(url) {
   if (m) await chrome.storage.local.set({ fbHost: m[1] });
 }
 
-// Fenêtre à part pour la publication : l'utilisateur garde la sienne et continue à naviguer.
+// Chrome : une seule fenêtre de publication, réutilisée, qui ne prend jamais le focus.
+// Une page d'attente (publish.html) la garde ouverte entre deux publications : l'utilisateur
+// la place une fois sur un autre bureau ou écran.
+const POST_WINDOW_URL = chrome.runtime.getURL('src/ui/publish.html');
+
+async function postWindow() {
+  const owned = await ownedTabs();
+  const isIdle = (tab) => (tab.pendingUrl || tab.url) === POST_WINDOW_URL;
+  let found = null;
+  for (const idle of await chrome.tabs.query({ url: POST_WINDOW_URL })) {
+    const win = await chrome.windows.get(idle.windowId, { populate: true }).catch(() => null);
+    if (!win) continue;
+    // Des onglets de l'utilisateur s'y trouvent : cette fenêtre est devenue la sienne.
+    const ours = win.tabs.every((tab) => isIdle(tab) || owned[tab.id]);
+    if (!found && ours && win.state !== 'minimized') { found = win; continue; }
+    // Réduite, les réseaux n'y réagissent plus et la rétablir prendrait le focus : on en ouvre une autre.
+    if (ours) await chrome.windows.remove(win.id).catch(() => {});
+    else await chrome.tabs.remove(idle.id).catch(() => {});
+  }
+  if (found) {
+    if (found.state === 'normal') {
+      const { left, top, width, height } = found;
+      await chrome.storage.local.set({ postWindowBounds: { left, top, width, height } });
+    }
+    return found.id;
+  }
+  const { postWindowBounds } = await chrome.storage.local.get('postWindowBounds');
+  const options = { url: POST_WINDOW_URL, focused: false, type: 'normal' };
+  // Position refusée par Chrome si l'écran où elle se trouvait n'est plus branché.
+  const win = await chrome.windows.create({ ...options, width: 1000, height: 800, ...postWindowBounds })
+    .catch(() => chrome.windows.create({ ...options, width: 1000, height: 800 }));
+  return win.id;
+}
+
+/** Publication dans la fenêtre unique : Chrome, réglage « Fenêtre séparée », hors mode essai. */
+const usesPostWindow = (settings) => !IS_FIREFOX && settings.safety.ownWindow && !settings.safety.dryRun;
+
+async function openInPostWindow(url) {
+  const windowId = await postWindow();
+  // En deux temps : tabs.create({ active: true }) met la fenêtre au premier plan (et change
+  // même de bureau sous Linux) ; tabs.update({ active: true }) ne change que l'onglet affiché.
+  const tab = await chrome.tabs.create({ windowId, url, active: false });
+  await trackTab(tab.id);
+  await chrome.tabs.update(tab.id, { active: true });
+  return tab;
+}
+
+// Fenêtre à part propre à une publication : Firefox, et mode essai (laissée à l'utilisateur).
 // Elle n'est pas réduite (Facebook cesse alors de réagir) mais reste derrière la fenêtre
 // courante, qui reprend le focus. Elle se ferme avec son unique onglet (closeTab).
 async function openInOwnWindow(url, focused) {
@@ -315,11 +364,14 @@ async function focusPostWindow(tab, on) {
 const clickedTabs = new Set();
 const isFrameGone = (e) => /frame|removed|navigat|closed|no tab|receiving end/i.test(e?.message || '');
 
-async function runInTab(url, files, fnName, arg, { active = false, ownWindow = false, mainFiles = null } = {}) {
+async function runInTab(url, files, fnName, arg, { active = false, ownWindow = false, quietWindow = false, mainFiles = null } = {}) {
   const isFb = FB_HOST.test(url);
   const isSocial = isPlatformUrl(url);
   const target = isFb ? await preferredFbUrl(url) : url;
-  const tab = ownWindow ? await openInOwnWindow(target, active) : await chrome.tabs.create({ url: target, active });
+  let tab;
+  if (quietWindow) tab = await openInPostWindow(target);
+  else if (ownWindow) tab = await openInOwnWindow(target, active);
+  else tab = await chrome.tabs.create({ url: target, active });
   await trackTab(tab.id);
   clickedTabs.delete(tab.id);
   try {
@@ -520,7 +572,7 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
     const imageDataUrl = mode === 'image' ? await cardImage(settings, card) : null;
     const common = { text, imageDataUrl, imageName: `${card.slug}.png`, dryRun: settings.safety.dryRun,
       needFocus: IS_FIREFOX && settings.safety.ownWindow && !settings.safety.dryRun };
-    const tabOpts = settings.safety.ownWindow
+    const tabOpts = usesPostWindow(settings) ? { quietWindow: true } : settings.safety.ownWindow
       ? { ownWindow: true, active: settings.safety.dryRun }
       : { active: IS_FIREFOX || settings.safety.foreground || settings.safety.dryRun };
 

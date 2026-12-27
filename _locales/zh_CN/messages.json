@@ -347,6 +347,12 @@
   "ownWindowHelp": {
     "message": "在您窗口后方的独立窗口中发布，发布时您可以继续浏览"
   },
+  "postWindowTitle": {
+    "message": "发布窗口"
+  },
+  "postWindowHelp": {
+    "message": "HadithShare 在此发布，不会打断您。请将此窗口移到另一个桌面或屏幕，只需一次。请勿最小化，否则各平台将停止响应。"
+  },
   "foreground": {
     "message": "前台标签页"
   },

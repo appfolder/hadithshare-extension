@@ -347,6 +347,12 @@
   "ownWindowHelp": {
     "message": "In einem separaten Fenster hinter Ihrem posten, damit Sie währenddessen weitersurfen können"
   },
+  "postWindowTitle": {
+    "message": "Fenster zum Posten"
+  },
+  "postWindowHelp": {
+    "message": "HadithShare postet hier, ohne Sie zu unterbrechen. Verschieben Sie dieses Fenster einmal auf einen anderen Desktop oder Bildschirm. Minimieren Sie es nicht, sonst reagieren die Netzwerke nicht mehr."
+  },
   "foreground": {
     "message": "Tab im Vordergrund"
   },

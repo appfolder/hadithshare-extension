@@ -347,6 +347,12 @@
   "ownWindowHelp": {
     "message": "Publicar en una ventana aparte, detrás de la suya, para que pueda seguir navegando mientras se publica"
   },
+  "postWindowTitle": {
+    "message": "Ventana de publicación"
+  },
+  "postWindowHelp": {
+    "message": "HadithShare publica aquí sin interrumpirle. Coloque esta ventana una vez en otro escritorio u otra pantalla. No la minimice: las redes dejarían de responder."
+  },
   "foreground": {
     "message": "Pestaña en primer plano"
   },

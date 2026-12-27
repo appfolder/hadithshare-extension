@@ -21,7 +21,7 @@ Pour la boutique Chrome : `npm run zip` produit `hadithpost-extension.zip`.
 5. **Contenu** : image de la carte + texte, texte + lien (aperçu Facebook) ou texte seul ; modèle de texte avec `{intro} {texte} {traduction} {source} {degre} {lien}` ; hashtags.
 6. **Personnalisation des cartes** : police, taille (75–130 %), couleur (#A34728 par défaut), fond, éléments affichés ; mêmes paramètres GET que le site (`font`, `size`, `color`, `bg`, `hide`). Les réglages se font directement dans l’extension. Aperçu en direct et bouton « Tester le rendu de l'image ».
 7. **Réglages par cible** : le sélecteur « Réglages pour » (en haut des réglages) choisit « Par défaut » ou une cible (groupe, profil, Page…). Chaque cible peut remplacer, section par section, la carte (`custom.style`), les catégories (`custom.categories`, `[]` = toutes), le planning (`plan` : jours, plage, publications par jour, hors total du planning par défaut) et le contenu (`custom.text`). Ce qui n'est pas personnalisé suit les réglages par défaut.
-7. **Sécurité** : mode essai (remplit sans publier), onglet au premier plan, pause automatique après N erreurs.
+7. **Sécurité** : mode essai (remplit sans publier), fenêtre séparée (Chrome : une seule fenêtre de publication, réutilisée, qui ne prend jamais le focus ; à placer sur un autre bureau ou écran, sans la réduire), onglet au premier plan, pause automatique après N erreurs.
 8. Icône de l'extension → **Démarrer**. Le badge indique le nombre de publications du jour ; « ! » = mis en pause.
 
 ## Fonctionnement
@@ -90,6 +90,8 @@ Avec Node.js 22 ou supérieur, installer les dépendances avec `npm ci`, puis Ch
 - `npm run e2e:remote` : réglages gérés depuis le compte, contre le site Laravel local (`SITE_DIR`, `SITE_URL`, `php artisan serve` lancé) : premier envoi, réglages du site appliqués, options en lecture seule, Pause renvoyée, déconnexion.
 
 - `npm run test:site` : partage depuis le site, de bout en bout (extension chargée dans Chromium, faux site, faux Facebook en HTTPS local) : détection de l'extension, fenêtre pré-remplie, rien de publié, demande invalide refusée. `CHROME_PATH=... npm run test:site`.
+
+- `test/post-window.mjs` : fenêtre de publication unique, dans un vrai bureau X11 (openbox ou muffin, le gestionnaire de Cinnamon) : aucun réseau ne prend le focus ni ne change de bureau ; fenêtre réduite, fermée, ou utilisée par l'utilisateur. Commande en tête du fichier.
 
 ## Risques
 
