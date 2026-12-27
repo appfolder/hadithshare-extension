@@ -1,7 +1,7 @@
 // Logique de planification, sans API Chrome (testable avec Node : npm test).
 
 import { POST_LOCALES } from './settings.js';
-import { PLATFORMS } from './platforms.js';
+import { PLATFORMS, fitText } from './platforms.js';
 
 const DAY = 24 * 3600 * 1000;
 
@@ -91,6 +91,23 @@ export function postsToday(history, now, groupId = null) {
 export const GROUP_ERROR_STEPS = ['tab', 'composer', 'dialog', 'image', 'publish', 'confirm', 'script', 'board', 'chat', 'page'];
 // 'text' (texte non saisi) n'est pas propre au groupe : il compte pour la pause automatique.
 export const isGroupError = (entry) => !entry.ok && GROUP_ERROR_STEPS.includes(entry.step);
+
+/** Les échecs successifs sont propres au réseau. Un succès ailleurs ne les efface pas. */
+export function recordPlatformResult(state, entry, limit) {
+  const counts = state.platformErrors ??= {};
+  const key = entry.platform;
+  if (entry.ok) {
+    delete counts[key];
+    return 0;
+  }
+  if (isGroupError(entry)) return 0;
+  if (['session', 'permission', 'ratelimit', 'account'].includes(entry.step)) {
+    delete counts[key];
+    return 1;
+  }
+  counts[key] = (counts[key] || 0) + 1;
+  return counts[key] >= limit ? counts[key] : 0;
+}
 
 /** Un groupe dont la dernière tentative a échoué est mis de côté pendant ce délai. */
 export const GROUP_COOLDOWN_MS = DAY;
@@ -270,6 +287,22 @@ export function renderTemplate(template, card, { hashtags = '', includeLink = tr
   return text;
 }
 
+// Pinterest peut limiter la saisie plus tôt que prévu. Préparer une deuxième
+// description complète plutôt que d'accepter un texte coupé par l'éditeur.
+export function pinterestDescription(template, card, opts) {
+  const max = PLATFORMS.pinterest.textMax;
+  const full = renderTemplate(template, card, opts);
+  const without = card.explanation && template.includes('{explication}')
+    ? renderTemplate(template, { ...card, explanation: '' }, opts) : full;
+  const tail = '📚 {source}\n{degre}';
+  const compact = renderTemplate(`{texte}\n\n${tail}`, card, opts);
+  const alternatives = [without, compact].filter((s) => s.trim() && s.length <= max);
+  const text = full.length <= max ? full : alternatives[0] || fitText('pinterest', compact, {
+    keepTail: renderTemplate(tail, card, opts),
+  });
+  return { text, shortText: alternatives.find((s) => s.length < text.length) };
+}
+
 // ---------- Personnalisation des cartes (mêmes paramètres GET que le site) ----------
 
 export const STYLE_FONTS = ['amiri', 'amiri-regular', 'kufi', 'modern'];
@@ -294,20 +327,6 @@ export function styleQuery(style = {}, { translate = false, locale = null } = {}
   if (locale && locale !== 'ar' && locale in POST_LOCALES) { q.set('lang', locale); q.set('labels', locale); }
   const str = q.toString().replace(/%2C/g, ',');
   return str ? '?' + str : '';
-}
-
-/** Lit un « lien de mes réglages » copié depuis le site. */
-export function parseStyleUrl(url) {
-  const q = new URL(url).searchParams;
-  const color = (q.get('color') || '').replace(/^#/, '').toLowerCase();
-  const size = parseInt(q.get('size') || '100', 10);
-  return {
-    font: STYLE_FONTS.includes(q.get('font')) ? q.get('font') : 'amiri',
-    size: Math.min(130, Math.max(75, isNaN(size) ? 100 : size)),
-    color: /^[0-9a-f]{6}$/.test(color) ? color : '',
-    bg: STYLE_BGS.includes(q.get('bg')) ? q.get('bg') : 'cream',
-    hide: (q.get('hide') || '').split(',').filter((h) => STYLE_HIDE.includes(h)),
-  };
 }
 
 // ---------- Planning propre à une cible ----------

@@ -149,6 +149,26 @@ export async function saveSettings(settings) {
   await chrome.storage.local.set({ settings: clampSettings(settings) });
 }
 
+// La version 1.3.5 tronquait les noms à 64 unités UTF-16. Conserver les quotas,
+// le tour de cartes et le planning lors de la mise à jour.
+export function migrateTargetKeys(state, targets) {
+  let changed = false;
+  for (const { platform, id, key } of targets) {
+    const old = `${platform}:${id}`.slice(0, 64);
+    if (old === key) continue;
+    for (const h of state.history) {
+      if (h.groupId === old) { h.groupId = key; changed = true; }
+    }
+    for (const map of [state.planNext, state.cardRounds]) {
+      if (!Object.hasOwn(map, old)) continue;
+      map[key] ??= map[old];
+      delete map[old];
+      changed = true;
+    }
+  }
+  return changed;
+}
+
 export async function getState() {
   const { state } = await chrome.storage.local.get('state');
   return merge(structuredClone(DEFAULT_STATE), state);

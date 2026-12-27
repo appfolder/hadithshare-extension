@@ -36,3 +36,20 @@ test('Sans texte original : titre et texte dans la langue de la cible, rien en a
   assert.equal(shortTitle(card, 100, { original: false }), 'Les actes ne valent que par les intentions.');
   assert.equal(shortTitle(card), 'قال رسول الله ﷺ:');
 });
+
+test('Pinterest : une explication trop longue disparaît en entier, la référence et la mention restent', async () => {
+  const { pinterestDescription, renderTemplate, AI_UNREVIEWED_NOTICE } = await import('../src/lib/scheduler.js');
+  const template = '{intro}\n\n{texte}\n\n{explication}\n\n📚 {source}\n{degre}';
+  const opts = { locale: 'es', original: false, hashtags: '#HadithShare', includeLink: false };
+  const card = { translation: 'Texto de prueba', local: { intro: 'Inicio', attribution: 'Referencia', grade: 'Grado' },
+    explanation: 'Explicación. '.repeat(80), ai_unreviewed: true };
+  const { text } = pinterestDescription(template, card, opts);
+  assert.equal(text, renderTemplate(template, { ...card, explanation: '' }, opts));
+  assert.ok(text.includes('Texto de prueba') && text.includes('📚 Referencia\nGrado'));
+  assert.ok(text.includes(AI_UNREVIEWED_NOTICE.es) && text.endsWith('#HadithShare'));
+  const exact = { ...card, explanation: 'x'.repeat(500 - text.length - 2) };
+  const atLimit = pinterestDescription(template, exact, opts);
+  assert.equal(atLimit.text.length, 500);
+  assert.equal(atLimit.shortText, text);
+  assert.equal(pinterestDescription(template, { ...exact, explanation: exact.explanation + 'a' }, opts).text, text);
+});

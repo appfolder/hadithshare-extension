@@ -3,14 +3,14 @@
     "message": "HadithShare"
   },
   "extName": {
-    "message": "HadithShare – समूहों में साझा करें",
+    "message": "HadithShare – 9 सोशल नेटवर्क पर हदीस साझा करें",
     "description": "Nom de l'extension"
   },
   "extShortName": {
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "HadithShare कार्ड आपके Facebook ग्रुप और नेटवर्क (Pinterest, X, WhatsApp…) पर आपके अपने खाते से पोस्ट करता है।",
+    "message": "फ़ेसबुक, इंस्टाग्राम और पिनटेरेस्ट समेत 9 नेटवर्क पर हदीस कार्ड पोस्ट करने का समय और विषय चुनें।",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -320,15 +320,6 @@
   "showFrame": {
     "message": "फ़्रेम"
   },
-  "styleLink": {
-    "message": "साइट सेटिंग का लिंक"
-  },
-  "styleLinkPh": {
-    "message": "“मेरी सेटिंग का लिंक” चिपकाएँ"
-  },
-  "apply": {
-    "message": "लागू करें"
-  },
   "styleReset": {
     "message": "डिफ़ॉल्ट शैली"
   },
@@ -459,12 +450,6 @@
   },
   "imageAttached": {
     "message": "[ कार्ड की छवि संलग्न, आपके अनुकूलन के साथ ]"
-  },
-  "styleApplied": {
-    "message": "साइट की सेटिंग लागू की गईं।"
-  },
-  "invalidLink": {
-    "message": "अमान्य लिंक।"
   },
   "renderingImage": {
     "message": "छवि बन रही है… (एक सेकंड के लिए एक टैब खुलता है)"
@@ -835,7 +820,7 @@
     "message": "अन्य नेटवर्क"
   },
   "targetsIntro": {
-    "message": "इस ब्राउज़र में पहले से खुले खातों से अपने Facebook ग्रुप, प्रोफ़ाइल या पेज, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp और Telegram पर पोस्ट करें। किसी साइट की अनुमति तभी माँगी जाती है जब आप उसका पहला लक्ष्य जोड़ते हैं। हर नेटवर्क की दैनिक सीमा है; टेस्ट मोड से शुरू करें।"
+    "message": "सभी नेटवर्क को एक साथ या अलग-अलग अनुमति दें। एक्सटेंशन इस प्रोफ़ाइल में खुले खातों का उपयोग करता है।"
   },
   "colNetwork": {
     "message": "नेटवर्क"
@@ -1742,5 +1727,32 @@
   },
   "errExtReloaded": {
     "message": "HadithShare एक्सटेंशन अपडेट या रीलोड हुआ है: यह पेज रीलोड करें।"
+  },
+  "pillUnconfirmed": {
+    "message": "अपुष्ट"
+  },
+  "configConflict": {
+    "message": "साइट पर सेटिंग बदली गई। खाते की सेटिंग लोड हुई।"
+  },
+  "allowNetworks": {
+    "message": "सभी नेटवर्क की अनुमति दें"
+  },
+  "chooseProfile": {
+    "message": "कौन सी प्रोफ़ाइल लोड करें?"
+  },
+  "thisProfile": {
+    "message": "यह प्रोफ़ाइल"
+  },
+  "profileCancel": {
+    "message": "रद्द करें"
+  },
+  "copyPaused": {
+    "message": "यहाँ कॉपी करके रोकें"
+  },
+  "copyHint": {
+    "message": "यहाँ लक्ष्य और सेटिंग जोड़ी जाएँगी। समान सेटिंग बदल जाएँगी और यहाँ प्रकाशन रुक जाएगा। मूल प्रोफ़ाइल नहीं बदलेगी।"
+  },
+  "profileDestinations": {
+    "message": "लक्ष्य"
   }
 }

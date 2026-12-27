@@ -3,14 +3,14 @@
     "message": "HadithShare"
   },
   "extName": {
-    "message": "HadithShare – গ্রুপে শেয়ার",
+    "message": "HadithShare – ৯টি সামাজিক মাধ্যমে হাদিস শেয়ার করুন",
     "description": "Nom de l'extension"
   },
   "extShortName": {
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "আপনার নিজের অ্যাকাউন্ট থেকে HadithShare কার্ড আপনার Facebook গ্রুপ ও নেটওয়ার্কে (Pinterest, X, WhatsApp…) পোস্ট করে।",
+    "message": "ফেসবুক, ইনস্টাগ্রাম ও পিন্টারেস্টসহ ৯টি মাধ্যমে হাদিস কার্ড প্রকাশের সময় ও বিষয় বেছে নিন।",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -320,15 +320,6 @@
   "showFrame": {
     "message": "ফ্রেম"
   },
-  "styleLink": {
-    "message": "সাইট সেটিংসের লিংক"
-  },
-  "styleLinkPh": {
-    "message": "“আমার সেটিংসের লিংক” পেস্ট করুন"
-  },
-  "apply": {
-    "message": "প্রয়োগ করুন"
-  },
   "styleReset": {
     "message": "ডিফল্ট স্টাইল"
   },
@@ -459,12 +450,6 @@
   },
   "imageAttached": {
     "message": "[ কার্ডের ছবি সংযুক্ত, আপনার কাস্টমাইজেশনসহ ]"
-  },
-  "styleApplied": {
-    "message": "সাইটের সেটিংস প্রয়োগ হয়েছে।"
-  },
-  "invalidLink": {
-    "message": "অবৈধ লিংক।"
   },
   "renderingImage": {
     "message": "ছবি তৈরি হচ্ছে… (এক সেকেন্ডের জন্য একটি ট্যাব খোলে)"
@@ -835,7 +820,7 @@
     "message": "অন্যান্য নেটওয়ার্ক"
   },
   "targetsIntro": {
-    "message": "এই ব্রাউজারে আগে থেকে খোলা অ্যাকাউন্ট দিয়ে আপনার Facebook গ্রুপ, প্রোফাইল বা পেজ, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp ও Telegram-এ পোস্ট করুন। কোনো সাইটের অনুমতি শুধু তার প্রথম লক্ষ্য যোগ করার সময় চাওয়া হয়। প্রতিটি নেটওয়ার্কের দৈনিক সীমা আছে; পরীক্ষা মোড দিয়ে শুরু করুন।"
+    "message": "সব নেটওয়ার্ককে একসঙ্গে বা আলাদাভাবে অনুমতি দিন। এক্সটেনশন এই প্রোফাইলে খোলা অ্যাকাউন্ট ব্যবহার করে।"
   },
   "colNetwork": {
     "message": "নেটওয়ার্ক"
@@ -1742,5 +1727,32 @@
   },
   "errExtReloaded": {
     "message": "HadithShare এক্সটেনশন আপডেট বা রিলোড হয়েছে: এই পেজটি রিলোড করুন।"
+  },
+  "pillUnconfirmed": {
+    "message": "অনিশ্চিত"
+  },
+  "configConflict": {
+    "message": "সাইটে সেটিংস বদলেছে। অ্যাকাউন্টের সেটিংস লোড করা হয়েছে।"
+  },
+  "allowNetworks": {
+    "message": "সব নেটওয়ার্কের অনুমতি দিন"
+  },
+  "chooseProfile": {
+    "message": "কোন প্রোফাইল লোড করবেন?"
+  },
+  "thisProfile": {
+    "message": "এই প্রোফাইল"
+  },
+  "profileCancel": {
+    "message": "বাতিল"
+  },
+  "copyPaused": {
+    "message": "এখানে কপি করে থামান"
+  },
+  "copyHint": {
+    "message": "এখানে গন্তব্য ও সেটিংস যোগ করা হবে। একই সেটিংস প্রতিস্থাপিত হবে এবং এখানে প্রকাশ বন্ধ থাকবে। মূল প্রোফাইল অপরিবর্তিত থাকবে।"
+  },
+  "profileDestinations": {
+    "message": "গন্তব্য"
   }
 }

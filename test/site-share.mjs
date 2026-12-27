@@ -2,15 +2,13 @@
 // hadithshare.com voit l'extension, lui demande un partage Facebook, et l'extension
 // ouvre Facebook avec l'image et le texte dans la fenêtre de publication, sans publier.
 // Usage : node test/site-share.mjs
-import { createRequire } from 'node:module';
+import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import https from 'node:https';
 import { execFileSync } from 'node:child_process';
 
-const require = createRequire(import.meta.url);
-const { chromium } = (() => { try { return require('playwright'); } catch { return require(path.join(process.env.PLAYWRIGHT_DIR || '/home/hemiad/.npm/_npx/9833c18b2d85bc59/node_modules', 'playwright')); } })();
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const fake = fs.readFileSync(path.join(root, 'test/fake-facebook.html'), 'utf8');

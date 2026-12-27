@@ -3,8 +3,28 @@ import { FB_URL_HOSTS, safeHttpsUrl } from '../lib/security.js';
 import { POST_URL_HOSTS, PLATFORMS } from '../lib/platforms.js';
 import { missingPermissions } from '../lib/remote.js';
 
+const imports = new Set(['importGroups', 'importFbPages', 'importList']);
+
+// Firefox peut réveiller la page d'arrière-plan après le premier message.
+// Ne renvoyer qu'un import explicitement non livré, jamais une publication
+// ni une commande déjà reçue dont la réponse a été perdue.
+async function deliver(message) {
+  const delays = [200, 500, 1000];
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await chrome.runtime.sendMessage(message);
+    } catch (error) {
+      if (!imports.has(message.type)) throw error;
+      if (/extension context invalidated/i.test(error.message)) throw new Error(t('errExtReloaded'));
+      if (!/receiving end does not exist/i.test(error.message)) throw error;
+      if (attempt >= delays.length) throw new Error(t('noResponse') + ' ' + t('errExtReloaded'));
+      await new Promise(resolve => setTimeout(resolve, delays[attempt]));
+    }
+  }
+}
+
 export async function send(type, payload = {}) {
-  const res = await chrome.runtime.sendMessage({ type, ...payload });
+  const res = await deliver({ type, ...payload });
   if (!res) throw new Error(t('noResponse'));
   if (!res.ok) throw new Error(res.error);
   return res.data;
@@ -38,6 +58,7 @@ export function el(tag, props = {}, ...children) {
 }
 
 export function historyLabelEl(h) {
+  if (h.unconfirmed) return el('span', { className: 'pill off', textContent: t('pillUnconfirmed') });
   if (h.ok && h.dryRun) return el('span', { className: 'pill off', textContent: t('pillDry') });
   if (h.ok) return el('span', { className: 'pill', textContent: t('pillPosted') });
   if (h.skipped) return el('span', { className: 'pill err', title: t('pillSkippedTitle'), textContent: t('pillSkipped') });

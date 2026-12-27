@@ -22,7 +22,7 @@
   const t = (k, ...s) => { try { return globalThis.chrome?.i18n?.getMessage?.(k, s.map(String)) || k; } catch { return k; } }; // textes traduits (_locales)
   const version = chrome.runtime.getManifest().version;
   document.documentElement.setAttribute('data-hadithshare-ext', version);
-  document.documentElement.setAttribute('data-hadithshare-ext-features', 'import sync control'); // ce que le site peut demander en plus du partage
+  document.documentElement.setAttribute('data-hadithshare-ext-features', 'import sync control profiles'); // ce que le site peut demander en plus du partage
 
   // Extension rechargée ou mise à jour : ce script reste dans la page mais ne peut plus lui parler
   // (« Extension context invalidated », y compris pour chrome.i18n). Textes lus dès le chargement,
@@ -48,11 +48,18 @@
     if (!msg || msg.source !== 'hadithshare-site') return;
     if (!alive() && replaced()) return; // une instance plus récente répond
 
+    if (msg.type === 'profile') {
+      ask({ type: 'profileFromSite' }).then((result) => {
+        window.postMessage({ source: 'hadithshare-ext', type: 'profile-result', id: msg.id,
+          ok: !!result?.ok, deviceId: result?.deviceId, linked: !!result?.linked }, location.origin);
+      }).catch(() => {});
+      return;
+    }
     // Compte HadithShare : la page « Mon compte » remet le jeton de l'extension (ou le retire).
     if (msg.type === 'link' || msg.type === 'unlink') {
       const answer = (result) => window.postMessage({ source: 'hadithshare-ext', type: `${msg.type}-result`, id: msg.id, ...result }, location.origin);
       ask(msg.type === 'link'
-        ? { type: 'linkAccount', token: String(msg.token || ''), name: String(msg.name || '').slice(0, 80) }
+        ? { type: 'linkAccount', deviceId: msg.deviceId, token: String(msg.token || ''), name: String(msg.name || '').slice(0, 80) }
         : { type: 'unlinkAccount' })
         .then((res) => answer(res?.ok ? { ok: true } : { ok: false, error: res?.error || UNKNOWN }))
         .catch((e) => answer(failure(e)));

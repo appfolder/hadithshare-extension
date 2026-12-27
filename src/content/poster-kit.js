@@ -138,7 +138,7 @@
    * (les éditeurs Lexical, Draft.js, ProseMirror, Quill le gèrent avec les retours à la
    * ligne), sinon saisie ligne par ligne. Vérifie que le texte est bien là.
    */
-  async function insertText(box, text, { replace = true } = {}) {
+  async function insertText(box, text, { replace = true, isTruncated } = {}) {
     if (!box) throw new StepError('composer', t('errComposer'));
     if (box.tagName === 'TEXTAREA' || box.tagName === 'INPUT') {
       setValue(box, text);
@@ -152,6 +152,8 @@
     dt.setData('text/plain', text);
     pasteData(box, dt);
     if (await waitFor(() => hasText(box, text), 1500)) { step(t('traceText', text.length)); return; }
+    // Laisser le réseau réessayer avec une description courte si le collage a été coupé.
+    if (isTruncated?.(box)) throw new StepError('text', t('errTextIncomplete'));
     clearBox(box);
     await typeLines(box, text);
     if (!(await waitFor(() => hasText(box, text), 2000))) throw new StepError('text', t('errTextIncomplete'));

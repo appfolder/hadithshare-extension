@@ -5,15 +5,13 @@
 // Les permissions d'hôte facultatives ne peuvent pas être accordées sans clic dans un navigateur
 // de test : une copie de l'extension les déclare donc en permissions obligatoires.
 // Usage : npm run e2e:platforms
-import { createRequire } from 'node:module';
+import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import https from 'node:https';
 import { execFileSync } from 'node:child_process';
 
-const require = createRequire(import.meta.url);
-const { chromium } = (() => { try { return require('playwright'); } catch { return require(path.join(process.env.PLAYWRIGHT_DIR || '/home/hemiad/.npm/_npx/9833c18b2d85bc59/node_modules', 'playwright')); } })();
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const fakeDir = path.join(root, 'test/fake-platforms');
 const png = fs.readFileSync(path.join(root, 'icons/icon-128.png'));
@@ -100,14 +98,19 @@ const server = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key
     return res.end(fs.readFileSync(path.join(fakeDir, 'x.html'), 'utf8').replace('<div id="app"></div>', `<a data-testid="AppTabBar_Profile_Link" href="/${handle}">Profil</a><div id="app"></div>`));
   }
   const name = HOSTS[host];
+  if (state.truncate && name === 'pinterest') {
+    return res.end(fs.readFileSync(path.join(fakeDir, 'pinterest.html'), 'utf8')
+      .replace('const { q } = fake;', 'const { q } = fake; q.set("remount", "1"); q.set("truncate", "1");'));
+  }
   if (state.loggedOut.has(host)) {
     // Même page, en mode « déconnecté » (le script de la fausse page lit ?loggedout).
     return res.end(fs.readFileSync(path.join(fakeDir, `${name}.html`), 'utf8').replace('const { q } = fake;', 'const { q } = fake; q.set("loggedout", "1");'));
   }
   return res.end(fs.readFileSync(path.join(fakeDir, `${name}.html`)));
-}).listen(8444);
+});
+await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 
-const rules = ['hadithshare.com', 'www.facebook.com', ...Object.keys(HOSTS)].map((h) => `MAP ${h}:443 127.0.0.1:8444`).join(', ');
+const rules = ['hadithshare.com', 'www.facebook.com', ...Object.keys(HOSTS)].map((h) => `MAP ${h}:443 127.0.0.1:${server.address().port}`).join(', ');
 const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-prof-'));
 const ctx = await chromium.launchPersistentContext(userDir, {
   headless: true,
@@ -124,7 +127,14 @@ sw ??= await ctx.waitForEvent('serviceworker');
 await sw.evaluate(() => { chrome.notifications.create = () => {}; });
 const extId = sw.url().split('/')[2];
 const page = await ctx.newPage();
-await page.goto(`chrome-extension://${extId}/src/ui/options.html`);
+const optionsUrl = `chrome-extension://${extId}/src/ui/options.html`;
+try {
+  await page.goto(optionsUrl);
+} catch (error) {
+  // Au premier démarrage, onInstalled ouvre aussi la page des options.
+  if (!error.message.includes('interrupted by another navigation')) throw error;
+  await page.waitForURL(optionsUrl, { waitUntil: 'load' });
+}
 // Compte HadithShare lié (obligatoire pour publier), sans synchronisation des réglages pendant le test.
 await page.evaluate(() => chrome.storage.local.set({ account: { token: 'T'.repeat(48), name: 'Test', linkedAt: Date.now(), syncedTs: Date.now() + 864e5 }, remote: { rev: 1, checkedAt: 9e15, deviceAt: 9e15 } }));
 const send = (type, extra = {}) => page.evaluate(([t, e]) => chrome.runtime.sendMessage({ type: t, ...e }), [type, extra]);
@@ -188,6 +198,19 @@ check('Profil Facebook : publié avec le compte attendu', r.ok && p?.host === 'w
 
 const tabs = () => ctx.pages().filter((pg) => /x\.com|bsky|whatsapp|telegram|pinterest|business\.facebook/.test(pg.url()));
 check('onglets fermés après publication', tabs().length === 0, tabs().map((t) => t.url()).join(' '));
+
+// Après les succès : en cas d'échec, l'onglet reste volontairement ouvert une minute.
+state.truncate = true;
+for (let i = 1; i <= 3; i++) {
+  ({ r, p } = await post('pinterest:Hadiths du jour'));
+  const stats = (await send('status')).data.state;
+  check('Pinterest : échec de saisie ' + i, !p && r.step === 'text' && !stats.pausedReason &&
+    Boolean(stats.pausedPlatforms?.pinterest) === (i === 3), JSON.stringify({ r, errors: stats.platformErrors }));
+}
+state.truncate = false;
+await send('resumePlatform', { platform: 'pinterest' });
+const resumed = (await send('status')).data.state;
+check('Pinterest : reprise sans erreurs précédentes', !resumed.pausedPlatforms?.pinterest && !resumed.platformErrors?.pinterest);
 
 // Mode essai : rempli, rien envoyé, onglet laissé à l'utilisateur.
 await setSettings({ safety: { dryRun: true, foreground: false, ownWindow: false, maxConsecutiveErrors: 3 } });

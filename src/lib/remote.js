@@ -29,7 +29,14 @@ export async function saveRemote(remote) {
  * Identifiant de cette installation (un profil de navigateur = un appareil). Le site s'en sert
  * pour savoir quel appareil publie chaque lien quand plusieurs profils sont liés au même compte.
  */
-export async function getDeviceId() {
+let pendingDeviceId;
+export function getDeviceId() {
+  // Le premier rapport et la lecture des réglages peuvent démarrer simultanément.
+  pendingDeviceId ??= loadDeviceId().finally(() => { pendingDeviceId = null; });
+  return pendingDeviceId;
+}
+
+async function loadDeviceId() {
   const { deviceId } = await chrome.storage.local.get('deviceId');
   if (/^[A-Za-z0-9-]{8,64}$/.test(deviceId || '')) return deviceId;
   const id = crypto.randomUUID();
@@ -43,7 +50,7 @@ export async function getDeviceId() {
  */
 export function isMine(entry, { deviceId = null, mainDevice = null } = {}) {
   if (entry.device) return entry.device === deviceId;
-  return !mainDevice || mainDevice === 'default' || mainDevice === deviceId;
+  return !mainDevice || mainDevice === deviceId;
 }
 
 const clone = (v) => (v === undefined ? v : JSON.parse(JSON.stringify(v)));
@@ -53,9 +60,7 @@ const clone = (v) => (v === undefined ? v : JSON.parse(JSON.stringify(v)));
  * trouvé par l'extension est gardé si le site ne l'a pas encore.
  */
 export function applyRemoteConfig(local, config, device = {}) {
-  // « claimAll » : chargement demandé à la main sur une installation que le compte ne reconnaît pas
-  // (extension réinstallée = nouvel appareil) : tous les liens du compte sont repris ici.
-  const mine = (e) => device.claimAll || isMine(e, device);
+  const mine = (e) => isMine(e, device);
   const next = { ...local };
   for (const k of REMOTE_FIELDS) if (config[k] !== undefined) next[k] = clone(config[k]);
   // Seulement les liens publiés par cet appareil.
@@ -102,10 +107,4 @@ export function deviceReport({ accounts, granted, version, browser, name, settin
     name: String(name || '').trim().slice(0, 40), // nom de l'appareil, affiché sur le site
     nextAt: settings.enabled && !state.pausedReason ? nextPostAt(state) : null,
   };
-}
-
-/** Liens du compte qu'aucun filtre d'appareil ne laisse à cette installation, alors qu'il y en a. */
-export function orphanedByDevice(config, device = {}) {
-  const all = [...(Array.isArray(config?.groups) ? config.groups : []), ...(Array.isArray(config?.targets) ? config.targets : [])];
-  return all.length > 0 && !all.some((e) => isMine(e, device));
 }

@@ -3,14 +3,14 @@
     "message": "HadithShare"
   },
   "extName": {
-    "message": "HadithShare – Partilhar em grupos",
+    "message": "HadithShare – Partilhe hadiths em 9 redes sociais",
     "description": "Nom de l'extension"
   },
   "extShortName": {
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Publica os cartões do HadithShare nos seus grupos do Facebook e nas suas redes (Pinterest, X, WhatsApp…), a partir da sua conta.",
+    "message": "Agende cartões de hadiths em 9 redes, incluindo Facebook, Instagram e Pinterest. Escolha temas e horários.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -320,15 +320,6 @@
   "showFrame": {
     "message": "moldura"
   },
-  "styleLink": {
-    "message": "Ligação de definições do site"
-  },
-  "styleLinkPh": {
-    "message": "Cole a “Ligação das minhas definições”"
-  },
-  "apply": {
-    "message": "Aplicar"
-  },
   "styleReset": {
     "message": "Estilo padrão"
   },
@@ -459,12 +450,6 @@
   },
   "imageAttached": {
     "message": "[ imagem do cartão anexada, com sua personalização ]"
-  },
-  "styleApplied": {
-    "message": "Definições do site aplicadas."
-  },
-  "invalidLink": {
-    "message": "Ligação inválida."
   },
   "renderingImage": {
     "message": "A gerar a imagem… (abre-se um separador durante um segundo)"
@@ -835,7 +820,7 @@
     "message": "Outras redes"
   },
   "targetsIntro": {
-    "message": "Publique nos seus grupos do Facebook, no seu perfil ou Páginas, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp e Telegram, com as contas já abertas neste navegador. O acesso a um site só é pedido quando adiciona o primeiro destino dele. Cada rede tem o seu limite diário; comece pelo modo de teste."
+    "message": "Autorize todas as redes de uma vez ou separadamente. A extensão usa as contas abertas neste perfil."
   },
   "colNetwork": {
     "message": "Rede"
@@ -1742,5 +1727,32 @@
   },
   "errExtReloaded": {
     "message": "A extensão HadithShare foi atualizada ou recarregada: recarregue esta página."
+  },
+  "pillUnconfirmed": {
+    "message": "Não confirmado"
+  },
+  "configConflict": {
+    "message": "As definições do site mudaram. Foram carregadas as da conta."
+  },
+  "allowNetworks": {
+    "message": "Permitir todas as redes"
+  },
+  "chooseProfile": {
+    "message": "Que perfil deseja carregar?"
+  },
+  "thisProfile": {
+    "message": "Este perfil"
+  },
+  "profileCancel": {
+    "message": "Cancelar"
+  },
+  "copyPaused": {
+    "message": "Copiar para aqui e pausar"
+  },
+  "copyHint": {
+    "message": "Os destinos e as definições serão adicionados aqui. As definições em comum serão substituídas e a publicação ficará em pausa aqui. O perfil original não será alterado."
+  },
+  "profileDestinations": {
+    "message": "Destinos"
   }
 }

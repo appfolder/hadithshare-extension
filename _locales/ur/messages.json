@@ -3,14 +3,14 @@
     "message": "HadithShare"
   },
   "extName": {
-    "message": "HadithShare – گروپس میں شیئرنگ",
+    "message": "HadithShare – ۹ سوشل نیٹ ورکس پر احادیث شیئر کریں",
     "description": "Nom de l'extension"
   },
   "extShortName": {
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "HadithShare کارڈز آپ کے فیس بک گروپس اور نیٹ ورکس (Pinterest، X، WhatsApp…) پر آپ کے اپنے اکاؤنٹ سے شائع کرتا ہے۔",
+    "message": "فیس بک، انسٹاگرام اور پنٹرسٹ سمیت ۹ نیٹ ورکس پر احادیث کے کارڈ شائع کرنے کے لیے موضوع اور وقت منتخب کریں۔",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -320,15 +320,6 @@
   "showFrame": {
     "message": "فریم"
   },
-  "styleLink": {
-    "message": "سائٹ کی ترتیبات کا لنک"
-  },
-  "styleLinkPh": {
-    "message": "«میری ترتیبات کا لنک» چسپاں کریں"
-  },
-  "apply": {
-    "message": "لاگو کریں"
-  },
   "styleReset": {
     "message": "طے شدہ انداز"
   },
@@ -459,12 +450,6 @@
   },
   "imageAttached": {
     "message": "[ آپ کی تخصیص کے ساتھ کارڈ کی تصویر منسلک ]"
-  },
-  "styleApplied": {
-    "message": "سائٹ کی ترتیبات لاگو ہو گئیں۔"
-  },
-  "invalidLink": {
-    "message": "غلط لنک۔"
   },
   "renderingImage": {
     "message": "تصویر تیار کی جا رہی ہے… (ایک سیکنڈ کے لیے ایک ٹیب کھلتا ہے)"
@@ -835,7 +820,7 @@
     "message": "دیگر نیٹ ورکس"
   },
   "targetsIntro": {
-    "message": "اپنے فیس بک گروپس، پروفائل یا پیجز، پنٹرسٹ، انسٹاگرام، X، تھریڈز، بلو اسکائی، لنکڈ اِن، واٹس ایپ اور ٹیلیگرام پر اس براؤزر میں کھلے اکاؤنٹس سے شائع کریں۔ کسی سائٹ تک رسائی صرف اس کا پہلا ہدف شامل کرتے وقت مانگی جاتی ہے۔ ہر نیٹ ورک کی روزانہ حد ہے؛ آزمائشی موڈ سے شروع کریں۔"
+    "message": "تمام نیٹ ورکس کو ایک ساتھ یا الگ الگ اجازت دیں۔ ایکسٹینشن اس پروفائل میں کھلے اکاؤنٹس استعمال کرتی ہے۔"
   },
   "colNetwork": {
     "message": "نیٹ ورک"
@@ -1742,5 +1727,32 @@
   },
   "errExtReloaded": {
     "message": "HadithShare ایکسٹینشن اپ ڈیٹ یا دوبارہ لوڈ ہوئی ہے: یہ صفحہ دوبارہ لوڈ کریں۔"
+  },
+  "pillUnconfirmed": {
+    "message": "غیر مصدقہ"
+  },
+  "configConflict": {
+    "message": "سائٹ پر ترتیبات تبدیل ہو گئیں۔ اکاؤنٹ کی ترتیبات لوڈ ہو گئیں۔"
+  },
+  "allowNetworks": {
+    "message": "تمام نیٹ ورکس کو اجازت دیں"
+  },
+  "chooseProfile": {
+    "message": "کون سا پروفائل لوڈ کریں؟"
+  },
+  "thisProfile": {
+    "message": "یہ پروفائل"
+  },
+  "profileCancel": {
+    "message": "منسوخ کریں"
+  },
+  "copyPaused": {
+    "message": "یہاں نقل کریں اور روکیں"
+  },
+  "copyHint": {
+    "message": "منزلیں اور ترتیبات یہاں شامل ہوں گی۔ یکساں ترتیبات بدل جائیں گی اور یہاں اشاعت رک جائے گی۔ اصل پروفائل برقرار رہے گا۔"
+  },
+  "profileDestinations": {
+    "message": "منزلیں"
   }
 }

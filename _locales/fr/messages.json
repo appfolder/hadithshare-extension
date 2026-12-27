@@ -3,14 +3,14 @@
     "message": "HadithShare"
   },
   "extName": {
-    "message": "HadithShare – Partage dans les groupes",
+    "message": "HadithShare – Partage de hadiths sur 9 réseaux",
     "description": "Nom de l'extension"
   },
   "extShortName": {
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Publie les cartes HadithShare dans vos groupes Facebook et sur vos réseaux (Pinterest, X, WhatsApp…), depuis votre compte.",
+    "message": "Programmez vos cartes de hadiths sur 9 réseaux, dont Facebook, Instagram et Pinterest. Choisissez vos thèmes et vos horaires.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -320,15 +320,6 @@
   "showFrame": {
     "message": "cadre"
   },
-  "styleLink": {
-    "message": "Lien de réglages du site"
-  },
-  "styleLinkPh": {
-    "message": "Coller le « Lien de mes réglages »"
-  },
-  "apply": {
-    "message": "Appliquer"
-  },
   "styleReset": {
     "message": "Style par défaut"
   },
@@ -459,12 +450,6 @@
   },
   "imageAttached": {
     "message": "[ image de la carte jointe, avec votre personnalisation ]"
-  },
-  "styleApplied": {
-    "message": "Réglages du site appliqués."
-  },
-  "invalidLink": {
-    "message": "Lien invalide."
   },
   "renderingImage": {
     "message": "Rendu de l'image… (un onglet s'ouvre une seconde)"
@@ -835,7 +820,7 @@
     "message": "Autres réseaux"
   },
   "targetsIntro": {
-    "message": "Publiez dans vos groupes Facebook, sur votre profil ou vos Pages, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp et Telegram, avec les comptes déjà ouverts dans ce navigateur. L'accès à un site n'est demandé que lorsque vous ajoutez sa première cible. Chaque réseau a son plafond par jour ; commencez par le mode essai."
+    "message": "Autorisez tous les réseaux en une fois ou chaque réseau séparément. L’extension utilise les comptes ouverts dans ce profil."
   },
   "colNetwork": {
     "message": "Réseau"
@@ -1742,5 +1727,32 @@
   },
   "errExtReloaded": {
     "message": "L'extension HadithShare a été mise à jour ou rechargée : rechargez cette page."
+  },
+  "pillUnconfirmed": {
+    "message": "Non confirmé"
+  },
+  "configConflict": {
+    "message": "Réglages modifiés sur le site. La version du compte a été chargée."
+  },
+  "allowNetworks": {
+    "message": "Autoriser tous les réseaux"
+  },
+  "chooseProfile": {
+    "message": "Quel profil charger ?"
+  },
+  "thisProfile": {
+    "message": "Ce profil"
+  },
+  "profileCancel": {
+    "message": "Annuler"
+  },
+  "copyPaused": {
+    "message": "Copier ici en pause"
+  },
+  "copyHint": {
+    "message": "Les destinations de ce profil seront ajoutées ici avec leurs réglages. Les réglages en double seront remplacés. La publication sera mise en pause ici. Le profil d’origine restera inchangé."
+  },
+  "profileDestinations": {
+    "message": "Destinations"
   }
 }

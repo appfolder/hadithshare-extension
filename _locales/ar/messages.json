@@ -3,14 +3,14 @@
     "message": "HadithShare"
   },
   "extName": {
-    "message": "HadithShare – النشر في المجموعات",
+    "message": "HadithShare – مشاركة الأحاديث على ٩ شبكات",
     "description": "Nom de l'extension"
   },
   "extShortName": {
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "ينشر بطاقات HadithShare في مجموعاتك على فيسبوك وفي شبكاتك (Pinterest وX وواتساب…) من حسابك.",
+    "message": "جدول نشر بطاقات الأحاديث على ٩ شبكات منها فيسبوك وإنستغرام وبنترست، واختر المواضيع وأوقات النشر.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -320,15 +320,6 @@
   "showFrame": {
     "message": "الإطار"
   },
-  "styleLink": {
-    "message": "رابط إعدادات الموقع"
-  },
-  "styleLinkPh": {
-    "message": "الصق «رابط إعداداتي»"
-  },
-  "apply": {
-    "message": "تطبيق"
-  },
   "styleReset": {
     "message": "النمط الافتراضي"
   },
@@ -459,12 +450,6 @@
   },
   "imageAttached": {
     "message": "[ صورة البطاقة مرفقة، مع تخصيصك ]"
-  },
-  "styleApplied": {
-    "message": "طُبّقت إعدادات الموقع."
-  },
-  "invalidLink": {
-    "message": "رابط غير صالح."
   },
   "renderingImage": {
     "message": "جارٍ رسم الصورة… (يُفتح تبويب لثانية)"
@@ -835,7 +820,7 @@
     "message": "شبكات أخرى"
   },
   "targetsIntro": {
-    "message": "انشر في مجموعاتك على فيسبوك، وعلى ملفك الشخصي أو صفحاتك، وبينترست وإنستغرام وX وثريدز وبلوسكاي ولينكدإن وواتساب وتيليغرام، بالحسابات المفتوحة في هذا المتصفح. لا يُطلب الوصول إلى موقع إلا عند إضافة أول وجهة له. لكل شبكة حدّ يومي؛ ابدأ بوضع التجربة."
+    "message": "اسمح لكل الشبكات دفعة واحدة أو لكل شبكة على حدة. تستخدم الإضافة الحسابات المفتوحة في هذا الملف الشخصي."
   },
   "colNetwork": {
     "message": "الشبكة"
@@ -1742,5 +1727,32 @@
   },
   "errExtReloaded": {
     "message": "تم تحديث إضافة HadithShare أو إعادة تحميلها: أعد تحميل هذه الصفحة."
+  },
+  "pillUnconfirmed": {
+    "message": "غير مؤكد"
+  },
+  "configConflict": {
+    "message": "تغيّرت الإعدادات على الموقع. تم تحميل نسخة الحساب."
+  },
+  "allowNetworks": {
+    "message": "السماح لكل الشبكات"
+  },
+  "chooseProfile": {
+    "message": "أي ملف شخصي تريد تحميله؟"
+  },
+  "thisProfile": {
+    "message": "هذا الملف"
+  },
+  "profileCancel": {
+    "message": "إلغاء"
+  },
+  "copyPaused": {
+    "message": "نسخ هنا وإيقاف النشر مؤقتًا"
+  },
+  "copyHint": {
+    "message": "ستُضاف الوجهات وإعداداتها هنا وتُستبدل الإعدادات المتطابقة. سيتوقف النشر هنا مؤقتًا وسيبقى الملف الأصلي دون تغيير."
+  },
+  "profileDestinations": {
+    "message": "الوجهات"
   }
 }

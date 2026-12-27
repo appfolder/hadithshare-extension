@@ -3,7 +3,7 @@
 // fenêtre des réglages en lecture seule, Pause renvoyée au compte, état de l'appareil.
 // Usage : SITE_DIR=../cartes-islamic SITE_URL=http://127.0.0.1:8791 node test/remote-e2e.mjs
 // (php artisan serve doit tourner ; un compte de test local est créé ou réinitialisé.)
-import { createRequire } from 'node:module';
+import { chromium } from 'playwright';
 import http from 'node:http';
 import https from 'node:https';
 import fs from 'node:fs';
@@ -11,8 +11,6 @@ import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 
-const require = createRequire(import.meta.url);
-const { chromium } = (() => { try { return require('playwright'); } catch { return require(path.join(process.env.PLAYWRIGHT_DIR || '/home/hemiad/.npm/_npx/9833c18b2d85bc59/node_modules', 'playwright')); } })();
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE_DIR = path.resolve(process.env.SITE_DIR || path.join(root, '../cartes-islamic'));
 const SITE = new URL(process.env.SITE_URL || 'http://127.0.0.1:8791');
@@ -46,13 +44,14 @@ const proxy = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key.
   });
   up.on('error', () => { res.statusCode = 502; res.end(); });
   req.pipe(up);
-}).listen(8444);
+});
+await new Promise((resolve) => proxy.listen(0, '127.0.0.1', resolve));
 
 const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hp-remote-'));
 const ctx = await chromium.launchPersistentContext(userDir, {
   headless: true, channel: 'chromium', ignoreDefaultArgs: ['--disable-extensions'],
   args: ['--lang=fr', `--disable-extensions-except=${root}`, `--load-extension=${root}`, '--disable-features=DisableLoadExtensionCommandLineSwitch',
-    '--host-resolver-rules=MAP hadithshare.com:443 127.0.0.1:8444', '--ignore-certificate-errors'],
+    `--host-resolver-rules=MAP hadithshare.com:443 127.0.0.1:${proxy.address().port}`, '--ignore-certificate-errors'],
 });
 let failures = 0;
 const check = (name, cond, info = '') => { console.log(`${cond ? 'OK  ' : 'FAIL'} ${name} ${info}`); if (!cond) failures++; };
@@ -63,7 +62,11 @@ try {
   await sw.evaluate(() => { chrome.notifications.create = () => {}; });
   const extId = sw.url().split('/')[2];
   const page = await ctx.newPage();
-  await page.goto(`chrome-extension://${extId}/src/ui/options.html`);
+  const optionsUrl = `chrome-extension://${extId}/src/ui/options.html`;
+  await page.goto(optionsUrl).catch(async (e) => {
+    if (!e.message.includes('interrupted by another navigation')) throw e;
+    await page.waitForURL(optionsUrl);
+  });
   const send = (type, extra = {}) => page.evaluate(([t, e]) => chrome.runtime.sendMessage({ type: t, ...e }), [type, extra]);
 
   // Réglages locaux, puis liaison au compte.
@@ -116,7 +119,7 @@ $u->forceFill(['extension_config' => App\\Support\\ExtensionConfig::sanitize($c)
   const myId = await page.evaluate(async () => (await chrome.storage.local.get('deviceId')).deviceId);
   check('appareil identifié auprès du compte', !!myId && Object.keys(server().device || {}).includes(myId), JSON.stringify(Object.keys(server().device || {})));
   tinker(`$u = App\\Models\\User::where('email', '${EMAIL}')->first(); $c = $u->extension_config; $c['targets'][0]['device'] = '${myId}';
-$u->forceFill(['extension_device' => ['aaaaaaaa-main' => ['accounts' => []]] + $u->extension_device, 'extension_config' => App\\Support\\ExtensionConfig::sanitize($c), 'extension_config_rev' => 3])->save(); echo 'ok';`);
+$u->forceFill(['extension_device' => ['aaaaaaaa-main' => ['name' => 'Bureau', 'accounts' => ['facebook' => ['name' => 'Compte test', 'id' => '12345']]]] + $u->extension_device, 'extension_config' => App\\Support\\ExtensionConfig::sanitize($c), 'extension_config_rev' => 3])->save(); echo 'ok';`);
   r = await send('accountSync');
   const dev = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings);
   check('deuxième appareil : seulement ses liens', dev.groups.length === 0 && dev.targets.map((x) => x.key).join() === 'x:me', JSON.stringify({ g: dev.groups.map((g) => g.id), t: dev.targets.map((x) => x.key) }));
@@ -126,18 +129,24 @@ $u->forceFill(['extension_device' => ['aaaaaaaa-main' => ['accounts' => []]] + $
   await new Promise((ok) => setTimeout(ok, 1500));
   s = server();
   const rem = await page.evaluate(async () => (await chrome.storage.local.get('remote')).remote);
-  check('pause renvoyée au compte', s.config.enabled === false && s.rev === 4 && rem.rev === 4, JSON.stringify({ enabled: s.config.enabled, rev: s.rev, local: rem.rev }));
+  check('pause renvoyée au compte', s.config.enabled === true && s.config.profiles[myId].enabled === false && s.rev === 4 && rem.rev === 4, JSON.stringify({ enabled: s.config.enabled, rev: s.rev, local: rem.rev }));
 
   // Modification dans l'extension : envoyée au compte, les liens des autres appareils restent.
   await page.fill('#hashtags', '#ext');
-  s = await waitServer((v) => v.config?.hashtags === '#ext');
+  s = await waitServer((v) => v.config?.profiles?.[myId]?.hashtags === '#ext');
   const remExt = await page.evaluate(async () => (await chrome.storage.local.get('remote')).remote);
-  check('modification dans l\'extension envoyée au compte', s.config.hashtags === '#ext' && s.rev === remExt.rev && s.config.targets.some((x) => x.key === 'x:me'), JSON.stringify({ h: s.config.hashtags, rev: s.rev, local: remExt.rev }));
+  check('modification dans l\'extension envoyée au compte', s.config.profiles?.[myId]?.hashtags === '#ext' && s.rev === remExt.rev && s.config.targets.some((x) => x.key === 'x:me'), JSON.stringify({ h: s.config.hashtags, rev: s.rev, local: remExt.rev }));
 
   // Après une connexion avec des réglages des deux côtés : rien n'est appliqué avant le choix.
-  tinker(`$u = App\\Models\\User::where('email', '${EMAIL}')->first(); $c = $u->extension_config; $c['hashtags'] = '#serveur';
+  tinker(`$u = App\\Models\\User::where('email', '${EMAIL}')->first(); $c = $u->extension_config; $c['profiles']['${myId}']['hashtags'] = '#serveur';
 $u->forceFill(['extension_config' => App\\Support\\ExtensionConfig::sanitize($c), 'extension_config_rev' => $u->extension_config_rev + 1])->save(); echo 'ok';`);
-  await page.evaluate(async () => { const { remote } = await chrome.storage.local.get('remote'); await chrome.storage.local.set({ remote: { ...remote, pendingChoice: true } }); });
+  await page.evaluate(async () => {
+    const { remote, settings } = await chrome.storage.local.get(['remote', 'settings']);
+    const groups = Array.from({ length: 99 }, (_, i) => ({ id: String(1000 + i), name: 'Groupe ' + i, enabled: true }));
+    await chrome.storage.local.set({ remote: { ...remote, pendingChoice: true }, settings: { ...settings, groups } });
+  });
+  await send('setDeviceName', { name: 'Test' });
+  check('rapport appareil : 99 groupes conservés avant le choix', await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.groups.length === 99));
   await send('accountSync');
   let h = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.hashtags);
   await page.waitForFunction(() => !document.getElementById('linkChoice').hidden, null, { timeout: 5000 }).catch(() => {});
@@ -165,9 +174,9 @@ $u->forceFill(['extension_config' => App\\Support\\ExtensionConfig::sanitize($c)
   const token2 = tinker(`echo App\\Models\\User::where('email', '${EMAIL}')->first()->issueExtensionToken();`);
   await page.evaluate(async (tok) => chrome.storage.local.set({ uploadOnLink: true, account: { token: tok, name: 'Test Remote', linkedAt: Date.now(), syncedTs: Date.now() } }), token2);
   await send('accountSync');
-  s = await waitServer((v) => v.config?.hashtags === '#cloud');
+  s = await waitServer((v) => v.config?.profiles?.[myId]?.hashtags === '#cloud');
   const flag = await page.evaluate(async () => (await chrome.storage.local.get('uploadOnLink')).uploadOnLink);
-  check('config de l\'extension sauvegardée dans le compte', s.config.hashtags === '#cloud' && !flag, JSON.stringify({ h: s.config.hashtags, rev: s.rev, flag }));
+  check('config de l\'extension sauvegardée dans le compte', s.config.profiles?.[myId]?.hashtags === '#cloud' && !flag, JSON.stringify({ h: s.config.hashtags, rev: s.rev, flag }));
 
   // « Réglages de l'extension » du site : extension détectée, import lancé depuis la page (relais site-bridge).
   tinker(`Illuminate\\Support\\Facades\\Cache::flush(); App\\Models\\User::where('email', '${EMAIL}')->first()->forceFill(['password' => bcrypt('motdepasse-e2e-123'), 'email_verified_at' => now()])->save(); echo 'ok';`);
@@ -185,7 +194,7 @@ $u->forceFill(['extension_config' => App\\Support\\ExtensionConfig::sanitize($c)
   const feat = await site.evaluate(() => document.documentElement.getAttribute('data-hadithshare-ext-features'));
   const banner = await site.getByText("n'est pas détectée").count();
   check('site : extension détectée (import possible)', /\bimport\b/.test(feat || '') && banner === 0, JSON.stringify({ feat, banner }));
-  await site.locator('select').filter({ has: site.locator('option[value=all]') }).selectOption('telegram');
+  await site.locator('select').filter({ has: site.locator('option[value=telegram]') }).selectOption('telegram');
   await site.getByRole('button', { name: "Importer avec l'extension" }).click();
   const msg = await site.getByText(/Telegram/).filter({ hasText: /autoris|accès|permission/i }).first().textContent({ timeout: 15000 }).catch(() => '');
   check('site : import Telegram relayé à l\'extension (accès à autoriser)', !!msg, msg);
@@ -200,6 +209,98 @@ $u->forceFill(['extension_config' => App\\Support\\ExtensionConfig::sanitize($c)
   const on = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings?.enabled);
   check('site : « Démarrer » démarre l\'extension', on === true, String(on));
 
+  const filters = site.getByRole('combobox', { name: 'Tous les profils', exact: true });
+  const networks = site.locator('select').filter({ has: site.locator('option[value=telegram]') });
+  await networks.selectOption('x');
+  await filters.selectOption('aaaaaaaa-main');
+  check('profil principal sans X', await site.getByText('Aucun résultat.', { exact: true }).count() > 0);
+  check('statut du profil principal uniquement', await site.locator('p').filter({ hasText: 'Compte test' }).count() > 0 && await site.getByText(/Extension de ce navigateur/).count() === 0);
+  await filters.selectOption(myId);
+  check('statut du profil courant uniquement', await site.locator('p').filter({ hasText: 'Compte test' }).count() === 0 && await site.getByText(/Extension de ce navigateur/).count() > 0);
+  check('profil courant avec X sans sélecteur par ligne', await site.locator('tbody td').filter({ hasText: /^Mon X/ }).count() > 0 && await site.locator('tbody td select[aria-label="Appareil"]').count() === 0);
+  await networks.selectOption('all');
+  await filters.selectOption('all');
+  await filters.scrollIntoViewIfNeeded();
+  await site.screenshot({ path: path.join(process.env.SHOTS_DIR || os.tmpdir(), 'profiles-site.png') });
+  await page.click('#accountSync');
+  await page.waitForSelector('#profilePicker[open]', { timeout: 12000 });
+  check('profil courant présélectionné', await page.locator('#profileList :checked').inputValue() === myId);
+  await page.locator('#profileList input[value="aaaaaaaa-main"]').check();
+  await page.screenshot({ path: path.join(process.env.SHOTS_DIR || os.tmpdir(), 'profiles-copy.png') });
+  await page.click('#profileLoad');
+  await page.waitForSelector('#profilePicker', { state: 'hidden', timeout: 10000 });
+  const copied = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings);
+  check('profil copié en pause avec groupe et X conservé', !copied.enabled && copied.groups.length === 1 && copied.targets.length === 1 && server().config.enabled === true);
+  const permissions = await page.evaluate(async () => {
+    const calls = [];
+    chrome.permissions.request = async ({ origins }) => { calls.push(origins); return false; };
+    document.getElementById('allowNetworks').click();
+    return { calls, expected: chrome.runtime.getManifest().optional_host_permissions };
+  });
+  check('profil : une seule demande pour tous les domaines facultatifs', permissions.calls.length === 1 && JSON.stringify(permissions.calls[0].sort()) === JSON.stringify(permissions.expected.sort()));
+
+  // Le profil de test est éphémère. Seul le stockage de l’extension est réinitialisé.
+  await site.goto('https://hadithshare.com/fr/account?connect=extension');
+  await site.waitForFunction(() => !location.search);
+  await site.waitForFunction(() => document.body.innerText.includes("C'est fait") || document.body.innerText.includes('C’est fait'), null, { timeout: 10000 });
+  const cookie = (await ctx.cookies()).find((c) => c.name.startsWith('hs_profile_'));
+  check('profil reconnu et cookie de reprise HTTP-only', cookie?.httpOnly);
+  await page.evaluate(() => chrome.storage.local.clear());
+  await site.goto('https://hadithshare.com/fr/account?connect=extension');
+  await site.waitForFunction(() => document.body.innerText.includes("C'est fait") || document.body.innerText.includes('C’est fait'), null, { timeout: 15000 });
+  await page.waitForFunction(async (id) => {
+    const data = await chrome.storage.local.get(['deviceId', 'account', 'remote', 'settings']);
+    return data.deviceId === id && data.account?.token && data.remote?.rev && data.settings?.groups?.length === 1;
+  }, myId, { timeout: 15000 });
+  const restored = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings);
+  check('profil récupéré après réinstallation, toujours en pause', restored.groups.length === 1 && !restored.enabled && Object.keys(server().device).length === 2);
+
+  // Sélection filtrée dans l'extension. Le premier clic ne supprime rien.
+  await page.reload();
+  await page.waitForSelector('#targets .t-enable');
+  await page.selectOption('#tPlatform', 'x');
+  const remove = page.locator('#removeAllGroups');
+  check('Retirer visible et désactivé sans sélection', await remove.isVisible() && await remove.isDisabled());
+  await page.check('#allGroups');
+  await remove.click();
+  check('Retirer demande confirmation', /1/.test(await remove.innerText()) && await page.locator('#targets .t-enable').count() === 1);
+  await page.selectOption('#tPlatform', 'fbgroup');
+  check('changement de réseau annule la sélection', await remove.isDisabled() && !await page.isChecked('#allGroups'));
+  await page.check('#allGroups');
+  await remove.click();
+  await remove.click();
+  await page.selectOption('#tPlatform', 'all');
+  check('Retirer conserve le réseau masqué', await page.locator('#groups .g-enable').count() === 0 && await page.locator('#targets .t-enable').count() === 1);
+  s = await waitServer((v) => v.config.groups.length === 1);
+  check('le groupe du profil source reste intact', s.config.groups.length === 1 && !s.config.groups[0].device);
+  await site.goto('https://hadithshare.com/fr/account/extension/settings');
+  await filters.selectOption(myId);
+  await networks.selectOption('x');
+  const bulk = site.locator('button[title="Retirer la sélection"]');
+  const selectAll = site.locator('input[title="Sélectionner les lignes affichées"]');
+  check('site : Retirer grisé par défaut', await bulk.isDisabled());
+  await selectAll.check();
+  await bulk.click();
+  await filters.selectOption('aaaaaaaa-main');
+  check('site : changer de profil annule la sélection', await bulk.isDisabled());
+  await filters.selectOption(myId);
+  await selectAll.check();
+  await bulk.click();
+  await site.screenshot({ path: path.join(process.env.SHOTS_DIR || os.tmpdir(), 'profiles-remove.png') });
+  await bulk.click();
+  s = await waitServer((v) => v.config.targets.length === 0);
+  check('site : seule la ligne cochée a été retirée', s.config.targets.length === 0 && s.config.groups.length === 1);
+
+  await filters.selectOption('aaaaaaaa-main');
+  const removeProfile = site.getByRole('button', { name: 'Supprimer le profil', exact: true });
+  let prompt = '';
+  site.once('dialog', async (d) => { prompt = d.message(); await d.dismiss(); });
+  await removeProfile.click();
+  check('suppression annulée, profil et cible conservés', prompt.includes('Bureau') && prompt.includes('(1)') && server().config.groups.length === 1);
+  site.once('dialog', (d) => d.accept());
+  await removeProfile.click();
+  s = await waitServer((v) => !v.device['aaaaaaaa-main']);
+  check('profil supprimé, autre profil conservé', !s.device['aaaaaaaa-main'] && !!s.device[myId] && s.config.groups.length === 0);
 } finally {
   await ctx.close();
   proxy.close();

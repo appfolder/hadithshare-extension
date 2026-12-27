@@ -1,5 +1,5 @@
 import { getSettings, saveSettings, getState, DEFAULT_TEMPLATE, POST_LOCALES } from '../lib/settings.js';
-import { renderTemplate, styleQuery, parseStyleUrl, DEFAULT_STYLE, netPlan, plannedPerDay } from '../lib/scheduler.js';
+import { renderTemplate, styleQuery, DEFAULT_STYLE, netPlan, plannedPerDay } from '../lib/scheduler.js';
 import { customParts } from '../lib/custom.js';
 import { ALLOWED_SITE_HOSTS, FB_URL_HOSTS, groupIdFromUrl, isValidGroupId, safeHttpsUrl } from '../lib/security.js';
 import { PLATFORMS, PLATFORM_IDS, parseTarget, targetKey } from '../lib/platforms.js';
@@ -43,7 +43,7 @@ async function persist({ reschedule = false } = {}) {
   await saveSettings(settings);
   settings = await getSettings(); // valeurs bornées
   // Extension liée à un compte : la modification part aussi sur le site (après quelques secondes).
-  if (isRemote()) send('pushConfig').catch(() => {});
+  if (isRemote()) send('pushConfig').catch((e) => toast(e.message));
   if (reschedule) await send('reschedule').catch(() => {});
   toast();
 }
@@ -53,7 +53,7 @@ async function persist({ reschedule = false } = {}) {
 async function renderGroups() {
   const state = await getState();
   renderNets();
-  const last = (id) => Math.max(0, ...state.history.filter((h) => h.groupId === id && h.ok && !h.dryRun).map((h) => h.ts));
+  const last = (id) => Math.max(0, ...state.history.filter((h) => h.groupId === id && h.ok && !h.unconfirmed && !h.dryRun).map((h) => h.ts));
   const tbody = $('groups');
   if (!settings.groups.length) {
     tbody.replaceChildren();
@@ -98,26 +98,32 @@ function syncAllGroups() {
   $('allGroups').disabled = rows.length === 0;
   $('groupCount').textContent = selected.size ? t('rowsSelected', selected.size) : '';
   $('removeAllGroups').disabled = selected.size === 0;
-  if (!removeAllArmed) $('removeAllGroups').textContent = t('removeSelected');
+  const signature = JSON.stringify([...selected]);
+  if (removeAllArmed && armedSelection !== signature) {
+    clearTimeout(removeAllArmed);
+    removeAllArmed = null;
+  }
+  if (!removeAllArmed) $('removeAllGroups').textContent = t('removeGroup');
 }
 
 // « Retirer la sélection » : un premier clic demande confirmation, le second retire les lignes cochées.
 let removeAllArmed = null;
+let armedSelection = '';
 $('removeAllGroups').addEventListener('click', async () => {
   const btn = $('removeAllGroups');
   if (!selected.size) return;
   if (!removeAllArmed) {
-    btn.textContent = t('confirmRemoveSelected', selected.size);
-    removeAllArmed = setTimeout(() => { removeAllArmed = null; btn.textContent = t('removeSelected'); }, 5000);
+    armedSelection = JSON.stringify([...selected]);
+    btn.textContent = uiLang() === 'fr' ? `Retirer ${selected.size} destination${selected.size > 1 ? 's' : ''} ?` : t('confirmRemoveSelected', selected.size);
+    removeAllArmed = setTimeout(() => { removeAllArmed = null; btn.textContent = t('removeGroup'); }, 5000);
     return;
   }
   clearTimeout(removeAllArmed);
   removeAllArmed = null;
-  btn.textContent = t('removeSelected');
+  btn.textContent = t('removeGroup');
   const n = selected.size;
   settings.groups = settings.groups.filter((g) => !selected.has('g:' + g.id));
   settings.targets = settings.targets.filter((x) => !selected.has(x.key));
-  if (scope && selected.has(scope)) scope = '';
   selected.clear();
   await persist({ reschedule: true });
   renderGroups();
@@ -163,7 +169,7 @@ $('groups').addEventListener('click', async (e) => {
     groupMsg(t('testPosting', g.name));
     try {
       const r = await send('postNow', { groupId: g.id });
-      groupMsg(r.ok ? (r.dryRun ? t('dryRunFilled') : t('posted')) : t('failedStep', r.step, r.error), !r.ok);
+      groupMsg(r.unconfirmed ? t('pillUnconfirmed') : r.ok ? (r.dryRun ? t('dryRunFilled') : t('posted')) : t('failedStep', r.step, r.error), !r.ok);
     } catch (err) { groupMsg(err.message, true); }
     e.target.disabled = false;
     renderGroups();
@@ -214,9 +220,27 @@ $('importGroups').addEventListener('click', async () => {
 });
 
 // ---------- Autres réseaux ----------
-// Chaque réseau demande sa permission d'accès au site au moment où l'on ajoute sa première
-// cible (permissions optionnelles) : l'extension n'a accès qu'aux réseaux choisis.
-
+// Le geste utilisateur reste nécessaire. On ne demande que les domaines des réseaux pris en charge.
+async function refreshAccess() {
+  const pending = [];
+  for (const [key, network] of Object.entries(PLATFORMS)) {
+    if (network.hosts.length && !await chrome.permissions.contains({ origins: network.hosts })) pending.push(key);
+  }
+  $('networkAccess').hidden = !pending.length;
+  $('accessList').textContent = pending.map(pName).join(' · ');
+}
+$('allowNetworks').addEventListener('click', async () => {
+  const origins = [...new Set(Object.values(PLATFORMS).flatMap((p) => p.hosts))];
+  const ok = await chrome.permissions.request({ origins }).catch(() => false);
+  if (ok) {
+    await refreshAccess();
+    send('permissionsChanged').catch(() => {});
+    renderAccount();
+  } else toast(t('permissionDenied', t('allNetworks')));
+});
+chrome.permissions.onAdded?.addListener(refreshAccess);
+chrome.permissions.onRemoved?.addListener(refreshAccess);
+refreshAccess();
 
 function targetMsg(text, isError = false) {
   $('tMsg').textContent = text;
@@ -271,7 +295,7 @@ async function detectAccount(p, replace = false) {
 async function renderTargets() {
   const state = await getState();
   renderNets();
-  const last = (key) => Math.max(0, ...state.history.filter((h) => h.groupId === key && h.ok && !h.dryRun).map((h) => h.ts));
+  const last = (key) => Math.max(0, ...state.history.filter((h) => h.groupId === key && h.ok && !h.unconfirmed && !h.dryRun).map((h) => h.ts));
   const paused = Object.entries(state.pausedPlatforms || {});
   $('tPaused').replaceChildren(...paused.map(([p, info]) => el(
     'div', { className: 'notice small', style: 'margin:6px 0' },
@@ -280,12 +304,13 @@ async function renderTargets() {
   )));
   const tbody = $('targets');
   syncAllGroups();
+  // Même sans cible, il reste le choix par défaut et les éventuels groupes.
+  fillScopes();
   if (!settings.targets.length) {
     const msg = !settings.groups.length ? 'noTargets' : !visibleRows().length ? 'noTargetsNet' : null;
     tbody.replaceChildren(msg ? el('tr', {}, el('td'), el('td', { className: 'muted', colspan: '5', textContent: t(msg) })) : '');
     return;
   }
-  fillScopes();
   const none = !visibleRows().length && netFilter() !== 'all'
     ? [el('tr', {}, el('td'), el('td', { className: 'muted', colspan: '5', textContent: t('noTargetsNet') }))] : [];
   tbody.replaceChildren(...none, ...settings.targets.map((tg, i) => {
@@ -309,7 +334,10 @@ async function renderTargets() {
 }
 
 $('tPlatform').replaceChildren(new Option(t('allNetworks'), 'all'), ...['fbgroup', ...PLATFORM_IDS].map((p) => new Option(pName(p), p)));
-$('tPlatform').addEventListener('change', syncTargetForm);
+$('tPlatform').addEventListener('change', () => {
+  selected.clear();
+  syncTargetForm();
+});
 syncTargetForm();
 
 $('tAdd').addEventListener('click', async () => {
@@ -439,7 +467,7 @@ $('targets').addEventListener('click', async (e) => {
     targetMsg(t('testPosting', `${pName(tg.platform)} · ${tg.name}`));
     try {
       const r = await send('postNow', { groupId: tg.key });
-      targetMsg(r.ok ? (r.dryRun ? t('dryRunFilled') : t('posted')) : t('failedStep', r.step, r.error), !r.ok);
+      targetMsg(r.unconfirmed ? t('pillUnconfirmed') : r.ok ? (r.dryRun ? t('dryRunFilled') : t('posted')) : t('failedStep', r.step, r.error), !r.ok);
     } catch (err) { targetMsg(err.message, true); }
     e.target.disabled = false;
     renderTargets();
@@ -611,8 +639,11 @@ function tidyCustom(e) {
   if (e.custom && !Object.keys(e.custom).length) delete e.custom;
 }
 
-function fillScopes() {
-  if (scope && !scopeEntry()) scope = '';
+function fillScopes(rebind = false) {
+  if (scope && !scopeEntry()) {
+    scope = '';
+    rebind = true;
+  }
   const star = (e) => (customParts(e).length ? ' ★' : '');
   $('scope').replaceChildren(
     new Option(t('scopeDefault'), ''),
@@ -623,11 +654,15 @@ function fillScopes() {
   if (scope) document.body.dataset.scope = scope; else delete document.body.dataset.scope;
   const label = scope ? partsLabel(scopeEntry()) : '';
   $('scopeSummary').textContent = scope ? (label ? t('scopeCustomized', label) : t('scopeInherits')) : '';
+  if (rebind) bindScopeFields();
 }
 
 function setScope(key) {
   scope = key || '';
-  fillScopes();
+  fillScopes(true);
+}
+
+function bindScopeFields() {
   bindText();
   bindStyle();
   bindPlan();
@@ -898,13 +933,6 @@ $('st-reset').addEventListener('click', (e) => {
   else settings.translateImage = false;
   saveStyle({ ...DEFAULT_STYLE, hide: [] });
 });
-$('st-import-btn').addEventListener('click', () => {
-  try {
-    saveStyle(parseStyleUrl($('st-import').value.trim()));
-    $('st-import').value = '';
-    $('st-msg').textContent = t('styleApplied');
-  } catch { $('st-msg').textContent = t('invalidLink'); }
-});
 $('st-test').addEventListener('click', async (e) => {
   e.preventDefault();
   const slug = previewCard?.slug || feed?.cards?.[0]?.slug;
@@ -935,7 +963,7 @@ async function renderHistory() {
     if (!h.ok) {
       resultCell.append(' ', el('span', { className: 'error small', textContent: `${h.step || ''} : ${h.error || ''}` }));
       const retry = retryButtonEl(h, (r) => {
-        $('histMsg').textContent = r.ok ? (r.dryRun ? t('dryRunFilled') : t('posted')) : (r.error || '');
+        $('histMsg').textContent = r.unconfirmed ? t('pillUnconfirmed') : r.ok ? (r.dryRun ? t('dryRunFilled') : t('posted')) : (r.error || '');
         $('histMsg').className = 'small ' + (r.ok ? 'muted' : 'error');
         renderHistory(); renderGroups(); renderTargets();
       });
@@ -1062,6 +1090,8 @@ async function renderAccount() {
   if (managed) {
     $('remoteInfo').textContent = t('remoteSynced', String(a.remote.rev));
     $('linkChoice').hidden = !a.remote.pendingChoice;
+    $('remoteInfo').hidden = a.remote.pendingChoice;
+    $('accountSync').hidden = a.remote.pendingChoice;
     $('remoteEdit').href = safeHttpsUrl(a.configUrl, ALLOWED_SITE_HOSTS) || `${settings.siteUrl}/${settings.locale}/account/extension/settings`;
     renderPermissionButtons($('optPerms'), settings, renderAccount);
   }
@@ -1073,7 +1103,7 @@ async function renderAccount() {
   $('accountSyncInfo').textContent = [
     a.lastSyncAt ? t('accountLastSync', fmtTime(a.lastSyncAt)) : '',
     a.pending ? t('accountPending', a.pending) : '',
-    a.lastError ? t('accountSyncError', a.lastError) : '',
+    (a.lastError || a.remote.error) ? t('accountSyncError', a.lastError || a.remote.error) : '',
   ].filter(Boolean).join(' · ');
 }
 
@@ -1104,14 +1134,50 @@ $('accountSaveCloud').addEventListener('click', async () => {
   const ok = await connectAccount().catch((e) => { toast(e.message); return false; });
   if (!ok) await chrome.storage.local.remove('uploadOnLink');
 });
+let profileChoice;
+function updateLoadAction() {
+  const selected = $('profileList').querySelector(':checked')?.value;
+  const copying = selected !== profileChoice.current;
+  $('copyHint').hidden = !copying;
+  $('profileLoad').textContent = t(copying ? 'copyPaused' : 'accountSync');
+  $('copyError').textContent = '';
+}
+$('profileList').addEventListener('change', updateLoadAction);
+$('profileCancel').addEventListener('click', () => $('profilePicker').close());
 $('accountSync').addEventListener('click', async () => {
   $('accountSync').disabled = true;
   try {
-    const r = await send('accountSync');
-    toast(r?.revoked ? t('accountRevoked') : r?.lastError ? t('accountSyncError', r.lastError) : t('accountSynced'));
+    profileChoice = await send('listProfiles');
+    const { profiles, current } = profileChoice;
+    $('profileList').replaceChildren(...profiles.map((p, index) => {
+      const accounts = Object.entries(p.accounts || {}).map(([key, a]) =>
+        (key === 'facebook' ? 'Facebook' : pName(key)) + ' · ' + (a.name || a.id)).join(' / ');
+      return el('label', {},
+        el('input', { type: 'radio', name: 'profileChoice', value: p.id, checked: p.id === current }),
+        el('span', {}, el('b', { textContent: (index + 1) + '. ' + (p.name || p.browser || 'HadithShare') + (p.id === current ? ' · ' + t('thisProfile') : '') }),
+          el('div', { className: 'small', textContent: (accounts || t('accountNotDetected')) + ' · ' + t('profileDestinations') + ' (' + p.count + ')' })));
+    }));
+    updateLoadAction();
+    $('profilePicker').showModal();
   } catch (e) { toast(e.message); }
-  $('accountSync').disabled = false;
-  renderAccount();
+  finally { $('accountSync').disabled = false; }
+});
+$('profileLoad').addEventListener('click', async () => {
+  const source = $('profileList').querySelector(':checked')?.value;
+  if (!source) return;
+  $('profileLoad').disabled = $('profileCancel').disabled = true;
+  try {
+    if (source === profileChoice.current) {
+      const r = await send('accountSync');
+      if (r?.revoked || r?.lastError) throw new Error(r.revoked ? t('accountRevoked') : r.lastError);
+    } else {
+      await send('copyProfile', { source, baseRevision: profileChoice.revision });
+    }
+    $('profilePicker').close();
+    toast(t('saved'));
+    renderAccount();
+  } catch (e) { $('copyError').textContent = e.message; }
+  finally { $('profileLoad').disabled = $('profileCancel').disabled = false; }
 });
 $('accountLogout').addEventListener('click', async () => { await send('accountLogout'); renderAccount(); });
 // Liaison faite dans un onglet du site : mise à jour sans recharger la page.

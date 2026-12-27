@@ -2,13 +2,11 @@
 // « Se connecter » dans l'extension → inscription sur le site → liaison automatique →
 // envoi d'une publication → résumé dans la fenêtre → déconnexion (jeton révoqué).
 // Crée un compte de test : HS_TEST_EMAIL / HS_TEST_PASSWORD. Usage : node test/account-e2e.mjs
-import { createRequire } from 'node:module';
+import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 
-const require = createRequire(import.meta.url);
-const { chromium } = (() => { try { return require('playwright'); } catch { return require(path.join(process.env.PLAYWRIGHT_DIR || '/home/hemiad/.npm/_npx/9833c18b2d85bc59/node_modules', 'playwright')); } })();
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const EMAIL = process.env.HS_TEST_EMAIL, PASSWORD = process.env.HS_TEST_PASSWORD;
 const SHOTS = process.env.SHOTS_DIR;
