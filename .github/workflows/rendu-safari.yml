@@ -11,7 +11,7 @@ jobs:
           sudo safaridriver --enable
           xcrun simctl list devices available | grep -E "iPhone|iOS" | tail -8
           UDID=$(xcrun simctl list devices available | grep iPhone | tail -1 | grep -oE '[0-9A-F-]{36}')
-          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" | tail -1
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" | tail -1; xcrun simctl openurl "$UDID" https://hadithshare.com/render/card/hadith-65966 || true; sleep 20
       - run: node ios.mjs
       - uses: actions/upload-artifact@v6
         if: always()
