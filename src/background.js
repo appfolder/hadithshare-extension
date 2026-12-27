@@ -1,10 +1,10 @@
 // Service worker : planification et publication.
-import { getSettings, saveSettings, getState, saveState, getFbAccount, saveFbAccount, fbAccountLabel, getPlatformAccounts, savePlatformAccount, accountLabel } from './lib/settings.js';
+import { migrateTargetKeys, getSettings, saveSettings, getState, saveState, getFbAccount, saveFbAccount, fbAccountLabel, getPlatformAccounts, savePlatformAccount, accountLabel } from './lib/settings.js';
 import { t } from './lib/i18n.js';
 import { log, getLogs, clearLogs, formatLogs } from './lib/logs.js';
 import { withCustom } from './lib/custom.js';
 import { getCachedImage, putCachedImage } from './lib/image-cache.js';
-import { getRemote, saveRemote, applyRemoteConfig, orphanedByDevice, toRemoteConfig, deviceReport, getDeviceId } from './lib/remote.js';
+import { getRemote, saveRemote, applyRemoteConfig, toRemoteConfig, deviceReport, getDeviceId } from './lib/remote.js';
 import {
   getAccount, saveAccount, pendingPosts, toApiPost,
   hasDataSharingConsent, prepareLinkedAccount, mergeAccountProfile,
@@ -12,7 +12,7 @@ import {
 import { checkForUpdate, markReady, getUpdate, STORE_URL } from './lib/update.js';
 import {
   postsToday, pickGroup, pickCard, nextRound, computeNextAt,
-  renderTemplate, styleQuery, isGroupError,
+  renderTemplate, pinterestDescription, styleQuery, isGroupError, recordPlatformResult,
   planSchedule, planTick, netTick, netSchedule, netPlan, netPostsToday, pickNetTarget,
   plannedPerDay, nextPostAt,
 } from './lib/scheduler.js';
@@ -73,7 +73,7 @@ async function reinjectSiteBridge() {
 // www → web.facebook.com faisait échouer l'injection. On corrige l'historique.
 async function fixFalseFailures() {
   const state = await getState();
-  let changed = false;
+  let changed = migrateTargetKeys(state, (await getSettings()).targets);
   for (const h of state.history) {
     if (h.ok || h.dryRun) continue;
     if (h.step === 'confirm' && /fenêtre toujours ouverte/.test(h.error || '')) {
@@ -436,12 +436,13 @@ function platformText(settings, card, platform, { includeLink }) {
     // Langue autre que l'arabe : tout le texte dans cette langue (traduction, intro, référence,
     // degré, explication), sur tous les réseaux.
     original: settings.locale === 'ar' };
+  if (platform === 'pinterest') return pinterestDescription(settings.template, card, opts);
   const full = renderTemplate(settings.template, card, opts);
-  if (!PLATFORMS[platform]?.textMax) return full;
+  if (!PLATFORMS[platform]?.textMax) return { text: full };
   const fitted = fitText(platform, full);
-  if (fitted === full) return full;
+  if (fitted === full) return { text: full };
   const tail = renderTemplate(SHORT_TAIL, card, opts);
-  return fitText(platform, renderTemplate(`{texte}\n\n${SHORT_TAIL}`, card, opts), { keepTail: tail });
+  return { text: fitText(platform, renderTemplate(`{texte}\n\n${SHORT_TAIL}`, card, opts), { keepTail: tail }) };
 }
 
 // Page Facebook ajoutée par son nom (facebook.com/ma-page) : l'identifiant numérique, nécessaire
@@ -479,7 +480,7 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
   const started = Date.now();
 
   const label = platform === 'fbgroup' ? group.name : `${platformName(platform)} · ${group.name}`;
-  let entry = { ts: now, groupId: group.id, groupName: label, manual, platform };
+  let entry = { ts: now, groupId: group.id, groupName: label, manual, platform, extensionVersion: chrome.runtime.getManifest().version };
   try {
     if (!(await hasHostPermission(platform))) {
       throw Object.assign(new Error(t('errPermission', platformName(platform))), { step: 'permission' });
@@ -511,7 +512,7 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
       };
     }
     // Pinterest : le lien de la carte va dans le champ « lien » de l'épingle, pas dans le texte.
-    const text = platformText(settings, card, platform, { includeLink: mode !== 'text' && platform !== 'pinterest' });
+    const { text, shortText } = platformText(settings, card, platform, { includeLink: mode !== 'text' && platform !== 'pinterest' });
     log('info', 'post', t('logPostStart', label, card.slug), { platform, details: [
       `${t('logMode')} : ${mode}${settings.safety.dryRun ? ' · ' + t('dryRun') : ''}${manual ? ' · ' + t('logManual') : ''}${custom ? ' · ' + t('logCustom') : ''}`,
       `${t('logTextLength')} : ${text.length}`,
@@ -548,6 +549,7 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
         : ['src/content/poster-kit.js', 'src/content/platform-account.js', P.script];
       arg = {
         ...common,
+        shortText,
         board: platform === 'pinterest' ? tg.id : undefined,
         chat: platform === 'whatsapp' ? tg.id : undefined,
         title: platform === 'pinterest' ? shortTitle(card, 100, { original: settings.locale === 'ar' }) : undefined,
@@ -592,7 +594,7 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
   delete entry.trace; // les étapes vont dans le journal, pas dans l'historique
   const secs = ((Date.now() - started) / 1000).toFixed(0);
   if (entry.ok) {
-    log('info', 'post', t(entry.dryRun ? 'logPostDry' : 'logPostOk', label, secs), { platform, details: [entry.postUrl, ...(trace || [])].filter(Boolean) });
+    log(entry.unconfirmed ? 'warn' : 'info', 'post', entry.unconfirmed ? label + ' · ' + t('pillUnconfirmed') : t(entry.dryRun ? 'logPostDry' : 'logPostOk', label, secs), { platform, details: [entry.postUrl, ...(trace || [])].filter(Boolean) });
   } else {
     log('error', 'post', t('logPostFail', label, entry.step || '?', entry.error || ''), { platform, details: trace });
   }
@@ -606,39 +608,39 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
     const prev = rounds[group.id] || fresh.history.filter((h) => h !== entry && h.ok && !h.dryRun && h.groupId === group.id).map((h) => h.cardId);
     fresh.cardRounds = { ...rounds, [group.id]: nextRound(prev, entry.cardId) };
   }
-  const ownPause = !isFacebookFamily(entry.platform) && ['session', 'permission', 'ratelimit', 'account'].includes(entry.step);
+  const facebook = isFacebookFamily(entry.platform);
+  const failures = facebook ? 0 : recordPlatformResult(fresh, entry, settings.safety.maxConsecutiveErrors);
   if (entry.ok) {
-    fresh.consecutiveErrors = 0;
-  } else if (ownPause) {
-    // Autre réseau : session à rouvrir, permission retirée ou limite du réseau. Seul ce réseau
-    // s'arrête (24 h pour une limite, jusqu'au prochain « Démarrer » sinon) ; les autres continuent.
+    if (facebook) fresh.consecutiveErrors = 0;
+  } else if (failures) {
+    const reason = failures > 1 ? t('pausedErrors', failures, entry.error) : entry.error;
     const name = platformName(entry.platform);
     const already = !!fresh.pausedPlatforms?.[entry.platform];
     fresh.pausedPlatforms = { ...(fresh.pausedPlatforms || {}), [entry.platform]: {
-      reason: entry.error, since: Date.now(), until: entry.step === 'ratelimit' ? Date.now() + 24 * 3600000 : null,
+      reason, since: Date.now(), until: entry.step === 'ratelimit' ? Date.now() + 24 * 3600000 : null,
     } };
     entry.skipped = true;
-    if (!already) notify(t('notifPlatformPausedTitle', name), entry.error, `paused-${entry.platform}`);
-    log('warn', 'schedule', t('logPausedPlatform', name, entry.error || ''), { platform: entry.platform });
+    if (!already) notify(t('notifPlatformPausedTitle', name), reason, `paused-${entry.platform}`);
+    log('warn', 'schedule', t('logPausedPlatform', name, reason || ''), { platform: entry.platform });
   } else if (isGroupError(entry)) {
     // Refus propre à ce groupe : il est mis de côté 24 h et on passe au suivant
     // (sans compter l'erreur pour la pause automatique).
     entry.skipped = true;
     log('warn', 'schedule', t('logSkipped', label), { platform });
-  } else if (entry.step === 'ratelimit') {
+  } else if (facebook && entry.step === 'ratelimit') {
     // Limite anti-spam de Facebook : tout s'arrête et reprend seul plus tard (24 h, 48 h si la
     // précédente date de moins de 3 jours, 72 h au plus). Le groupe n'y est pour rien.
     // Déjà en pause pour cette raison (« Tester » pendant la pause…) : ni nouvelle notification, ni pause allongée.
     if (fresh.pausedUntil > Date.now()) {
       entry.whilePaused = true;
     } else {
-      const recent = fresh.history.filter((h) => h.step === 'ratelimit' && !h.whilePaused && h !== entry && Date.now() - h.ts < 3 * 86400000).length;
+      const recent = fresh.history.filter((h) => h.step === 'ratelimit' && isFacebookFamily(h.platform || 'fbgroup') && !h.whilePaused && h !== entry && Date.now() - h.ts < 3 * 86400000).length;
       fresh.pausedUntil = Date.now() + Math.min(24 * (recent + 1), 72) * 3600000;
       fresh.pausedReason = t('pausedRateLimit', fmtDateTime(fresh.pausedUntil));
       notify(t('notifPausedTitle'), fresh.pausedReason, 'paused');
       log('error', 'schedule', t('logPausedAll', fresh.pausedReason));
     }
-  } else {
+  } else if (facebook) {
     fresh.consecutiveErrors += 1;
     // Session à vérifier ou mauvais compte Facebook : pause immédiate, rien n'est publié.
     const fatal = entry.step === 'session' || entry.step === 'account';
@@ -755,7 +757,8 @@ async function syncAccountInner() {
     }
     const me = await fetchWithTimeout(`${settings.siteUrl}/api/extension/me`, { headers, cache: 'no-store' });
     if (me.status === 401) return unlinked(account);
-    if (me.ok) mergeAccountProfile(account, await me.json());
+    if (!me.ok) throw new Error(`HTTP ${me.status}`);
+    mergeAccountProfile(account, await me.json());
     account.lastSyncAt = Date.now();
     account.lastError = null;
     if (pending.length) log('info', 'account', t('logSynced', pending.length));
@@ -763,15 +766,39 @@ async function syncAccountInner() {
     account.lastError = e.message; // hors ligne ou site indisponible : nouvel essai plus tard
     log('warn', 'account', t('logSyncError', e.message));
   }
-  await saveAccount(account);
-  return account;
+  return accountWrite(async () => {
+    if (!(await sameSession(account))) return null;
+    await saveAccount(account);
+    return account;
+  });
 }
 
-// Jeton révoqué sur le site (« Délier ») : l'extension repasse sans compte.
-async function unlinked(account) {
-  await saveAccount(null);
-  await saveRemote(null);
-  return { ...account, token: null, revoked: true };
+// Les vérifications de session et les écritures associées sont indivisibles
+// côté service worker. Aucune requête réseau ne bloque cette file.
+let accountWrites = Promise.resolve();
+function accountWrite(operation) {
+  const result = accountWrites.then(operation);
+  accountWrites = result.catch(() => {});
+  return result;
+}
+
+async function sameSession(account) {
+  const current = await getAccount();
+  return !!current && current.token === account.token && current.linkedAt === account.linkedAt;
+}
+
+function unlinked(account, { revoked = true } = {}) {
+  return accountWrite(async () => {
+    if (!(await sameSession(account))) return null;
+    cancelPush();
+    // Un profil supprimé ne doit pas continuer à publier hors connexion.
+    // Laisser les imports locaux disponibles pour une liaison ultérieure explicite.
+    if (revoked) await pausePosting();
+    await chrome.storage.local.remove('uploadOnLink');
+    await saveAccount(null);
+    await saveRemote(null);
+    return { ...account, token: null, revoked: true };
+  });
 }
 
 async function retrySyncIfDue() {
@@ -780,33 +807,52 @@ async function retrySyncIfDue() {
   const state = await getState();
   const due = pendingPosts(state.history, account.syncedTs || 0).length > 0 || Date.now() - (account.lastSyncAt || 0) > 6 * 3600000;
   if (due && Date.now() - (account.lastTryAt || 0) > 10 * 60000) {
-    account.lastTryAt = Date.now();
-    await saveAccount(account);
+    await accountWrite(async () => {
+      if (await sameSession(account)) await saveAccount({ ...(await getAccount()), lastTryAt: Date.now() });
+    });
     await syncAccount();
   }
 }
 
 /** Jeton remis par le site (page « Mon compte ») : vérifie consentement Firefox et bloque l'usurpation de compte. */
-async function linkAccount({ token, name }) {
+async function linkAccount({ token, name, deviceId }) {
   if (!(await hasDataSharingConsent(IS_FIREFOX))) {
     throw new Error(t('errConsentRequired'));
   }
-  const previous = await getAccount();
-  let next;
   try {
-    next = prepareLinkedAccount({ token, name, previous, now: Date.now() });
+    await accountWrite(async () => {
+      const previous = await getAccount();
+      const linked = prepareLinkedAccount({ token, name, previous, now: Date.now() });
+      // Le site a reconnu le profil après réinstallation. Une mise à jour garde son identifiant local.
+      if (!previous?.token && typeof deviceId === 'string' && /^[0-9a-f-]{36}$/i.test(deviceId)) {
+        await chrome.storage.local.set({ deviceId });
+      }
+      // Protéger les imports avant même que les alarmes puissent voir la connexion.
+      const local = await getSettings();
+      if (local.groups.length || local.targets.length) {
+        await saveRemote({ ...(await getRemote()), pendingChoice: true });
+      }
+      await saveAccount(linked);
+    });
   } catch (e) {
     if (e.code === 'ALREADY_LINKED') throw new Error(t('errAccountAlreadyLinked'));
     throw new Error(t('errUnknown'));
   }
-  await saveAccount(next);
   await syncAccount();
+  if ((await getAccount())?.token !== token) return false;
   // Le compte a déjà des réglages et l'extension aussi : l'utilisateur choisit lesquels garder.
   const { uploadOnLink } = await chrome.storage.local.get('uploadOnLink');
-  const local = await getSettings();
-  const server = uploadOnLink ? null : await configApi('').catch(() => null);
-  if (server?.data?.config && (local.groups.length || local.targets.length)) {
-    await saveRemote({ ...(await getRemote()), pendingChoice: true });
+  if ((await getRemote()).pendingChoice) {
+    const server = await configApi('').catch(() => null);
+    if ((await getAccount())?.token !== token) return false;
+    if (server && (uploadOnLink || (!server.data.config && !server.data.revision))) {
+      // Une erreur ou un conflit conserve les deux versions pour un choix explicite.
+      if (await uploadLocalChoice(server.data).catch(() => false)) {
+        await reportDevice().catch(() => {});
+        return true;
+      }
+    }
+    await chrome.storage.local.remove('uploadOnLink');
     log('info', 'account', t('logLinkChoice'));
     chrome.runtime.openOptionsPage?.().catch?.(() => {});
     await reportDevice().catch(() => {});
@@ -828,7 +874,7 @@ async function unlinkFromSite() {
       cache: 'no-store',
     }, 15000);
     if (res.status === 401) {
-      await saveAccount(null);
+      await unlinked(account);
       return true;
     }
     return false;
@@ -865,30 +911,35 @@ async function configApi(path, { method = 'GET', body } = {}) {
   if (!isAllowedSiteOrigin(settings.siteUrl)) return null;
   const res = await fetchWithTimeout(`${settings.siteUrl}/api/extension/config${path}`, {
     method, cache: 'no-store', body: body ? JSON.stringify(body) : undefined,
-    headers: { Authorization: `Bearer ${account.token}`, Accept: 'application/json', 'Content-Type': 'application/json', 'X-Extension-Device': await getDeviceId() },
+    headers: { Authorization: `Bearer ${account.token}`, Accept: 'application/json', 'Content-Type': 'application/json', 'X-Extension-Device': await getDeviceId(), 'X-Extension-Profiles': '1' },
   }, CONFIG_TIMEOUT_MS); // le site (Cloudflare) peut répondre lentement : 20 s coupaient la synchro
-  if (res.status === 401) { await unlinked(account); await saveRemote(null); return null; }
+  if (res.status === 401) { await unlinked(account); return null; }
   if (!res.ok && res.status !== 409) throw new Error(`HTTP ${res.status}`);
-  return { status: res.status, data: await res.json() };
+  const data = await res.json();
+  if (!(await sameSession(account))) return null;
+  if (data.retired) {
+    await unlinked(account);
+    return null;
+  }
+  return { status: res.status, data };
 }
 
 /** Applique la réponse du site si sa version est plus récente que celle déjà appliquée. */
-async function applyConfigResponse(data, { force = false } = {}) {
+async function applyConfigResponse(data, { force = false, chooseServer = false } = {}) {
   if (!data || !data.config) return false;
   const remote = await getRemote();
+  // Les réponses de /report arrivent aussi hors de la synchronisation périodique.
+  if (remote.pendingChoice && !chooseServer) return false;
   const rev = Number(data.revision) || 0;
   const mainDevice = data.mainDevice || null;
   // Nouvelle version, ou appareil principal connu / changé : les liens de cet appareil changent.
-  if (!force && rev <= (remote.rev || 0) && mainDevice === (remote.mainDevice || null)) return false;
+  if (!force && !remote.claimed && rev <= (remote.rev || 0) && mainDevice === (remote.mainDevice || null)) return false;
   const before = await getSettings();
   const device = { deviceId: await getDeviceId(), mainDevice };
-  // Chargement manuel : si le compte a des liens mais qu'aucun n'est attribué à cet appareil
-  // (extension réinstallée), on les reprend tous plutôt que de ne rien charger.
-  if ((force || remote.claimed) && orphanedByDevice(data.config, device)) device.claimAll = true;
   const next = applyRemoteConfig(before, data.config, device);
   next.enabled = before.enabled; // Démarrer / Pause passe par startPosting / pausePosting
   await saveSettings(next);
-  await saveRemote({ ...remote, rev, mainDevice, claimed: !!device.claimAll, appliedAt: Date.now(), error: null });
+  await saveRemote({ ...remote, rev, mainDevice, pendingChoice: false, claimed: false, appliedAt: Date.now(), error: null });
   log('info', 'account', t('logConfigApplied', rev));
   if (data.config.enabled && !before.enabled) {
     await startPosting().catch((e) => log('warn', 'schedule', e.message));
@@ -897,6 +948,19 @@ async function applyConfigResponse(data, { force = false } = {}) {
   } else if (before.enabled) {
     await handlers.reschedule();
   }
+  return true;
+}
+
+async function uploadLocalChoice(data) {
+  if (data.retired) return false;
+  const up = await configApi('', { method: 'PUT', body: {
+    config: toRemoteConfig(await getSettings()), baseRevision: Number(data.revision) || 0, replace: true,
+  } });
+  if (up?.status !== 200 || up.data.retired) return false;
+  await chrome.storage.local.remove('uploadOnLink');
+  await saveRemote({ ...(await getRemote()), pendingChoice: false, rev: up.data.revision,
+    mainDevice: up.data.mainDevice || null, appliedAt: Date.now(), error: null });
+  log('info', 'account', t('logConfigUploaded'));
   return true;
 }
 
@@ -913,10 +977,15 @@ async function syncConfigNow(force = false) {
 
 async function syncConfigInner(force = false) {
   const remote = await getRemote();
-  if (remote.pendingChoice) return remote; // en attente du choix « compte » ou « extension »
   try {
     let r = await configApi('');
     if (!r) return null;
+    // Vérifier la révocation même en attente du choix, sans appliquer de réglages.
+    if (remote.pendingChoice) {
+      const current = await getRemote();
+      if (current.pendingChoice) await saveRemote({ ...current, checkedAt: Date.now() });
+      return current;
+    }
     // « Sauvegarder ma config dans le cloud » : les réglages de l'extension remplacent ceux du compte.
     const { uploadOnLink } = await chrome.storage.local.get('uploadOnLink');
     if (uploadOnLink) {
@@ -949,12 +1018,28 @@ async function syncConfigInner(force = false) {
   }
 }
 
-// Réglages modifiés dans l'extension : envoyés au compte (quelques secondes après la dernière
-// modification). Le site garde les liens des autres appareils ; la dernière modification gagne.
+// Une promesse par lot, y compris pour les appels remplacés pendant le délai.
 let pushTimer = null;
+let batch = null;
+let pushing = Promise.resolve();
+function cancelPush() {
+  clearTimeout(pushTimer);
+  batch?.resolve(false);
+  batch = null;
+}
 function schedulePush(delay = 2000) {
   clearTimeout(pushTimer);
-  return new Promise((resolve) => { pushTimer = setTimeout(() => pushConfigNow().then(resolve, () => resolve(false)), delay); });
+  if (!batch) {
+    const current = {};
+    current.promise = new Promise((resolve, reject) => Object.assign(current, { resolve, reject }));
+    batch = current;
+  }
+  pushTimer = setTimeout(() => {
+    const current = batch;
+    batch = null;
+    pushing = pushing.then(pushConfigNow).then(current.resolve, current.reject);
+  }, delay);
+  return batch.promise;
 }
 async function pushConfigNow() {
   if (configSyncing) await configSyncing.catch(() => {});
@@ -962,8 +1047,14 @@ async function pushConfigNow() {
   if (remote.pendingChoice) return false;
   const settings = await getSettings();
   const body = (base) => ({ config: toRemoteConfig(settings), baseRevision: base, replace: true });
-  let r = await configApi('', { method: 'PUT', body: body(remote.rev || 0) });
-  if (r?.status === 409) r = await configApi('', { method: 'PUT', body: body(Number(r.data.revision) || 0) });
+  const r = await configApi('', { method: 'PUT', body: body(remote.rev || 0) });
+  if (r?.status === 409) {
+    // Ne jamais réessayer avec une révision que l'utilisateur n'a pas vue.
+    if (!r.data.config) return false;
+    await applyConfigResponse(r.data);
+    log('warn', 'account', t('configConflict'));
+    throw new Error(t('configConflict'));
+  }
   if (r?.status !== 200) return false;
   await saveRemote({ ...(await getRemote()), rev: r.data.revision, mainDevice: r.data.mainDevice || null, appliedAt: Date.now(), error: null });
   log('info', 'account', t('logConfigPushed', r.data.revision));
@@ -1025,7 +1116,8 @@ async function reportToAccount(body) {
 /** Réglages gérés par le compte : vrai dès qu'une version a été appliquée ou envoyée. */
 async function isRemoteManaged() {
   const account = await getAccount();
-  return !!account?.token && (await getRemote()).rev > 0;
+  const remote = await getRemote();
+  return !!account?.token && !remote.pendingChoice && remote.rev > 0;
 }
 
 /**
@@ -1044,7 +1136,7 @@ async function controlFromSite(action) {
     ok: true, linked: true, deviceId: await getDeviceId(),
     enabled: !!settings.enabled, pausedReason: state.pausedReason || null,
     nextAt: settings.enabled && !state.pausedReason ? nextPostAt(state) : null,
-    today: postsToday(state.history, now), perDay: plannedPerDay(allTargets(settings), settings.schedule),
+    today: postsToday(state.history.filter((h) => !h.unconfirmed), now), perDay: plannedPerDay(allTargets(settings), settings.schedule),
   };
 }
 
@@ -1056,6 +1148,7 @@ async function startPosting() {
   const state = await getState();
   state.pausedReason = null;
   state.pausedUntil = null;
+  state.platformErrors = {};
   state.pausedPlatforms = {}; // « Démarrer » relance aussi les réseaux mis en pause
   state.consecutiveErrors = 0;
   replanAll(settings, state);
@@ -1095,7 +1188,7 @@ async function updateBadge() {
   } else if (!settings.enabled) {
     chrome.action.setBadgeText({ text: '' });
   } else {
-    chrome.action.setBadgeText({ text: String(postsToday(state.history, Date.now())) });
+    chrome.action.setBadgeText({ text: String(postsToday(state.history.filter((h) => !h.unconfirmed), Date.now())) });
     chrome.action.setBadgeBackgroundColor({ color: '#1f7a5a' });
   }
 }
@@ -1139,7 +1232,11 @@ async function detectPlatformAccount({ platform, replace = false }) {
     if (previous?.id !== expected.id) log('info', 'account', t('logPlatformAccount', platformName(platform), accountLabel(expected)), { platform });
     // Nouveau compte choisi : la pause « mauvais compte » de ce réseau n'a plus lieu d'être.
     const state = await getState();
-    if (state.pausedPlatforms?.[platform]) { delete state.pausedPlatforms[platform]; await saveState(state); }
+    if (state.pausedPlatforms?.[platform]) {
+      delete state.platformErrors?.[platform];
+      delete state.pausedPlatforms[platform];
+      await saveState(state);
+    }
   }
   reportDevice().catch(() => {}); // compte affiché dans « Réglages de l'extension » du site
   return { account: result.account, expected, changed: !!(previous && previous.id !== expected.id) };
@@ -1277,7 +1374,7 @@ const handlers = {
   async status() {
     const settings = await getSettings();
     const state = await getState();
-    return { settings, state, today: postsToday(state.history, Date.now()), perDay: plannedPerDay(allTargets(settings), settings.schedule) };
+    return { settings, state, today: postsToday(state.history.filter((h) => !h.unconfirmed), Date.now()), perDay: plannedPerDay(allTargets(settings), settings.schedule) };
   },
   async reschedule() {
     const settings = await getSettings();
@@ -1340,6 +1437,7 @@ const handlers = {
   async resumePlatform({ platform }) {
     const state = await getState();
     if (state.pausedPlatforms?.[platform]) {
+      delete state.platformErrors?.[platform];
       delete state.pausedPlatforms[platform];
       await saveState(state);
       log('info', 'schedule', t('logResumedPlatform', platformName(platform)), { platform });
@@ -1352,17 +1450,18 @@ const handlers = {
     return renderCardImage(withCustom(settings, entry?.group || entry?.target), slug);
   },
   // Réglages modifiés dans la page des options : envoyés au compte.
-  async pushConfig({ now = false } = {}) { return now ? pushConfigNow() : schedulePush(); },
+  async pushConfig({ now = false } = {}) { return schedulePush(now ? 0 : 2000); },
   // Après la connexion : garder les réglages du compte, ou envoyer ceux de cette extension.
   async resolveLinkChoice({ choice }) {
-    const remote = await getRemote();
+    if (!(await getRemote()).pendingChoice || !['local', 'server'].includes(choice)) throw new Error(t('configConflict'));
+    const r = await configApi('');
+    if (!r || r.data.retired) throw new Error(t('accountRevoked'));
     if (choice === 'local') {
-      await saveRemote({ ...remote, pendingChoice: false });
-      await chrome.storage.local.set({ uploadOnLink: true });
+      if (!await uploadLocalChoice(r.data)) throw new Error(t('configConflict'));
     } else {
-      await saveRemote({ ...remote, pendingChoice: false, rev: 0, mainDevice: null }); // rev 0 : celle du compte s'applique
+      await chrome.storage.local.remove('uploadOnLink');
+      if (!await applyConfigResponse(r.data, { force: true, chooseServer: true })) throw new Error(t('configConflict'));
     }
-    await syncConfigNow();
     return true;
   },
   async accountStatus() {
@@ -1384,10 +1483,40 @@ const handlers = {
     await chrome.tabs.create({ url, active: true });
     return true;
   },
+  async listProfiles() {
+    const current = await getDeviceId();
+    const r = await configApi('?profiles=1');
+    if (!r || r.data.retired) throw new Error(t('accountRevoked'));
+    const profiles = r.data.profiles || [];
+    if (!profiles.some((p) => p.id === current)) {
+      profiles.unshift({ id: current, name: (await getDeviceName()).fallback, accounts: {}, count: 0 });
+    }
+    return { current, profiles, revision: r.data.revision };
+  },
+  async copyProfile({ source, baseRevision }) {
+    if (postInFlight || configSyncing || pushTimer && batch) throw new Error(t('errBusy'));
+    postInFlight = true;
+    try {
+      await pushing.catch(() => {});
+      if ((await getRemote()).pendingChoice) throw new Error(t('linkChoiceTitle'));
+      const r = await configApi('/copy', { method: 'POST', body: { source, baseRevision } });
+      if (!r || r.data.retired) throw new Error(t('accountRevoked'));
+      if (r.status === 409) {
+        await applyConfigResponse(r.data);
+        throw new Error(t('configConflict'));
+      }
+      if (r.data.config?.enabled !== false) throw new Error(t('errUnknown'));
+      await applyConfigResponse(r.data, { force: true });
+      await reportDevice({ force: true }).catch(() => {});
+      return true;
+    } finally {
+      postInFlight = false;
+    }
+  },
   async accountSync() {
     const a = await syncAccount();
     if (a && !a.revoked) await syncConfigNow(true); // clic sur « Charger la config » : on réapplique même à version égale
-    return a ? { lastError: a.lastError || null, revoked: !!a.revoked } : null;
+    return a ? { lastError: a.lastError || (await getRemote()).error || null, revoked: !!a.revoked } : null;
   },
   // Réseaux autorisés : renvoyé au compte juste après un clic « Autoriser » dans la fenêtre.
   async permissionsChanged() { await reportDevice(); return true; },
@@ -1399,9 +1528,10 @@ const handlers = {
   },
   async accountLogout() {
     const account = await getAccount();
-    if (account?.token) await revoke(account.token);
-    await saveAccount(null);
-    await saveRemote(null); // les derniers réglages appliqués restent, modifiables ici
+    if (account?.token) {
+      await unlinked(account, { revoked: false });
+      await revoke(account.token);
+    }
     return true;
   },
   async logs() { return getLogs(); },
@@ -1427,6 +1557,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (viaSite && msg?.type === 'postWindowFocus' && sender.frameId === 0 && isPlatformUrl(sender.url || '')) {
     focusPostWindow(sender.tab, !!msg.on).then(() => sendResponse({ ok: true }));
+    return true;
+  }
+  if (viaSite && fromSite(sender) && msg?.type === 'profileFromSite') {
+    Promise.all([getDeviceId(), getAccount()]).then(([deviceId, account]) =>
+      sendResponse({ ok: true, deviceId, linked: !!account?.token })).catch(() => sendResponse({ ok: false }));
     return true;
   }
   if (viaSite && fromSite(sender) && msg?.type === 'linkAccount') {

@@ -3,12 +3,11 @@
 // sans charger l'extension et sans jamais toucher aux vrais sites. Usage : npm run test:platforms
 // Ces pages vérifient la logique (texte, image, essai, erreurs) ; la conformité aux vrais sites
 // se vérifie à la main en mode essai (voir TESTS-RESEAUX.md).
-import { createRequire } from 'node:module';
+import { pinterestDescription } from '../src/lib/scheduler.js';
+import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const require = createRequire(import.meta.url);
-const { chromium } = (() => { try { return require('playwright'); } catch { return require(path.join(process.env.PLAYWRIGHT_DIR || '/home/hemiad/.npm/_npx/9833c18b2d85bc59/node_modules', 'playwright')); } })();
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const fakeDir = path.join(root, 'test/fake-platforms');
 const png = fs.readFileSync(path.join(root, 'icons/icon-128.png'));
@@ -119,6 +118,21 @@ const same = (a, b) => String(a || '').trim() === String(b || '').trim();
   const p = last();
   check('Pinterest : épingle sur le bon tableau', r.ok && p?.board === 'Hadiths du jour' && p.title === arg.title && p.link === arg.link && same(p.text, arg.text) && !!p.file, JSON.stringify({ r, p }));
   check('Pinterest : lien de l\'épingle', r.postUrl === 'https://www.pinterest.com/pin/998877/', r.postUrl);
+  const beforeRetry = posted.length;
+  ({ r } = await run('https://www.pinterest.com/pin-creation-tool/?remount', P, { ...arg, board: 'Hadiths du jour' }));
+  check('Pinterest : éditeur remplacé, une seule épingle complète', r.ok && posted.length === beforeRetry + 1 && same(last().text, arg.text), JSON.stringify(r));
+  ({ r } = await run('https://www.pinterest.com/pin-creation-tool/?remount&truncate', P, { ...arg, board: 'Hadiths du jour' }));
+  check('Pinterest : texte encore tronqué, aucun clic', !r.ok && r.step === 'text' && posted.length === beforeRetry + 1, JSON.stringify(r));
+  const variants = pinterestDescription('{texte}\n\n{explication}\n\n📚 {source}\n{degre}', {
+    translation: 'Texto de prueba', explanation: 'Explicación larga. '.repeat(18),
+    local: { attribution: 'Referencia', grade: 'Grado' },
+  }, { locale: 'es', original: false, includeLink: false });
+  const args = { ...arg, ...variants, board: 'Hadiths du jour' };
+  ({ r } = await run('https://www.pinterest.com/pin-creation-tool/?limit=200', P, args));
+  check('Pinterest : limite réelle plus basse, une seule épingle sans explication', r.ok && posted.length === beforeRetry + 2
+    && same(last().text, variants.shortText) && last().link === arg.link, JSON.stringify(r));
+  ({ r } = await run('https://www.pinterest.com/pin-creation-tool/?limit=12', P, args));
+  check('Pinterest : même le texte court est tronqué, aucun clic', !r.ok && r.step === 'text' && posted.length === beforeRetry + 2, JSON.stringify(r));
   const n = posted.length;
   ({ r } = await run('https://www.pinterest.com/pin-creation-tool/', P, { ...arg, board: 'Inexistant' }));
   check('Pinterest : tableau inconnu → rien publié', !r.ok && r.step === 'board' && posted.length === n, JSON.stringify(r));

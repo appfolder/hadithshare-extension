@@ -58,7 +58,7 @@ async function render() {
     if (!h.ok) {
       li.append(el('div', { className: 'error', textContent: String(h.error || '') }));
       const retry = retryButtonEl(h, (r) => {
-        say(r.ok ? (r.dryRun ? t('dryRunDone') : t('postedIn', r.groupName || h.groupName)) : r.error, !r.ok);
+        say(r.unconfirmed ? t('pillUnconfirmed') : r.ok ? (r.dryRun ? t('dryRunDone') : t('postedIn', r.groupName || h.groupName)) : r.error, !r.ok);
         render();
       });
       if (retry) li.append(retry);
@@ -86,7 +86,7 @@ $('postNow').addEventListener('click', async () => {
   say(t('postingNow'));
   try {
     const r = await send('postNow');
-    say(r.ok ? (r.dryRun ? t('dryRunDone') : t('postedIn', r.groupName)) : r.error, !r.ok);
+    say(r.unconfirmed ? t('pillUnconfirmed') : r.ok ? (r.dryRun ? t('dryRunDone') : t('postedIn', r.groupName)) : r.error, !r.ok);
   } catch (e) { say(e.message, true); }
   $('postNow').disabled = false;
   render();

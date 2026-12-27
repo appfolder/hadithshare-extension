@@ -29,6 +29,7 @@ test('format envoyé au site (et filtrage de postUrl)', () => {
     ts: 1000, cardSlug: 'c1', groupId: '1', groupName: 'A', ok: true, manual: false,
     postUrl: 'https://www.facebook.com/groups/1/posts/2', error: null, locale: 'fr', platform: 'fbgroup',
   });
+  assert.equal(toApiPost({ ...history[2], extensionVersion: '1.3.11' }, 'ar').extensionVersion, '1.3.11');
   const failed = toApiPost(history[2], 'ar');
   assert.equal(failed.ok, false);
   assert.equal(failed.error, 'Groupe fermé');

@@ -12,7 +12,10 @@ else {
     <div data-test-id="storyboard-creation-nav-done"><button>Publish</button></div></div>`);
   document.body.append(page);
   const input = page.querySelector('#storyboard-upload-input'), title = page.querySelector('#storyboard-selector-title');
-  const desc = fake.editor(page.querySelector('[contenteditable]')), link = page.querySelector('#WebsiteField');
+  let desc = fake.editor(page.querySelector('[contenteditable]')), link = page.querySelector('#WebsiteField');
+  if (q.has('limit')) desc.addEventListener('input', () => {
+    if (desc.innerText.length > Number(q.get('limit'))) desc.innerText = desc.innerText.slice(0, Number(q.get('limit')));
+  });
   const dd = page.querySelector('[data-test-id="board-dropdown-select-button"]'); let file = null;
   input.addEventListener('change', () => { file = input.files[0]; fake.preview(page.querySelector('[data-test-id="story-pin-image-block"]'), file); title.disabled = false; });
   dd.addEventListener('click', () => {
@@ -20,7 +23,13 @@ else {
       <div data-test-id="board-row-Hadiths du jour" title="Hadiths du jour" role="button">Hadiths du jour</div>
       <div data-test-id="board-row-Recettes" title="Recettes" role="button">Recettes</div></div>`);
     document.body.append(pop);
-    pop.querySelectorAll('[data-test-id^=board-row]').forEach((r) => r.addEventListener('click', () => { dd.textContent = r.title; pop.remove(); }));
+    pop.querySelectorAll('[data-test-id^=board-row]').forEach((r) => r.addEventListener('click', () => { dd.textContent = r.title; pop.remove();
+      if (q.has('remount')) {
+        const next = fake.editor(desc.cloneNode(false));
+        desc.replaceWith(next);
+        desc = next;
+        if (q.has('truncate')) desc.addEventListener('input', () => { desc.innerText = desc.innerText.slice(0, 19); });
+      } }));
   });
   page.querySelector('button').addEventListener('click', async () => {
     await fake.report({ text: desc.innerText, title: title.value, link: link.value, board: dd.textContent, file });

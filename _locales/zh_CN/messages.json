@@ -3,14 +3,14 @@
     "message": "HadithShare"
   },
   "extName": {
-    "message": "HadithShare – 分享到群组",
+    "message": "HadithShare – 在 9 个社交平台分享圣训",
     "description": "Nom de l'extension"
   },
   "extShortName": {
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "从你自己的帐户将 HadithShare 卡片发布到你的 Facebook 小组和其他平台（Pinterest、X、WhatsApp…）。",
+    "message": "在 Facebook、Instagram、Pinterest 等 9 个平台定时分享圣训卡片，自选主题和发布时间。",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -320,15 +320,6 @@
   "showFrame": {
     "message": "边框"
   },
-  "styleLink": {
-    "message": "网站设置链接"
-  },
-  "styleLinkPh": {
-    "message": "粘贴“我的设置链接”"
-  },
-  "apply": {
-    "message": "应用"
-  },
   "styleReset": {
     "message": "默认样式"
   },
@@ -459,12 +450,6 @@
   },
   "imageAttached": {
     "message": "[ 附带卡片图片，使用您的样式 ]"
-  },
-  "styleApplied": {
-    "message": "已应用网站设置。"
-  },
-  "invalidLink": {
-    "message": "链接无效。"
   },
   "renderingImage": {
     "message": "正在生成图片…（将打开一个标签页一秒钟）"
@@ -835,7 +820,7 @@
     "message": "其他平台"
   },
   "targetsIntro": {
-    "message": "使用此浏览器中已登录的账号，发布到你的 Facebook 群组、个人主页或主页、Pinterest、Instagram、X、Threads、Bluesky、LinkedIn、WhatsApp 和 Telegram。只有在添加某个网站的第一个目标时才会请求访问权限。每个网络都有每日上限；请先使用测试模式。"
+    "message": "可一次授权所有网络或逐个授权。扩展使用此个人资料中已登录的账号。"
   },
   "colNetwork": {
     "message": "网络"
@@ -1742,5 +1727,32 @@
   },
   "errExtReloaded": {
     "message": "HadithShare 扩展已更新或重新加载：请刷新此页面。"
+  },
+  "pillUnconfirmed": {
+    "message": "未确认"
+  },
+  "configConflict": {
+    "message": "网站设置已更改。已加载账户设置。"
+  },
+  "allowNetworks": {
+    "message": "允许所有社交网络"
+  },
+  "chooseProfile": {
+    "message": "要加载哪个个人资料？"
+  },
+  "thisProfile": {
+    "message": "当前个人资料"
+  },
+  "profileCancel": {
+    "message": "取消"
+  },
+  "copyPaused": {
+    "message": "复制到此处并暂停"
+  },
+  "copyHint": {
+    "message": "将添加发布目标和设置，覆盖重复设置并暂停此处的发布。原个人资料保持不变。"
+  },
+  "profileDestinations": {
+    "message": "发布目标"
   }
 }

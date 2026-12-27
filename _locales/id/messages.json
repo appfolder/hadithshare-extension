@@ -3,14 +3,14 @@
     "message": "HadithShare"
   },
   "extName": {
-    "message": "HadithShare – Bagikan ke grup",
+    "message": "HadithShare – Bagikan hadis di 9 jejaring sosial",
     "description": "Nom de l'extension"
   },
   "extShortName": {
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Memposting kartu HadithShare ke grup Facebook dan jejaring Anda (Pinterest, X, WhatsApp…) dari akun Anda sendiri.",
+    "message": "Jadwalkan kartu hadis di 9 jejaring sosial, termasuk Facebook, Instagram, dan Pinterest. Pilih topik dan waktu terbit.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -320,15 +320,6 @@
   "showFrame": {
     "message": "bingkai"
   },
-  "styleLink": {
-    "message": "Tautan pengaturan situs"
-  },
-  "styleLinkPh": {
-    "message": "Tempel “Tautan pengaturan saya”"
-  },
-  "apply": {
-    "message": "Terapkan"
-  },
   "styleReset": {
     "message": "Gaya bawaan"
   },
@@ -459,12 +450,6 @@
   },
   "imageAttached": {
     "message": "[ gambar kartu terlampir, dengan kustomisasi Anda ]"
-  },
-  "styleApplied": {
-    "message": "Pengaturan situs diterapkan."
-  },
-  "invalidLink": {
-    "message": "Tautan tidak valid."
   },
   "renderingImage": {
     "message": "Membuat gambar… (tab terbuka sedetik)"
@@ -835,7 +820,7 @@
     "message": "Jejaring lain"
   },
   "targetsIntro": {
-    "message": "Posting ke grup Facebook, profil atau Halaman Anda, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp, dan Telegram dengan akun yang sudah terbuka di browser ini. Akses ke situs hanya diminta saat Anda menambahkan target pertamanya. Setiap jaringan punya batas harian; mulailah dengan mode uji."
+    "message": "Izinkan semua jaringan sekaligus atau satu per satu. Ekstensi menggunakan akun yang masuk di profil ini."
   },
   "colNetwork": {
     "message": "Jaringan"
@@ -1742,5 +1727,32 @@
   },
   "errExtReloaded": {
     "message": "Ekstensi HadithShare diperbarui atau dimuat ulang: muat ulang halaman ini."
+  },
+  "pillUnconfirmed": {
+    "message": "Belum dikonfirmasi"
+  },
+  "configConflict": {
+    "message": "Pengaturan situs berubah. Pengaturan akun dimuat."
+  },
+  "allowNetworks": {
+    "message": "Izinkan semua jaringan"
+  },
+  "chooseProfile": {
+    "message": "Profil mana yang ingin dimuat?"
+  },
+  "thisProfile": {
+    "message": "Profil ini"
+  },
+  "profileCancel": {
+    "message": "Batal"
+  },
+  "copyPaused": {
+    "message": "Salin ke sini dan jeda"
+  },
+  "copyHint": {
+    "message": "Tujuan dan pengaturan akan ditambahkan di sini. Pengaturan yang sama akan diganti. Publikasi di sini dijeda. Profil asli tidak berubah."
+  },
+  "profileDestinations": {
+    "message": "Tujuan"
   }
 }

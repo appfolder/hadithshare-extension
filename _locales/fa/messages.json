@@ -3,14 +3,14 @@
     "message": "HadithShare"
   },
   "extName": {
-    "message": "HadithShare – انتشار در گروه‌ها",
+    "message": "HadithShare – اشتراک‌گذاری حدیث در ۹ شبکه",
     "description": "Nom de l'extension"
   },
   "extShortName": {
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "کارت‌های HadithShare را در گروه‌های فیس‌بوک و شبکه‌های شما (Pinterest، X، واتس‌اپ…) از حساب خودتان منتشر می‌کند.",
+    "message": "انتشار کارت‌های حدیث را در ۹ شبکه از جمله فیسبوک، اینستاگرام و پینترست زمان‌بندی کنید. موضوع و ساعت را خودتان انتخاب کنید.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -320,15 +320,6 @@
   "showFrame": {
     "message": "قاب"
   },
-  "styleLink": {
-    "message": "پیوند تنظیمات سایت"
-  },
-  "styleLinkPh": {
-    "message": "«پیوند تنظیمات من» را جای‌گذاری کنید"
-  },
-  "apply": {
-    "message": "اعمال"
-  },
   "styleReset": {
     "message": "سبک پیش‌فرض"
   },
@@ -459,12 +450,6 @@
   },
   "imageAttached": {
     "message": "[ تصویر کارت پیوست است، با سفارشی‌سازی شما ]"
-  },
-  "styleApplied": {
-    "message": "تنظیمات سایت اعمال شد."
-  },
-  "invalidLink": {
-    "message": "پیوند نامعتبر است."
   },
   "renderingImage": {
     "message": "در حال ساخت تصویر… (یک زبانه یک ثانیه باز می‌شود)"
@@ -835,7 +820,7 @@
     "message": "شبکه‌های دیگر"
   },
   "targetsIntro": {
-    "message": "در گروه‌های فیسبوک، نمایه یا صفحه‌هایتان، پینترست، اینستاگرام، X، تردز، بلواسکای، لینکدین، واتس‌اپ و تلگرام با حساب‌های باز در همین مرورگر منتشر کنید. دسترسی به هر سایت فقط هنگام افزودن نخستین مقصد آن خواسته می‌شود. هر شبکه سقف روزانه دارد؛ با حالت آزمایشی شروع کنید."
+    "message": "به همه شبکه‌ها یکجا یا جداگانه اجازه دهید. افزونه از حساب‌های باز در این نمایه استفاده می‌کند."
   },
   "colNetwork": {
     "message": "شبکه"
@@ -1742,5 +1727,32 @@
   },
   "errExtReloaded": {
     "message": "افزونه HadithShare به‌روز یا دوباره بارگیری شد: این صفحه را دوباره بارگیری کنید."
+  },
+  "pillUnconfirmed": {
+    "message": "تأیید نشده"
+  },
+  "configConflict": {
+    "message": "تنظیمات سایت تغییر کرد. تنظیمات حساب بارگذاری شد."
+  },
+  "allowNetworks": {
+    "message": "اجازه به همه شبکه‌ها"
+  },
+  "chooseProfile": {
+    "message": "کدام نمایه بارگذاری شود؟"
+  },
+  "thisProfile": {
+    "message": "این نمایه"
+  },
+  "profileCancel": {
+    "message": "لغو"
+  },
+  "copyPaused": {
+    "message": "کپی و توقف موقت در اینجا"
+  },
+  "copyHint": {
+    "message": "مقصدها و تنظیمات اینجا اضافه می‌شوند. تنظیمات مشترک جایگزین و انتشار در اینجا متوقف می‌شود. نمایه اصلی تغییر نمی‌کند."
+  },
+  "profileDestinations": {
+    "message": "مقصدها"
   }
 }

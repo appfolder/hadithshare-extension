@@ -3,14 +3,14 @@
     "message": "HadithShare"
   },
   "extName": {
-    "message": "HadithShare – публикация в группах",
+    "message": "HadithShare – Делитесь хадисами в 9 соцсетях",
     "description": "Nom de l'extension"
   },
   "extShortName": {
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Публикует карточки HadithShare в ваших группах Facebook и сетях (Pinterest, X, WhatsApp…) с вашего аккаунта.",
+    "message": "Планируйте публикацию карточек с хадисами в 9 сетях, включая Facebook, Instagram и Pinterest. Выбирайте темы и время.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -320,15 +320,6 @@
   "showFrame": {
     "message": "рамку"
   },
-  "styleLink": {
-    "message": "Ссылка на настройки сайта"
-  },
-  "styleLinkPh": {
-    "message": "Вставьте «Ссылку на мои настройки»"
-  },
-  "apply": {
-    "message": "Применить"
-  },
   "styleReset": {
     "message": "Стиль по умолчанию"
   },
@@ -459,12 +450,6 @@
   },
   "imageAttached": {
     "message": "[ изображение карточки прикреплено, с вашим оформлением ]"
-  },
-  "styleApplied": {
-    "message": "Настройки сайта применены."
-  },
-  "invalidLink": {
-    "message": "Неверная ссылка."
   },
   "renderingImage": {
     "message": "Создание изображения… (вкладка откроется на секунду)"
@@ -835,7 +820,7 @@
     "message": "Другие сети"
   },
   "targetsIntro": {
-    "message": "Публикуйте в своих группах Facebook, профиле или на Страницах, в Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp и Telegram с аккаунтов, уже открытых в этом браузере. Доступ к сайту запрашивается только при добавлении его первой цели. У каждой сети свой дневной лимит; начните с тестового режима."
+    "message": "Разрешите доступ ко всем сетям сразу или по отдельности. Расширение использует аккаунты, открытые в этом профиле."
   },
   "colNetwork": {
     "message": "Сеть"
@@ -1742,5 +1727,32 @@
   },
   "errExtReloaded": {
     "message": "Расширение HadithShare обновлено или перезагружено: перезагрузите эту страницу."
+  },
+  "pillUnconfirmed": {
+    "message": "Не подтверждено"
+  },
+  "configConflict": {
+    "message": "Настройки на сайте изменились. Загружены настройки аккаунта."
+  },
+  "allowNetworks": {
+    "message": "Разрешить все сети"
+  },
+  "chooseProfile": {
+    "message": "Какой профиль загрузить?"
+  },
+  "thisProfile": {
+    "message": "Этот профиль"
+  },
+  "profileCancel": {
+    "message": "Отмена"
+  },
+  "copyPaused": {
+    "message": "Скопировать сюда и приостановить"
+  },
+  "copyHint": {
+    "message": "Сюда будут добавлены места публикации и настройки. Совпадающие настройки заменятся. Публикация здесь будет приостановлена. Исходный профиль не изменится."
+  },
+  "profileDestinations": {
+    "message": "Места публикации"
   }
 }

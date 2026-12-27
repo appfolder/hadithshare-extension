@@ -3,14 +3,14 @@
     "message": "HadithShare"
   },
   "extName": {
-    "message": "HadithShare – Compartir en grupos",
+    "message": "HadithShare – Comparte hadices en 9 redes sociales",
     "description": "Nom de l'extension"
   },
   "extShortName": {
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Publica las tarjetas de HadithShare en tus grupos de Facebook y tus redes (Pinterest, X, WhatsApp…), desde tu cuenta.",
+    "message": "Programa tarjetas de hadices en 9 redes, entre ellas Facebook, Instagram y Pinterest. Elige los temas y horarios.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -320,15 +320,6 @@
   "showFrame": {
     "message": "marco"
   },
-  "styleLink": {
-    "message": "Enlace de ajustes del sitio"
-  },
-  "styleLinkPh": {
-    "message": "Pega el «Enlace de mis ajustes»"
-  },
-  "apply": {
-    "message": "Aplicar"
-  },
   "styleReset": {
     "message": "Estilo por defecto"
   },
@@ -459,12 +450,6 @@
   },
   "imageAttached": {
     "message": "[ imagen de la tarjeta adjunta, con tu personalización ]"
-  },
-  "styleApplied": {
-    "message": "Ajustes del sitio aplicados."
-  },
-  "invalidLink": {
-    "message": "Enlace no válido."
   },
   "renderingImage": {
     "message": "Generando la imagen… (se abre una pestaña un segundo)"
@@ -835,7 +820,7 @@
     "message": "Otras redes"
   },
   "targetsIntro": {
-    "message": "Publica en tus grupos de Facebook, tu perfil o tus páginas, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp y Telegram, con las cuentas ya abiertas en este navegador. El acceso a un sitio solo se pide al añadir su primer destino. Cada red tiene su límite diario; empieza con el modo de prueba."
+    "message": "Autoriza todas las redes a la vez o por separado. La extensión usa las cuentas abiertas en este perfil."
   },
   "colNetwork": {
     "message": "Red"
@@ -1742,5 +1727,32 @@
   },
   "errExtReloaded": {
     "message": "La extensión HadithShare se actualizó o se recargó: recarga esta página."
+  },
+  "pillUnconfirmed": {
+    "message": "Sin confirmar"
+  },
+  "configConflict": {
+    "message": "Los ajustes cambiaron en la web. Se cargaron los de la cuenta."
+  },
+  "allowNetworks": {
+    "message": "Permitir todas las redes"
+  },
+  "chooseProfile": {
+    "message": "¿Qué perfil quieres cargar?"
+  },
+  "thisProfile": {
+    "message": "Este perfil"
+  },
+  "profileCancel": {
+    "message": "Cancelar"
+  },
+  "copyPaused": {
+    "message": "Copiar aquí y pausar"
+  },
+  "copyHint": {
+    "message": "Se añadirán los destinos y ajustes aquí. Se sustituirán los ajustes coincidentes y se pausarán las publicaciones aquí. El perfil original no cambiará."
+  },
+  "profileDestinations": {
+    "message": "Destinos"
   }
 }

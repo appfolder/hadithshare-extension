@@ -26,7 +26,7 @@
     if (!(await waitFor(() => norm(dd.innerText).includes(norm(name)), 5000))) throw new StepError('board', t('errBoardNotFound', name));
   }
 
-  globalThis.__hsPost = K.run(async ({ text, title = '', link = '', board, imageDataUrl, imageName = 'hadithshare.png', dryRun, pause }) => {
+  globalThis.__hsPost = K.run(async ({ text, shortText, title = '', link = '', board, imageDataUrl, imageName = 'hadithshare.png', dryRun, pause }) => {
     if (/^\/login/.test(location.pathname) || q('[data-test-id="login-button"], [data-test-id="simple-login-button"]')) {
       throw new StepError('session', t('errSessionPlatform', 'Pinterest'));
     }
@@ -41,10 +41,44 @@
 
     const titleBox = await waitFor(() => { const i = q('#storyboard-selector-title, input[id*="title" i]'); return i && !i.disabled ? i : null; }, 15000);
     if (titleBox && title) { K.setValue(titleBox, title); await pause(400, 900); }
-    const desc = q('[data-test-id="storyboard-description-field-container"] [contenteditable="true"], [data-test-id*="description"] [contenteditable="true"], textarea[id*="description" i]');
-    if (!desc) throw new StepError('text', t('errTextIncomplete'));
-    await K.insertText(desc, text);
-    await pause(400, 900);
+    // Le chargement de l’image et le choix du tableau peuvent remplacer l’éditeur.
+    // Deux saisies au maximum pour cette épingle, toujours avant le clic de publication.
+    const description = () => q('[data-test-id="storyboard-description-field-container"] [contenteditable="true"], [data-test-id*="description"] [contenteditable="true"], textarea[id*="description" i]');
+    const clean = (s) => String(s ?? '').normalize('NFC').replace(/\s+/gu, ' ').trim();
+    const read = (el) => clean(el?.value ?? el?.innerText);
+    const complete = (el) => el && read(el) === clean(text);
+    const canShorten = () => shortText && shortText.length < text.length;
+    const isTruncated = (box) => {
+      const actual = read(box);
+      return canShorten() && actual && actual !== clean(text) && clean(text).startsWith(actual);
+    };
+    let attempts = 0;
+    async function ensureDescription() {
+      while (!complete(description()) && attempts < 2) {
+        attempts++;
+        const box = await waitFor(() => {
+          const el = description();
+          return el && !el.disabled && !el.readOnly ? el : null;
+        }, 6000);
+        if (!box) continue;
+        const limit = Number(box.getAttribute('maxlength') || box.getAttribute('aria-maxlength'));
+        if (limit > 0 && text.length > limit) {
+          if (!canShorten() || shortText.length > limit) throw new StepError('text', t('errTextIncomplete'));
+          text = shortText;
+        }
+        try {
+          await K.insertText(box, text, { isTruncated });
+        } catch (e) {
+          if (e.step !== 'text' && box.isConnected) throw e;
+        }
+        await pause(500, 900);
+        if (isTruncated(description())) text = shortText;
+      }
+      const current = description();
+      if (!complete(current)) throw new StepError('text', t('errTextIncomplete'));
+      return current;
+    }
+    await ensureDescription();
     const linkBox = q('#WebsiteField, input[id*="link" i], input[name="link"]');
     if (linkBox && link) {
       K.setValue(linkBox, link);
@@ -54,7 +88,7 @@
       await pause(800, 1500);
     }
     await chooseBoard(board, pause);
-    if (!K.hasText(desc, text)) throw new StepError('text', t('errTextGone'));
+    await ensureDescription();
     if (dryRun) return { dryRun: true };
 
     const publishBtn = () => q('[data-test-id="storyboard-creation-nav-done"] button') || q('[data-test-id="storyboard-creation-nav-done"]') || findButton(PUBLISH);
@@ -85,6 +119,9 @@
       throw new StepError('publish', `${t('errPublishButton')} [${state}${why.length ? ' · ' + [...new Set(why)].slice(0, 3).join(' · ') : ''}]`);
     }
     await pause(600, 1400);
+    const desc = await ensureDescription();
+    btn = publishBtn();
+    if (!enabled(btn)) throw new StepError('publish', t('errPublishButton'));
     await K.publishClicked();
     btn.click();
     const out = await waitFor(() => {

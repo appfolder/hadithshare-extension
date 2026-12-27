@@ -1,11 +1,9 @@
 // Teste les scripts injectés (fb-poster.js, fb-groups.js) sur la fausse page de groupe,
 // avec un Chrome normal (sans charger l'extension). Usage : npm run test:content
-import { createRequire } from 'node:module';
+import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const require = createRequire(import.meta.url);
-const { chromium } = (() => { try { return require('playwright'); } catch { return require(path.join(process.env.PLAYWRIGHT_DIR || '/home/hemiad/.npm/_npx/9833c18b2d85bc59/node_modules', 'playwright')); } })();
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const fake = fs.readFileSync(path.join(root, 'test/fake-facebook.html'), 'utf8');
 const png = fs.readFileSync(path.join(root, 'icons/icon-128.png'));

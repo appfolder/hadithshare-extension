@@ -3,14 +3,14 @@
     "message": "HadithShare"
   },
   "extName": {
-    "message": "HadithShare – Gruplarda paylaşım",
+    "message": "HadithShare – 9 sosyal ağda hadis paylaşın",
     "description": "Nom de l'extension"
   },
   "extShortName": {
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "HadithShare kartlarını Facebook gruplarınızda ve ağlarınızda (Pinterest, X, WhatsApp…) kendi hesabınızdan paylaşır.",
+    "message": "Facebook, Instagram ve Pinterest dâhil 9 ağda hadis kartları paylaşın. Konuları ve yayın saatlerini seçin.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -320,15 +320,6 @@
   "showFrame": {
     "message": "çerçeve"
   },
-  "styleLink": {
-    "message": "Site ayarları bağlantısı"
-  },
-  "styleLinkPh": {
-    "message": "“Ayarlarımın bağlantısı”nı yapıştırın"
-  },
-  "apply": {
-    "message": "Uygula"
-  },
   "styleReset": {
     "message": "Varsayılan stil"
   },
@@ -459,12 +450,6 @@
   },
   "imageAttached": {
     "message": "[ kart görseli ekli, özelleştirmenizle ]"
-  },
-  "styleApplied": {
-    "message": "Site ayarları uygulandı."
-  },
-  "invalidLink": {
-    "message": "Geçersiz bağlantı."
   },
   "renderingImage": {
     "message": "Görsel oluşturuluyor… (bir saniyeliğine bir sekme açılır)"
@@ -835,7 +820,7 @@
     "message": "Diğer ağlar"
   },
   "targetsIntro": {
-    "message": "Facebook gruplarınızda, profilinizde veya Sayfalarınızda, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp ve Telegram'da bu tarayıcıda açık hesaplarla paylaşın. Bir siteye erişim yalnızca ilk hedefi eklenirken istenir. Her ağın günlük sınırı vardır; deneme moduyla başlayın."
+    "message": "Tüm ağlara tek seferde veya ayrı ayrı izin verin. Uzantı bu profilde açık olan hesapları kullanır."
   },
   "colNetwork": {
     "message": "Ağ"
@@ -1742,5 +1727,32 @@
   },
   "errExtReloaded": {
     "message": "HadithShare eklentisi güncellendi veya yeniden yüklendi: bu sayfayı yenileyin."
+  },
+  "pillUnconfirmed": {
+    "message": "Doğrulanmadı"
+  },
+  "configConflict": {
+    "message": "Sitedeki ayarlar değişti. Hesap ayarları yüklendi."
+  },
+  "allowNetworks": {
+    "message": "Tüm ağlara izin ver"
+  },
+  "chooseProfile": {
+    "message": "Hangi profil yüklensin?"
+  },
+  "thisProfile": {
+    "message": "Bu profil"
+  },
+  "profileCancel": {
+    "message": "İptal"
+  },
+  "copyPaused": {
+    "message": "Buraya kopyala ve duraklat"
+  },
+  "copyHint": {
+    "message": "Hedefler ve ayarlar buraya eklenir. Eşleşen ayarlar değiştirilir. Bu profilde paylaşım duraklatılır. Kaynak profil değişmez."
+  },
+  "profileDestinations": {
+    "message": "Hedefler"
   }
 }

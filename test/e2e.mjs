@@ -1,7 +1,7 @@
 // Test de bout en bout : charge l'extension dans Chromium, remplace facebook.com par une
 // fausse page de groupe (test/fake-facebook.html) et vérifie la publication.
 // Usage : npm run e2e   (le site doit répondre sur http://hadithpost.local)
-import { createRequire } from 'node:module';
+import { chromium } from 'playwright';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,9 +9,6 @@ import os from 'node:os';
 import https from 'node:https';
 import { execFileSync } from 'node:child_process';
 
-// Playwright : module local, sinon celui du cache npx (PLAYWRIGHT_DIR).
-const require = createRequire(import.meta.url);
-const { chromium } = (() => { try { return require('playwright'); } catch { return require(path.join(process.env.PLAYWRIGHT_DIR || '/home/hemiad/.npm/_npx/9833c18b2d85bc59/node_modules', 'playwright')); } })();
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const fake = fs.readFileSync(path.join(root, 'test/fake-facebook.html'), 'utf8');

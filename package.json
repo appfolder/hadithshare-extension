@@ -14,5 +14,8 @@
     "test:platforms": "node test/platforms.mjs",
     "e2e:platforms": "node test/e2e-platforms.mjs",
     "e2e:remote": "node test/remote-e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
   }
 }

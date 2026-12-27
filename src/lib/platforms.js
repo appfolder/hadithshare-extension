@@ -9,7 +9,16 @@ import { sanitizeCustom, sanitizePlan } from './custom.js';
 // le rythme est plafonné (ci-dessous) en plus des réglages du planning.
 
 /** Clé d'historique d'une cible : « plateforme:id » (64 caractères au plus, comme l'API du site). */
-export const targetKey = (platform, id) => `${platform}:${id}`.slice(0, 64);
+export function targetKey(platform, id) {
+  const full = `${platform}:${id}`;
+  if ([...full].length <= 64) return full;
+  // FNV-1a 64 bits sur UTF-8, identique au site. « < » est interdit dans les noms.
+  let hash = 0xcbf29ce484222325n;
+  for (const byte of new TextEncoder().encode(full)) {
+    hash = BigInt.asUintN(64, (hash ^ BigInt(byte)) * 0x100000001b3n);
+  }
+  return `${platform}:<${hash.toString(16).padStart(16, '0')}>`;
+}
 
 const enc = encodeURIComponent;
 
@@ -60,7 +69,7 @@ function parseTelegram(raw) {
 // Nom d'un groupe ou d'une discussion WhatsApp, ou nom d'un tableau Pinterest : tel qu'affiché.
 function parseName(raw) {
   const s = String(raw || '').replace(/\s+/g, ' ').trim();
-  if (!s || s.length > 100 || /[<>]/.test(s)) return null;
+  if (!s || [...s].length > 100 || /[<>]/.test(s)) return null;
   return { id: s };
 }
 

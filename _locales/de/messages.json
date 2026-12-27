@@ -3,14 +3,14 @@
     "message": "HadithShare"
   },
   "extName": {
-    "message": "HadithShare – In Gruppen teilen",
+    "message": "HadithShare – Hadithe in 9 Netzwerken teilen",
     "description": "Nom de l'extension"
   },
   "extShortName": {
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Veröffentlicht HadithShare-Karten in deinen Facebook-Gruppen und Netzwerken (Pinterest, X, WhatsApp…) über dein Konto.",
+    "message": "Plane Hadith-Karten für 9 Netzwerke wie Facebook, Instagram und Pinterest. Wähle Themen und Zeiten selbst.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -320,15 +320,6 @@
   "showFrame": {
     "message": "Rahmen"
   },
-  "styleLink": {
-    "message": "Einstellungslink der Website"
-  },
-  "styleLinkPh": {
-    "message": "„Link zu meinen Einstellungen“ einfügen"
-  },
-  "apply": {
-    "message": "Übernehmen"
-  },
   "styleReset": {
     "message": "Standardstil"
   },
@@ -459,12 +450,6 @@
   },
   "imageAttached": {
     "message": "[ Kartenbild angehängt, mit deiner Gestaltung ]"
-  },
-  "styleApplied": {
-    "message": "Einstellungen der Website übernommen."
-  },
-  "invalidLink": {
-    "message": "Ungültiger Link."
   },
   "renderingImage": {
     "message": "Bild wird erstellt… (ein Tab öffnet sich für eine Sekunde)"
@@ -835,7 +820,7 @@
     "message": "Weitere Netzwerke"
   },
   "targetsIntro": {
-    "message": "Poste in deinen Facebook-Gruppen, auf deinem Profil oder deinen Seiten, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp und Telegram – mit den Konten, die in diesem Browser bereits geöffnet sind. Der Zugriff auf eine Website wird erst beim Hinzufügen ihres ersten Ziels angefragt. Jedes Netzwerk hat sein Tageslimit; beginne mit dem Testmodus."
+    "message": "Erlaube alle Netzwerke auf einmal oder einzeln. Die Erweiterung nutzt die in diesem Profil angemeldeten Konten."
   },
   "colNetwork": {
     "message": "Netzwerk"
@@ -1742,5 +1727,32 @@
   },
   "errExtReloaded": {
     "message": "Die HadithShare-Erweiterung wurde aktualisiert oder neu geladen: Lade diese Seite neu."
+  },
+  "pillUnconfirmed": {
+    "message": "Unbestätigt"
+  },
+  "configConflict": {
+    "message": "Einstellungen auf der Website geändert. Kontoversion geladen."
+  },
+  "allowNetworks": {
+    "message": "Alle Netzwerke erlauben"
+  },
+  "chooseProfile": {
+    "message": "Welches Profil laden?"
+  },
+  "thisProfile": {
+    "message": "Dieses Profil"
+  },
+  "profileCancel": {
+    "message": "Abbrechen"
+  },
+  "copyPaused": {
+    "message": "Hierher kopieren und pausieren"
+  },
+  "copyHint": {
+    "message": "Ziele und Einstellungen werden hier hinzugefügt. Übereinstimmende Einstellungen werden ersetzt. Die Veröffentlichung pausiert hier. Das ursprüngliche Profil bleibt unverändert."
+  },
+  "profileDestinations": {
+    "message": "Ziele"
   }
 }

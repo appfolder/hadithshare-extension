@@ -3,7 +3,8 @@
 // de passe ne passe par l'extension. Les publications partent avec un identifiant stable
 // (horodatage + groupe) : un renvoi ne crée pas de doublon côté site.
 
-import { ALLOWED_SITE_HOSTS, FB_URL_HOSTS, isValidToken, safeHttpsUrl } from './security.js';
+import { ALLOWED_SITE_HOSTS, isValidToken, safeHttpsUrl } from './security.js';
+import { POST_URL_HOSTS } from './platforms.js';
 
 const KEY = 'account';
 const IS_FIREFOX = !!globalThis.chrome?.runtime?.getURL?.('')?.startsWith('moz-extension:');
@@ -96,7 +97,7 @@ export function mergeAccountProfile(account, payload) {
 
 /** Publications réelles (pas les essais) pas encore envoyées au compte. */
 export function pendingPosts(history, syncedTs = 0) {
-  return history.filter((h) => !h.dryRun && h.ts > syncedTs && h.groupId);
+  return history.filter((h) => !h.dryRun && !h.unconfirmed && h.ts > syncedTs && h.groupId);
 }
 
 /** Entrée d'historique → publication pour l'API du site. */
@@ -106,10 +107,12 @@ export function toApiPost(h, locale) {
     cardSlug: h.cardSlug || null,
     groupId: String(h.groupId),
     groupName: h.groupName ? String(h.groupName).slice(0, 200) : null,
-    ok: !!h.ok,
+    ok: !!h.ok && !h.unconfirmed,
+    ...(h.unconfirmed ? { unconfirmed: true } : {}),
     manual: !!h.manual,
-    postUrl: safeHttpsUrl(h.postUrl, FB_URL_HOSTS) || null,
+    postUrl: h.postUrl?.length <= 500 ? safeHttpsUrl(h.postUrl, POST_URL_HOSTS) || null : null,
     platform: h.platform || 'fbgroup',
+    ...(h.extensionVersion ? { extensionVersion: h.extensionVersion } : {}),
     error: h.ok ? null : (h.error ? String(h.error).slice(0, 300) : null),
     locale: locale || null,
   };

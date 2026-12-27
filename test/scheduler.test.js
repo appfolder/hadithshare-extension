@@ -7,7 +7,6 @@ import {
   isActiveNow,
   isGroupError,
   nextGroupAvailableAt,
-  parseStyleUrl,
   pickCard,
   pickGroup,
   postsToday,
@@ -130,10 +129,6 @@ test('personnalisation : paramètres GET et traduction sur image (?lang=)', () =
   assert.equal(styleQuery({}), '');
   assert.equal(styleQuery({ font: 'kufi', size: 120, color: '#A34728', bg: 'night', hide: ['title', 'intro', 'bad'] }), '?font=kufi&size=120&color=a34728&bg=night&hide=title,intro');
   assert.equal(styleQuery({ size: 500 }), '?size=130');
-  const s = parseStyleUrl('http://hadithpost.local/fr?font=kufi&size=120&color=a34728&bg=night&hide=title,intro');
-  assert.deepEqual(s, { font: 'kufi', size: 120, color: 'a34728', bg: 'night', hide: ['title', 'intro'] });
-  assert.equal(styleQuery(s), '?font=kufi&size=120&color=a34728&bg=night&hide=title,intro');
-
   // Option traduction sur l'image (?lang=) : active hors arabe uniquement
   assert.equal(styleQuery({}, { translate: true, locale: 'fr' }), '?lang=fr&labels=fr');
   assert.equal(styleQuery({}, { translate: true, locale: 'ur' }), '?lang=ur&labels=ur');

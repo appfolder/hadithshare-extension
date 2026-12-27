@@ -19,7 +19,7 @@ Pour la boutique Chrome : `npm run zip` produit `hadithpost-extension.zip`.
 3. **Catégories** : toutes, ou une sélection (grandes catégories et sous-catégories).
 4. **Planning** : jours, plage horaire, publications par jour (20 max), par groupe et par jour, écart minimum (10 min minimum), variation aléatoire.
 5. **Contenu** : image de la carte + texte, texte + lien (aperçu Facebook) ou texte seul ; modèle de texte avec `{intro} {texte} {traduction} {source} {degre} {lien}` ; hashtags.
-6. **Personnalisation des cartes** : police, taille (75–130 %), couleur (#A34728 par défaut), fond, éléments affichés ; mêmes paramètres GET que le site (`font`, `size`, `color`, `bg`, `hide`). On peut coller le « Lien de mes réglages » du site. Aperçu en direct et bouton « Tester le rendu de l'image ».
+6. **Personnalisation des cartes** : police, taille (75–130 %), couleur (#A34728 par défaut), fond, éléments affichés ; mêmes paramètres GET que le site (`font`, `size`, `color`, `bg`, `hide`). Les réglages se font directement dans l’extension. Aperçu en direct et bouton « Tester le rendu de l'image ».
 7. **Réglages par cible** : le sélecteur « Réglages pour » (en haut des réglages) choisit « Par défaut » ou une cible (groupe, profil, Page…). Chaque cible peut remplacer, section par section, la carte (`custom.style`), les catégories (`custom.categories`, `[]` = toutes), le planning (`plan` : jours, plage, publications par jour, hors total du planning par défaut) et le contenu (`custom.text`). Ce qui n'est pas personnalisé suit les réglages par défaut.
 7. **Sécurité** : mode essai (remplit sans publier), onglet au premier plan, pause automatique après N erreurs.
 8. Icône de l'extension → **Démarrer**. Le badge indique le nombre de publications du jour ; « ! » = mis en pause.
@@ -35,7 +35,7 @@ Pour la boutique Chrome : `npm run zip` produit `hadithpost-extension.zip`.
 
 ## Autres réseaux (1.3.0)
 
-Section **Autres réseaux** des réglages : on choisit le réseau, la cible (nom exact du tableau Pinterest ou du groupe WhatsApp, @nom Telegram, adresse de la Page Facebook ; rien pour les comptes uniques), puis **Ajouter**. L'accès au site du réseau est demandé à ce moment-là (`optional_host_permissions`) : l'extension n'a accès qu'aux réseaux choisis, et la mise à jour depuis la 1.2.x ne demande aucune nouvelle permission à l'installation.
+Dans **Réseaux sociaux**, choisissez les accès un par un ou utilisez **Autoriser tous les réseaux** pour les demander en une fois dans ce profil. Le navigateur demande votre accord. Pour retirer plusieurs destinations, cochez les lignes, cliquez sur **Retirer**, puis confirmez. Changer de filtre annule la sélection.
 
 - Tout part du navigateur de l'utilisateur, avec ses sessions ouvertes. Aucun serveur ne publie, aucun cookie ne sort du navigateur.
 - `src/lib/platforms.js` : registre des réseaux (adresse ouverte, script, limites de texte, plafond par jour), lecture des cibles, raccourcissement du texte (X 280, Bluesky 300, Threads 500 ; source, degré et lien gardés).
@@ -67,11 +67,21 @@ Sans compte, l'extension garde ses réglages locaux (page d'options complète). 
 
 Chaque lien peut avoir son planning propre (`plan: { days, start, end, perDay }` sur un groupe ou une cible) : il a son propre créneau (`state.planNext`, `planTick` dans `scheduler.js`) et ne compte pas dans le total par jour du planning général. L'écart minimum et la variation aléatoire restent communs.
 
-Plusieurs comptes sur un même réseau : un profil Chrome par compte, chacun avec l'extension liée au même compte HadithShare. Chaque installation a un identifiant (`deviceId`, en-tête `X-Extension-Device`) ; le site garde la liste des appareils (le premier est le principal) et chaque lien peut être attribué à un appareil (`device`). L'extension n'applique que ses liens (`isMine` dans `remote.js`) ; ce qu'elle importe lui est attribué d'office, sauf sur l'appareil principal.
+### Profils du navigateur (1.3.8)
+
+Utilisez un profil du navigateur par compte social. Liez chacun au même compte HadithShare. Une mise à jour conserve son identifiant local. Lors de la liaison après réinstallation, le site peut retrouver cet identifiant grâce à un cookie chiffré propre au profil et au compte. Si ce cookie a disparu, le navigateur crée un nouveau profil de publication. Les autres profils restent connectés.
+
+Le tableau du site permet de combiner les filtres réseau et profil. Une même destination peut être configurée dans plusieurs profils. Chaque profil garde ses comptes connectés et ses autorisations.
+
+**Charger la config depuis le site** propose le profil courant et les autres profils du compte. Choisir un autre profil copie ses destinations et ses réglages ici. Les destinations en commun reprennent les réglages de la source. Les autres destinations restent disponibles. La copie est mise en pause jusqu’au démarrage explicite. Le profil source continue de fonctionner comme avant.
+
+Déployer d’abord la migration des jetons par profil et le site associé. La copie utilise `POST /api/extension/config/copy` avec une révision de départ pour éviter les conflits.
 
 Déconnectée, l'extension garde les derniers réglages reçus et redevient modifiable ici. Les publications partent toujours du navigateur.
 
 ## Tests
+
+Avec Node.js 22 ou supérieur, installer les dépendances avec `npm ci`, puis Chromium avec `npx playwright install chromium`.
 
 - `npm test` : logique de planification (Node, sans navigateur).
 - `npm run test:content` : teste les scripts injectés (publication texte, image, mode essai, erreur, liste des groupes) sur `test/fake-facebook.html` avec Chrome (Playwright). Vérifié le 06/12/2026.

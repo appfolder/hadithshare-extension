@@ -3,14 +3,14 @@
     "message": "HadithShare"
   },
   "extName": {
-    "message": "HadithShare – Share to groups",
+    "message": "HadithShare – Share hadiths on 9 social networks",
     "description": "Nom de l'extension"
   },
   "extShortName": {
     "message": "HadithShare"
   },
   "extDescription": {
-    "message": "Posts HadithShare cards to your Facebook groups and your networks (Pinterest, X, WhatsApp…), from your own account.",
+    "message": "Schedule hadith cards on 9 networks, including Facebook, Instagram and Pinterest. Choose your topics and posting times.",
     "description": "Résumé (132 caractères max)"
   },
   "statusPaused": {
@@ -320,15 +320,6 @@
   "showFrame": {
     "message": "frame"
   },
-  "styleLink": {
-    "message": "Site settings link"
-  },
-  "styleLinkPh": {
-    "message": "Paste the “Link to my settings”"
-  },
-  "apply": {
-    "message": "Apply"
-  },
   "styleReset": {
     "message": "Default style"
   },
@@ -459,12 +450,6 @@
   },
   "imageAttached": {
     "message": "[ card image attached, with your customization ]"
-  },
-  "styleApplied": {
-    "message": "Site settings applied."
-  },
-  "invalidLink": {
-    "message": "Invalid link."
   },
   "renderingImage": {
     "message": "Rendering the image… (a tab opens for a second)"
@@ -835,7 +820,7 @@
     "message": "Other networks"
   },
   "targetsIntro": {
-    "message": "Post to your Facebook groups, your profile or Pages, Pinterest, Instagram, X, Threads, Bluesky, LinkedIn, WhatsApp and Telegram, with the accounts already open in this browser. Access to a site is only requested when you add its first target. Each network has its own daily limit; start with test mode."
+    "message": "Allow all networks at once or each separately. The extension uses the accounts signed in to this profile."
   },
   "colNetwork": {
     "message": "Network"
@@ -1742,5 +1727,32 @@
   },
   "errExtReloaded": {
     "message": "The HadithShare extension was updated or reloaded: reload this page."
+  },
+  "pillUnconfirmed": {
+    "message": "Unconfirmed"
+  },
+  "configConflict": {
+    "message": "Settings changed on the site. Account settings loaded."
+  },
+  "allowNetworks": {
+    "message": "Allow all networks"
+  },
+  "chooseProfile": {
+    "message": "Which profile would you like to load?"
+  },
+  "thisProfile": {
+    "message": "This profile"
+  },
+  "profileCancel": {
+    "message": "Cancel"
+  },
+  "copyPaused": {
+    "message": "Copy here and pause"
+  },
+  "copyHint": {
+    "message": "Add this profile’s destinations and settings here. Matching settings will be replaced. Posting will pause here. The original profile will stay unchanged."
+  },
+  "profileDestinations": {
+    "message": "Destinations"
   }
 }
