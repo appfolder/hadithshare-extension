@@ -1,0 +1,18 @@
+name: Essai du rendu sous Safari (temporaire)
+on: { push: { branches: ["tmp/rendu-safari"] } }
+permissions: { contents: read }
+jobs:
+  safari:
+    runs-on: macos-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo safaridriver --enable
+          xcrun simctl list devices available | grep -E "iPhone|iOS" | tail -8
+          UDID=$(xcrun simctl list devices available | grep iPhone | tail -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" | tail -1
+      - run: node ios.mjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: rendus, path: out }
