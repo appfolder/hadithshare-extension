@@ -98,7 +98,7 @@
     const canvas = document.createElement('canvas');
     canvas.width = SIZE;
     canvas.height = SIZE;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true }); // sans carte graphique : Safari rend parfois une image vide
     const box = node.getBoundingClientRect();
     const scale = SIZE / width;
     const draw = () => {
@@ -113,6 +113,7 @@
     // Safari peut dessiner le SVG avant d'en avoir lu les polices : l'image n'est gardée que si
     // deux dessins de suite sont identiques.
     let last = draw();
+    if (!last.startsWith('data:image/png') || ctx.getImageData(SIZE / 2, 10, 1, 1).data[3] !== 255) throw new Error('canvas');
     for (let i = 0; i < 8; i++) {
       await new Promise((res) => setTimeout(res, 120));
       const next = draw();

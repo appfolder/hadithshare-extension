@@ -13,6 +13,7 @@ jobs:
           UDID=$(xcrun simctl list devices available | grep iPhone | tail -1 | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" | tail -1; xcrun simctl openurl "$UDID" https://hadithshare.com/render/card/hadith-65966 || true; sleep 20
       - run: node ios.mjs
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with: { name: rendus, path: out }
+      - run: |
+          for f in out/ios-0[0-9].png out/ios-1[0-3].png out/mac-01.png out/ios-page-1.png; do
+            sips -Z 540 -s format jpeg -s formatOptions 70 "$f" --out t.jpg >/dev/null && echo "IMG $(basename $f .png) $(base64 -i t.jpg | tr -d '\n')"
+          done
