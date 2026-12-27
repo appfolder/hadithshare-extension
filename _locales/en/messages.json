@@ -458,7 +458,7 @@
     "message": "[ card image attached, with your customization ]"
   },
   "renderingImage": {
-    "message": "Rendering the image… (a tab opens for a second)"
+    "message": "Rendering the image…"
   },
   "renderedInfo": {
     "message": "Here is the image that will be posted (1080 × 1080)."
@@ -482,6 +482,14 @@
   },
   "errImageNotFound": {
     "message": "Image not found (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImageFallback": {
+    "message": "The browser could not create the image ($p1$): using the server instead.",
     "placeholders": {
       "p1": {
         "content": "$1"

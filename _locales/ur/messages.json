@@ -458,7 +458,7 @@
     "message": "[ آپ کی تخصیص کے ساتھ کارڈ کی تصویر منسلک ]"
   },
   "renderingImage": {
-    "message": "تصویر تیار کی جا رہی ہے… (ایک سیکنڈ کے لیے ایک ٹیب کھلتا ہے)"
+    "message": "تصویر تیار کی جا رہی ہے…"
   },
   "renderedInfo": {
     "message": "یہ وہ تصویر ہے جو شائع کی جائے گی (1080 × 1080)۔"
@@ -482,6 +482,14 @@
   },
   "errImageNotFound": {
     "message": "تصویر نہیں ملی (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImageFallback": {
+    "message": "براؤزر تصویر نہیں بنا سکا ($p1$): سرور استعمال ہو رہا ہے۔",
     "placeholders": {
       "p1": {
         "content": "$1"

@@ -458,7 +458,7 @@
     "message": "[ kart görseli ekli, özelleştirmenizle ]"
   },
   "renderingImage": {
-    "message": "Görsel oluşturuluyor… (bir saniyeliğine bir sekme açılır)"
+    "message": "Görsel oluşturuluyor…"
   },
   "renderedInfo": {
     "message": "Paylaşılacak görsel bu (1080 × 1080)."
@@ -482,6 +482,14 @@
   },
   "errImageNotFound": {
     "message": "Görsel bulunamadı (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImageFallback": {
+    "message": "Tarayıcı görseli oluşturamadı ($p1$): sunucu kullanılıyor.",
     "placeholders": {
       "p1": {
         "content": "$1"

@@ -458,7 +458,7 @@
     "message": "[ صورة البطاقة مرفقة، مع تخصيصك ]"
   },
   "renderingImage": {
-    "message": "جارٍ رسم الصورة… (يُفتح تبويب لثانية)"
+    "message": "جارٍ رسم الصورة…"
   },
   "renderedInfo": {
     "message": "هذه هي الصورة التي ستُنشر (1080 × 1080)."
@@ -482,6 +482,14 @@
   },
   "errImageNotFound": {
     "message": "الصورة غير موجودة (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImageFallback": {
+    "message": "تعذّر إنشاء الصورة في المتصفح ($p1$): سيتولى الخادم ذلك.",
     "placeholders": {
       "p1": {
         "content": "$1"

@@ -458,7 +458,7 @@
     "message": "[ image de la carte jointe, avec votre personnalisation ]"
   },
   "renderingImage": {
-    "message": "Rendu de l'image… (un onglet s'ouvre une seconde)"
+    "message": "Rendu de l'image…"
   },
   "renderedInfo": {
     "message": "Voici l'image qui sera publiée (1080 × 1080)."
@@ -482,6 +482,14 @@
   },
   "errImageNotFound": {
     "message": "Image introuvable (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImageFallback": {
+    "message": "Image non créée par le navigateur ($p1$) : le serveur prend le relais.",
     "placeholders": {
       "p1": {
         "content": "$1"

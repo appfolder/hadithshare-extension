@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "short_name": "__MSG_extShortName__",
-  "version": "1.3.16",
+  "version": "1.3.17",
   "description": "__MSG_extDescription__",
   "default_locale": "fr",
   "icons": {
@@ -30,7 +30,8 @@
     "alarms",
     "scripting",
     "tabs",
-    "notifications"
+    "notifications",
+    "offscreen"
   ],
   "host_permissions": [
     "https://www.facebook.com/*",
@@ -60,6 +61,17 @@
         "src/content/site-bridge.js"
       ],
       "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://hadithshare.com/render/card/*",
+        "https://www.hadithshare.com/render/card/*"
+      ],
+      "js": [
+        "src/content/card-render.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ]
 }

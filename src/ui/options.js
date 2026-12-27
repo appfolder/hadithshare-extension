@@ -50,6 +50,37 @@ async function persist({ reschedule = false } = {}) {
 
 // ---------- Groupes ----------
 
+// Essais en cours (« Tester ») : les listes sont redessinées pendant la publication, le bouton
+// doit donc retrouver son état « en cours » à chaque dessin.
+const testing = new Set();
+function setBusy(btn, busy, label) {
+  btn.classList.toggle('busy', busy);
+  btn.setAttribute('aria-busy', String(busy));
+  if ('disabled' in btn) btn.disabled = busy; else btn.setAttribute('aria-disabled', String(busy));
+  btn.textContent = busy ? t('runningNow') : label;
+}
+function testButton(className, i, key) {
+  const btn = el('button', { className, dataset: { i: String(i) }, textContent: t('testGroup') });
+  if (testing.has(key)) setBusy(btn, true);
+  return btn;
+}
+/** Publie tout de suite sur une cible ; le bouton redevient normal même en cas d'échec. */
+async function runTest(btn, key, name, say, rerender) {
+  if (testing.has(key)) return;
+  testing.add(key);
+  setBusy(btn, true);
+  say(t('testPosting', name));
+  try {
+    const r = await send('postNow', { groupId: key });
+    say(r.unconfirmed ? t('pillUnconfirmed') : r.ok ? (r.dryRun ? t('dryRunFilled') : t('posted')) : t('failedStep', r.step, r.error), !r.ok);
+  } catch (err) { say(err.message, true); } finally {
+    testing.delete(key);
+    setBusy(btn, false, t('testGroup'));
+  }
+  rerender();
+  renderHistory();
+}
+
 async function renderGroups() {
   const state = await getState();
   renderNets();
@@ -78,7 +109,7 @@ async function renderGroups() {
         'td',
         { className: 'row', style: 'justify-content:end' },
         customBtn('g-custom', 'g:' + g.id, g),
-        el('button', { className: 'g-test', dataset: { i: String(i) }, textContent: t('testGroup') }),
+        testButton('g-test', i, g.id),
         el('button', { className: 'g-del danger', dataset: { i: String(i) }, textContent: t('removeGroup') }),
       ),
     );
@@ -165,15 +196,7 @@ $('groups').addEventListener('click', async (e) => {
     renderGroups();
   } else if (e.target.classList.contains('g-test')) {
     const g = settings.groups[i];
-    e.target.disabled = true;
-    groupMsg(t('testPosting', g.name));
-    try {
-      const r = await send('postNow', { groupId: g.id });
-      groupMsg(r.unconfirmed ? t('pillUnconfirmed') : r.ok ? (r.dryRun ? t('dryRunFilled') : t('posted')) : t('failedStep', r.step, r.error), !r.ok);
-    } catch (err) { groupMsg(err.message, true); }
-    e.target.disabled = false;
-    renderGroups();
-    renderHistory();
+    await runTest(e.target, g.id, g.name, groupMsg, renderGroups);
   }
 });
 
@@ -327,7 +350,7 @@ async function renderTargets() {
       el('td', { className: 'muted', textContent: lastTs ? fmtTime(lastTs) : '–' }),
       el('td', { className: 'row', style: 'justify-content:end' },
         customBtn('t-custom', tg.key, tg),
-        el('button', { className: 't-test', dataset: { i: String(i) }, textContent: t('testGroup') }),
+        testButton('t-test', i, tg.key),
         el('button', { className: 't-del danger', dataset: { i: String(i) }, textContent: t('removeGroup') })),
     );
   }));
@@ -463,15 +486,7 @@ $('targets').addEventListener('click', async (e) => {
     renderTargets();
   } else if (e.target.classList.contains('t-test')) {
     const tg = settings.targets[i];
-    e.target.disabled = true;
-    targetMsg(t('testPosting', `${pName(tg.platform)} · ${tg.name}`));
-    try {
-      const r = await send('postNow', { groupId: tg.key });
-      targetMsg(r.unconfirmed ? t('pillUnconfirmed') : r.ok ? (r.dryRun ? t('dryRunFilled') : t('posted')) : t('failedStep', r.step, r.error), !r.ok);
-    } catch (err) { targetMsg(err.message, true); }
-    e.target.disabled = false;
-    renderTargets();
-    renderHistory();
+    await runTest(e.target, tg.key, `${pName(tg.platform)} · ${tg.name}`, targetMsg, renderTargets);
   }
 });
 $('tPaused').addEventListener('click', async (e) => {
@@ -936,14 +951,16 @@ $('st-reset').addEventListener('click', (e) => {
 $('st-test').addEventListener('click', async (e) => {
   e.preventDefault();
   const slug = previewCard?.slug || feed?.cards?.[0]?.slug;
-  if (!slug) return;
+  const link = $('st-test');
+  if (!slug || link.classList.contains('busy')) return;
+  setBusy(link, true);
   $('st-msg').textContent = t('renderingImage');
   try {
     await persist();
     $('st-rendered').src = await send('renderTest', { slug, key: scope.startsWith('g:') ? scope.slice(2) : scope || null });
     $('st-rendered').hidden = false;
     $('st-msg').textContent = t('renderedInfo');
-  } catch (err) { $('st-msg').textContent = err.message; }
+  } catch (err) { $('st-msg').textContent = err.message; } finally { setBusy(link, false, t('testRender')); }
 });
 
 // ---------- Historique ----------

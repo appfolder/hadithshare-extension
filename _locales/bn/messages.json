@@ -458,7 +458,7 @@
     "message": "[ কার্ডের ছবি সংযুক্ত, আপনার কাস্টমাইজেশনসহ ]"
   },
   "renderingImage": {
-    "message": "ছবি তৈরি হচ্ছে… (এক সেকেন্ডের জন্য একটি ট্যাব খোলে)"
+    "message": "ছবি তৈরি হচ্ছে…"
   },
   "renderedInfo": {
     "message": "এই ছবিটিই পোস্ট হবে (1080 × 1080)।"
@@ -482,6 +482,14 @@
   },
   "errImageNotFound": {
     "message": "ছবি পাওয়া যায়নি (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImageFallback": {
+    "message": "ব্রাউজার ছবিটি তৈরি করতে পারেনি ($p1$): সার্ভার ব্যবহার করা হচ্ছে।",
     "placeholders": {
       "p1": {
         "content": "$1"

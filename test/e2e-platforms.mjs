@@ -18,7 +18,7 @@ const png = fs.readFileSync(path.join(root, 'icons/icon-128.png'));
 
 // Copie de l'extension, permissions facultatives rendues obligatoires.
 const ext = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-ext-'));
-for (const f of ['_locales', 'icons', 'src', 'vendor', 'LICENSE']) fs.cpSync(path.join(root, f), path.join(ext, f), { recursive: true });
+for (const f of ['_locales', 'icons', 'src', 'LICENSE']) fs.cpSync(path.join(root, f), path.join(ext, f), { recursive: true });
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
 manifest.host_permissions = [...manifest.host_permissions, ...manifest.optional_host_permissions];
 delete manifest.optional_host_permissions;
@@ -29,7 +29,8 @@ const HOSTS = {
   'www.pinterest.com': 'pinterest', 'web.whatsapp.com': 'whatsapp', 'web.telegram.org': 'telegram', 'business.facebook.com': 'fbpage',
 };
 const certDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-cert-'));
-let renders = 0;
+let tabRenders = 0; // rendus dans un onglet (dernier recours)
+let frameRenders = 0; // rendus dans le cadre invisible de l'extension
 let apiImages = 0;
 const san = ['hadithshare.com', 'www.facebook.com', ...Object.keys(HOSTS)].map((h) => `DNS:${h}`).join(',');
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=hadithshare.com', '-addext', `subjectAltName=${san}`,
@@ -55,7 +56,10 @@ const server = https.createServer({ key: fs.readFileSync(path.join(certDir, 'key
     if (url.pathname.startsWith('/api/extension/cards')) { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify({ categories: [{ id: 1, title: 'Foi', count: 3 }, { id: 2, title: 'Prière', count: 0 }], cards })); }
     if (url.pathname === '/api/v1/hadiths/carte-serveur/image') { apiImages++; res.setHeader('Content-Type', 'image/png'); return res.end(png); }
     if (url.pathname.startsWith('/render/card/')) {
-      if (req.headers['sec-fetch-dest'] === 'document') renders++; else if (process.env.DEBUG_RENDER) console.log('render req', req.headers['sec-fetch-dest'], url.href);
+      const inFrame = req.headers['sec-fetch-dest'] === 'iframe';
+      // L’aperçu de la page des options affiche aussi cette page dans un cadre : seules les cartes de ce test comptent.
+      if (!inFrame) tabRenders++; else if (/carte-(cache|serveur|onglet|lot)/.test(url.pathname)) frameRenders++;
+      if (inFrame && /carte-(serveur|onglet)/.test(url.pathname)) { res.statusCode = 500; return res.end('Erreur'); } // le rendu du navigateur échoue
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       return res.end('<!doctype html><meta charset="utf-8"><body style="margin:0"><div data-card-face class="hp-card" style="width:540px;height:540px;background:#f8f5f0">Hadith</div></body>');
     }
@@ -207,8 +211,44 @@ for (let i = 1; i <= 3; i++) {
   check('Pinterest : échec de saisie ' + i, !p && r.step === 'text' && !stats.pausedReason &&
     Boolean(stats.pausedPlatforms?.pinterest) === (i === 3), JSON.stringify({ r, errors: stats.platformErrors }));
 }
+
+// Bouton « Tester » : grisé et « en cours » tant que la publication dure, même quand la liste est
+// redessinée entre-temps, puis de nouveau normal, que l'essai réussisse ou échoue.
+async function clickTest(key) {
+  await page.reload();
+  await page.waitForFunction((k) => document.querySelector(`#targets .t-enable[data-k="${k}"]`), key);
+  return page.evaluate((k) => new Promise((resolve) => {
+    const btn = () => document.querySelector(`#targets .t-enable[data-k="${k}"]`)?.closest('tr').querySelector('.t-test');
+    const label = btn().textContent;
+    const seen = { label, redraws: 0, lost: 0, busyLabel: '' };
+    const first = btn();
+    let last = first;
+    first.click();
+    seen.busyLabel = first.textContent;
+    seen.busyAtOnce = first.disabled && first.classList.contains('busy');
+    const started = Date.now();
+    const done = () => document.querySelector('#tMsg').textContent;
+    const working = done();
+    const timer = setInterval(() => {
+      const b = btn();
+      const over = done() !== working;
+      if (b && b !== last) { last = b; if (!over) seen.redraws++; }
+      if (b && !over && !b.disabled) seen.lost++;
+      if ((over && b && !b.disabled) || Date.now() - started > 60000) {
+        clearInterval(timer);
+        resolve({ ...seen, message: done(), after: b?.textContent, enabled: b && !b.disabled && !b.classList.contains('busy') });
+      }
+    }, 20);
+  }), key);
+}
+const testExpected = await page.evaluate(() => ({ busy: chrome.i18n.getMessage('runningNow'), normal: chrome.i18n.getMessage('testGroup') }));
+const testOk = (b) => b.busyAtOnce && b.busyLabel === testExpected.busy && b.lost === 0 && b.enabled && b.after === testExpected.normal;
+let b = await clickTest('pinterest:Hadiths du jour');
+check('« Tester » raté : « en cours » puis bouton normal', testOk(b), JSON.stringify(b));
 state.truncate = false;
 await send('resumePlatform', { platform: 'pinterest' });
+b = await clickTest('x:me');
+check('« Tester » réussi : « en cours » malgré la liste redessinée, puis bouton normal', testOk(b) && b.redraws > 0, JSON.stringify(b));
 const resumed = (await send('status')).data.state;
 check('Pinterest : reprise sans erreurs précédentes', !resumed.pausedPlatforms?.pinterest && !resumed.platformErrors?.pinterest);
 
@@ -416,15 +456,31 @@ await page.evaluate(async () => {
   const { settings } = await chrome.storage.local.get('settings');
   await chrome.storage.local.set({ settings: { ...settings, locale: 'en', cardStyle: { ...(settings.cardStyle || {}), hide: ['arabic'] } } });
 });
-const before = renders;
+const isPng = (r) => r?.ok && r.data.startsWith('data:image/png;base64,');
+const counts = () => ({ cadre: frameRenders, serveur: apiImages, onglet: tabRenders });
+const spent = (c) => { const n = counts(); return Object.fromEntries(Object.keys(n).map((k) => [k, n[k] - c[k]])); };
+let c0 = counts();
 const r1 = await send('renderTest', { slug: 'carte-cache' });
 const r2 = await send('renderTest', { slug: 'carte-cache' });
-check('image générée gardée : une seule fabrication pour deux demandes', r1?.ok && r2?.ok && r1.data === r2.data && renders - before === 1, JSON.stringify({ ok: [r1?.ok, r2?.ok], renders: renders - before, err: r1?.error }));
+let c = spent(c0);
+check('image fabriquée par le navigateur sans onglet ni serveur, une seule fois', isPng(r1) && r1.data === r2.data && c.cadre === 1 && !c.serveur && !c.onglet, JSON.stringify({ ...c, err: r1?.error }));
 
-// Image fabriquée par le serveur (API publique) : reprise telle quelle, sans rendu dans le navigateur.
-const rBefore = renders;
+// Le navigateur échoue : l'image vient du serveur, sans ouvrir d'onglet.
+c0 = counts();
 const r3 = await send('renderTest', { slug: 'carte-serveur' });
-check('image de carte fabriquée par le serveur, sans rendu local', r3?.ok && apiImages === 1 && renders === rBefore && r3.data.startsWith('data:image/png;base64,'), JSON.stringify({ ok: r3?.ok, apiImages, renders: renders - rBefore, err: r3?.error }));
+c = spent(c0);
+check('rendu du navigateur en échec : image du serveur', isPng(r3) && r3.data === `data:image/png;base64,${png.toString('base64')}` && c.serveur === 1 && !c.onglet, JSON.stringify({ ...c, err: r3?.error }));
+
+// Le serveur ne répond pas non plus : dernier recours, un onglet.
+c0 = counts();
+const r4 = await send('renderTest', { slug: 'carte-onglet' });
+c = spent(c0);
+check('navigateur et serveur en échec : rendu dans un onglet', isPng(r4) && c.onglet === 1, JSON.stringify({ ...c, err: r4?.error }));
+
+// Plusieurs cartes en même temps, puis plus rien en mémoire.
+const many = await Promise.all([1, 2, 3, 4].map((i) => send('renderTest', { slug: `carte-lot-${i}` })));
+const open = await sw.evaluate(() => chrome.offscreen.hasDocument());
+check('plusieurs rendus à la fois, document hors écran refermé', many.every(isPng) && !open, JSON.stringify({ ok: many.map((m) => m?.ok), open }));
 
 // Extension rechargée (mise à jour) pendant qu'une page hadithshare.com est ouverte : pas
 // d'« Extension context invalidated » ; le site reçoit une réponse claire. À la fin : l'extension n'est plus utilisable.

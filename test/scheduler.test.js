@@ -311,13 +311,11 @@ test('cache des images : trop anciennes, puis les moins récemment utilisées', 
   assert.deepEqual(evictions(e.slice(1), now), []);
 });
 
-test('chaque police est acceptée partout : lien, rendu de la carte et réglages', async () => {
+test('chaque police est acceptée partout : lien et réglages', async () => {
   const { readFile } = await import('node:fs/promises');
-  const read = (p) => readFile(new URL('../src/' + p, import.meta.url), 'utf8');
-  const [render, options] = await Promise.all([read('content/card-render.js'), read('ui/options.html')]);
+  const options = await readFile(new URL('../src/ui/options.html', import.meta.url), 'utf8');
   for (const font of STYLE_FONTS) {
     assert.equal(styleQuery({ font }), font === 'amiri' ? '' : `?font=${font}`);
-    if (font !== 'amiri') assert.ok(render.includes(`'${font}'`), `card-render.js : ${font}`);
     assert.ok(options.includes(`<option value="${font}"`), `options.html : ${font}`);
   }
 });

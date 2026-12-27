@@ -54,7 +54,7 @@ Sur hadithshare.com, `src/content/site-bridge.js` (script de contenu, seulement 
 
 L'extension lit `GET {site}/api/extension/cards?locale=fr` (Laravel : `routes/api.php`, `App\Http\Controllers\Api\ExtensionFeedController`) : catégories sur 2 niveaux avec nombre de cartes, et cartes publiées (texte arabe, traduction, source, degré, lien, `image_url`).
 
-Image publiée : si le style est celui par défaut et que le PNG du serveur existe (`php artisan cards:render`), il est utilisé ; sinon l'extension ouvre un instant `{site}/render/card/{slug}?font=…&size=…&color=…&bg=…&hide=…` dans un onglet, y injecte `vendor/html-to-image.js` (MIT) et `src/content/card-render.js`, et récupère le PNG 1080 × 1080. La page de rendu applique les paramètres GET sans rien enregistrer dans le navigateur.
+Image publiée : l'extension la fabrique elle-même. `src/lib/frame-render.js` charge `{site}/render/card/{slug}?font=…&size=…&color=…&bg=…&hide=…` dans un cadre invisible (document hors écran dans Chrome, page d'arrière-plan dans Firefox) ; `src/content/card-render.js` y redessine la carte avec sa feuille de style et ses polices, et renvoie le PNG 1080 × 1080. Aucun onglet ne s'ouvre, et le dessin suit toujours celui du site. Si ce rendu échoue (page d'erreur, police illisible, 20 s dépassées), l'image vient du serveur (`/api/v1/hadiths/{slug}/image`), puis en dernier recours d'un onglet. Chaque image est gardée 30 jours (`src/lib/image-cache.js`).
 
 ## Réglages gérés depuis le compte
 

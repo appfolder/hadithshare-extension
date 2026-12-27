@@ -21,7 +21,7 @@ const tmp = (name) => fs.mkdtempSync(path.join(os.tmpdir(), name));
 
 // ---------- Extension (permissions facultatives rendues obligatoires) et faux réseaux ----------
 const ext = tmp('hs-ext-');
-for (const f of ['_locales', 'icons', 'src', 'vendor']) fs.cpSync(path.join(root, f), path.join(ext, f), { recursive: true });
+for (const f of ['_locales', 'icons', 'src']) fs.cpSync(path.join(root, f), path.join(ext, f), { recursive: true });
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
 manifest.host_permissions.push(...manifest.optional_host_permissions);
 delete manifest.optional_host_permissions;

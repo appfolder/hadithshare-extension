@@ -458,7 +458,7 @@
     "message": "[ imagen de la tarjeta adjunta, con tu personalización ]"
   },
   "renderingImage": {
-    "message": "Generando la imagen… (se abre una pestaña un segundo)"
+    "message": "Generando la imagen…"
   },
   "renderedInfo": {
     "message": "Esta es la imagen que se publicará (1080 × 1080)."
@@ -482,6 +482,14 @@
   },
   "errImageNotFound": {
     "message": "Imagen no encontrada (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImageFallback": {
+    "message": "El navegador no pudo crear la imagen ($p1$): se usa el servidor.",
     "placeholders": {
       "p1": {
         "content": "$1"

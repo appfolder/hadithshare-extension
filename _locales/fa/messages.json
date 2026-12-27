@@ -458,7 +458,7 @@
     "message": "[ تصویر کارت پیوست است، با سفارشی‌سازی شما ]"
   },
   "renderingImage": {
-    "message": "در حال ساخت تصویر… (یک زبانه یک ثانیه باز می‌شود)"
+    "message": "در حال ساخت تصویر…"
   },
   "renderedInfo": {
     "message": "این تصویری است که منتشر خواهد شد (1080 × 1080)."
@@ -482,6 +482,14 @@
   },
   "errImageNotFound": {
     "message": "تصویر پیدا نشد (HTTP $p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "logImageFallback": {
+    "message": "مرورگر نتوانست تصویر را بسازد ($p1$): از سرور استفاده می‌شود.",
     "placeholders": {
       "p1": {
         "content": "$1"
