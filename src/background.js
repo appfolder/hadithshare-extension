@@ -3,6 +3,7 @@ import { migrateTargetKeys, getSettings, saveSettings, getState, saveState, getF
 import { t } from './lib/i18n.js';
 import { log, getLogs, clearLogs, formatLogs } from './lib/logs.js';
 import { withCustom } from './lib/custom.js';
+import { renderCardLocally } from './lib/frame-render.js';
 import { getCachedImage, putCachedImage } from './lib/image-cache.js';
 import { getRemote, saveRemote, applyRemoteConfig, toRemoteConfig, deviceReport, getDeviceId } from './lib/remote.js';
 import {
@@ -183,17 +184,16 @@ function cardQuery(settings) {
   return styleQuery(settings.cardStyle, { translate: settings.translateImage, locale: settings.locale });
 }
 
-// Image de la carte : le PNG du serveur si le style est celui par défaut et sans traduction
-// sur l'image, sinon rendu de la carte personnalisée dans un onglet de la page de rendu du site.
-// Image d'une carte personnalisée (style, langue, sans arabe…). Dans l'ordre : le cache de
-// l'extension (IndexedDB), puis le serveur HadithShare, qui fabrique ces images avec Chrome et
-// les garde (API publique /api/v1/hadiths/{carte}/image), puis, en secours, un rendu dans un
-// onglet de ce navigateur. Chaque image obtenue est gardée : la même carte n'est plus refaite.
+// Image d'une carte (style, langue, sans arabe…), dans l'ordre :
+// 1. le cache de l'extension (IndexedDB) : la même carte n'est pas refaite ;
+// 2. ce navigateur, dans un cadre invisible (lib/frame-render.js) ;
+// 3. en secours, le serveur HadithShare (API publique /api/v1/hadiths/{carte}/image) ;
+// 4. en dernier recours, un rendu dans un onglet de ce navigateur.
 async function serverCardImage(settings, slug, query) {
   try {
     return await toDataUrl(`${settings.siteUrl}/api/v1/hadiths/${encodeURIComponent(slug)}/image${query}`);
   } catch {
-    return null; // serveur occupé (503) ou injoignable : rendu dans le navigateur
+    return null; // serveur occupé (503) ou injoignable
   }
 }
 
@@ -202,16 +202,24 @@ async function renderCardImage(settings, slug, { active = false } = {}) {
   const url = `${settings.siteUrl}/render/card/${encodeURIComponent(slug)}${query}`;
   const cached = await getCachedImage(url);
   if (cached) return cached;
+  try {
+    if (!safeHttpsUrl(url, ALLOWED_SITE_HOSTS)) throw new Error('URL');
+    const local = await renderCardLocally(url);
+    await putCachedImage(url, local);
+    return local;
+  } catch (e) {
+    log('warn', 'system', t('logImageFallback', e.message));
+  }
   const stored = await serverCardImage(settings, slug, query);
   if (stored) { await putCachedImage(url, stored); return stored; }
   // Onglet de rendu fermé avant la fin (Chrome peut le jeter en arrière-plan) : un second essai, affiché
   // (dans la fenêtre de publication s'il y en a une, sinon au premier plan).
   let run;
   try {
-    run = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {}, { active });
+    run = await runInTab(url, ['src/content/card-render.js'], '__hadithpostRenderCard', {}, { active });
   } catch (e) {
     if (e.message !== t('errTabClosed')) throw e;
-    run = await runInTab(url, ['vendor/html-to-image.js', 'src/content/card-render.js'], '__hadithpostRenderCard', {},
+    run = await runInTab(url, ['src/content/card-render.js'], '__hadithpostRenderCard', {},
       usesPostWindow(settings) ? { quietWindow: true } : { active: true });
   }
   const { tab, result } = run;
@@ -222,7 +230,6 @@ async function renderCardImage(settings, slug, { active = false } = {}) {
 }
 
 async function cardImage(settings, card) {
-  if (!cardQuery(settings) && card.image_url) return toDataUrl(card.image_url);
   try {
     return await renderCardImage(settings, card.slug);
   } catch (e) {

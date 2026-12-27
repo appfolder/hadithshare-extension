@@ -488,6 +488,14 @@
       }
     }
   },
+  "logImageFallback": {
+    "message": "Peramban tidak dapat membuat gambar ($p1$): server digunakan sebagai gantinya.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "errRender": {
     "message": "Kartu tidak dapat dibuat."
   },

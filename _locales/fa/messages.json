@@ -488,6 +488,14 @@
       }
     }
   },
+  "logImageFallback": {
+    "message": "مرورگر نتوانست تصویر را بسازد ($p1$): از سرور استفاده می‌شود.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "errRender": {
     "message": "ساخت کارت ممکن نشد."
   },

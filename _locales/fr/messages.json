@@ -488,6 +488,14 @@
       }
     }
   },
+  "logImageFallback": {
+    "message": "Image non créée par le navigateur ($p1$) : le serveur prend le relais.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "errRender": {
     "message": "Rendu de la carte impossible."
   },

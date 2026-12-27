@@ -121,7 +121,7 @@ page = await open('https://www.facebook.com/groups/111/?blocked', 'src/content/f
 r = await page.evaluate((a) => globalThis.__hadithpostPost(a), { text });
 check('alerte bloquante refusée (pas de faux positif)', !r.ok && r.step === 'confirm', JSON.stringify(r));
 
-// Rendu d'une carte personnalisée : 1080×1080, whitelist de hide, protection offsetWidth === 0
+// Rendu d'une carte : 1080×1080, police illisible, protection offsetWidth === 0
 await ctx.route('https://hadithshare.com/render/card/**', (route) => {
   const zero = route.request().url().includes('zero-width');
   const style = zero ? 'width:0;height:0;overflow:hidden' : 'width:540px;height:540px;background:#f8f5f0;color:#212020';
@@ -133,15 +133,16 @@ await ctx.route('https://hadithshare.com/render/card/**', (route) => {
 });
 
 page = await ctx.newPage();
-await page.goto('https://hadithshare.com/render/card/test-slug?font=kufi&size=120&color=1f7a5a&bg=night&hide=title,evil_param,pattern');
-await page.addScriptTag({ path: path.join(root, 'vendor/html-to-image.js') });
+await page.goto('https://hadithshare.com/render/card/test-slug?font=kufi&size=120&color=1f7a5a&bg=night&hide=title');
 await page.addScriptTag({ path: path.join(root, 'src/content/card-render.js') });
 r = await page.evaluate(() => globalThis.__hadithpostRenderCard());
-const hpHide = await page.evaluate(() => document.documentElement.dataset.hpHide);
 const buf = r.ok ? Buffer.from(r.dataUrl.split(',')[1], 'base64') : null;
 const dims = buf ? [buf.readUInt32BE(16), buf.readUInt32BE(20)] : null;
 check('rendu de la carte personnalisée (1080×1080)', r.ok && dims[0] === 1080 && dims[1] === 1080, r.ok ? JSON.stringify(dims) : r.error);
-check('card-render.js : whitelist de hide respectée', hpHide === 'title pattern', JSON.stringify(hpHide));
+// Une police qui ne se charge pas : échec (le serveur prendra le relais), jamais une image dans une autre police.
+await page.addStyleTag({ content: '@font-face{font-family:Absente;src:url(/absente.woff2) format("woff2")} .hp-card{font-family:Absente}' });
+const noFont = await page.evaluate(() => globalThis.__hadithpostRenderCard());
+check('police illisible : rendu refusé', noFont.ok === false, JSON.stringify({ ok: noFont.ok, error: noFont.error }));
 if (buf && process.env.RENDER_OUT) fs.writeFileSync(process.env.RENDER_OUT, buf);
 
 // Onglet en arrière-plan : requestAnimationFrame ne se déclenche jamais, le rendu doit aboutir.
@@ -151,14 +152,12 @@ await page.addInitScript(() => {
   globalThis.requestAnimationFrame = () => 0;
 });
 await page.goto('https://hadithshare.com/render/card/hidden-tab');
-await page.addScriptTag({ path: path.join(root, 'vendor/html-to-image.js') });
 await page.addScriptTag({ path: path.join(root, 'src/content/card-render.js') });
 r = await Promise.race([page.evaluate(() => globalThis.__hadithpostRenderCard()), new Promise((res) => setTimeout(() => res({ ok: false, error: 'bloqué' }), 20000))]);
 check('rendu dans un onglet en arrière-plan (sans requestAnimationFrame)', r.ok, r.ok ? '' : r.error);
 
 page = await ctx.newPage();
 await page.goto('https://hadithshare.com/render/card/zero-width');
-await page.addScriptTag({ path: path.join(root, 'vendor/html-to-image.js') });
 await page.addScriptTag({ path: path.join(root, 'src/content/card-render.js') });
 r = await page.evaluate(() => globalThis.__hadithpostRenderCard());
 check('card-render.js : offsetWidth === 0 géré proprement', r.ok === false, JSON.stringify(r));

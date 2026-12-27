@@ -488,6 +488,14 @@
       }
     }
   },
+  "logImageFallback": {
+    "message": "Tarayıcı görseli oluşturamadı ($p1$): sunucu kullanılıyor.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "errRender": {
     "message": "Kart oluşturulamadı."
   },

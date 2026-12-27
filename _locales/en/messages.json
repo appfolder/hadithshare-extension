@@ -488,6 +488,14 @@
       }
     }
   },
+  "logImageFallback": {
+    "message": "The browser could not create the image ($p1$): using the server instead.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "errRender": {
     "message": "Could not render the card."
   },

@@ -305,7 +305,7 @@ export function pinterestDescription(template, card, opts) {
 
 // ---------- Personnalisation des cartes (mêmes paramètres GET que le site) ----------
 
-// Mêmes clés que le site (CardImageOptions::FONTS) ; liste à garder identique dans content/card-render.js et ui/options.html.
+// Mêmes clés que le site (CardImageOptions::FONTS) ; liste à garder identique dans ui/options.html.
 export const STYLE_FONTS = ['amiri', 'amiri-regular', 'kufi', 'modern', 'scheherazade', 'naskh', 'lateef', 'ruqaa', 'tajawal', 'vazirmatn', 'mada', 'marhey'];
 export const STYLE_BGS = ['cream', 'white', 'sand', 'night', 'green'];
 export const STYLE_HIDE = ['title', 'intro', 'ref', 'grade', 'quotes', 'pattern', 'frame', 'arabic']; // arabic : seulement avec la traduction sur l'image

@@ -488,6 +488,14 @@
       }
     }
   },
+  "logImageFallback": {
+    "message": "ब्राउज़र चित्र नहीं बना सका ($p1$): सर्वर का उपयोग हो रहा है।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "errRender": {
     "message": "कार्ड नहीं बन सका।"
   },

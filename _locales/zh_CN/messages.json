@@ -488,6 +488,14 @@
       }
     }
   },
+  "logImageFallback": {
+    "message": "浏览器无法生成图片（$p1$）：改用服务器。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "errRender": {
     "message": "无法生成卡片。"
   },

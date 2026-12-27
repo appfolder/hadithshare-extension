@@ -488,6 +488,14 @@
       }
     }
   },
+  "logImageFallback": {
+    "message": "Der Browser konnte das Bild nicht erstellen ($p1$): Der Server übernimmt.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
   "errRender": {
     "message": "Die Karte konnte nicht erstellt werden."
   },
