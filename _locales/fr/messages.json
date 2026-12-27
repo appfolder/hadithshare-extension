@@ -458,7 +458,7 @@
     "message": "[ image de la carte jointe, avec votre personnalisation ]"
   },
   "renderingImage": {
-    "message": "Rendu de l'image… (un onglet s'ouvre une seconde)"
+    "message": "Rendu de l'image…"
   },
   "renderedInfo": {
     "message": "Voici l'image qui sera publiée (1080 × 1080)."

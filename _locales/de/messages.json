@@ -458,7 +458,7 @@
     "message": "[ Kartenbild angehängt, mit deiner Gestaltung ]"
   },
   "renderingImage": {
-    "message": "Bild wird erstellt… (ein Tab öffnet sich für eine Sekunde)"
+    "message": "Bild wird erstellt…"
   },
   "renderedInfo": {
     "message": "Dieses Bild wird gepostet (1080 × 1080)."

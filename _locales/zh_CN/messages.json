@@ -458,7 +458,7 @@
     "message": "[ 附带卡片图片，使用您的样式 ]"
   },
   "renderingImage": {
-    "message": "正在生成图片…（将打开一个标签页一秒钟）"
+    "message": "正在生成图片…"
   },
   "renderedInfo": {
     "message": "这是将要发布的图片（1080 × 1080）。"

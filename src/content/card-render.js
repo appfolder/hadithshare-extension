@@ -81,10 +81,12 @@
   async function cardToPng(node, width) {
     const root = document.documentElement.cloneNode(false); // réglages de la carte : data-hp-*, --hp-*
     const body = document.createElement('body');
+    body.style.margin = '0'; // la carte remplit l'image, même si la feuille de style ne remet pas la marge à zéro
     const frame = (node.closest('.hp-frame') || node).cloneNode(true);
     // Le logo est copié à part, à sa place : Safari ne dessine pas toujours les images d'un SVG.
     const images = [...node.querySelectorAll('img')];
-    await Promise.all(images.map((img) => within(img.decode(), 5000)));
+    // (img.decode() ne répond jamais dans le cadre invisible de l'extension.)
+    await Promise.all(images.map((img) => img.complete || within(new Promise((res) => { img.onload = res; img.onerror = res; }), 5000)));
     if (images.some((img) => !img.naturalWidth)) throw new Error('image');
     frame.querySelectorAll('img').forEach((img) => { img.removeAttribute('src'); img.style.visibility = 'hidden'; });
     const [fonts, css] = await Promise.all([fontEmbedCss(node), pageCss()]);
@@ -98,7 +100,7 @@
     const canvas = document.createElement('canvas');
     canvas.width = SIZE;
     canvas.height = SIZE;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true }); // sans carte graphique : Safari rend parfois une image vide
     const box = node.getBoundingClientRect();
     const scale = SIZE / width;
     const draw = () => {
@@ -113,6 +115,7 @@
     // Safari peut dessiner le SVG avant d'en avoir lu les polices : l'image n'est gardée que si
     // deux dessins de suite sont identiques.
     let last = draw();
+    if (!last.startsWith('data:image/png') || ctx.getImageData(SIZE / 2, 10, 1, 1).data[3] !== 255) throw new Error('canvas');
     for (let i = 0; i < 8; i++) {
       await new Promise((res) => setTimeout(res, 120));
       const next = draw();

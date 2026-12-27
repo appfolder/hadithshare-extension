@@ -458,7 +458,7 @@
     "message": "[ card image attached, with your customization ]"
   },
   "renderingImage": {
-    "message": "Rendering the image… (a tab opens for a second)"
+    "message": "Rendering the image…"
   },
   "renderedInfo": {
     "message": "Here is the image that will be posted (1080 × 1080)."

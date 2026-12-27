@@ -458,7 +458,7 @@
     "message": "[ imagem do cartão anexada, com sua personalização ]"
   },
   "renderingImage": {
-    "message": "Gerando a imagem… (uma aba abre por um segundo)"
+    "message": "Gerando a imagem…"
   },
   "renderedInfo": {
     "message": "Esta é a imagem que será publicada (1080 × 1080)."

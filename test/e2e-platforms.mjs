@@ -211,8 +211,44 @@ for (let i = 1; i <= 3; i++) {
   check('Pinterest : échec de saisie ' + i, !p && r.step === 'text' && !stats.pausedReason &&
     Boolean(stats.pausedPlatforms?.pinterest) === (i === 3), JSON.stringify({ r, errors: stats.platformErrors }));
 }
+
+// Bouton « Tester » : grisé et « en cours » tant que la publication dure, même quand la liste est
+// redessinée entre-temps, puis de nouveau normal, que l'essai réussisse ou échoue.
+async function clickTest(key) {
+  await page.reload();
+  await page.waitForFunction((k) => document.querySelector(`#targets .t-enable[data-k="${k}"]`), key);
+  return page.evaluate((k) => new Promise((resolve) => {
+    const btn = () => document.querySelector(`#targets .t-enable[data-k="${k}"]`)?.closest('tr').querySelector('.t-test');
+    const label = btn().textContent;
+    const seen = { label, redraws: 0, lost: 0, busyLabel: '' };
+    const first = btn();
+    let last = first;
+    first.click();
+    seen.busyLabel = first.textContent;
+    seen.busyAtOnce = first.disabled && first.classList.contains('busy');
+    const started = Date.now();
+    const done = () => document.querySelector('#tMsg').textContent;
+    const working = done();
+    const timer = setInterval(() => {
+      const b = btn();
+      const over = done() !== working;
+      if (b && b !== last) { last = b; if (!over) seen.redraws++; }
+      if (b && !over && !b.disabled) seen.lost++;
+      if ((over && b && !b.disabled) || Date.now() - started > 60000) {
+        clearInterval(timer);
+        resolve({ ...seen, message: done(), after: b?.textContent, enabled: b && !b.disabled && !b.classList.contains('busy') });
+      }
+    }, 20);
+  }), key);
+}
+const testExpected = await page.evaluate(() => ({ busy: chrome.i18n.getMessage('runningNow'), normal: chrome.i18n.getMessage('testGroup') }));
+const testOk = (b) => b.busyAtOnce && b.busyLabel === testExpected.busy && b.lost === 0 && b.enabled && b.after === testExpected.normal;
+let b = await clickTest('pinterest:Hadiths du jour');
+check('« Tester » raté : « en cours » puis bouton normal', testOk(b), JSON.stringify(b));
 state.truncate = false;
 await send('resumePlatform', { platform: 'pinterest' });
+b = await clickTest('x:me');
+check('« Tester » réussi : « en cours » malgré la liste redessinée, puis bouton normal', testOk(b) && b.redraws > 0, JSON.stringify(b));
 const resumed = (await send('status')).data.state;
 check('Pinterest : reprise sans erreurs précédentes', !resumed.pausedPlatforms?.pinterest && !resumed.platformErrors?.pinterest);
 
