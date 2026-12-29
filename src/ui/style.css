@@ -57,3 +57,5 @@ td, th { text-align: start; padding: 6px 4px; border-bottom: 1px solid var(--lin
 pre.preview { white-space: pre-wrap; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 0; font: inherit; }
 .toast { position: fixed; bottom: 16px; inset-inline-end: 16px; background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .toast.show { opacity: 1; }
+.savebar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: var(--card); border-top: 1px solid var(--line); }
+.savebar[hidden] { display: none; }

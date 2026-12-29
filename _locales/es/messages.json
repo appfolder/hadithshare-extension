@@ -105,7 +105,7 @@
     "message": "HadithShare – Ajustes"
   },
   "optionsIntro": {
-    "message": "Publicación programada de las tarjetas en tus grupos de Facebook y en tus otras redes. Los ajustes se guardan automáticamente."
+    "message": "Publicación programada de las tarjetas en tus grupos de Facebook y en tus otras redes. Haz clic en «Guardar» para conservar tus cambios."
   },
   "noticeWhatLabel": {
     "message": "Qué hace la extensión:"
@@ -1768,5 +1768,17 @@
   },
   "profileDestinations": {
     "message": "Destinos"
+  },
+  "unsavedChanges": {
+    "message": "Cambios sin guardar"
+  },
+  "cancelChanges": {
+    "message": "Cancelar"
+  },
+  "saveChanges": {
+    "message": "Guardar"
+  },
+  "saveFirst": {
+    "message": "Primero guarde o cancele sus cambios."
   }
 }

@@ -105,7 +105,7 @@
     "message": "HadithShare – Configurações"
   },
   "optionsIntro": {
-    "message": "Publicação programada dos cartões nos seus grupos do Facebook e nas suas outras redes. As configurações são salvas automaticamente."
+    "message": "Publicação programada dos cartões nos seus grupos do Facebook e nas suas outras redes. Clique em “Salvar” para manter suas alterações."
   },
   "noticeWhatLabel": {
     "message": "O que a extensão faz:"
@@ -1768,5 +1768,17 @@
   },
   "profileDestinations": {
     "message": "Destinos"
+  },
+  "unsavedChanges": {
+    "message": "Alterações não salvas"
+  },
+  "cancelChanges": {
+    "message": "Cancelar"
+  },
+  "saveChanges": {
+    "message": "Salvar"
+  },
+  "saveFirst": {
+    "message": "Primeiro salve ou cancele suas alterações."
   }
 }

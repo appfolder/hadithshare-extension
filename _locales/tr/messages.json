@@ -105,7 +105,7 @@
     "message": "HadithShare – Ayarlar"
   },
   "optionsIntro": {
-    "message": "Kartların Facebook gruplarınızda ve diğer ağlarınızda planlı paylaşımı. Ayarlar otomatik kaydedilir."
+    "message": "Kartların Facebook gruplarınızda ve diğer ağlarınızda planlı paylaşımı. Değişiklikleri korumak için “Kaydet”e tıklayın."
   },
   "noticeWhatLabel": {
     "message": "Uzantının yaptığı:"
@@ -1768,5 +1768,17 @@
   },
   "profileDestinations": {
     "message": "Hedefler"
+  },
+  "unsavedChanges": {
+    "message": "Kaydedilmemiş değişiklikler"
+  },
+  "cancelChanges": {
+    "message": "İptal"
+  },
+  "saveChanges": {
+    "message": "Kaydet"
+  },
+  "saveFirst": {
+    "message": "Önce değişikliklerinizi kaydedin veya iptal edin."
   }
 }

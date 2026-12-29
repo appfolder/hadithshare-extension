@@ -105,7 +105,7 @@
     "message": "HadithShare – Einstellungen"
   },
   "optionsIntro": {
-    "message": "Geplantes Veröffentlichen der Karten in deinen Facebook-Gruppen und in deinen weiteren Netzwerken. Einstellungen werden automatisch gespeichert."
+    "message": "Geplantes Veröffentlichen der Karten in deinen Facebook-Gruppen und in deinen weiteren Netzwerken. Klicke auf „Speichern“, um deine Änderungen zu behalten."
   },
   "noticeWhatLabel": {
     "message": "Was die Erweiterung tut:"
@@ -1768,5 +1768,17 @@
   },
   "profileDestinations": {
     "message": "Ziele"
+  },
+  "unsavedChanges": {
+    "message": "Nicht gespeicherte Änderungen"
+  },
+  "cancelChanges": {
+    "message": "Abbrechen"
+  },
+  "saveChanges": {
+    "message": "Speichern"
+  },
+  "saveFirst": {
+    "message": "Speichern oder verwerfen Sie zuerst Ihre Änderungen."
   }
 }

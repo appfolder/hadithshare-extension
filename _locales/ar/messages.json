@@ -105,7 +105,7 @@
     "message": "HadithShare – الإعدادات"
   },
   "optionsIntro": {
-    "message": "نشر مجدول للبطاقات في مجموعاتك على فيسبوك وفي شبكاتك الأخرى. تُحفظ الإعدادات تلقائيًا."
+    "message": "نشر مجدول للبطاقات في مجموعاتك على فيسبوك وفي شبكاتك الأخرى. انقر على «حفظ» للاحتفاظ بتغييراتك."
   },
   "noticeWhatLabel": {
     "message": "ما تفعله الإضافة:"
@@ -1768,5 +1768,17 @@
   },
   "profileDestinations": {
     "message": "الوجهات"
+  },
+  "unsavedChanges": {
+    "message": "تغييرات غير محفوظة"
+  },
+  "cancelChanges": {
+    "message": "إلغاء"
+  },
+  "saveChanges": {
+    "message": "حفظ"
+  },
+  "saveFirst": {
+    "message": "احفظ تغييراتك أو ألغها أولًا."
   }
 }

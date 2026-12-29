@@ -105,7 +105,7 @@
     "message": "HadithShare – 设置"
   },
   "optionsIntro": {
-    "message": "按计划将卡片发布到你的 Facebook 小组和其他平台。设置会自动保存。"
+    "message": "按计划将卡片发布到你的 Facebook 小组和其他平台。点击“保存”以保留更改。"
   },
   "noticeWhatLabel": {
     "message": "扩展的作用："
@@ -1768,5 +1768,17 @@
   },
   "profileDestinations": {
     "message": "发布目标"
+  },
+  "unsavedChanges": {
+    "message": "有未保存的更改"
+  },
+  "cancelChanges": {
+    "message": "取消"
+  },
+  "saveChanges": {
+    "message": "保存"
+  },
+  "saveFirst": {
+    "message": "请先保存或取消您的更改。"
   }
 }

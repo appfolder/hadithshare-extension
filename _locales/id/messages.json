@@ -105,7 +105,7 @@
     "message": "HadithShare – Pengaturan"
   },
   "optionsIntro": {
-    "message": "Posting terjadwal kartu ke grup Facebook dan jejaring Anda yang lain. Pengaturan tersimpan otomatis."
+    "message": "Posting terjadwal kartu ke grup Facebook dan jejaring Anda yang lain. Klik “Simpan” untuk menyimpan perubahan Anda."
   },
   "noticeWhatLabel": {
     "message": "Yang dilakukan ekstensi:"
@@ -1768,5 +1768,17 @@
   },
   "profileDestinations": {
     "message": "Tujuan"
+  },
+  "unsavedChanges": {
+    "message": "Perubahan belum disimpan"
+  },
+  "cancelChanges": {
+    "message": "Batal"
+  },
+  "saveChanges": {
+    "message": "Simpan"
+  },
+  "saveFirst": {
+    "message": "Simpan atau batalkan perubahan Anda terlebih dahulu."
   }
 }

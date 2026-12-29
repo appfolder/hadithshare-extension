@@ -1,5 +1,6 @@
 import { getSettings, saveSettings, getState, DEFAULT_TEMPLATE, POST_LOCALES } from '../lib/settings.js';
 import { renderTemplate, styleQuery, DEFAULT_STYLE, netPlan, plannedPerDay } from '../lib/scheduler.js';
+import { mergePending } from '../lib/pending.js';
 import { customParts } from '../lib/custom.js';
 import { ALLOWED_SITE_HOSTS, FB_URL_HOSTS, groupIdFromUrl, isValidGroupId, safeHttpsUrl } from '../lib/security.js';
 import { PLATFORMS, PLATFORM_IDS, parseTarget, targetKey } from '../lib/platforms.js';
@@ -38,15 +39,66 @@ let scope = ''; // '' = par défaut ; 'g:<id>' = groupe ; sinon clé d'une cible
 
 const isRemote = () => !!document.body.dataset.remote;
 
-async function persist({ reschedule = false } = {}) {
-  settings.enabled = (await getSettings()).enabled; // Démarrer/Pause se gère depuis la fenêtre de l'extension
-  await saveSettings(settings);
+// Rien n'est enregistré avant un clic sur « Enregistrer » : les changements restent dans la page.
+let base; // réglages enregistrés, tels qu'ils étaient au dernier chargement
+let dirty = false;
+let saving = false;
+let needReschedule = false;
+
+function setDirty(on) {
+  dirty = on;
+  if (!on) needReschedule = false;
+  $('saveBar').hidden = !on;
+}
+/** Réglages enregistrés relus ; les changements en attente sont abandonnés. */
+async function reload() {
   settings = await getSettings(); // valeurs bornées
+  base = structuredClone(settings);
+  setDirty(false);
+}
+function redraw() {
+  bindFields(); bindStyle(); renderCats(); renderGroups(); renderTargets(); refreshScoped();
+}
+/** Actions qui lisent les réglages enregistrés (essai, import, compte) : enregistrer ou annuler d'abord. */
+function blockedByUnsaved(say) {
+  if (dirty) say(t('saveFirst'), true);
+  return dirty;
+}
+
+/** Change les réglages de la page ; now : enregistre tout de suite (imports). */
+async function persist({ reschedule = false, now = false } = {}) {
+  needReschedule ||= reschedule;
+  if (now) await commit(); else setDirty(true);
+}
+
+async function commit() {
+  saving = true;
+  let reschedule;
+  try {
+    const stored = await getSettings();
+    const next = mergePending(base, settings, stored);
+    next.enabled = stored.enabled; // Démarrer/Pause se gère depuis la fenêtre de l'extension
+    await saveSettings(next);
+    reschedule = needReschedule;
+    await reload();
+  } finally { saving = false; }
   // Extension liée à un compte : la modification part aussi sur le site (après quelques secondes).
   if (isRemote()) send('pushConfig').catch((e) => toast(e.message));
   if (reschedule) await send('reschedule').catch(() => {});
   toast();
 }
+
+$('saveSettings').addEventListener('click', async () => {
+  $('saveSettings').disabled = $('cancelSettings').disabled = true;
+  try { await commit(); redraw(); } catch (e) { toast(e.message); }
+  $('saveSettings').disabled = $('cancelSettings').disabled = false;
+});
+$('cancelSettings').addEventListener('click', async () => {
+  await reload();
+  groupMsg(''); targetMsg('');
+  redraw();
+});
+addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
 
 // ---------- Groupes ----------
 
@@ -66,7 +118,7 @@ function testButton(className, i, key) {
 }
 /** Publie tout de suite sur une cible ; le bouton redevient normal même en cas d'échec. */
 async function runTest(btn, key, name, say, rerender) {
-  if (testing.has(key)) return;
+  if (testing.has(key) || blockedByUnsaved(say)) return;
   testing.add(key);
   setBusy(btn, true);
   say(t('testPosting', name));
@@ -220,6 +272,7 @@ $('addGroup').addEventListener('click', async () => {
 });
 
 $('importGroups').addEventListener('click', async () => {
+  if (blockedByUnsaved(groupMsg)) return;
   $('importGroups').disabled = true;
   groupMsg(t('readingGroups'));
   try {
@@ -228,7 +281,7 @@ $('importGroups').addEventListener('click', async () => {
     let added = 0;
     if (res.remote) {
       const before = settings.groups.length;
-      settings = await getSettings();
+      await reload();
       added = settings.groups.length - before;
     }
     for (const g of res.remote ? [] : list) {
@@ -241,7 +294,7 @@ $('importGroups').addEventListener('click', async () => {
       settings.groups.push({ id, name, url: `https://www.facebook.com/groups/${id}/`, enabled: true });
       added++;
     }
-    await persist({ reschedule: true });
+    await persist({ reschedule: true, now: true });
     groupMsg(t('groupsImported', list.length, added) + (res.changed ? ' ' + t('fbAccountChanged') : ''));
     renderFbAccount(res.account);
   } catch (e) { groupMsg(e.message, true); }
@@ -412,6 +465,7 @@ $('tAdd').addEventListener('click', async () => {
 });
 
 $('tImportPages').addEventListener('click', async () => {
+  if (blockedByUnsaved(targetMsg)) return;
   $('tImportPages').disabled = true;
   targetMsg(t('readingPages'));
   try {
@@ -421,7 +475,7 @@ $('tImportPages').addEventListener('click', async () => {
     let added = 0;
     if (res.remote) {
       const before = settings.targets.length;
-      settings = await getSettings();
+      await reload();
       added = settings.targets.length - before;
     }
     for (const pg of res.remote ? [] : res.pages) {
@@ -433,7 +487,7 @@ $('tImportPages').addEventListener('click', async () => {
       settings.targets.push(target);
       added++;
     }
-    await persist({ reschedule: true });
+    await persist({ reschedule: true, now: true });
     await loadAccounts();
     targetMsg(t('pagesImported', res.pages.length, added));
   } catch (e) { targetMsg(e.message, true); }
@@ -443,6 +497,7 @@ $('tImportPages').addEventListener('click', async () => {
 
 // Tableaux Pinterest, groupes WhatsApp, groupes et chaînes Telegram : lus dans la page du réseau.
 async function importListFor(p) {
+  if (blockedByUnsaved(targetMsg)) return;
   $('tImportList').disabled = true;
   targetMsg(t('readingList', pName(p)));
   try {
@@ -452,7 +507,7 @@ async function importListFor(p) {
     let added = 0;
     if (res.remote) {
       const before = settings.targets.length;
-      settings = await getSettings();
+      await reload();
       added = settings.targets.length - before;
     }
     for (const it of res.remote ? [] : res.items) {
@@ -462,7 +517,7 @@ async function importListFor(p) {
       settings.targets.push({ platform: p, id: it.id, key, name: it.name || it.id, enabled: true });
       added++;
     }
-    await persist({ reschedule: true });
+    await persist({ reschedule: true, now: true });
     const done = t('listImported', String(res.items.length), String(added));
     // Compte connecté sur ce réseau : lu tout de suite (colonne « Compte »), comme à l'ajout d'une cible.
     if (!accounts[p]) await detectAccount(p);
@@ -867,14 +922,12 @@ document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener(
   await persist();
   renderPreview();
 }));
-let typing;
 for (const k of ['template', 'hashtags']) {
   $(k).addEventListener('input', () => {
     if (!textEditable()) return;
     txt()[k] = $(k).value;
     renderPreview();
-    clearTimeout(typing);
-    typing = setTimeout(persist, 600);
+    persist();
   });
 }
 $('resetTemplate').addEventListener('click', async (e) => {
@@ -927,15 +980,13 @@ function updateStylePreview() {
   }
 }
 
-let styleTimer;
 async function saveStyle(patch) {
   if (!styleEditable()) return;
   const e = scopeEntry();
   if (e) e.custom.style = { ...DEFAULT_STYLE, ...e.custom.style, ...patch };
   else settings.cardStyle = { ...DEFAULT_STYLE, ...settings.cardStyle, ...patch };
   bindStyle();
-  clearTimeout(styleTimer);
-  styleTimer = setTimeout(persist, 300);
+  persist();
 }
 
 $('st-font').addEventListener('change', () => saveStyle({ font: $('st-font').value }));
@@ -959,11 +1010,10 @@ $('st-test').addEventListener('click', async (e) => {
   e.preventDefault();
   const slug = previewCard?.slug || feed?.cards?.[0]?.slug;
   const link = $('st-test');
-  if (!slug || link.classList.contains('busy')) return;
+  if (!slug || link.classList.contains('busy') || blockedByUnsaved((m) => { $('st-msg').textContent = m; })) return;
   setBusy(link, true);
   $('st-msg').textContent = t('renderingImage');
   try {
-    await persist();
     $('st-rendered').src = await send('renderTest', { slug, key: scope.startsWith('g:') ? scope.slice(2) : scope || null });
     $('st-rendered').hidden = false;
     $('st-msg').textContent = t('renderedInfo');
@@ -1008,7 +1058,7 @@ $('clearHistory').addEventListener('click', async () => { await send('clearHisto
 
 // ---------- Démarrage ----------
 
-settings = await getSettings();
+await reload();
 bindFields();
 bindStyle();
 renderGroups();
@@ -1107,7 +1157,7 @@ async function renderAccount() {
   const managed = !!a; // extension liée : réglages synchronisés avec le compte, dans les deux sens
   if (managed !== isRemote()) {
     if (managed) document.body.dataset.remote = '1'; else delete document.body.dataset.remote;
-    settings = await getSettings();
+    if (!dirty) await reload();
     renderGroups(); renderTargets();
   }
   if (!a) return;
@@ -1147,6 +1197,7 @@ renderDeviceName();
 $('accountConnect').addEventListener('click', () => connectAccount().catch((e) => toast(e.message)));
 // Connexion au compte, puis envoi des réglages de cette extension, qui remplacent ceux du compte.
 $('accountSaveCloud').addEventListener('click', async () => {
+  if (blockedByUnsaved(toast)) return;
   if (isRemote()) {
     // Déjà connecté : envoi immédiat des réglages de cette extension.
     const ok = await send('pushConfig', { now: true }).catch((e) => { toast(e.message); return null; });
@@ -1169,6 +1220,7 @@ function updateLoadAction() {
 $('profileList').addEventListener('change', updateLoadAction);
 $('profileCancel').addEventListener('click', () => $('profilePicker').close());
 $('accountSync').addEventListener('click', async () => {
+  if (blockedByUnsaved(toast)) return;
   $('accountSync').disabled = true;
   try {
     profileChoice = await send('listProfiles');
@@ -1209,26 +1261,32 @@ chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' &
 // Réglages reçus du compte pendant que la page est ouverte : toute la page est mise à jour
 // (sauf si c'est notre propre enregistrement qui revient).
 chrome.storage.onChanged.addListener(async (changes, area) => {
-  if (area !== 'local' || !changes.settings) return;
+  if (area !== 'local' || !changes.settings || saving) return;
   const next = changes.settings.newValue;
   if (!next || JSON.stringify({ ...next, enabled: 0 }) === JSON.stringify({ ...settings, enabled: 0 })) return;
-  settings = await getSettings();
-  bindFields(); bindStyle(); renderCats(); renderGroups(); renderTargets(); renderAccount(); refreshScoped();
+  if (dirty) {
+    // Modifications en attente : gardées par-dessus les réglages reçus.
+    const stored = await getSettings();
+    settings = mergePending(base, settings, stored);
+    base = structuredClone(stored);
+  } else await reload();
+  redraw(); renderAccount();
 });
 // Après la connexion : réglages du compte ou ceux de cette extension.
 for (const [id, choice] of [['linkChoiceServer', 'server'], ['linkChoiceLocal', 'local']]) {
   $(id).addEventListener('click', async () => {
+    if (blockedByUnsaved(toast)) return;
     $('linkChoiceServer').disabled = $('linkChoiceLocal').disabled = true;
     try {
       await send('resolveLinkChoice', { choice });
-      settings = await getSettings();
-      bindFields(); bindStyle(); renderCats(); renderGroups(); renderTargets();
+      await reload();
+      redraw();
       toast(t(choice === 'server' ? 'linkChoiceServerDone' : 'linkChoiceLocalDone'));
     } catch (e) { toast(e.message); }
     $('linkChoiceServer').disabled = $('linkChoiceLocal').disabled = false;
     renderAccount();
   });
 }
-getSettings().then((s) => { settings ||= s; renderAccount(); });
+renderAccount();
 
 document.getElementById('appVersion').textContent = `v${chrome.runtime.getManifest().version}`;

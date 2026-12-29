@@ -105,7 +105,7 @@
     "message": "HadithShare – सेटिंग"
   },
   "optionsIntro": {
-    "message": "आपके Facebook ग्रुप और अन्य नेटवर्क में कार्डों की निर्धारित पोस्टिंग। सेटिंग्स अपने-आप सहेजी जाती हैं।"
+    "message": "आपके Facebook ग्रुप और अन्य नेटवर्क में कार्डों की निर्धारित पोस्टिंग। बदलाव रखने के लिए “सहेजें” पर क्लिक करें।"
   },
   "noticeWhatLabel": {
     "message": "एक्सटेंशन क्या करता है:"
@@ -1768,5 +1768,17 @@
   },
   "profileDestinations": {
     "message": "लक्ष्य"
+  },
+  "unsavedChanges": {
+    "message": "बिना सहेजे बदलाव"
+  },
+  "cancelChanges": {
+    "message": "रद्द करें"
+  },
+  "saveChanges": {
+    "message": "सहेजें"
+  },
+  "saveFirst": {
+    "message": "पहले अपने बदलाव सहेजें या रद्द करें।"
   }
 }

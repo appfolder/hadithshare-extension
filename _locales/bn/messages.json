@@ -105,7 +105,7 @@
     "message": "HadithShare – সেটিংস"
   },
   "optionsIntro": {
-    "message": "আপনার Facebook গ্রুপ ও অন্যান্য নেটওয়ার্কে কার্ডের নির্ধারিত পোস্টিং। সেটিংস স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।"
+    "message": "আপনার Facebook গ্রুপ ও অন্যান্য নেটওয়ার্কে কার্ডের নির্ধারিত পোস্টিং। পরিবর্তনগুলি রাখতে “সংরক্ষণ করুন”-এ ক্লিক করুন।"
   },
   "noticeWhatLabel": {
     "message": "এক্সটেনশনটি যা করে:"
@@ -1768,5 +1768,17 @@
   },
   "profileDestinations": {
     "message": "গন্তব্য"
+  },
+  "unsavedChanges": {
+    "message": "অসংরক্ষিত পরিবর্তন"
+  },
+  "cancelChanges": {
+    "message": "বাতিল"
+  },
+  "saveChanges": {
+    "message": "সংরক্ষণ করুন"
+  },
+  "saveFirst": {
+    "message": "আগে আপনার পরিবর্তনগুলি সংরক্ষণ বা বাতিল করুন।"
   }
 }

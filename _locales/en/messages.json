@@ -105,7 +105,7 @@
     "message": "HadithShare – Settings"
   },
   "optionsIntro": {
-    "message": "Scheduled posting of cards to your Facebook groups and other networks. Settings are saved automatically."
+    "message": "Scheduled posting of cards to your Facebook groups and other networks. Click “Save” to keep your changes."
   },
   "noticeWhatLabel": {
     "message": "What the extension does:"
@@ -1768,5 +1768,17 @@
   },
   "profileDestinations": {
     "message": "Destinations"
+  },
+  "unsavedChanges": {
+    "message": "Unsaved changes"
+  },
+  "cancelChanges": {
+    "message": "Cancel"
+  },
+  "saveChanges": {
+    "message": "Save"
+  },
+  "saveFirst": {
+    "message": "Save or cancel your changes first."
   }
 }

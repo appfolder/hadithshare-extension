@@ -105,7 +105,7 @@
     "message": "HadithShare – Definições"
   },
   "optionsIntro": {
-    "message": "Publicação programada dos cartões nos seus grupos do Facebook e nas suas outras redes. As definições são guardadas automaticamente."
+    "message": "Publicação programada dos cartões nos seus grupos do Facebook e nas suas outras redes. Clique em «Guardar» para manter as suas alterações."
   },
   "noticeWhatLabel": {
     "message": "O que a extensão faz:"
@@ -1768,5 +1768,17 @@
   },
   "profileDestinations": {
     "message": "Destinos"
+  },
+  "unsavedChanges": {
+    "message": "Alterações não guardadas"
+  },
+  "cancelChanges": {
+    "message": "Cancelar"
+  },
+  "saveChanges": {
+    "message": "Guardar"
+  },
+  "saveFirst": {
+    "message": "Primeiro guarde ou cancele as suas alterações."
   }
 }

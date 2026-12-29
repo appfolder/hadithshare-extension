@@ -368,7 +368,7 @@ await page.waitForFunction(() => !document.body.dataset.remote && document.query
 // Planning par réseau : une ligne par réseau utilisé (sans planning propre), réglage enregistré.
 const netsBefore = await page.evaluate(() => [...document.querySelectorAll('#nets tr')].map((tr) => tr.cells[0].textContent));
 const tgIn = await page.$('#nets input[data-p="telegram"][data-k="perDay"]');
-if (tgIn) { await tgIn.fill('7'); await tgIn.dispatchEvent('change'); await page.waitForTimeout(400); }
+if (tgIn) { await tgIn.fill('7'); await tgIn.dispatchEvent('change'); await page.click('#saveSettings'); await page.waitForTimeout(400); }
 const netSaved = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.schedule.networks);
 const total = await page.evaluate(() => document.getElementById('netTotal').textContent);
 check('options : planning par réseau (une ligne par réseau, réglage enregistré)', netsBefore.length >= 2 && netSaved?.telegram?.perDay === 7 && /\d/.test(total), JSON.stringify({ netsBefore, netSaved, total }));
@@ -382,6 +382,7 @@ await page.selectOption('#scope', 'telegram:@hadith_fr');
 await page.check('#customStyle');
 await page.selectOption('#st-bg', 'night');
 await page.selectOption('#locale', 'de');
+await page.click('#saveSettings');
 await page.waitForTimeout(800);
 const tg = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.targets.find((x) => x.key === 'telegram:@hadith_fr'));
 const def = await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings.cardStyle);
@@ -397,6 +398,7 @@ await page.fill('#planPerDay', '3');
 await page.dispatchEvent('#planPerDay', 'change');
 await page.fill('#start', '06:00');
 await page.dispatchEvent('#start', 'change');
+await page.click('#saveSettings');
 await page.waitForTimeout(800);
 const own = await page.evaluate(async () => {
   const s = (await chrome.storage.local.get('settings')).settings;

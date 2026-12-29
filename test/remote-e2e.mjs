@@ -133,6 +133,7 @@ $u->forceFill(['extension_device' => ['aaaaaaaa-main' => ['name' => 'Bureau', 'a
 
   // Modification dans l'extension : envoyée au compte, les liens des autres appareils restent.
   await page.fill('#hashtags', '#ext');
+  await page.click('#saveSettings');
   s = await waitServer((v) => v.config?.profiles?.[myId]?.hashtags === '#ext');
   const remExt = await page.evaluate(async () => (await chrome.storage.local.get('remote')).remote);
   check('modification dans l\'extension envoyée au compte', s.config.profiles?.[myId]?.hashtags === '#ext' && s.rev === remExt.rev && s.config.targets.some((x) => x.key === 'x:me'), JSON.stringify({ h: s.config.hashtags, rev: s.rev, local: remExt.rev }));
@@ -270,6 +271,7 @@ $u->forceFill(['extension_config' => App\\Support\\ExtensionConfig::sanitize($c)
   await remove.click();
   await remove.click();
   await page.selectOption('#tPlatform', 'all');
+  await page.click('#saveSettings');
   check('Retirer conserve le réseau masqué', await page.locator('#groups .g-enable').count() === 0 && await page.locator('#targets .t-enable').count() === 1);
   s = await waitServer((v) => v.config.groups.length === 1);
   check('le groupe du profil source reste intact', s.config.groups.length === 1 && !s.config.groups[0].device);

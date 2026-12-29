@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const ctx = await chromium.launchPersistentContext('', {
-  headless: true, channel: 'chromium', offline: true, ignoreDefaultArgs: ['--disable-extensions'],
+  headless: true, channel: process.env.CHROME_PATH ? undefined : 'chromium', executablePath: process.env.CHROME_PATH || undefined, offline: true, ignoreDefaultArgs: ['--disable-extensions'],
   args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'],
 });
 try {
@@ -54,6 +54,15 @@ try {
   assert.deepEqual(await keys(), ['']);
   assert.equal(await page.getAttribute('body', 'data-scope'), null);
   assert.equal(await page.isEnabled('#template'), true);
+  // Rien n'est enregistré avant le clic ; « Annuler » remet les lignes.
+  const stored = () => sw.evaluate(async () => (await chrome.storage.local.get('settings')).settings.groups.length);
+  assert.equal(await stored(), 1);
+  await page.click('#cancelSettings');
+  await page.waitForFunction(() => document.querySelectorAll('.g-del').length === 1 && document.querySelector('#saveBar').hidden);
+  await bulk();
+  await page.click('#saveSettings');
+  await page.waitForFunction(() => document.querySelector('#saveBar').hidden);
+  assert.equal(await stored(), 0);
   await page.reload();
   await page.waitForSelector('#scope option', { state: 'attached' });
   assert.deepEqual(await keys(), ['']);

@@ -105,7 +105,7 @@
     "message": "HadithShare – Réglages"
   },
   "optionsIntro": {
-    "message": "Publication planifiée des cartes dans vos groupes Facebook et sur vos autres réseaux. Les réglages sont enregistrés automatiquement."
+    "message": "Publication planifiée des cartes dans vos groupes Facebook et sur vos autres réseaux. Cliquez sur « Enregistrer » pour garder vos changements."
   },
   "noticeWhatLabel": {
     "message": "Ce que fait l'extension :"
@@ -1768,5 +1768,17 @@
   },
   "profileDestinations": {
     "message": "Destinations"
+  },
+  "unsavedChanges": {
+    "message": "Modifications non enregistrées"
+  },
+  "cancelChanges": {
+    "message": "Annuler"
+  },
+  "saveChanges": {
+    "message": "Enregistrer"
+  },
+  "saveFirst": {
+    "message": "Enregistrez ou annulez d'abord vos modifications."
   }
 }
