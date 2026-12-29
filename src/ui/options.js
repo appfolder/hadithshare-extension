@@ -177,6 +177,13 @@ async function renderFbAccount(account) {
     : t('fbAccountNone');
 }
 renderFbAccount();
+// Ce compte est retenu, pas relu en continu : se connecter à un autre compte sur Facebook ne le
+// change pas. Ce bouton le relit sans réimporter les groupes.
+$('fbAccountChange').addEventListener('click', async () => {
+  $('fbAccountChange').disabled = true;
+  await detectAccount('fbgroup', true, groupMsg);
+  $('fbAccountChange').disabled = false;
+});
 
 function groupMsg(text, isError = false) {
   $('groupMsg').textContent = text;
@@ -301,17 +308,17 @@ const acctKey = (p) => (PLATFORMS[p]?.family === 'facebook' ? 'facebook' : p);
 async function loadAccounts() { accounts = (await send('platformAccounts').catch(() => null)) || {}; }
 
 /** Lit le compte connecté sur le réseau et dit à l'utilisateur lequel sera utilisé. */
-async function detectAccount(p, replace = false) {
-  targetMsg(t('detectingAccount', pName(p)));
+async function detectAccount(p, replace = false, say = targetMsg) {
+  say(t('detectingAccount', pName(p)));
   try {
     const r = await send('detectPlatformAccount', { platform: p, replace });
     await loadAccounts();
     if (r.expected && r.account && r.expected.id !== r.account.id) {
-      targetMsg(t('accountMismatch', pName(p), acctLabel(r.account), acctLabel(r.expected)), true);
+      say(t('accountMismatch', pName(p), acctLabel(r.account), acctLabel(r.expected)), true);
     } else {
-      targetMsg(t('accountDetected', pName(p), acctLabel(r.expected || r.account)));
+      say(t('accountDetected', pName(p), acctLabel(r.expected || r.account)));
     }
-  } catch (e) { targetMsg(e.message, true); }
+  } catch (e) { say(e.message, true); }
   renderTargets();
 }
 
@@ -1010,7 +1017,7 @@ renderHistory();
 loadFeed();
 chrome.storage.onChanged.addListener((changes) => { if (changes.state) { renderHistory(); renderGroups(); renderTargets(); } });
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && (changes.platformAccounts || changes.fbAccount)) loadAccounts().then(() => { renderGroups(); renderTargets(); });
+  if (area === 'local' && (changes.platformAccounts || changes.fbAccount)) loadAccounts().then(() => { renderFbAccount(accounts.facebook || null); renderGroups(); renderTargets(); });
 });
 
 
