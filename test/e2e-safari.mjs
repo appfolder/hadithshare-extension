@@ -67,13 +67,32 @@ if (process.argv.includes('--serveur')) {
       const up = https.request({ host: siteIp, servername: 'hadithshare.com', path: req.url, method: req.method, headers: { ...req.headers, host: 'hadithshare.com', 'accept-encoding': 'identity' } }, (r) => {
         const headers = { ...r.headers };
         delete headers['alt-svc']; // reste sur ce serveur
-        // La page du site n'accepte pas encore les cadres de Safari : autorisation ajoutée ici (csp=1).
-        if (csp && headers['content-security-policy']) headers['content-security-policy'] = headers['content-security-policy'].replace('moz-extension:', 'moz-extension: safari-web-extension:');
+        // csp=0 : comme un site qui refuserait les cadres de Safari, pour essayer le secours.
+        if (!csp && headers['content-security-policy']) headers['content-security-policy'] = headers['content-security-policy'].replace(' safari-web-extension:', '');
         res.writeHead(r.statusCode, headers); r.pipe(res);
       });
       up.on('error', (e) => { res.statusCode = 502; res.end(e.message); });
       return req.pipe(up);
     }
+    // Réponses des réseaux à la création du post (lues par post-id-hook.js pour le lien direct).
+    const api = req.method === 'POST' && {
+      'bsky.app /xrpc/com.atproto.repo.createRecord': { uri: 'at://did:plc:abc123xyz/app.bsky.feed.post/3kabcdefg12', cid: 'x' },
+      'www.instagram.com /api/v1/media/configure/': { media: { code: 'CabcDEF123' }, status: 'ok' },
+      'business.facebook.com /api/graphql/': { data: { publish: { post_id: '998877665544' } } },
+    }[`${host} ${url.pathname}`];
+    if (api) { req.resume(); res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify(api)); }
+    // Listes à importer : Pages Facebook et tableaux Pinterest (avec des liens à ignorer).
+    if (/facebook\.com$/.test(host) && url.pathname === '/pages/') return html(`<!doctype html><meta charset="utf-8"><body><div role="main">
+      <a href="https://www.facebook.com/profile.php?id=100012345">Moi</a>
+      <a href="https://www.facebook.com/HadithShareFr">HadithShare FR</a>
+      <a href="https://www.facebook.com/profile.php?id=61550001111">Hadith du jour</a>
+      <a href="https://www.facebook.com/pages/creation/">Créer une Page</a>
+      <a href="https://www.facebook.com/groups/feed/">Groupes</a></div></body>`);
+    if (host === 'www.pinterest.com' && url.pathname === '/') return html('<!doctype html><meta charset="utf-8"><header><div data-test-id="header-profile"><a href="/hadithshare/">Profil</a></div></header>');
+    if (host === 'www.pinterest.com' && url.pathname === '/hadithshare/_saved/') return html(`<!doctype html><meta charset="utf-8"><body><a href="/hadithshare/_created/">Créées</a>
+      <div data-test-id="board-card"><a href="/hadithshare/hadiths-du-jour/"><h2>Hadiths du jour</h2></a></div>
+      <div data-test-id="board-card"><a href="/hadithshare/sunna/"><h2>Sunna</h2></a></div>
+      <a href="/autre/tableau/">Autre</a></body>`);
     if (/^(www\.|web\.)?facebook\.com$/.test(host)) { res.setHeader('Set-Cookie', 'c_user=100012345; Secure; Path=/; Domain=.facebook.com'); return html(fs.readFileSync(path.join(root, 'test/fake-facebook.html'))); }
     if (host === 'x.com') {
       res.setHeader('Set-Cookie', 'twid=u%3D111; Secure; Path=/');
@@ -165,7 +184,12 @@ if (process.argv.includes('--serveur')) {
     const status = await send('status').catch((e) => ({ error: e.message }));
     check('l’arrière-plan répond', !!status?.ok, status);
 
-    const targets = [['x', 'me', 'Mon compte'], ['bluesky', 'me', 'Mon compte'], ['whatsapp', 'Famille Hadith', 'Famille Hadith'], ['telegram', '@hadith_fr', '@hadith_fr'], ['pinterest', 'Hadiths du jour', 'Hadiths du jour'], ['fbprofile', 'me', 'Mon compte']]
+    // Deux parties, lancées sur deux Mac en même temps (PARTIE=2 : autres réseaux et imports).
+    const part2 = process.env.PARTIE === '2';
+    const targets = part2 ? [
+      ...['instagram', 'threads', 'linkedin'].map((platform) => ({ platform, id: 'me', name: 'Mon compte', enabled: true })),
+      { platform: 'fbpage', id: 'HadithShareFr', pageId: '1122334455', name: 'HadithShare FR', enabled: true },
+    ] : [['x', 'me', 'Mon compte'], ['bluesky', 'me', 'Mon compte'], ['whatsapp', 'Famille Hadith', 'Famille Hadith'], ['telegram', '@hadith_fr', '@hadith_fr'], ['pinterest', 'Hadiths du jour', 'Hadiths du jour'], ['fbprofile', 'me', 'Mon compte']]
       .map(([platform, id, name]) => ({ platform, id, name, enabled: true }));
     await ev(async (targets) => {
       await chrome.storage.local.set({ account: { token: 'T'.repeat(48), name: 'Test', linkedAt: Date.now(), syncedTs: Date.now() + 864e5 }, remote: { rev: 1, checkedAt: 9e15, deviceAt: 9e15 } });
@@ -176,7 +200,7 @@ if (process.argv.includes('--serveur')) {
     }, targets);
 
     // Image fabriquée par Safari, avec puis sans l'autorisation de cadre du site.
-    for (const [csp, label] of [['0', 'site actuel'], ['1', 'site qui accepte Safari']]) {
+    if (!part2) for (const [csp, label] of [['0', 'cadre refusé, secours du serveur'], ['1', 'site actuel']]) {
       await state(`?csp=${csp}`);
       const before = (await state()).seen.length;
       const t0 = Date.now();
@@ -188,16 +212,31 @@ if (process.argv.includes('--serveur')) {
       check(`image de la carte (${label})`, !!r?.ok && /^data:image\/png/.test(r.data), r);
       if (csp === '1') check('image fabriquée par Safari, sans le serveur', calls.length > 0 && calls.every((c) => !c.includes('/image')), calls);
     }
-    for (const id of ['111', ...targets.map((x) => `${x.platform}:${x.id}`)]) {
+    for (const id of [...(part2 ? [] : ['111']), ...targets.map((x) => `${x.platform}:${x.id}`)]) {
       const n = (await state()).posted.length;
       const t0 = Date.now();
       const r = await send('postNow', { groupId: id }).catch((e) => ({ error: e.message }));
       const p = (await state()).posted.slice(n);
       check(`publication ${id} (${Math.round((Date.now() - t0) / 1000)} s)`, !!r?.data?.ok && p.length === 1 && !!(p[0].file || p[0].image), { r, p });
     }
+    if (part2) {
+      check('Page Facebook : la bonne Page', (await state()).posted.some((p) => p.host === 'business.facebook.com' && p.asset === '1122334455'), (await state()).posted);
+      const list = (r) => (r?.data?.items || r?.data?.groups || r?.data?.pages || []);
+      for (const [label, type, extra, key, want] of [
+        ['groupes Facebook', 'importGroups', {}, 'id', ['111', 'deux.groupe']],
+        ['Pages Facebook', 'importFbPages', {}, 'id', ['61550001111', 'HadithShareFr']],
+        ['tableaux Pinterest', 'importList', { platform: 'pinterest' }, 'name', ['Hadiths du jour', 'Sunna']],
+        ['groupes WhatsApp', 'importList', { platform: 'whatsapp' }, 'name', null],
+        ['groupes et chaînes Telegram', 'importList', { platform: 'telegram' }, 'id', ['-1001234567', '-4455667']],
+      ]) {
+        const r = await send(type, extra).catch((e) => ({ error: e.message }));
+        const got = list(r).map((x) => x[key]).sort();
+        check(`import : ${label}`, want ? JSON.stringify(got) === JSON.stringify(want) : got.includes('Famille Hadith') && !got.includes('Amis'), r);
+      }
+    }
     // Publication planifiée : sans aucun appel de la page, l'alarme doit réveiller l'arrière-plan
     // (Safari le décharge après une trentaine de secondes) et publier.
-    {
+    if (!part2) {
       const n = (await state()).posted.length;
       await ev(async () => {
         const { settings, state } = await chrome.storage.local.get(['settings', 'state']);

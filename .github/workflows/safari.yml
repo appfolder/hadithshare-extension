@@ -9,10 +9,15 @@ jobs:
   safari:
     runs-on: macos-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        partie: [1, 2]
     steps:
       - uses: actions/checkout@v7
       - run: npm run -s build:safari
       - name: Compiler l'app Mac qui contient l'extension
+        if: matrix.partie == 1
         run: |
           sw_vers; xcodebuild -version; defaults read /Applications/Safari.app/Contents/Info CFBundleShortVersionString
           xcrun safari-web-extension-packager dist/safari --project-location dist/xcode --app-name HadithShare --bundle-identifier com.hadithshare.HadithShare --swift --macos-only --copy-resources --no-open --no-prompt --force
@@ -27,7 +32,7 @@ jobs:
           for i in $(seq 20); do grep -q "Serveur prêt" serveur.log && break; sleep 1; done; cat serveur.log
           sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; curl -sI https://hadithshare.com/render/card/hadith-65966 | head -12 || true
           security dump-trust-settings -d || true; sudo ls -la '/Library/Security/Trust Settings' || true
-          NODE_OPTIONS=--use-system-ca node test/e2e-safari.mjs
+          PARTIE=${{ matrix.partie }} NODE_OPTIONS=--use-system-ca node test/e2e-safari.mjs
       - name: Captures
         if: always()
         run: |
