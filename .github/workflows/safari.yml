@@ -22,13 +22,14 @@ jobs:
         if: always()
         run: |
           sudo safaridriver --enable
-          sudo security authorizationdb write com.apple.trust-settings.admin allow
+          csrutil status; sudo security authorizationdb read com.apple.trust-settings.admin || true
           sudo "$(which node)" test/e2e-safari.mjs --serveur > serveur.log 2>&1 &
           for i in $(seq 20); do grep -q "Serveur prêt" serveur.log && break; sleep 1; done; cat serveur.log
-          sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; curl -sI https://hadithshare.com/render/card/hadith-65966 | head -12
+          sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; curl -sI https://hadithshare.com/render/card/hadith-65966 | head -12 || true
+          security dump-trust-settings -d || true; sudo ls -la '/Library/Security/Trust Settings' || true
           NODE_OPTIONS=--use-system-ca node test/e2e-safari.mjs
       - name: Captures
         if: always()
         run: |
-          cat serveur.log
+          cat serveur.log || true
           for f in dist/captures/*.png; do sips -Z 1000 -s format jpeg -s formatOptions 60 "$f" --out t.jpg >/dev/null && echo "IMG $(basename "$f" .png) $(base64 -i t.jpg | tr -d '\n')"; done

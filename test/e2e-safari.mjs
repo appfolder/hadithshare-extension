@@ -16,6 +16,8 @@ const HOSTS = {
   'www.pinterest.com': 'pinterest', 'web.whatsapp.com': 'whatsapp', 'web.telegram.org': 'telegram', 'business.facebook.com': 'fbpage',
 };
 const NAMES = ['hadithshare.com', 'www.facebook.com', ...Object.keys(HOSTS)];
+// Le certificat du faux serveur n'est connu que de cette machine d'essai ; seul ce script s'en passe.
+const local = (q) => new Promise((resolve, reject) => https.get({ host: '127.0.0.1', servername: 'hadithshare.com', path: `/__test/state${q}`, rejectUnauthorized: false, headers: { host: 'hadithshare.com' } }, (r) => { let b = ''; r.on('data', (c) => (b += c)); r.on('end', () => resolve(JSON.parse(b))); }).on('error', reject));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- Faux serveur (en administrateur : port 443) ----------
@@ -24,9 +26,11 @@ if (process.argv.includes('--serveur')) {
   const siteIp = execFileSync('dig', ['+short', 'hadithshare.com', '@1.1.1.1']).toString().trim().split('\n').pop();
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-cert-'));
   const [key, cert] = [path.join(dir, 'k.pem'), path.join(dir, 'c.pem')];
-  execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=HadithShare essai', '-addext', `subjectAltName=${NAMES.map((h) => `DNS:${h}`).join(',')}`,
+  execFileSync('/usr/bin/openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=HadithShare essai', '-addext', `subjectAltName=${NAMES.map((h) => `DNS:${h}`).join(',')}`,
     '-addext', 'extendedKeyUsage=serverAuth', '-keyout', key, '-out', cert], { stdio: 'ignore' });
-  execFileSync('security', ['add-trusted-cert', '-d', '-r', 'trustRoot', '-k', '/Library/Keychains/System.keychain', cert], { stdio: 'inherit' });
+  try {
+    execFileSync('security', ['add-trusted-cert', '-d', '-r', 'trustRoot', '-k', '/Library/Keychains/System.keychain', cert], { stdio: 'inherit', timeout: 15000 });
+  } catch (e) { console.log('certificat non approuvé :', e.message); }
   fs.appendFileSync('/etc/hosts', `\n${NAMES.map((h) => `127.0.0.1 ${h}`).join('\n')}\n`);
   const posted = [];
   const seen = [];
@@ -82,7 +86,7 @@ if (process.argv.includes('--serveur')) {
     if (value?.error) throw new Error(`${p} : ${value.error} ${value.message}`);
     return value;
   };
-  const s = `/session/${(await wd('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'safari' } } })).sessionId}`;
+  const s = `/session/${(await wd('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'safari', acceptInsecureCerts: true } } })).sessionId}`;
   await wd('POST', `${s}/timeouts`, { script: 170000, pageLoad: 60000 });
   let failures = 0;
   const check = (name, ok, info = '') => { console.log(`${ok ? 'OK  ' : 'FAIL'} ${name} ${ok ? '' : typeof info === 'string' ? info : JSON.stringify(info)}`); if (!ok) failures++; };
@@ -90,7 +94,7 @@ if (process.argv.includes('--serveur')) {
     script: `const done = arguments[arguments.length - 1]; Promise.resolve().then(() => (${fn})(...[...arguments].slice(0, -1))).then((v) => done({ v }), (e) => done({ e: String(e?.message || e) }));`, args,
   }).then((r) => { if (r?.e) throw new Error(r.e); return r?.v; });
   const shot = async (name) => { fs.mkdirSync(path.join(root, 'dist/captures'), { recursive: true }); fs.writeFileSync(path.join(root, `dist/captures/${name}.png`), Buffer.from(await wd('GET', `${s}/screenshot`), 'base64')); };
-  const state = (q = '') => fetch(`https://hadithshare.com/__test/state${q}`).then((r) => r.json());
+  const state = (q = '') => local(q);
 
   try {
     const { extension } = await wd('POST', `${s}/webextension`, { type: 'path', path: ext });
