@@ -1,0 +1,173 @@
+// Safari (Mac) : l'extension dans le vrai Safari, piloté par safaridriver, sur de fausses pages.
+// Modifie /etc/hosts et le trousseau de la machine : à lancer seulement sur un Mac jetable
+// (GitHub Actions, voir .github/workflows/safari.yml).
+// Usage : npm run build:safari && sudo node test/e2e-safari.mjs --serveur & node test/e2e-safari.mjs
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import https from 'node:https';
+import { execFileSync, spawn } from 'node:child_process';
+
+if (!process.env.GITHUB_ACTIONS) { console.error('Réservé à une machine jetable (GitHub Actions).'); process.exit(2); }
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const fakeDir = path.join(root, 'test/fake-platforms');
+const HOSTS = {
+  'x.com': 'x', 'bsky.app': 'bluesky', 'www.threads.com': 'threads', 'www.linkedin.com': 'linkedin', 'www.instagram.com': 'instagram',
+  'www.pinterest.com': 'pinterest', 'web.whatsapp.com': 'whatsapp', 'web.telegram.org': 'telegram', 'business.facebook.com': 'fbpage',
+};
+const NAMES = ['hadithshare.com', 'www.facebook.com', ...Object.keys(HOSTS)];
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---------- Faux serveur (en administrateur : port 443) ----------
+if (process.argv.includes('--serveur')) {
+  // Le vrai site, joint par son adresse (le nom est détourné vers cette machine).
+  const siteIp = execFileSync('dig', ['+short', 'hadithshare.com', '@1.1.1.1']).toString().trim().split('\n').pop();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-cert-'));
+  const [key, cert] = [path.join(dir, 'k.pem'), path.join(dir, 'c.pem')];
+  execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=HadithShare essai', '-addext', `subjectAltName=${NAMES.map((h) => `DNS:${h}`).join(',')}`,
+    '-addext', 'extendedKeyUsage=serverAuth', '-keyout', key, '-out', cert], { stdio: 'ignore' });
+  execFileSync('security', ['add-trusted-cert', '-d', '-r', 'trustRoot', '-k', '/Library/Keychains/System.keychain', cert], { stdio: 'inherit' });
+  fs.appendFileSync('/etc/hosts', `\n${NAMES.map((h) => `127.0.0.1 ${h}`).join('\n')}\n`);
+  const posted = [];
+  const seen = [];
+  let csp = true;
+  https.createServer({ key: fs.readFileSync(key), cert: fs.readFileSync(cert) }, (req, res) => {
+    const host = (req.headers.host || '').split(':')[0];
+    const url = new URL(req.url, `https://${host}`);
+    const html = (body) => { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(body); };
+    if (url.pathname === '/__test/posted') {
+      let body = ''; req.on('data', (c) => (body += c)); req.on('end', () => { posted.push({ host, ...JSON.parse(body) }); res.end('{}'); });
+      return;
+    }
+    if (url.pathname === '/__test/state') {
+      if (url.searchParams.has('csp')) csp = url.searchParams.get('csp') === '1';
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      return res.end(JSON.stringify({ posted: posted.map((p) => ({ ...p, image: p.image ? String(p.image).length : p.image })), seen }));
+    }
+    if (url.pathname === '/__fake/fake-lib.js') { res.setHeader('Content-Type', 'text/javascript'); return res.end(fs.readFileSync(path.join(fakeDir, 'fake-lib.js'))); }
+    if (host === 'hadithshare.com') {
+      if (/^\/(render|api\/v1)\//.test(url.pathname)) seen.push(`${req.headers['sec-fetch-dest'] || '-'} ${url.pathname}`);
+      const up = https.request({ host: siteIp, servername: 'hadithshare.com', path: req.url, method: req.method, headers: { ...req.headers, host: 'hadithshare.com', 'accept-encoding': 'identity' } }, (r) => {
+        const headers = { ...r.headers };
+        // La page du site n'accepte pas encore les cadres de Safari : autorisation ajoutée ici (csp=1).
+        if (csp && headers['content-security-policy']) headers['content-security-policy'] = headers['content-security-policy'].replace('moz-extension:', 'moz-extension: safari-web-extension:');
+        res.writeHead(r.statusCode, headers); r.pipe(res);
+      });
+      up.on('error', (e) => { res.statusCode = 502; res.end(e.message); });
+      return req.pipe(up);
+    }
+    if (host === 'www.facebook.com') { res.setHeader('Set-Cookie', 'c_user=100012345; Secure; Path=/; Domain=.facebook.com'); return html(fs.readFileSync(path.join(root, 'test/fake-facebook.html'))); }
+    if (host === 'x.com') {
+      res.setHeader('Set-Cookie', 'twid=u%3D111; Secure; Path=/');
+      return html(fs.readFileSync(path.join(fakeDir, 'x.html'), 'utf8').replace('<div id="app"></div>', '<a data-testid="AppTabBar_Profile_Link" href="/hadith_fr">Profil</a><div id="app"></div>'));
+    }
+    return html(fs.readFileSync(path.join(fakeDir, `${HOSTS[host]}.html`)));
+  }).listen(443, () => console.log('Serveur prêt', siteIp));
+} else {
+  // ---------- Essai ----------
+  const ext = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-safari-'));
+  fs.cpSync(path.join(root, 'dist/safari'), ext, { recursive: true });
+  // Permissions facultatives rendues obligatoires : le test ne peut pas cliquer « Autoriser ».
+  const mf = path.join(ext, 'manifest.json');
+  const m = JSON.parse(fs.readFileSync(mf, 'utf8'));
+  m.host_permissions.push(...m.optional_host_permissions); delete m.optional_host_permissions;
+  fs.writeFileSync(mf, JSON.stringify(m));
+
+  const driver = spawn('safaridriver', ['-p', '4444'], { stdio: 'inherit' });
+  process.on('exit', () => driver.kill());
+  await wait(2000);
+  const wd = async (method, p, body) => {
+    const r = await fetch(`http://localhost:4444${p}`, { method, body: body === undefined ? undefined : JSON.stringify(body) });
+    const { value } = await r.json();
+    if (value?.error) throw new Error(`${p} : ${value.error} ${value.message}`);
+    return value;
+  };
+  const s = `/session/${(await wd('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'safari' } } })).sessionId}`;
+  await wd('POST', `${s}/timeouts`, { script: 170000, pageLoad: 60000 });
+  let failures = 0;
+  const check = (name, ok, info = '') => { console.log(`${ok ? 'OK  ' : 'FAIL'} ${name} ${ok ? '' : typeof info === 'string' ? info : JSON.stringify(info)}`); if (!ok) failures++; };
+  const ev = (fn, ...args) => wd('POST', `${s}/execute/async`, {
+    script: `const done = arguments[arguments.length - 1]; Promise.resolve().then(() => (${fn})(...[...arguments].slice(0, -1))).then((v) => done({ v }), (e) => done({ e: String(e?.message || e) }));`, args,
+  }).then((r) => { if (r?.e) throw new Error(r.e); return r?.v; });
+  const shot = async (name) => { fs.mkdirSync(path.join(root, 'dist/captures'), { recursive: true }); fs.writeFileSync(path.join(root, `dist/captures/${name}.png`), Buffer.from(await wd('GET', `${s}/screenshot`), 'base64')); };
+  const state = (q = '') => fetch(`https://hadithshare.com/__test/state${q}`).then((r) => r.json());
+
+  try {
+    const { extension } = await wd('POST', `${s}/webextension`, { type: 'path', path: ext });
+    check('extension acceptée par Safari', !!extension, extension);
+    // À l'installation, l'extension ouvre ses réglages.
+    let options;
+    for (let i = 0; i < 20 && !options; i++) {
+      await wait(500);
+      for (const h of await wd('GET', `${s}/window/handles`)) {
+        await wd('POST', `${s}/window`, { handle: h });
+        const u = await wd('GET', `${s}/url`).catch(() => '');
+        if (u.includes('/src/ui/options.html')) { options = h; break; }
+        console.log('onglet', u);
+      }
+    }
+    check('réglages ouverts à l’installation (arrière-plan démarré)', !!options);
+    if (!options) throw new Error('page des réglages introuvable');
+    await wait(3000);
+    await shot('reglages');
+    const info = await ev(() => ({
+      url: location.href, version: chrome.runtime.getManifest().version, text: document.body.innerText.slice(0, 300),
+      api: { alarms: !!chrome.alarms, session: !!chrome.storage.session, windows: !!chrome.windows?.create, notifications: !!chrome.notifications, scripting: !!chrome.scripting, offscreen: !!chrome.offscreen },
+    }));
+    console.log(JSON.stringify(info));
+    check('réglages affichés', info.text.length > 100, info);
+    const perms = await ev(async () => ({ all: await chrome.permissions.getAll(), fb: await chrome.permissions.contains({ origins: ['https://www.facebook.com/*'] }) }));
+    console.log('permissions', JSON.stringify(perms));
+    const send = (type, extra = {}) => ev(async (t, e) => {
+      const r = await Promise.race([chrome.runtime.sendMessage({ type: t, ...e }), new Promise((_, j) => setTimeout(() => j(new Error('sans réponse')), 160000))]);
+      return r?.data?.startsWith?.('data:image') ? { ...r, data: r.data } : r;
+    }, type, extra);
+    const status = await send('status').catch((e) => ({ error: e.message }));
+    check('l’arrière-plan répond', !!status?.ok, status);
+
+    const targets = [['x', 'me', 'Mon compte'], ['bluesky', 'me', 'Mon compte'], ['whatsapp', 'Famille Hadith', 'Famille Hadith'], ['telegram', '@hadith_fr', '@hadith_fr'], ['pinterest', 'Hadiths du jour', 'Hadiths du jour'], ['fbprofile', 'me', 'Mon compte']]
+      .map(([platform, id, name]) => ({ platform, id, name, enabled: true }));
+    await ev(async (targets) => {
+      await chrome.storage.local.set({ account: { token: 'T'.repeat(48), name: 'Test', linkedAt: Date.now(), syncedTs: Date.now() + 864e5 }, remote: { rev: 1, checkedAt: 9e15, deviceAt: 9e15 } });
+      const { settings = {} } = await chrome.storage.local.get('settings');
+      await chrome.storage.local.set({ settings: { ...settings, siteUrl: 'https://hadithshare.com', locale: 'fr', mode: 'image', targets,
+        groups: [{ id: '111', name: 'Groupe Un', url: 'https://www.facebook.com/groups/111/', enabled: true }],
+        template: '{texte}\n\n{lien}', safety: { dryRun: false, foreground: false, ownWindow: true, maxConsecutiveErrors: 30 } } });
+    }, targets);
+
+    // Image fabriquée par Safari, avec puis sans l'autorisation de cadre du site.
+    for (const [csp, label] of [['0', 'site actuel'], ['1', 'site qui accepte Safari']]) {
+      await state(`?csp=${csp}`);
+      const before = (await state()).seen.length;
+      const t0 = Date.now();
+      const slug = csp === '1' ? 'hadith-65966' : 'hadith-65962';
+      const r = await send('renderTest', { slug }).catch((e) => ({ error: e.message }));
+      const calls = (await state()).seen.slice(before);
+      console.log(label, Date.now() - t0, 'ms', JSON.stringify(calls), r?.ok, r?.error || '');
+      if (r?.data) { fs.mkdirSync(path.join(root, 'dist/captures'), { recursive: true }); fs.writeFileSync(path.join(root, `dist/captures/carte-csp${csp}.png`), Buffer.from(r.data.split(',')[1], 'base64')); }
+      check(`image de la carte (${label})`, !!r?.ok && /^data:image\/png/.test(r.data), r);
+      if (csp === '1') check('image fabriquée par Safari, sans le serveur', calls.length > 0 && calls.every((c) => !c.includes('/api/v1/')), calls);
+    }
+    for (const id of ['111', ...targets.map((x) => `${x.platform}:${x.id}`)]) {
+      const n = (await state()).posted.length;
+      const t0 = Date.now();
+      const r = await send('postNow', { groupId: id }).catch((e) => ({ error: e.message }));
+      const p = (await state()).posted.slice(n);
+      check(`publication ${id} (${Math.round((Date.now() - t0) / 1000)} s)`, !!r?.data?.ok && p.length === 1 && !!(p[0].file || p[0].image), { r, p });
+    }
+    const logs = await ev(async () => Object.values(await chrome.storage.local.get(null)).filter(Array.isArray).flat().filter((x) => x?.msg).map((x) => `${x.level} ${x.msg} ${(x.details || []).join(' | ')}`).slice(-60));
+    console.log(logs.join('\n'));
+    await wd('POST', `${s}/window`, { handle: options });
+    await shot('reglages-fin');
+    await wd('POST', `${s}/url`, { url: info.url.replace('options.html', 'popup.html') });
+    await wait(1500);
+    check('popup affiché', (await ev(() => document.body.innerText)).length > 30);
+    await shot('popup');
+    await wd('POST', `${s}/url`, { url: 'https://hadithshare.com/fr' });
+    await wait(2000);
+    check('le site reconnaît l’extension', await ev(() => [...document.documentElement.attributes].some((a) => a.name.startsWith('data-hadithshare-ext'))));
+  } catch (e) { check('déroulement', false, e.stack); }
+  await wd('DELETE', s).catch(() => {});
+  console.log(failures ? `\n${failures} échec(s)` : '\nTout est bon.');
+  process.exit(failures ? 1 : 0);
+}
