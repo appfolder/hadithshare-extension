@@ -24,13 +24,14 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 if (process.argv.includes('--serveur')) {
   // Le vrai site, joint par son adresse (le nom est détourné vers cette machine).
   // Safari lit aussi les adresses publiées dans le DNS (enregistrement HTTPS), sans passer par
-  // /etc/hosts : ces adresses sont donc rattachées à cette machine. Le vrai site est joint par une
-  // autre adresse de Cloudflare.
-  const siteIp = '104.16.132.229';
+  // /etc/hosts : ces adresses sont donc rattachées à cette machine. La première adresse du
+  // vrai site reste joignable, mais seulement pour ce serveur (administrateur), pas pour Safari.
+  const siteIp = execFileSync('dig', ['+short', 'hadithshare.com', '@1.1.1.1']).toString().trim().split('\n').pop();
+  execFileSync('pfctl', ['-ef', '-'], { input: `block return out quick proto { tcp udp } from any to ${siteIp} user != root\n`, stdio: ['pipe', 'ignore', 'ignore'] });
   for (const host of NAMES) {
     for (const [type, args] of [['A', ['255.255.255.255']], ['AAAA', ['prefixlen', '128']]]) {
       const ips = execFileSync('dig', ['+short', host, type, '@1.1.1.1']).toString().trim().split('\n').filter((x) => /^[\d.]+$|:/.test(x));
-      for (const ip of ips) try { execFileSync('ifconfig', ['lo0', type === 'A' ? 'alias' : 'inet6', ip, ...(type === 'A' ? args : [...args, 'alias'])], { stdio: 'ignore' }); } catch { console.log('adresse non rattachée', ip); }
+      for (const ip of ips) if (ip !== siteIp) try { execFileSync('ifconfig', ['lo0', type === 'A' ? 'alias' : 'inet6', ip, ...(type === 'A' ? args : [...args, 'alias'])], { stdio: 'ignore' }); } catch { console.log('adresse non rattachée', ip); }
     }
   }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-cert-'));
@@ -91,9 +92,9 @@ if (process.argv.includes('--serveur')) {
   const driver = spawn('safaridriver', ['-p', '4444'], { stdio: 'inherit' });
   // Une fenêtre de Safari restée ouverte bloque tout : on arrête après un délai, captures à l'appui.
   process.on('exit', () => { driver.kill('SIGKILL'); try { execFileSync('killall', ['-9', 'Safari', 'safaridriver'], { stdio: 'ignore' }); } catch { /* déjà fermés */ } });
-  setTimeout(() => { console.log('FAIL délai dépassé'); sh('screencapture -x dist/captures/ecran-bloque.png'); process.exit(1); }, 5 * 60000).unref();
+  setTimeout(() => { console.log('FAIL délai dépassé'); sh('screencapture -x dist/captures/ecran-bloque.png'); process.exit(1); }, 8 * 60000).unref();
   await wait(2000);
-  let limit = 20000; // au-delà : Safari est bloqué par une fenêtre
+  let limit = 40000; // au-delà : Safari est bloqué par une fenêtre
   const wd = async (method, p, body) => {
     const r = await fetch(`http://localhost:4444${p}`, { method, body: body === undefined ? undefined : JSON.stringify(body), signal: AbortSignal.timeout(/execute/.test(p) ? limit : 60000) });
     const { value } = await r.json();
@@ -193,6 +194,24 @@ if (process.argv.includes('--serveur')) {
       const r = await send('postNow', { groupId: id }).catch((e) => ({ error: e.message }));
       const p = (await state()).posted.slice(n);
       check(`publication ${id} (${Math.round((Date.now() - t0) / 1000)} s)`, !!r?.data?.ok && p.length === 1 && !!(p[0].file || p[0].image), { r, p });
+    }
+    // Publication planifiée : sans aucun appel de la page, l'alarme doit réveiller l'arrière-plan
+    // (Safari le décharge après une trentaine de secondes) et publier.
+    {
+      const n = (await state()).posted.length;
+      await ev(async () => {
+        const { settings, state } = await chrome.storage.local.get(['settings', 'state']);
+        await chrome.storage.local.set({
+          settings: { ...settings, enabled: true, targets: settings.targets.filter((x) => x.platform === 'whatsapp'), groups: [],
+            schedule: { ...settings.schedule, start: '00:00', end: '23:59', days: [0, 1, 2, 3, 4, 5, 6], minGapMinutes: 10, postsPerDay: 20, networks: { whatsapp: { perDay: 20, perTarget: 20 } } } },
+          state: { ...state, history: [], running: false, nextAt: Date.now() + 45000, netNext: { whatsapp: Date.now() + 45000 } },
+        });
+      });
+      const t0 = Date.now();
+      let p = [];
+      while (!p.length && Date.now() - t0 < 160000) { await wait(5000); p = (await state()).posted.slice(n); }
+      check(`publication planifiée (${Math.round((Date.now() - t0) / 1000)} s)`, p.length === 1, await ev(async () => { const { settings, state } = await chrome.storage.local.get(['settings', 'state']); return { sch: settings.schedule, enabled: settings.enabled, state: { ...state, history: state.history?.slice(-2) } }; }));
+      await ev(async () => { const { settings } = await chrome.storage.local.get('settings'); await chrome.storage.local.set({ settings: { ...settings, enabled: false } }); });
     }
     const logs = await ev(async () => Object.values(await chrome.storage.local.get(null)).filter(Array.isArray).flat().filter((x) => x?.msg).map((x) => `${x.level} ${x.msg} ${JSON.stringify(x.details || '')}`).slice(-60));
     console.log(logs.join('\n'));
