@@ -221,6 +221,8 @@ if (process.argv.includes('--serveur')) {
     await wait(1500);
     check('popup affiché', (await ev(() => document.body.innerText)).length > 30);
     await shot('popup');
+    // Depuis une page de l'extension, Safari ouvre le site dans un autre onglet : on en crée un.
+    await wd('POST', `${s}/window`, { handle: (await wd('POST', `${s}/window/new`, { type: 'tab' })).handle });
     await wd('POST', `${s}/url`, { url: 'https://hadithshare.com/fr' }).catch((e) => console.log('chargement du site', e.message));
     await wait(2000);
     check('le site reconnaît l’extension', await ev(() => [...document.documentElement.attributes].some((a) => a.name.startsWith('data-hadithshare-ext'))));
