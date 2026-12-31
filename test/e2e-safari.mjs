@@ -78,7 +78,9 @@ if (process.argv.includes('--serveur')) {
   fs.writeFileSync(mf, JSON.stringify(m));
 
   const driver = spawn('safaridriver', ['-p', '4444'], { stdio: 'inherit' });
-  process.on('exit', () => driver.kill());
+  // Une fenêtre de Safari restée ouverte bloque tout : on arrête après un délai, captures à l'appui.
+  process.on('exit', () => { driver.kill('SIGKILL'); try { execFileSync('killall', ['-9', 'Safari', 'safaridriver'], { stdio: 'ignore' }); } catch { /* déjà fermés */ } });
+  setTimeout(() => { console.log('FAIL délai dépassé'); sh('screencapture -x dist/captures/ecran-bloque.png'); process.exit(1); }, 5 * 60000).unref();
   await wait(2000);
   let limit = 20000; // au-delà : Safari est bloqué par une fenêtre
   const wd = async (method, p, body) => {
@@ -134,7 +136,7 @@ if (process.argv.includes('--serveur')) {
     await wait(3000);
     fs.mkdirSync(path.join(root, 'dist/captures'), { recursive: true });
     sh('screencapture -x dist/captures/ecran-permission.png');
-    sh(`osascript -e 'tell application "System Events" to tell process "Safari" to get entire contents of windows' | tr ',' '\\n' | grep -i "button\\|sheet" | head -60`);
+    sh(`osascript -e 'tell application "System Events" to tell process "Safari"' -e 'set r to ""' -e 'repeat with w in windows' -e 'set r to r & name of w & " / " & (name of buttons of w as text) & linefeed' -e 'repeat with sh in sheets of w' -e 'set r to r & "feuille : " & (name of buttons of sh as text) & linefeed' -e 'end repeat' -e 'end repeat' -e 'return r' -e 'end tell'`);
     sh('ls -la ~/Library/Containers/com.apple.Safari/Data/Library/Safari/WebExtensions ~/Library/Safari/WebExtensions; for f in ~/Library/Containers/com.apple.Safari/Data/Library/Safari/WebExtensions/*.plist; do plutil -p "$f"; done');
     console.log('accès', JSON.stringify(await ev(() => chrome.permissions.getAll()).catch((e) => e.message)));
     limit = 170000;
