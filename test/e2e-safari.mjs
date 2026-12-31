@@ -80,8 +80,9 @@ if (process.argv.includes('--serveur')) {
   const driver = spawn('safaridriver', ['-p', '4444'], { stdio: 'inherit' });
   process.on('exit', () => driver.kill());
   await wait(2000);
+  let limit = 20000; // au-delà : Safari est bloqué par une fenêtre
   const wd = async (method, p, body) => {
-    const r = await fetch(`http://localhost:4444${p}`, { method, body: body === undefined ? undefined : JSON.stringify(body) });
+    const r = await fetch(`http://localhost:4444${p}`, { method, body: body === undefined ? undefined : JSON.stringify(body), signal: AbortSignal.timeout(/execute/.test(p) ? limit : 60000) });
     const { value } = await r.json();
     if (value?.error) throw new Error(`${p} : ${value.error} ${value.message}`);
     return value;
@@ -123,16 +124,17 @@ if (process.argv.includes('--serveur')) {
     const perms = await ev(async () => ({ all: await chrome.permissions.getAll(), fb: await chrome.permissions.contains({ origins: ['https://www.facebook.com/*'] }) }));
     console.log('permissions', JSON.stringify(perms));
     // Sonde : demande d'accès par un vrai clic, puis capture de l'écran entier.
-    await ev((origins) => { const b = document.createElement('button'); b.id = 'essai'; b.textContent = 'Accès'; b.style.cssText = 'position:fixed;top:0;left:0;z-index:9999;font-size:30px'; b.onclick = () => { window.essai = 'demandé'; chrome.permissions.request({ origins }).then((v) => { window.essai = v; }, (e) => { window.essai = e.message; }); }; document.body.append(b); }, m.host_permissions);
-    const btn = Object.values(await wd('POST', `${s}/element`, { using: 'css selector', value: '#essai' }))[0];
-    await wd('POST', `${s}/element/${btn}/click`, {});
+    const btn = Object.values(await wd('POST', `${s}/element`, { using: 'css selector', value: '#allowNetworks' }))[0];
+    console.log('sites à autoriser :', await ev(() => document.querySelector('#accessList').textContent));
+    wd('POST', `${s}/element/${btn}/click`, {}).then(() => console.log('clic fait'), (e) => console.log('clic', e.message));
     await wait(3000);
     fs.mkdirSync(path.join(root, 'dist/captures'), { recursive: true });
     const sh = (c) => { try { console.log(`$ ${c}\n${execFileSync('bash', ['-c', c], { timeout: 30000 }).toString().slice(0, 6000)}`); } catch (e) { console.log(`$ ${c}\n${e.message} ${e.stdout || ''}`); } };
     sh('screencapture -x dist/captures/ecran-permission.png');
     sh(`osascript -e 'tell application "System Events" to tell process "Safari" to get entire contents of windows' | tr ',' '\\n' | grep -i "button\\|sheet" | head -60`);
     sh('ls -la ~/Library/Containers/com.apple.Safari/Data/Library/Safari/WebExtensions ~/Library/Safari/WebExtensions; for f in ~/Library/Containers/com.apple.Safari/Data/Library/Safari/WebExtensions/*.plist; do plutil -p "$f"; done');
-    console.log('réponse', await ev(() => String(window.essai)).catch((e) => e.message));
+    console.log('accès', JSON.stringify(await ev(() => chrome.permissions.getAll()).catch((e) => e.message)));
+    limit = 170000;
     const send = (type, extra = {}) => ev(async (t, e) => {
       const r = await Promise.race([chrome.runtime.sendMessage({ type: t, ...e }), new Promise((_, j) => setTimeout(() => j(new Error('sans réponse')), 160000))]);
       return r?.data?.startsWith?.('data:image') ? { ...r, data: r.data } : r;

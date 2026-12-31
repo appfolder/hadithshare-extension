@@ -304,16 +304,19 @@ $('importGroups').addEventListener('click', async () => {
 
 // ---------- Autres réseaux ----------
 // Le geste utilisateur reste nécessaire. On ne demande que les domaines des réseaux pris en charge.
+const BASE_ORIGINS = chrome.runtime.getManifest().host_permissions;
 async function refreshAccess() {
   const pending = [];
   for (const [key, network] of Object.entries(PLATFORMS)) {
     if (network.hosts.length && !await chrome.permissions.contains({ origins: network.hosts })) pending.push(key);
   }
-  $('networkAccess').hidden = !pending.length;
-  $('accessList').textContent = pending.map(pName).join(' · ');
+  // Safari n'accorde rien à l'installation, pas même Facebook et hadithshare.com.
+  const base = await chrome.permissions.contains({ origins: BASE_ORIGINS });
+  $('networkAccess').hidden = base && !pending.length;
+  $('accessList').textContent = [...(base ? [] : ['HadithShare', 'Facebook']), ...pending.map(pName)].join(' · ');
 }
 $('allowNetworks').addEventListener('click', async () => {
-  const origins = [...new Set(Object.values(PLATFORMS).flatMap((p) => p.hosts))];
+  const origins = [...new Set([...BASE_ORIGINS, ...Object.values(PLATFORMS).flatMap((p) => p.hosts)])];
   const ok = await chrome.permissions.request({ origins }).catch(() => false);
   if (ok) {
     await refreshAccess();
