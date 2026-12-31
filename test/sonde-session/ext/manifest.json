@@ -1,0 +1,1 @@
+{ "manifest_version": 3, "name": "Sonde session", "version": "1.0", "description": "Essai", "background": { "scripts": ["b.js"], "persistent": false }, "permissions": ["tabs"] }

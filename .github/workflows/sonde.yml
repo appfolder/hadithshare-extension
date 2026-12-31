@@ -1,0 +1,12 @@
+name: Sonde session
+on: { push: { branches: ["claude/safari"] } }
+permissions: { contents: read }
+jobs:
+  sonde:
+    runs-on: macos-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash test/sonde-session/run.sh; cat req.log
+      - if: always()
+        run: for f in dist/captures/*.png; do sips -Z 1000 -s format jpeg -s formatOptions 60 "$f" --out t.jpg >/dev/null && echo "IMG $(basename "$f" .png) $(base64 -i t.jpg | tr -d '\n')"; done
