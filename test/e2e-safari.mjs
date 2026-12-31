@@ -23,7 +23,16 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // ---------- Faux serveur (en administrateur : port 443) ----------
 if (process.argv.includes('--serveur')) {
   // Le vrai site, joint par son adresse (le nom est détourné vers cette machine).
-  const siteIp = execFileSync('dig', ['+short', 'hadithshare.com', '@1.1.1.1']).toString().trim().split('\n').pop();
+  // Safari lit aussi les adresses publiées dans le DNS (enregistrement HTTPS), sans passer par
+  // /etc/hosts : ces adresses sont donc rattachées à cette machine. Le vrai site est joint par une
+  // autre adresse de Cloudflare.
+  const siteIp = '104.16.132.229';
+  for (const host of NAMES) {
+    for (const [type, args] of [['A', ['255.255.255.255']], ['AAAA', ['prefixlen', '128']]]) {
+      const ips = execFileSync('dig', ['+short', host, type, '@1.1.1.1']).toString().trim().split('\n').filter((x) => /^[\d.]+$|:/.test(x));
+      for (const ip of ips) try { execFileSync('ifconfig', ['lo0', type === 'A' ? 'alias' : 'inet6', ip, ...(type === 'A' ? args : [...args, 'alias'])], { stdio: 'ignore' }); } catch { console.log('adresse non rattachée', ip); }
+    }
+  }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-cert-'));
   const [key, cert] = [path.join(dir, 'k.pem'), path.join(dir, 'c.pem')];
   execFileSync('/usr/bin/openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=HadithShare essai', '-addext', `subjectAltName=${NAMES.map((h) => `DNS:${h}`).join(',')}`,
@@ -38,6 +47,7 @@ if (process.argv.includes('--serveur')) {
   https.createServer({ key: fs.readFileSync(key), cert: fs.readFileSync(cert) }, (req, res) => {
     const host = (req.headers.host || '').split(':')[0];
     const url = new URL(req.url, `https://${host}`);
+    if (host !== 'hadithshare.com') console.log(req.method, host, req.url, req.headers.cookie || '');
     const html = (body) => { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(body); };
     if (url.pathname === '/__test/posted') {
       let body = ''; req.on('data', (c) => (body += c)); req.on('end', () => { posted.push({ host, ...JSON.parse(body) }); res.end('{}'); });
@@ -50,9 +60,10 @@ if (process.argv.includes('--serveur')) {
     }
     if (url.pathname === '/__fake/fake-lib.js') { res.setHeader('Content-Type', 'text/javascript'); return res.end(fs.readFileSync(path.join(fakeDir, 'fake-lib.js'))); }
     if (host === 'hadithshare.com') {
-      if (/^\/(render|api\/v1)\//.test(url.pathname)) seen.push(`${req.headers['sec-fetch-dest'] || '-'} ${url.pathname}`);
+      if (/^\/(render|api)\//.test(url.pathname)) seen.push(`${req.headers['sec-fetch-dest'] || '-'} ${url.pathname}`);
       const up = https.request({ host: siteIp, servername: 'hadithshare.com', path: req.url, method: req.method, headers: { ...req.headers, host: 'hadithshare.com', 'accept-encoding': 'identity' } }, (r) => {
         const headers = { ...r.headers };
+        delete headers['alt-svc']; // reste sur ce serveur
         // La page du site n'accepte pas encore les cadres de Safari : autorisation ajoutée ici (csp=1).
         if (csp && headers['content-security-policy']) headers['content-security-policy'] = headers['content-security-policy'].replace('moz-extension:', 'moz-extension: safari-web-extension:');
         res.writeHead(r.statusCode, headers); r.pipe(res);
@@ -172,8 +183,10 @@ if (process.argv.includes('--serveur')) {
       console.log(label, Date.now() - t0, 'ms', JSON.stringify(calls), r?.ok, r?.error || '');
       if (r?.data) { fs.mkdirSync(path.join(root, 'dist/captures'), { recursive: true }); fs.writeFileSync(path.join(root, `dist/captures/carte-csp${csp}.png`), Buffer.from(r.data.split(',')[1], 'base64')); }
       check(`image de la carte (${label})`, !!r?.ok && /^data:image\/png/.test(r.data), r);
-      if (csp === '1') check('image fabriquée par Safari, sans le serveur', calls.length > 0 && calls.every((c) => !c.includes('/api/v1/')), calls);
+      if (csp === '1') check('image fabriquée par Safari, sans le serveur', calls.length > 0 && calls.every((c) => !c.includes('/image')), calls);
     }
+    const cookie = await (async () => { const h = await wd('GET', `${s}/window`); const w = await wd('POST', `${s}/window/new`, { type: 'tab' }); await wd('POST', `${s}/window`, { handle: w.handle }); await wd('POST', `${s}/url`, { url: 'https://www.facebook.com/groups/111/' }); const v = await ev(() => `${document.title} | ${document.cookie} | ${document.body.innerText.slice(0, 80)}`); await shot('facebook'); await wd('DELETE', `${s}/window`); await wd('POST', `${s}/window`, { handle: h }); return v; })();
+    console.log('fausse page Facebook :', cookie);
     for (const id of ['111', ...targets.map((x) => `${x.platform}:${x.id}`)]) {
       const n = (await state()).posted.length;
       const t0 = Date.now();
@@ -181,7 +194,7 @@ if (process.argv.includes('--serveur')) {
       const p = (await state()).posted.slice(n);
       check(`publication ${id} (${Math.round((Date.now() - t0) / 1000)} s)`, !!r?.data?.ok && p.length === 1 && !!(p[0].file || p[0].image), { r, p });
     }
-    const logs = await ev(async () => Object.values(await chrome.storage.local.get(null)).filter(Array.isArray).flat().filter((x) => x?.msg).map((x) => `${x.level} ${x.msg} ${(x.details || []).join(' | ')}`).slice(-60));
+    const logs = await ev(async () => Object.values(await chrome.storage.local.get(null)).filter(Array.isArray).flat().filter((x) => x?.msg).map((x) => `${x.level} ${x.msg} ${JSON.stringify(x.details || '')}`).slice(-60));
     console.log(logs.join('\n'));
     await wd('POST', `${s}/window`, { handle: options });
     await shot('reglages-fin');
