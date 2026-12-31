@@ -122,6 +122,17 @@ if (process.argv.includes('--serveur')) {
     check('réglages affichés', info.text.length > 100, info);
     const perms = await ev(async () => ({ all: await chrome.permissions.getAll(), fb: await chrome.permissions.contains({ origins: ['https://www.facebook.com/*'] }) }));
     console.log('permissions', JSON.stringify(perms));
+    // Sonde : demande d'accès par un vrai clic, puis capture de l'écran entier.
+    await ev((origins) => { const b = document.createElement('button'); b.id = 'essai'; b.textContent = 'Accès'; b.style.cssText = 'position:fixed;top:0;left:0;z-index:9999;font-size:30px'; b.onclick = () => { window.essai = 'demandé'; chrome.permissions.request({ origins }).then((v) => { window.essai = v; }, (e) => { window.essai = e.message; }); }; document.body.append(b); }, m.host_permissions);
+    const btn = Object.values(await wd('POST', `${s}/element`, { using: 'css selector', value: '#essai' }))[0];
+    await wd('POST', `${s}/element/${btn}/click`, {});
+    await wait(3000);
+    fs.mkdirSync(path.join(root, 'dist/captures'), { recursive: true });
+    const sh = (c) => { try { console.log(`$ ${c}\n${execFileSync('bash', ['-c', c], { timeout: 30000 }).toString().slice(0, 6000)}`); } catch (e) { console.log(`$ ${c}\n${e.message} ${e.stdout || ''}`); } };
+    sh('screencapture -x dist/captures/ecran-permission.png');
+    sh(`osascript -e 'tell application "System Events" to tell process "Safari" to get entire contents of windows' | tr ',' '\\n' | grep -i "button\\|sheet" | head -60`);
+    sh('ls -la ~/Library/Containers/com.apple.Safari/Data/Library/Safari/WebExtensions ~/Library/Safari/WebExtensions; for f in ~/Library/Containers/com.apple.Safari/Data/Library/Safari/WebExtensions/*.plist; do plutil -p "$f"; done');
+    console.log('réponse', await ev(() => String(window.essai)).catch((e) => e.message));
     const send = (type, extra = {}) => ev(async (t, e) => {
       const r = await Promise.race([chrome.runtime.sendMessage({ type: t, ...e }), new Promise((_, j) => setTimeout(() => j(new Error('sans réponse')), 160000))]);
       return r?.data?.startsWith?.('data:image') ? { ...r, data: r.data } : r;
