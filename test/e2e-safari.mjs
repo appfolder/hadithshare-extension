@@ -144,8 +144,14 @@ if (process.argv.includes('--serveur')) {
     const { extension } = await wd('POST', `${s}/webextension`, { type: 'path', path: ext });
     check('extension acceptée par Safari', !!extension, extension);
     // À l'installation, l'extension ouvre ses réglages.
+    // Il arrive à Safari, tout juste lancé, de ne pas démarrer l'arrière-plan : on réinstalle une fois.
     let options;
     for (let i = 0; i < 80 && !options; i++) {
+      if (i === 30) {
+        console.log('NOTE réglages pas ouverts après 15 s : extension réinstallée');
+        await wd('DELETE', `${s}/webextension/${encodeURIComponent(extension)}`).catch((e) => console.log(e.message));
+        await wd('POST', `${s}/webextension`, { type: 'path', path: ext });
+      }
       await wait(500);
       for (const h of await wd('GET', `${s}/window/handles`)) {
         await wd('POST', `${s}/window`, { handle: h });
