@@ -51,6 +51,10 @@ if (process.argv.includes('--serveur')) {
     const host = (req.headers.host || '').split(':')[0];
     const url = new URL(req.url, `https://${host}`);
     if (host !== 'hadithshare.com') console.log(req.method, host, req.url, req.headers.cookie || '');
+    if (url.pathname === '/__test/cookie') {
+      if (url.searchParams.has('pose')) res.setHeader('Set-Cookie', 'essai=1; Secure; Path=/; SameSite=None; Max-Age=3600');
+      res.setHeader('Content-Type', 'text/html'); return res.end(`<title>${/essai=1/.test(req.headers.cookie || '') ? 'connecté' : 'inconnu'}</title>`);
+    }
     const html = (body) => { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(body); };
     if (url.pathname === '/__test/posted') {
       let body = ''; req.on('data', (c) => (body += c)); req.on('end', () => { posted.push({ host, ...JSON.parse(body) }); res.end('{}'); });
@@ -82,6 +86,7 @@ if (process.argv.includes('--serveur')) {
     }[`${host} ${url.pathname}`];
     if (api) { req.resume(); res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify(api)); }
     // Listes à importer : Pages Facebook et tableaux Pinterest (avec des liens à ignorer).
+    if (/facebook\.com$/.test(host)) res.setHeader('Set-Cookie', 'c_user=100012345; Secure; Path=/; Domain=.facebook.com');
     if (/facebook\.com$/.test(host) && url.pathname === '/pages/') return html(`<!doctype html><meta charset="utf-8"><body><div role="main">
       <a href="https://www.facebook.com/profile.php?id=100012345">Moi</a>
       <a href="https://www.facebook.com/HadithShareFr">HadithShare FR</a>
@@ -93,7 +98,7 @@ if (process.argv.includes('--serveur')) {
       <div data-test-id="board-card"><a href="/hadithshare/hadiths-du-jour/"><h2>Hadiths du jour</h2></a></div>
       <div data-test-id="board-card"><a href="/hadithshare/sunna/"><h2>Sunna</h2></a></div>
       <a href="/autre/tableau/">Autre</a></body>`);
-    if (/^(www\.|web\.)?facebook\.com$/.test(host)) { res.setHeader('Set-Cookie', 'c_user=100012345; Secure; Path=/; Domain=.facebook.com'); return html(fs.readFileSync(path.join(root, 'test/fake-facebook.html'))); }
+    if (/^(www\.|web\.)?facebook\.com$/.test(host)) { return html(fs.readFileSync(path.join(root, 'test/fake-facebook.html'))); }
     if (host === 'x.com') {
       res.setHeader('Set-Cookie', 'twid=u%3D111; Secure; Path=/');
       return html(fs.readFileSync(path.join(fakeDir, 'x.html'), 'utf8').replace('<div id="app"></div>', '<a data-testid="AppTabBar_Profile_Link" href="/hadith_fr">Profil</a><div id="app"></div>'));
@@ -220,6 +225,20 @@ if (process.argv.includes('--serveur')) {
       check(`publication ${id} (${Math.round((Date.now() - t0) / 1000)} s)`, !!r?.data?.ok && p.length === 1 && !!(p[0].file || p[0].image), { r, p });
     }
     if (part2) {
+      // Session partagée ? Un onglet ouvert par l'extension doit retrouver la connexion d'un autre onglet.
+      const tab = async () => { await wd('POST', `${s}/window`, { handle: (await wd('POST', `${s}/window/new`, { type: 'tab' })).handle }); };
+      await tab(); await wd('POST', `${s}/url`, { url: 'https://www.linkedin.com/__test/cookie?pose=1' });
+      await wd('POST', `${s}/url`, { url: 'https://www.linkedin.com/__test/cookie' });
+      const same = await wd('GET', `${s}/title`);
+      await tab(); await wd('POST', `${s}/url`, { url: 'https://www.linkedin.com/__test/cookie?autre' });
+      const other = await wd('GET', `${s}/title`);
+      await wd('POST', `${s}/window`, { handle: options });
+      const fromExt = await ev(async () => {
+        const t = await chrome.tabs.create({ url: 'https://www.linkedin.com/__test/cookie?extension', active: false });
+        await new Promise((r) => setTimeout(r, 4000));
+        const { title } = await chrome.tabs.get(t.id); await chrome.tabs.remove(t.id); return title;
+      });
+      console.log('session :', JSON.stringify({ same, other, fromExt }));
       check('Page Facebook : la bonne Page', (await state()).posted.some((p) => p.host === 'business.facebook.com' && p.asset === '1122334455'), (await state()).posted);
       const list = (r) => (r?.data?.items || r?.data?.groups || r?.data?.pages || []);
       for (const [label, type, extra, key, want] of [
