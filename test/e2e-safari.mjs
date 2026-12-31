@@ -15,9 +15,11 @@ const HOSTS = {
   'x.com': 'x', 'bsky.app': 'bluesky', 'www.threads.com': 'threads', 'www.linkedin.com': 'linkedin', 'www.instagram.com': 'instagram',
   'www.pinterest.com': 'pinterest', 'web.whatsapp.com': 'whatsapp', 'web.telegram.org': 'telegram', 'business.facebook.com': 'fbpage',
 };
-const NAMES = ['hadithshare.com', 'www.facebook.com', ...Object.keys(HOSTS)];
+const NAMES = ['hadithshare.com', 'www.facebook.com', 'web.facebook.com', 'facebook.com', ...Object.keys(HOSTS)];
 // Le certificat du faux serveur n'est connu que de cette machine d'essai ; seul ce script s'en passe.
 const local = (q) => new Promise((resolve, reject) => https.get({ host: '127.0.0.1', servername: 'hadithshare.com', path: `/__test/state${q}`, rejectUnauthorized: false, headers: { host: 'hadithshare.com' } }, (r) => { let b = ''; r.on('data', (c) => (b += c)); r.on('end', () => resolve(JSON.parse(b))); }).on('error', reject));
+// Réseaux de Meta : sans ce blocage, Safari atteint parfois le vrai Facebook malgré /etc/hosts.
+const FB_NETS = ['31.13.24.0/21', '31.13.64.0/18', '57.141.0.0/16', '57.144.0.0/14', '66.220.144.0/20', '69.171.224.0/19', '102.132.96.0/20', '129.134.0.0/16', '157.240.0.0/16', '163.70.128.0/17', '173.252.64.0/18', '179.60.192.0/22', '185.60.216.0/22'];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- Faux serveur (en administrateur : port 443) ----------
@@ -27,11 +29,11 @@ if (process.argv.includes('--serveur')) {
   // /etc/hosts : ces adresses sont donc rattachées à cette machine. La première adresse du
   // vrai site reste joignable, mais seulement pour ce serveur (administrateur), pas pour Safari.
   const siteIp = execFileSync('dig', ['+short', 'hadithshare.com', '@1.1.1.1']).toString().trim().split('\n').pop();
-  execFileSync('pfctl', ['-ef', '-'], { input: `block return out quick proto { tcp udp } from any to ${siteIp} user != root\n`, stdio: ['pipe', 'ignore', 'ignore'] });
+  execFileSync('pfctl', ['-ef', '-'], { input: `block return out quick proto { tcp udp } from any to { ${[siteIp, ...FB_NETS].join(' ')} } user != root\n`, stdio: ['pipe', 'ignore', 'ignore'] });
   for (const host of NAMES) {
     for (const [type, args] of [['A', ['255.255.255.255']], ['AAAA', ['prefixlen', '128']]]) {
       const ips = execFileSync('dig', ['+short', host, type, '@1.1.1.1']).toString().trim().split('\n').filter((x) => /^[\d.]+$|:/.test(x));
-      for (const ip of ips) if (ip !== siteIp) try { execFileSync('ifconfig', ['lo0', type === 'A' ? 'alias' : 'inet6', ip, ...(type === 'A' ? args : [...args, 'alias'])], { stdio: 'ignore' }); } catch { console.log('adresse non rattachée', ip); }
+      for (const ip of ips) if (ip !== siteIp && !/^(31|57|66|69|102|129|157|163|173|179|185)\./.test(ip)) try { execFileSync('ifconfig', ['lo0', type === 'A' ? 'alias' : 'inet6', ip, ...(type === 'A' ? args : [...args, 'alias'])], { stdio: 'ignore' }); } catch { console.log('adresse non rattachée', ip); }
     }
   }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hs-cert-'));
@@ -72,7 +74,7 @@ if (process.argv.includes('--serveur')) {
       up.on('error', (e) => { res.statusCode = 502; res.end(e.message); });
       return req.pipe(up);
     }
-    if (host === 'www.facebook.com') { res.setHeader('Set-Cookie', 'c_user=100012345; Secure; Path=/; Domain=.facebook.com'); return html(fs.readFileSync(path.join(root, 'test/fake-facebook.html'))); }
+    if (/^(www\.|web\.)?facebook\.com$/.test(host)) { res.setHeader('Set-Cookie', 'c_user=100012345; Secure; Path=/; Domain=.facebook.com'); return html(fs.readFileSync(path.join(root, 'test/fake-facebook.html'))); }
     if (host === 'x.com') {
       res.setHeader('Set-Cookie', 'twid=u%3D111; Secure; Path=/');
       return html(fs.readFileSync(path.join(fakeDir, 'x.html'), 'utf8').replace('<div id="app"></div>', '<a data-testid="AppTabBar_Profile_Link" href="/hadith_fr">Profil</a><div id="app"></div>'));
@@ -102,7 +104,7 @@ if (process.argv.includes('--serveur')) {
     return value;
   };
   const s = `/session/${(await wd('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'safari', acceptInsecureCerts: true } } })).sessionId}`;
-  await wd('POST', `${s}/timeouts`, { script: 170000, pageLoad: 60000 });
+  await wd('POST', `${s}/timeouts`, { script: 170000, pageLoad: 25000 });
   let failures = 0;
   const check = (name, ok, info = '') => { console.log(`${ok ? 'OK  ' : 'FAIL'} ${name} ${ok ? '' : typeof info === 'string' ? info : JSON.stringify(info)}`); if (!ok) failures++; };
   const ev = (fn, ...args) => wd('POST', `${s}/execute/async`, {
@@ -186,8 +188,6 @@ if (process.argv.includes('--serveur')) {
       check(`image de la carte (${label})`, !!r?.ok && /^data:image\/png/.test(r.data), r);
       if (csp === '1') check('image fabriquée par Safari, sans le serveur', calls.length > 0 && calls.every((c) => !c.includes('/image')), calls);
     }
-    const cookie = await (async () => { const h = await wd('GET', `${s}/window`); const w = await wd('POST', `${s}/window/new`, { type: 'tab' }); await wd('POST', `${s}/window`, { handle: w.handle }); await wd('POST', `${s}/url`, { url: 'https://www.facebook.com/groups/111/' }); const v = await ev(() => `${document.title} | ${document.cookie} | ${document.body.innerText.slice(0, 80)}`); await shot('facebook'); await wd('DELETE', `${s}/window`); await wd('POST', `${s}/window`, { handle: h }); return v; })();
-    console.log('fausse page Facebook :', cookie);
     for (const id of ['111', ...targets.map((x) => `${x.platform}:${x.id}`)]) {
       const n = (await state()).posted.length;
       const t0 = Date.now();
@@ -204,7 +204,7 @@ if (process.argv.includes('--serveur')) {
         await chrome.storage.local.set({
           settings: { ...settings, enabled: true, targets: settings.targets.filter((x) => x.platform === 'whatsapp'), groups: [],
             schedule: { ...settings.schedule, start: '00:00', end: '23:59', days: [0, 1, 2, 3, 4, 5, 6], minGapMinutes: 10, postsPerDay: 20, networks: { whatsapp: { perDay: 20, perTarget: 20 } } } },
-          state: { ...state, history: [], running: false, nextAt: Date.now() + 45000, netNext: { whatsapp: Date.now() + 45000 } },
+          state: { ...state, history: [], running: false, pausedReason: null, pausedUntil: null, pausedPlatforms: {}, consecutiveErrors: 0, nextAt: Date.now() + 45000, netNext: { whatsapp: Date.now() + 45000 } },
         });
       });
       const t0 = Date.now();
@@ -221,7 +221,7 @@ if (process.argv.includes('--serveur')) {
     await wait(1500);
     check('popup affiché', (await ev(() => document.body.innerText)).length > 30);
     await shot('popup');
-    await wd('POST', `${s}/url`, { url: 'https://hadithshare.com/fr' });
+    await wd('POST', `${s}/url`, { url: 'https://hadithshare.com/fr' }).catch((e) => console.log('chargement du site', e.message));
     await wait(2000);
     check('le site reconnaît l’extension', await ev(() => [...document.documentElement.attributes].some((a) => a.name.startsWith('data-hadithshare-ext'))));
   } catch (e) { check('déroulement', false, e.stack); }

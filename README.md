@@ -79,6 +79,17 @@ Déployer d’abord la migration des jetons par profil et le site associé. La c
 
 Déconnectée, l'extension garde les derniers réglages reçus et redevient modifiable ici. Les publications partent toujours du navigateur.
 
+## Safari (Mac)
+
+`npm run build:safari` écrit `dist/safari/` et `dist/hadithshare-safari-<version>.zip`, le zip à déposer dans App Store Connect (Users and Access → Xcode Cloud → Safari Web Extension Packager) : aucun Mac nécessaire. Même code que Chrome, avec ces différences :
+
+- Safari n'accorde aucun site à l'installation : le bouton « Autoriser » des réglages demande aussi Facebook et hadithshare.com. Choisir « Always Allow ».
+- Pas de notifications d'extension : la pastille de l'icône et l'onglet Logs signalent les problèmes.
+- Comme dans Firefox, la publication se fait au premier plan, puis le focus est rendu.
+- iPhone et iPad : pas prévu, Safari n'y laisse pas une extension ouvrir ou piloter des fenêtres.
+
+`.github/workflows/safari.yml` compile l'app Mac et lance `test/e2e-safari.mjs` dans le vrai Safari, sur de fausses pages des réseaux. Ce test modifie `/etc/hosts`, le pare-feu et le trousseau : il refuse de tourner ailleurs que sur GitHub Actions.
+
 ## Tests
 
 Avec Node.js 22 ou supérieur, installer les dépendances avec `npm ci`, puis Chromium avec `npx playwright install chromium`.
