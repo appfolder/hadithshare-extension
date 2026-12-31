@@ -911,6 +911,17 @@
       }
     }
   },
+  "errPinterestDrafts": {
+    "message": "Your Pinterest drafts list is full ($p1$ at most), so Pinterest blocks new Pins. Delete some drafts on the “Create Pin” page, then click “Start”.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPinterestNotConfirmed": {
+    "message": "Pinterest did not confirm the post: the Pin probably stayed in your drafts."
+  },
   "errImageRequired": {
     "message": "This network requires the card image."
   },

@@ -911,6 +911,17 @@
       }
     }
   },
+  "errPinterestDrafts": {
+    "message": "আপনার Pinterest খসড়ার তালিকা পূর্ণ (সর্বোচ্চ $p1$টি), তাই Pinterest নতুন পিন আটকে দিচ্ছে। পিন তৈরির পাতায় কিছু খসড়া মুছুন, তারপর “শুরু করুন”-এ ক্লিক করুন।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPinterestNotConfirmed": {
+    "message": "Pinterest প্রকাশ নিশ্চিত করেনি: পিনটি সম্ভবত খসড়াতেই রয়ে গেছে।"
+  },
   "errImageRequired": {
     "message": "এই নেটওয়ার্কে কার্ডের ছবি প্রয়োজন।"
   },

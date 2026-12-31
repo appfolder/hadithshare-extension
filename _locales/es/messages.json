@@ -911,6 +911,17 @@
       }
     }
   },
+  "errPinterestDrafts": {
+    "message": "Tu lista de borradores de Pinterest está llena ($p1$ como máximo) y Pinterest bloquea los nuevos Pines. Elimina borradores en la página de creación de Pines y haz clic en «Iniciar».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPinterestNotConfirmed": {
+    "message": "Pinterest no confirmó la publicación: probablemente el Pin se quedó en borradores."
+  },
   "errImageRequired": {
     "message": "Esta red exige la imagen de la tarjeta."
   },

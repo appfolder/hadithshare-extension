@@ -911,6 +911,17 @@
       }
     }
   },
+  "errPinterestDrafts": {
+    "message": "Pinterest taslak listeniz dolu (en fazla $p1$), bu yüzden Pinterest yeni Pin'leri engelliyor. Pin oluşturma sayfasında taslakları silin, ardından “Başlat”a tıklayın.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPinterestNotConfirmed": {
+    "message": "Pinterest yayını onaylamadı: Pin büyük olasılıkla taslak olarak kaldı."
+  },
   "errImageRequired": {
     "message": "Bu ağ kart görselini gerektirir."
   },

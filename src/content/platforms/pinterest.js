@@ -10,6 +10,17 @@
 
   const q = (sel) => [...document.querySelectorAll(sel)].find(K.visible) || null;
 
+  // Pinterest garde 50 brouillons au plus. Liste pleine : il verrouille tous les champs de l'épingle.
+  const MAX_DRAFTS = 50;
+  const draftCount = () => {
+    const m = (document.querySelector('[data-test-id="storyboard-drafts-sidebar-header-title"]')?.innerText || '').match(/\d+/);
+    return Math.max(m ? +m[0] : 0, document.querySelectorAll('[data-test-id^="pinDraft-"]').length);
+  };
+  const draftIds = () => [...document.querySelectorAll('[data-test-id^="pinDraft-"]')].map((e) => e.getAttribute('data-test-id'));
+  const pinLinks = () => [...document.querySelectorAll('a[href*="/pin/"]')].filter(K.visible)
+    .map((a) => new URL(a.getAttribute('href'), location.origin)).filter((u) => /^\/pin\/\d+/.test(u.pathname)).map((u) => u.href);
+  const checkDrafts = () => { if (draftCount() >= MAX_DRAFTS) throw new StepError('drafts', t('errPinterestDrafts', MAX_DRAFTS)); };
+
   async function chooseBoard(name, pause) {
     const dd = await waitFor(() => q('[data-test-id="board-dropdown-select-button"], [data-test-id="board-dropdown-select-btn"]'), 15000);
     if (!dd) throw new StepError('board', t('errBoardNotFound', name));
@@ -33,17 +44,25 @@
     if (!imageDataUrl) throw new StepError('image', t('errImageRequired'));
     const input = await waitFor(() => document.querySelector('#storyboard-upload-input, input[type="file"][accept*="image"]'), 25000);
     if (!input) throw new StepError('composer', t('errComposer'));
+    // La liste des brouillons s'affiche un peu après la page.
+    await waitFor(() => draftCount() > 0, 4000);
+    checkDrafts();
     await pause(800, 1500);
+    const draftsBefore = new Set(draftIds());
     K.attachFile(K.dataUrlToFile(imageDataUrl, imageName), { input });
-    const ok = await waitFor(() => q('[data-test-id="story-pin-image-block"] img, [data-test-id="storyboard-media-preview"] img, img[src^="blob:"], [data-test-id="pin-draft-image"] img'), 30000);
-    if (!ok) throw new StepError('image', t('errImageMissing'));
+    // Pinterest déverrouille le titre et la description une fois l'image reçue (parfois long sur une
+    // connexion lente). Ne pas se fier à une image de la page : les brouillons ont chacun la leur.
+    const titleField = () => q('#storyboard-selector-title, input[id*="title" i]');
+    const description = () => q('[data-test-id="storyboard-description-field-container"] [contenteditable="true"], [data-test-id*="description"] [contenteditable="true"], textarea[id*="description" i]');
+    const editable = (el) => el && !el.disabled && !el.readOnly;
+    const ready = await waitFor(() => editable(description()) && (!titleField() || editable(titleField())), 90000);
+    if (!ready) { checkDrafts(); throw new StepError('image', t('errImageMissing')); }
     await pause(1200, 2400);
 
-    const titleBox = await waitFor(() => { const i = q('#storyboard-selector-title, input[id*="title" i]'); return i && !i.disabled ? i : null; }, 15000);
+    const titleBox = titleField();
     if (titleBox && title) { K.setValue(titleBox, title); await pause(400, 900); }
     // Le chargement de l’image et le choix du tableau peuvent remplacer l’éditeur.
     // Deux saisies au maximum pour cette épingle, toujours avant le clic de publication.
-    const description = () => q('[data-test-id="storyboard-description-field-container"] [contenteditable="true"], [data-test-id*="description"] [contenteditable="true"], textarea[id*="description" i]');
     const clean = (s) => String(s ?? '').normalize('NFC').replace(/\s+/gu, ' ').trim();
     const read = (el) => clean(el?.value ?? el?.innerText);
     const complete = (el) => el && read(el) === clean(text);
@@ -119,21 +138,27 @@
       throw new StepError('publish', `${t('errPublishButton')} [${state}${why.length ? ' · ' + [...new Set(why)].slice(0, 3).join(' · ') : ''}]`);
     }
     await pause(600, 1400);
-    const desc = await ensureDescription();
+    await ensureDescription();
     btn = publishBtn();
     if (!enabled(btn)) throw new StepError('publish', t('errPublishButton'));
+    // Preuve de publication : message de Pinterest, ou retrait du brouillon, apparus
+    // APRÈS le clic. L'éditeur qui disparaît ne prouve rien : Pinterest le retire dès le clic, et
+    // fermer l'onglet à ce moment laissait l'épingle en brouillon.
+    const said = () => { const body = norm(document.body.innerText); return PUBLISHED.filter((p) => body.includes(norm(p))); };
+    const saidBefore = new Set(said());
+    const linksBefore = new Set(pinLinks());
+    const newLink = () => pinLinks().filter((u) => !linksBefore.has(u)).pop() || null;
+    const ownDraft = draftIds().find((id) => !draftsBefore.has(id)) || null;
+    const countBefore = draftCount();
+    const draftGone = () => ownDraft && draftCount() > 0 && draftCount() < countBefore && !draftIds().includes(ownDraft);
     await K.publishClicked();
     btn.click();
     const out = await waitFor(() => {
       if (K.pageSays(K.RATE_LIMIT)) return 'ratelimit';
-      const body = norm(document.body.innerText);
-      if (PUBLISHED.some((p) => body.includes(norm(p)))) return 'sent';
-      if (!desc.isConnected) return 'sent';
-      return null;
+      return said().some((p) => !saidBefore.has(p)) || draftGone() ? 'sent' : null;
     }, 60000, 700);
     if (out === 'ratelimit') throw new StepError('ratelimit', t('errRateLimitedPlatform', 'Pinterest'));
-    if (!out) throw new StepError('confirm', t('errNotSent'));
-    const a = await waitFor(() => [...document.querySelectorAll('a[href*="/pin/"]')].filter(K.visible).pop(), 6000);
-    return { postUrl: a ? new URL(a.getAttribute('href'), location.origin).href : null };
+    if (!out) throw new StepError('confirm', t('errPinterestNotConfirmed'));
+    return { postUrl: await waitFor(newLink, 6000) };
   });
 })();

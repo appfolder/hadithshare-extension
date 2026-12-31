@@ -911,6 +911,17 @@
       }
     }
   },
+  "errPinterestDrafts": {
+    "message": "Daftar draf Pinterest Anda penuh (maksimal $p1$), sehingga Pinterest memblokir Pin baru. Hapus beberapa draf di halaman pembuatan Pin, lalu klik “Mulai”.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPinterestNotConfirmed": {
+    "message": "Pinterest tidak mengonfirmasi publikasi: Pin kemungkinan masih berupa draf."
+  },
   "errImageRequired": {
     "message": "Jejaring ini memerlukan gambar kartu."
   },

@@ -911,6 +911,17 @@
       }
     }
   },
+  "errPinterestDrafts": {
+    "message": "قائمة مسودات Pinterest ممتلئة ($p1$ كحد أقصى)، لذلك يمنع Pinterest إنشاء دبابيس جديدة. احذف بعض المسودات من صفحة إنشاء الدبوس ثم اضغط «تشغيل».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPinterestNotConfirmed": {
+    "message": "لم يؤكد Pinterest النشر: على الأرجح بقي الدبوس في المسودات."
+  },
   "errImageRequired": {
     "message": "هذه الشبكة تتطلب صورة البطاقة."
   },

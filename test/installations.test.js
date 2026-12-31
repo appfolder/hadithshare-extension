@@ -15,6 +15,16 @@ test('Les erreurs Pinterest restent isolées des autres réseaux', () => {
   assert.equal(recordPlatformResult(state, { ...failure, step: 'permission' }, 3), 1);
 });
 
+test('Pinterest se met en pause après plusieurs échecs de suite, pour ne pas remplir les brouillons', () => {
+  const state = {};
+  const fail = (platform, step) => recordPlatformResult(state, { platform, ok: false, step }, 3);
+  assert.equal(fail('pinterest', 'publish'), 0);
+  assert.equal(fail('pinterest', 'board'), 0);
+  assert.equal(fail('pinterest', 'image'), 3);
+  assert.equal(fail('pinterest', 'drafts'), 1);
+  for (let i = 0; i < 4; i++) assert.equal(fail('whatsapp', 'chat'), 0);
+});
+
 test('Les appels simultanés et les mises à jour réutilisent le même identifiant', async (t) => {
   let store = {}, writes = 0;
   const original = globalThis.chrome;

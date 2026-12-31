@@ -911,6 +911,17 @@
       }
     }
   },
+  "errPinterestDrafts": {
+    "message": "آپ کی Pinterest مسودوں کی فہرست بھر چکی ہے (زیادہ سے زیادہ $p1$)، اس لیے Pinterest نئے پن روک رہا ہے۔ پن بنانے کے صفحے پر کچھ مسودے حذف کریں، پھر «شروع کریں» پر کلک کریں۔",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPinterestNotConfirmed": {
+    "message": "Pinterest نے اشاعت کی تصدیق نہیں کی: غالباً پن مسودوں میں رہ گیا ہے۔"
+  },
   "errImageRequired": {
     "message": "اس نیٹ ورک کے لیے کارڈ کی تصویر ضروری ہے۔"
   },

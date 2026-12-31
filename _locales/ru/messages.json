@@ -911,6 +911,17 @@
       }
     }
   },
+  "errPinterestDrafts": {
+    "message": "Список черновиков Pinterest заполнен (не более $p1$), поэтому Pinterest блокирует новые пины. Удалите черновики на странице создания пина и нажмите «Запустить».",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPinterestNotConfirmed": {
+    "message": "Pinterest не подтвердил публикацию: скорее всего, пин остался в черновиках."
+  },
   "errImageRequired": {
     "message": "Этой сети нужно изображение карточки."
   },

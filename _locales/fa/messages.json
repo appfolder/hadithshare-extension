@@ -911,6 +911,17 @@
       }
     }
   },
+  "errPinterestDrafts": {
+    "message": "فهرست پیش‌نویس‌های Pinterest شما پر است (حداکثر $p1$) و Pinterest پین‌های جدید را مسدود می‌کند. چند پیش‌نویس را در صفحه ساخت پین حذف کنید، سپس روی «شروع» بزنید.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPinterestNotConfirmed": {
+    "message": "Pinterest انتشار را تأیید نکرد: احتمالاً پین در پیش‌نویس‌ها مانده است."
+  },
   "errImageRequired": {
     "message": "این شبکه به تصویر کارت نیاز دارد."
   },

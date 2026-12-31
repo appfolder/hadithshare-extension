@@ -100,8 +100,10 @@ export function recordPlatformResult(state, entry, limit) {
     delete counts[key];
     return 0;
   }
-  if (isGroupError(entry)) return 0;
-  if (['session', 'permission', 'ratelimit', 'account'].includes(entry.step)) {
+  // Pinterest : chaque échec après l'envoi de l'image laisse un brouillon (50 au plus). Passer au
+  // tableau suivant sans jamais s'arrêter remplirait la liste : ces échecs comptent aussi.
+  if (isGroupError(entry) && key !== 'pinterest') return 0;
+  if (['session', 'permission', 'ratelimit', 'account', 'drafts'].includes(entry.step)) {
     delete counts[key];
     return 1;
   }

@@ -911,6 +911,17 @@
       }
     }
   },
+  "errPinterestDrafts": {
+    "message": "Deine Pinterest-Entwurfsliste ist voll (höchstens $p1$), daher blockiert Pinterest neue Pins. Lösche Entwürfe auf der Seite zum Erstellen von Pins und klicke dann auf „Starten“.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPinterestNotConfirmed": {
+    "message": "Pinterest hat die Veröffentlichung nicht bestätigt: Der Pin ist wahrscheinlich ein Entwurf geblieben."
+  },
   "errImageRequired": {
     "message": "Dieses Netzwerk benötigt das Kartenbild."
   },

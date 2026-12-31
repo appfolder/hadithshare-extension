@@ -911,6 +911,17 @@
       }
     }
   },
+  "errPinterestDrafts": {
+    "message": "A sua lista de rascunhos do Pinterest está cheia (no máximo $p1$) e o Pinterest bloqueia novos Pins. Elimine rascunhos na página de criação de Pins e clique em “Iniciar”.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPinterestNotConfirmed": {
+    "message": "O Pinterest não confirmou a publicação: o Pin provavelmente ficou nos rascunhos."
+  },
   "errImageRequired": {
     "message": "Esta rede exige a imagem do cartão."
   },

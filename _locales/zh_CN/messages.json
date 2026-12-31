@@ -911,6 +911,17 @@
       }
     }
   },
+  "errPinterestDrafts": {
+    "message": "你的 Pinterest 草稿列表已满（最多 $p1$ 个），因此 Pinterest 阻止创建新 Pin 图。请在创建 Pin 图页面删除一些草稿，然后点击“开始”。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPinterestNotConfirmed": {
+    "message": "Pinterest 未确认发布：该 Pin 图可能仍是草稿。"
+  },
   "errImageRequired": {
     "message": "该平台需要卡片图片。"
   },

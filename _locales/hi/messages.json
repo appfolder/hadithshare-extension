@@ -911,6 +911,17 @@
       }
     }
   },
+  "errPinterestDrafts": {
+    "message": "आपकी Pinterest ड्राफ़्ट सूची भर गई है (अधिकतम $p1$), इसलिए Pinterest नए पिन रोक रहा है। पिन बनाने वाले पेज पर कुछ ड्राफ़्ट हटाएँ, फिर “शुरू करें” पर क्लिक करें।",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPinterestNotConfirmed": {
+    "message": "Pinterest ने प्रकाशन की पुष्टि नहीं की: पिन शायद ड्राफ़्ट में ही रह गया।"
+  },
   "errImageRequired": {
     "message": "इस नेटवर्क के लिए कार्ड की इमेज ज़रूरी है।"
   },
