@@ -91,6 +91,9 @@ async function fixFalseFailures() {
   }
   if (changed) await saveState(state);
 }
+// Safari n'annonce pas toujours l'installation (onInstalled) : sans cette alarme, rien ne serait planifié.
+if (IS_SAFARI) chrome.alarms.get(TICK).then((a) => a || chrome.alarms.create(TICK, { periodInMinutes: 1 })).catch(() => {});
+
 chrome.runtime.onStartup.addListener(async () => {
   await chrome.alarms.create(TICK, { periodInMinutes: 1 });
   log('debug', 'system', t('logStartup'));
