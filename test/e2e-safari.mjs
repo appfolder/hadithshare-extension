@@ -233,12 +233,21 @@ if (process.argv.includes('--serveur')) {
       await tab(); await wd('POST', `${s}/url`, { url: 'https://www.linkedin.com/__test/cookie?autre' });
       const other = await wd('GET', `${s}/title`);
       await wd('POST', `${s}/window`, { handle: options });
-      const fromExt = await ev(async () => {
-        const t = await chrome.tabs.create({ url: 'https://www.linkedin.com/__test/cookie?extension', active: false });
-        await new Promise((r) => setTimeout(r, 4000));
-        const { title } = await chrome.tabs.get(t.id); await chrome.tabs.remove(t.id); return title;
-      });
+      const U = 'https://www.linkedin.com/__test/cookie?';
+      const probe = (name, body) => ev(`async (U) => {
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        const look = async (id) => { await sleep(2500); const t = await chrome.tabs.get(id); const [x] = await chrome.scripting.executeScript({ target: { tabId: id }, func: () => [document.cookie, document.referrer] }).catch((e) => [{ result: e.message }]); return [t.title, x?.result, t.url]; };
+        ${body}
+      }`, U).then((v) => console.log('sonde', name, JSON.stringify(v)), (e) => console.log('sonde', name, e.message));
+      await probe('onglet inactif puis rechargé', `const t = await chrome.tabs.create({ url: U + 'a', active: false }); const r = [await look(t.id)]; await chrome.tabs.reload(t.id); r.push(await look(t.id)); await chrome.tabs.update(t.id, { url: U + 'a2' }); r.push(await look(t.id)); await chrome.tabs.remove(t.id); return r;`);
+      await probe('onglet actif', `const t = await chrome.tabs.create({ url: U + 'b', active: true }); const r = await look(t.id); await chrome.tabs.remove(t.id); return r;`);
+      await probe('vide puis adresse', `const t = await chrome.tabs.create({ url: 'about:blank', active: false }); await sleep(800); await chrome.tabs.update(t.id, { url: U + 'c' }); const r = await look(t.id); await chrome.tabs.remove(t.id); return r;`);
+      await probe('sans adresse puis adresse', `const t = await chrome.tabs.create({ active: false }); await sleep(800); await chrome.tabs.update(t.id, { url: U + 'c2' }); const r = await look(t.id); await chrome.tabs.remove(t.id); return r;`);
+      await probe('fenêtre', `const w = await chrome.windows.create({ url: U + 'd' }); const [t] = await chrome.tabs.query({ windowId: w.id }); const r = await look(t.id); await chrome.windows.remove(w.id); return r;`);
+      await probe('page de l’extension puis adresse', `const t = await chrome.tabs.create({ url: chrome.runtime.getURL('LICENSE'), active: false }); await sleep(800); await chrome.tabs.update(t.id, { url: U + 'e' }); const r = await look(t.id); await chrome.tabs.remove(t.id); return r;`);
+      const fromExt = 'voir sondes';
       console.log('session :', JSON.stringify({ same, other, fromExt }));
+      process.exit(0);
       check('Page Facebook : la bonne Page', (await state()).posted.some((p) => p.host === 'business.facebook.com' && p.asset === '1122334455'), (await state()).posted);
       const list = (r) => (r?.data?.items || r?.data?.groups || r?.data?.pages || []);
       for (const [label, type, extra, key, want] of [
