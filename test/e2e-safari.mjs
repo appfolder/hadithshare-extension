@@ -97,21 +97,25 @@ if (process.argv.includes('--serveur')) {
   const shot = async (name) => { fs.mkdirSync(path.join(root, 'dist/captures'), { recursive: true }); fs.writeFileSync(path.join(root, `dist/captures/${name}.png`), Buffer.from(await wd('GET', `${s}/screenshot`), 'base64')); };
   const state = (q = '') => local(q);
 
+  fs.mkdirSync(path.join(root, 'dist/captures'), { recursive: true });
+  const sh = (c) => { try { console.log(`$ ${c}\n${execFileSync('bash', ['-c', c], { timeout: 30000 }).toString().slice(0, 6000)}`); } catch (e) { console.log(`$ ${c}\n${e.message} ${e.stdout || ''}`); } };
   try {
+    const t0 = Date.now();
     const { extension } = await wd('POST', `${s}/webextension`, { type: 'path', path: ext });
     check('extension acceptée par Safari', !!extension, extension);
     // À l'installation, l'extension ouvre ses réglages.
     let options;
-    for (let i = 0; i < 20 && !options; i++) {
+    for (let i = 0; i < 80 && !options; i++) {
       await wait(500);
       for (const h of await wd('GET', `${s}/window/handles`)) {
         await wd('POST', `${s}/window`, { handle: h });
         const u = await wd('GET', `${s}/url`).catch(() => '');
         if (u.includes('/src/ui/options.html')) { options = h; break; }
-        console.log('onglet', u);
       }
     }
     check('réglages ouverts à l’installation (arrière-plan démarré)', !!options);
+    console.log(`après ${Date.now() - t0} ms`);
+    sh('screencapture -x dist/captures/ecran-depart.png');
     if (!options) throw new Error('page des réglages introuvable');
     await wait(3000);
     await shot('reglages');
@@ -129,7 +133,6 @@ if (process.argv.includes('--serveur')) {
     wd('POST', `${s}/element/${btn}/click`, {}).then(() => console.log('clic fait'), (e) => console.log('clic', e.message));
     await wait(3000);
     fs.mkdirSync(path.join(root, 'dist/captures'), { recursive: true });
-    const sh = (c) => { try { console.log(`$ ${c}\n${execFileSync('bash', ['-c', c], { timeout: 30000 }).toString().slice(0, 6000)}`); } catch (e) { console.log(`$ ${c}\n${e.message} ${e.stdout || ''}`); } };
     sh('screencapture -x dist/captures/ecran-permission.png');
     sh(`osascript -e 'tell application "System Events" to tell process "Safari" to get entire contents of windows' | tr ',' '\\n' | grep -i "button\\|sheet" | head -60`);
     sh('ls -la ~/Library/Containers/com.apple.Safari/Data/Library/Safari/WebExtensions ~/Library/Safari/WebExtensions; for f in ~/Library/Containers/com.apple.Safari/Data/Library/Safari/WebExtensions/*.plist; do plutil -p "$f"; done');
