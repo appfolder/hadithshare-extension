@@ -669,8 +669,8 @@ function bindFields() {
   $('foreground').checked = settings.safety.foreground;
   $('ownWindow').checked = settings.safety.ownWindow;
   $('foregroundField').hidden = settings.safety.ownWindow;
-  // Firefox : toujours au premier plan (voir IS_FIREFOX dans background.js).
-  if (chrome.runtime.getURL('').startsWith('moz-extension:')) { $('foreground').checked = true; $('foreground').disabled = true; $('postWindowHelp').hidden = true; }
+  // Firefox et Safari : toujours au premier plan (voir IS_FIREFOX dans background.js).
+  if (/^(moz|safari-web)-extension:/.test(chrome.runtime.getURL(''))) { $('foreground').checked = true; $('foreground').disabled = true; $('postWindowHelp').hidden = true; }
   $('maxConsecutiveErrors').value = settings.safety.maxConsecutiveErrors;
   syncTranslateImageField();
 }

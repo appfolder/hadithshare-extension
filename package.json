@@ -10,6 +10,7 @@
     "test:site": "node test/site-share.mjs",
     "zip": "rm -f hadithpost-extension.zip && zip -r hadithpost-extension.zip manifest.json _locales icons src LICENSE -x '*.DS_Store'",
     "build:firefox": "node scripts/build-firefox.mjs",
+    "build:safari": "node scripts/build-safari.mjs",
     "e2e:firefox": "node test/e2e-firefox.mjs",
     "test:platforms": "node test/platforms.mjs",
     "e2e:platforms": "node test/e2e-platforms.mjs",

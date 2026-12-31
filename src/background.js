@@ -28,6 +28,9 @@ import {
 const TICK = 'hadithpost-tick';
 // Firefox ne laisse pas saisir de texte dans un onglet en arrière-plan : l'onglet du groupe y est toujours ouvert au premier plan.
 const IS_FIREFOX = chrome.runtime.getURL('').startsWith('moz-extension:');
+const IS_SAFARI = chrome.runtime.getURL('').startsWith('safari-web-extension:');
+// Safari, comme Firefox, traite une page cachée comme invisible : la publication s'y fait au premier plan.
+const NEEDS_FRONT = IS_FIREFOX || IS_SAFARI;
 const LOCK_MS = 5 * 60000;
 const FETCH_TIMEOUT_MS = 20000;
 const IMAGE_TIMEOUT_MS = 25000;
@@ -48,7 +51,7 @@ async function fetchWithTimeout(url, opts = {}, timeoutMs = FETCH_TIMEOUT_MS) {
 }
 
 // Mise à jour téléchargée (Chrome) : elle attend que l'utilisateur clique « Mettre à jour » dans le popup.
-chrome.runtime.onUpdateAvailable.addListener(({ version }) => { markReady(version); });
+chrome.runtime.onUpdateAvailable?.addListener(({ version }) => { markReady(version); });
 
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   await chrome.alarms.create(TICK, { periodInMinutes: 1 });
@@ -329,7 +332,7 @@ async function postWindow() {
 }
 
 /** Publication dans la fenêtre unique : Chrome, réglage « Fenêtre séparée », hors mode essai. */
-const usesPostWindow = (settings) => !IS_FIREFOX && settings.safety.ownWindow && !settings.safety.dryRun;
+const usesPostWindow = (settings) => !NEEDS_FRONT && settings.safety.ownWindow && !settings.safety.dryRun;
 
 async function openInPostWindow(url) {
   const windowId = await postWindow();
@@ -578,10 +581,10 @@ async function runPostInner({ manual = false, groupId = null, planned = false, p
     ] });
     const imageDataUrl = mode === 'image' ? await cardImage(settings, card) : null;
     const common = { text, imageDataUrl, imageName: `${card.slug}.png`, dryRun: settings.safety.dryRun,
-      needFocus: IS_FIREFOX && settings.safety.ownWindow && !settings.safety.dryRun };
+      needFocus: NEEDS_FRONT && settings.safety.ownWindow && !settings.safety.dryRun };
     const tabOpts = usesPostWindow(settings) ? { quietWindow: true } : settings.safety.ownWindow
       ? { ownWindow: true, active: settings.safety.dryRun }
-      : { active: IS_FIREFOX || settings.safety.foreground || settings.safety.dryRun };
+      : { active: NEEDS_FRONT || settings.safety.foreground || settings.safety.dryRun };
 
     let url;
     let files;
@@ -1138,7 +1141,7 @@ async function grantedPlatforms() {
 const OS_NAMES = { linux: 'Linux', win: 'Windows', mac: 'macOS', cros: 'ChromeOS', android: 'Android', openbsd: 'OpenBSD' };
 async function defaultDeviceName() {
   const os = await chrome.runtime.getPlatformInfo().then((p) => OS_NAMES[p.os] || p.os).catch(() => '');
-  return [IS_FIREFOX ? 'Firefox' : 'Chrome', os].filter(Boolean).join(' · ');
+  return [IS_FIREFOX ? 'Firefox' : IS_SAFARI ? 'Safari' : 'Chrome', os].filter(Boolean).join(' · ');
 }
 async function getDeviceName() {
   const { deviceName } = await chrome.storage.local.get('deviceName');
@@ -1151,7 +1154,7 @@ async function reportDevice({ force = false } = {}) {
     accounts: { facebook: await getFbAccount(), ...(await getPlatformAccounts()) },
     granted: await grantedPlatforms(),
     version: chrome.runtime.getManifest().version,
-    browser: IS_FIREFOX ? 'firefox' : 'chrome',
+    browser: IS_FIREFOX ? 'firefox' : IS_SAFARI ? 'safari' : 'chrome',
     name: await getDeviceName().then((d) => d.name || d.fallback),
     settings: await getSettings(),
     state: await getState(),
@@ -1235,6 +1238,7 @@ const fmtDateTime = (ts) => new Date(ts).toLocaleString(chrome.i18n.getUILanguag
 
 // Même identifiant = la notification précédente est remplacée au lieu de s'empiler.
 function notify(title, message, id = '') {
+  if (!chrome.notifications?.create) return; // Safari : pas de notifications d'extension, la pastille et les logs suffisent
   chrome.notifications.create(id ? `hp-${id}` : '', { type: 'basic', iconUrl: chrome.runtime.getURL('icons/icon-128.png'), title, message });
 }
 

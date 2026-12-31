@@ -1,0 +1,30 @@
+name: Extension Safari
+on:
+  push:
+    branches: ["claude/safari"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm run -s build:safari
+      - name: Compiler l'app Mac qui contient l'extension
+        run: |
+          sw_vers; xcodebuild -version; defaults read /Applications/Safari.app/Contents/Info CFBundleShortVersionString
+          xcrun safari-web-extension-packager --help || true
+          xcrun safari-web-extension-packager dist/safari --project-location dist/xcode --app-name HadithShare --bundle-identifier com.hadithshare.extension --swift --macos-only --copy-resources --no-open --no-prompt --force
+          find dist/xcode -name '*.xcodeproj'
+          xcodebuild -project "$(find dist/xcode -name '*.xcodeproj' | head -1)" -scheme HadithShare -configuration Release -derivedDataPath dist/build CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= build 2>&1 | grep -E "error|warning|BUILD" | tail -20
+      - name: Sonde (temporaire)
+        if: always()
+        run: |
+          sudo safaridriver --enable; safaridriver --help || true
+          for f in /usr/bin/safaridriver /System/Cryptexes/App/usr/bin/safaridriver $(find /System/Cryptexes/App/System/Library/PrivateFrameworks /System/Library/PrivateFrameworks -maxdepth 2 -iname '*webdriver*' 2>/dev/null); do echo "== $f"; strings -a "$f" 2>/dev/null | grep -i "extension" | head -40; done
+          (safaridriver -p 4444 & ) ; sleep 2
+          S=$(curl -s -XPOST localhost:4444/session -d '{"capabilities":{"alwaysMatch":{"browserName":"safari"}}}'); echo "$S"
+          ID=$(echo "$S" | python3 -c 'import json,sys;print(json.load(sys.stdin)["value"]["sessionId"])')
+          for u in webextension webextension/install; do echo "-- $u"; curl -s -XPOST localhost:4444/session/$ID/$u -d "{\"type\":\"path\",\"value\":\"$PWD/dist/safari\",\"path\":\"$PWD/dist/safari\"}"; done
