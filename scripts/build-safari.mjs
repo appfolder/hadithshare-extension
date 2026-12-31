@@ -22,6 +22,17 @@ delete m.options_page;
 m.browser_specific_settings = { safari: { strict_min_version: '18.4' } };
 fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(m, null, 2) + '\n');
 
+// Limites d'Apple, dans chaque langue : nom de 40 caractères, description de 112 (Chrome : 75 et 132).
+// Trop long : le nom court, et la première phrase seule de la description.
+for (const l of fs.readdirSync(path.join(out, '_locales'))) {
+  const f = path.join(out, '_locales', l, 'messages.json');
+  const t = JSON.parse(fs.readFileSync(f, 'utf8'));
+  if (t.extName.message.length > 40) t.extName.message = t.extShortName.message;
+  if (t.extDescription.message.length > 112) t.extDescription.message = t.extDescription.message.split(/(?<=[.।۔。])\s/)[0];
+  if (t.extName.message.length > 40 || t.extDescription.message.length > 112) throw new Error(`${l} : nom ou description trop long pour Apple`);
+  fs.writeFileSync(f, JSON.stringify(t, null, 2) + '\n');
+}
+
 const zip = path.join(root, `dist/hadithshare-safari-${m.version}.zip`);
 fs.rmSync(zip, { force: true });
 execFileSync('zip', ['-qr', zip, '.', '-x', '*.DS_Store'], { cwd: out });
