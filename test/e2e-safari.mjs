@@ -136,9 +136,13 @@ if (process.argv.includes('--serveur')) {
     await wait(3000);
     fs.mkdirSync(path.join(root, 'dist/captures'), { recursive: true });
     sh('screencapture -x dist/captures/ecran-permission.png');
-    sh(`osascript -e 'tell application "System Events" to tell process "Safari"' -e 'set r to ""' -e 'repeat with w in windows' -e 'set r to r & name of w & " / " & (name of buttons of w as text) & linefeed' -e 'repeat with sh in sheets of w' -e 'set r to r & "feuille : " & (name of buttons of sh as text) & linefeed' -e 'end repeat' -e 'end repeat' -e 'return r' -e 'end tell'`);
-    sh('ls -la ~/Library/Containers/com.apple.Safari/Data/Library/Safari/WebExtensions ~/Library/Safari/WebExtensions; for f in ~/Library/Containers/com.apple.Safari/Data/Library/Safari/WebExtensions/*.plist; do plutil -p "$f"; done');
+    for (let i = 0; i < 3; i++) {
+      sh(`osascript -e 'tell application "System Events" to tell process "Safari" to click (first button of window 1 whose name starts with "Always Allow")'`);
+      await wait(1500);
+    }
+    sh('screencapture -x dist/captures/ecran-permission2.png');
     console.log('accès', JSON.stringify(await ev(() => chrome.permissions.getAll()).catch((e) => e.message)));
+    check('accès aux sites accordé par le bouton « Autoriser »', await ev((o) => chrome.permissions.contains({ origins: o }), m.host_permissions));
     limit = 170000;
     const send = (type, extra = {}) => ev(async (t, e) => {
       const r = await Promise.race([chrome.runtime.sendMessage({ type: t, ...e }), new Promise((_, j) => setTimeout(() => j(new Error('sans réponse')), 160000))]);
