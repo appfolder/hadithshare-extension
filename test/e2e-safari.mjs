@@ -51,10 +51,6 @@ if (process.argv.includes('--serveur')) {
     const host = (req.headers.host || '').split(':')[0];
     const url = new URL(req.url, `https://${host}`);
     if (host !== 'hadithshare.com') console.log(req.method, host, req.url, req.headers.cookie || '');
-    if (url.pathname === '/__test/cookie') {
-      if (url.searchParams.has('pose')) res.setHeader('Set-Cookie', 'essai=1; Secure; Path=/; SameSite=None; Max-Age=3600');
-      res.setHeader('Content-Type', 'text/html'); return res.end(`<title>${/essai=1/.test(req.headers.cookie || '') ? 'connecté' : 'inconnu'}</title>`);
-    }
     const html = (body) => { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(body); };
     if (url.pathname === '/__test/posted') {
       let body = ''; req.on('data', (c) => (body += c)); req.on('end', () => { posted.push({ host, ...JSON.parse(body) }); res.end('{}'); });
@@ -231,32 +227,8 @@ if (process.argv.includes('--serveur')) {
       check(`publication ${id} (${Math.round((Date.now() - t0) / 1000)} s)`, !!r?.data?.ok && p.length === 1 && !!(p[0].file || p[0].image), { r, p });
     }
     if (part2) {
-      // Session partagée ? Un onglet ouvert par l'extension doit retrouver la connexion d'un autre onglet.
-      const tab = async () => { await wd('POST', `${s}/window`, { handle: (await wd('POST', `${s}/window/new`, { type: 'tab' })).handle }); };
-      await tab(); await wd('POST', `${s}/url`, { url: 'https://www.linkedin.com/__test/cookie?pose=1' });
-      await wd('POST', `${s}/url`, { url: 'https://www.linkedin.com/__test/cookie' });
-      const same = await wd('GET', `${s}/title`);
-      await tab(); await wd('POST', `${s}/url`, { url: 'https://www.linkedin.com/__test/cookie?autre' });
-      const other = await wd('GET', `${s}/title`);
-      await wd('POST', `${s}/window`, { handle: options });
-      const U = 'https://www.linkedin.com/__test/cookie?';
-      const probe = (name, body) => ev(`async (U) => {
-        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-        const look = async (id) => { await sleep(2500); const t = await chrome.tabs.get(id); const [x] = await chrome.scripting.executeScript({ target: { tabId: id }, func: () => [document.cookie, document.referrer] }).catch((e) => [{ result: e.message }]); return [t.title, x?.result, t.url]; };
-        ${body}
-      }`, U).then((v) => console.log('sonde', name, JSON.stringify(v)), (e) => console.log('sonde', name, e.message));
-      await probe('posé par l’extension', `const A = await chrome.tabs.create({ url: U + 'pose=1&A', active: false }); await sleep(2500);
-        const B = await chrome.tabs.create({ url: U + 'B-A-ouvert', active: false }); const r = [await look(B.id)];
-        await chrome.tabs.remove(A.id); await chrome.tabs.remove(B.id);
-        for (const n of ['C-ferme', 'D-ferme']) { const C = await chrome.tabs.create({ url: U + n, active: true }); r.push(await look(C.id)); await chrome.tabs.remove(C.id); await sleep(4000); }
-        const w = await chrome.windows.create({ url: U + 'E-fenetre' }); const [t] = await chrome.tabs.query({ windowId: w.id }); r.push(await look(t.id)); await chrome.windows.remove(w.id); return r;`);
-      const inc = await ev(async () => ({ options: chrome.extension.inIncognitoContext, tabs: (await chrome.tabs.query({})).map((t) => [t.incognito, t.windowId, t.url.slice(0, 60)]), win: (await chrome.windows.getAll()).map((w) => [w.id, w.incognito, w.type]) }));
-      console.log('sonde privé', JSON.stringify(inc));
-      const T = await ev(async () => { const t = await chrome.tabs.create({ url: 'https://www.linkedin.com/__test/cookie?F', active: true }); await new Promise((r) => setTimeout(r, 2500)); return { inc: (await chrome.tabs.get(t.id)).incognito, all: (await chrome.tabs.query({})).map((x) => [x.incognito, x.windowId, x.url.slice(-20)]) }; });
-      console.log('sonde privé 2', JSON.stringify(T), JSON.stringify(await wd('GET', `${s}/window/handles`)));
-      const fromExt = 'voir sondes';
-      console.log('session :', JSON.stringify({ same, other, fromExt }));
-      process.exit(0);
+      // Piloté par safaridriver, Safari n'enregistre pas la session des onglets ouverts par l'extension :
+      // la vraie connexion aux réseaux ne se vérifie donc que sur un Safari ordinaire.
       check('Page Facebook : la bonne Page', (await state()).posted.some((p) => p.host === 'business.facebook.com' && p.asset === '1122334455'), (await state()).posted);
       const list = (r) => (r?.data?.items || r?.data?.groups || r?.data?.pages || []);
       for (const [label, type, extra, key, want] of [
