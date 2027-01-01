@@ -5,11 +5,11 @@ if (q.has('loggedout')) document.body.innerHTML = '<button data-test-id="simple-
 else {
   // Comme le vrai site : la liste des brouillons, chacun avec sa miniature, et des champs verrouillés
   // tant que l'image n'est pas reçue. À 50 brouillons, rien ne se déverrouille.
-  const drafts = Number(q.get('drafts') || 0);
-  if (drafts) document.body.append(fake.el(`<div data-test-id="storyboard-drafts-sidebar"><div data-test-id="storyboard-drafts-sidebar-header-title">Brouillons d’Épingle (${drafts})</div>${
+  const drafts = Number(q.get('drafts') || 0), listed = q.has('drafts');
+  if (listed) document.body.append(fake.el(`<div data-test-id="storyboard-drafts-sidebar"><div data-test-id="storyboard-drafts-sidebar-header-title">Brouillons d’Épingle${drafts ? ` (${drafts})` : ''}</div>${
     Array.from({ length: Math.min(drafts, 50) }, (_, i) => `<div data-test-id="pinDraft-${i}"><div data-test-id="story-pin-image-block"><img width="20" height="20" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div></div>`).join('')}</div>`));
   const sidebar = () => document.querySelector('[data-test-id="storyboard-drafts-sidebar"]');
-  const count = (n) => { sidebar().firstElementChild.textContent = `Brouillons d’Épingle (${n})`; };
+  const count = (n) => { sidebar().firstElementChild.textContent = `Brouillons d’Épingle${n ? ` (${n})` : ''}`; };
   const page = fake.el(`<div><input type="file" id="storyboard-upload-input" accept="image/*,video/*" style="opacity:0;width:1px;height:1px">
     <div id="media"></div>
     <input id="storyboard-selector-title" disabled placeholder="Add a title">
@@ -28,7 +28,7 @@ else {
     file = input.files[0];
     if (drafts >= 50) return;
     setTimeout(() => { fake.preview(page.querySelector('#media'), file, 0); title.disabled = false; desc.contentEditable = 'true';
-      if (drafts) { sidebar().append(fake.el('<div data-test-id="pinDraft-new">Nouveau</div>')); count(drafts + 1); } }, Number(q.get('upload') || 400));
+      if (listed) { sidebar().append(fake.el('<div data-test-id="pinDraft-new">Nouveau</div>')); count(drafts + 1); } }, Number(q.get('upload') || 400));
   });
   dd.addEventListener('click', () => {
     const pop = fake.el(`<div role="dialog"><input id="pickerSearchField" placeholder="Search">
@@ -45,7 +45,12 @@ else {
   });
   page.querySelector('button').addEventListener('click', async () => {
     // Pinterest retire l'éditeur dès le clic, avant d'avoir publié : « stuck » reste en brouillon.
-    if (q.has('stuck')) { desc.remove(); return; }
+    if (q.has('stuck')) {
+      desc.remove();
+      const own = document.querySelector('[data-test-id="pinDraft-new"]'); // la liste se redessine un instant
+      own.remove(); setTimeout(() => sidebar().append(own), 2000);
+      return;
+    }
     await fake.report({ text: desc.innerText, title: title.value, link: link.value, board: dd.textContent, file });
     if (q.has('quiet')) { desc.remove(); setTimeout(() => { document.querySelector('[data-test-id="pinDraft-new"]').remove(); count(drafts); }, 3000); return; }
     setTimeout(() => { document.body.append(fake.el('<div role="alert">Your Pin has been published! <a href="/pin/998877/">See your Pin</a></div>')); }, 600);

@@ -149,8 +149,15 @@
     const linksBefore = new Set(pinLinks());
     const newLink = () => pinLinks().filter((u) => !linksBefore.has(u)).pop() || null;
     const ownDraft = draftIds().find((id) => !draftsBefore.has(id)) || null;
-    const countBefore = draftCount();
-    const draftGone = () => ownDraft && draftCount() > 0 && draftCount() < countBefore && !draftIds().includes(ownDraft);
+    // Retiré de la liste pendant 5 s d'affilée : la liste peut se vider un instant en se redessinant.
+    // Si c'était le seul brouillon, la liste reste affichée, mais vide et sans nombre.
+    let goneSince = 0;
+    const draftGone = () => {
+      const listed = !!document.querySelector('[data-test-id="storyboard-drafts-sidebar"]');
+      if (!ownDraft || !listed || draftIds().includes(ownDraft)) { goneSince = 0; return false; }
+      goneSince ||= Date.now();
+      return Date.now() - goneSince >= 5000;
+    };
     await K.publishClicked();
     btn.click();
     const out = await waitFor(() => {

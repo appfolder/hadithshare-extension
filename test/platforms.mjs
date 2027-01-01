@@ -142,6 +142,8 @@ const same = (a, b) => String(a || '').trim() === String(b || '').trim();
   check('Pinterest : éditeur disparu mais épingle restée en brouillon → échec, pas une réussite', !r.ok && r.step === 'confirm', JSON.stringify(r));
   ({ r } = await run('https://www.pinterest.com/pin-creation-tool/?drafts=12&quiet', P, { ...arg, board: 'Hadiths du jour' }));
   check('Pinterest : brouillon retiré de la liste, sans message → publiée', r.ok && !r.postUrl, JSON.stringify(r));
+  ({ r } = await run('https://www.pinterest.com/pin-creation-tool/?drafts=0&quiet', P, { ...arg, board: 'Hadiths du jour' }));
+  check('Pinterest : seul brouillon retiré (liste vide), sans message → publiée', r.ok, JSON.stringify(r));
   const n = posted.length;
   ({ r } = await run('https://www.pinterest.com/pin-creation-tool/', P, { ...arg, board: 'Inexistant' }));
   check('Pinterest : tableau inconnu → rien publié', !r.ok && r.step === 'board' && posted.length === n, JSON.stringify(r));
